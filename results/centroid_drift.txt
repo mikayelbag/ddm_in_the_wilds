@@ -1,0 +1,6 @@
+ResNet-50 (CNN): nearest-centroid siRNA  seen 0.468  unseen 0.148  drop +0.320 (68% relative)
+   worst unseen experiments: [(49, 0.007), (50, 0.033), (8, 0.06)]
+OpenPhenom (transformer): nearest-centroid siRNA  seen 0.052  unseen 0.006  drop +0.045 (88% relative)
+   worst unseen experiments: [(7, 0.0), (9, 0.0), (10, 0.0)]
+
+CNN trained head, same task: seen 0.360  unseen 0.274

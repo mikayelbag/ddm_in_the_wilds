@@ -1,0 +1,17 @@
+
+ResNet-50 (CNN) - cell-type linear probe
+  held-out training experiments  acc 0.996  conf 0.998
+  unseen experiments (mean)      acc 0.995  conf 0.997
+  drop                           acc +0.002  conf +0.001
+
+OpenPhenom (transformer) - cell-type linear probe
+  held-out training experiments  acc 0.992  conf 0.993
+  unseen experiments (mean)      acc 0.964  conf 0.981
+  drop                           acc +0.027  conf +0.012
+
+domain-classifier AUC, training experiments vs each unseen experiment (1.0 = fully separable)
+  ResNet-50 (CNN)            mean AUC 0.953
+  OpenPhenom (transformer)   mean AUC 0.981
+
+CNN native 1139-class siRNA task (the accuracy a monitor protects)
+  training experiments 0.360  unseen 0.274  drop +0.087 (24% relative)
