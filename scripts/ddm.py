@@ -1,13 +1,8 @@
-"""DDM (Gama et al., 2004) and stream helpers shared by the detection scripts."""
+# DDM, Gama et al. 2004
 import numpy as np
 
 
 class DDM:
-    """Monitors an online error rate. Feed binary errors, 1 = misclassified.
-
-    Tracks the minimum of p + s over the stream and reports 'warn' at
-    p_min + warn_level * s_min, 'drift' at p_min + drift_level * s_min.
-    """
 
     def __init__(self, min_instances=30, warn_level=2.0, drift_level=3.0):
         self.min_instances = min_instances
@@ -37,16 +32,6 @@ class DDM:
 
 
 def run_stream(errors, tau, detector=None):
-    """Feed a stream of binary errors with a changepoint at index tau.
-
-    The detector resets after every alarm, as it would in deployment where an
-    alarm triggers retraining. Without the reset an alarm raised before tau
-    leaves the statistic tripped and the post-switch delay reads as zero.
-
-    Returns (delay, false_alarms): samples from tau to the first alarm at or
-    after it (None if it never fires), and the number of alarms raised while
-    still in-distribution.
-    """
     detector = detector or DDM()
     false_alarms = 0
     for t, e in enumerate(errors):
@@ -61,7 +46,6 @@ def run_stream(errors, tau, detector=None):
 
 
 def prefix_stream(errors, seen_idx, target_idx, ref_size=1500, rng=None):
-    """In-distribution prefix of ref_size samples, then the shifted domain."""
     rng = rng or np.random.default_rng(0)
     prefix = rng.permutation(seen_idx)[:ref_size]
     order = np.concatenate([prefix, target_idx])
