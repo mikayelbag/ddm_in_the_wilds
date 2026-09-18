@@ -5,6 +5,8 @@
     "feed_comparison",
     "inventory",
     "iso_recall_cost",
+    "null_check",
+    "pca_components",
     "ranking",
     "results",
     "window_grid"

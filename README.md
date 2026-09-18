@@ -1,139 +1,89 @@
 # DDMs in the Wild
 
-Drift detection on image streams, across detectors and across model architectures.
+Concept drift detection on error streams: five detectors, two calibrations and a label-free
+channel, measured on three image benchmarks whose streams change domain at known points.
 
 A deployed image classifier loses accuracy when its inputs start coming from a source it never
-trained on: a new hospital, a new laboratory batch, a new camera. Stream-mining detectors such as
-DDM (Gama et al., 2004) monitor the model's error rate and were designed on low-dimensional,
-mostly synthetic streams. This repository runs them on real image streams from
-[WILDS](https://wilds.stanford.edu/) and measures two things the original papers cannot: how the
-detectors behave when the errors come from a deep network, and whether the choice of architecture
-changes what they can see.
+trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
+detector reading the classifier's error bit. This repository runs DDM, EDDM, RDDM, ADWIN and
+KSWIN on real image streams, holds every detector to the same false-alarm budget before
+comparing them, and then replaces the error bit with a per-sample classifier two-sample test on a
+frozen ResNet-50's penultimate-layer activations, leaving the rest of the protocol unchanged.
 
-Two benchmarks so far, chosen to be unlike each other:
+| | Camelyon17 | RxRx1 | Terra Incognita |
+|---|---|---|---|
+| images | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs |
+| task | tumour / normal | which siRNA (1,139) | which animal (10) |
+| domain | hospital (5) | experiment (51) | camera (4) |
+| block | slide | plate | camera-day |
+| order source | slide, patch coordinates | experiment, plate, well | capture time |
+| classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here |
 
-| | Camelyon17 | RxRx1 |
-|---|---|---|
-| images | 96x96 H&E tissue patches | 256x256 fluorescent cell images |
-| task | tumour / normal (2 classes) | which siRNA (1,139 classes) |
-| domain | hospital (5) | experiment / batch (51) |
-| model | DenseNet-121 | ResNet-50 |
-| in-distribution accuracy here | ~84% | ~36% |
+Within a domain, samples keep their acquisition order. Domains are capped to a common length by
+dropping whole blocks, concatenated in permuted orders, and every boundary between two domains
+is one change event. Orders are split into four folds; a configuration is chosen on three and
+scored on the fourth.
 
-## What drift costs
+## The two notebooks
 
-![Per-domain accuracy on both benchmarks](figures/accuracy_drop.png)
+`notebooks/rq1.ipynb` — the five detectors on the error bit. Fixed false-alarm budget (which
+detector catches the most domain changes?) and fixed recall (what does each spend in false alarms
+and delay?). Three within-domain arrangements (`intact`, `blocks-permuted`, `shuffled`), each
+calibrated separately, a rotation null for every number, and a cluster bootstrap over whole
+streams. Writes `results/rq1/` and `figures/rq1/`; ~70 min on 16 cores.
 
-Same model, same weights, different data source: 23% of Camelyon17's accuracy and 24% of RxRx1's
-is lost on domains absent from training. Each bar is one hospital or one experiment.
+`notebooks/rq2.ipynb` — the same detectors reading a two-window C2ST score on the activations,
+against the error bit re-scored under the same grid and span. Three feeds (`held`, `point`,
+`every`), a null check on what the score does between changes, the per-detector channel
+contrast and the rank change. Writes `results/rq2/`; the C2ST signals are cached under
+`results/rq2/signals/` (not committed) and the first run computes them.
 
-## DDM on the error stream
+Both notebooks are self-contained: they import nothing from `scripts/` and read no result from
+disk. They are generated from builder scripts kept outside this repository, so edit the builder,
+not the notebook.
 
-Streams are built by taking 1500 images from the training domains and then the whole of one unseen
-domain, so the switch is a known changepoint. The detector resets after each alarm, as it would in
-deployment where an alarm triggers retraining.
-
-RxRx1, one stream per unseen experiment (`results/ddm_rxrx1.txt`):
-
-| | |
-|---|---|
-| detected | 7 of 18 unseen experiments |
-| median delay | 240 images after the switch (range 128-362) |
-| experiment size | ~400 images |
-| error rate | 0.64 on training experiments, 0.73 on unseen ones |
-
-The eleven misses are experiments whose error rate sits close to the training baseline. With a base
-error of 0.64 the binomial bound has little room left, which is the practical limit of monitoring a
-1139-class task through a binary error stream.
-
-Camelyon17 (`results/ddm_camelyon17.txt`): the held-out validation hospital (error 0.21 against
-0.16 in-distribution) is never detected; the test hospitals (error 0.50) are detected 93 images
-after the switch. One false alarm occurs in the in-distribution prefix in both runs.
-
-## Architecture: CNN features against transformer features
-
-![CNN and transformer drift signal on RxRx1](figures/cnn_vs_transformer.png)
-
-The same label-free signals read off two architectures on RxRx1, the CNN's penultimate features against
-[OpenPhenom](https://huggingface.co/recursionpharma/OpenPhenom) ViT-MAE embeddings
-(`results/probe_cnn_vs_transformer.txt`):
-
-| signal | ResNet-50 | OpenPhenom |
-|---|---|---|
-| cell-type probe accuracy drop | 0.002 | 0.027 |
-| cell-type probe confidence drop | 0.001 | 0.012 |
-| domain-classifier AUC, unseen mean | 0.953 | 0.981 |
-| nearest-centroid siRNA accuracy drop | 0.320 (68% rel.) | 0.045 (88% rel.) |
-
-Both architectures separate unseen batches almost perfectly (AUC 0.95 and 0.98), so batch identity is
-recoverable from the features either way. The transformer separates them slightly better and its
-probe degrades about ten times more, which is the kind of trade-off between robustness and
-detectability this project is set up to measure. The cell-type probe is close to saturated on both
-architectures, so its drop is a weak signal on this task; the nearest-centroid siRNA numbers
-(`results/centroid_drift.txt`) are the sharper comparison, and there the CNN features carry far
-more of the task to begin with (0.468 against 0.052 on training experiments).
-
-## Layout
+## Reproducing the paper's tables and figures
 
 ```
-notebooks/drift_detection.ipynb   pipeline: one DatasetSpec per benchmark, inference, caching,
-                                  static diagnostics, stream construction, detectors, scoring
-scripts/ddm.py                    DDM and the stream helpers
-scripts/signals.py                label-free signals, shared by the scripts and the figures
-scripts/ddm_rxrx1.py              DDM per unseen RxRx1 experiment
-scripts/ddm_camelyon17.py         DDM on held-out Camelyon17 hospitals
-scripts/probe_cnn_vs_transformer.py   label-free signals off both architectures
-scripts/centroid_drift.py         nearest-centroid accuracy from frozen features
-scripts/featurize_openphenom.py   OpenPhenom embeddings for the cached RxRx1 images
-scripts/fig_accuracy_drop.py      figures/accuracy_drop.{pdf,png}
-scripts/fig_cnn_vs_transformer.py figures/cnn_vs_transformer.png
-results/                          stdout of each script, as committed
+python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
+python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf
+python scripts/paper_supplement_tables.py  # the paper's generated .tex tables
 ```
 
-`data/`, `models/` and `cache/` are not in the repository. Set `DDM_ROOT` if they live elsewhere.
+Every number quoted in the paper is in `results/rq1/` or `results/rq2/`. `events.csv` under
+`results/rq1/` (1.8 M rows, one per scored change) is not committed; the notebook regenerates it.
 
-## Running it
+## Inputs
+
+`cache/`, `data/` and `models/` are not in the repository. The notebooks read two archives per
+benchmark: `cache/<key>_cache.npz` (error bit, domain, block, split and row id for every
+evaluation image) and `cache/<key>_feat.npz` (frozen ImageNet ResNet-50 activations for the same
+rows, from `scripts/features.py`).
+
+1. Camelyon17 and RxRx1 and their ERM checkpoints came from WILDS. CodaLab has returned
+   HTTP 500 since April 2026 (p-lambda/wilds#174, #175), so `wilds.get_dataset(download=True)`
+   no longer works; existing local copies are the only route. `notebooks/drift_detection.ipynb`
+   writes the two caches from a local copy.
+2. Terra Incognita is built from Caltech Camera Traps: put `eccv_18_all_images_sm.tar.gz` and
+   `caltech_camera_traps.json.zip` into `data/terra_incognita/_dl/` and run
+   `python scripts/prepare_terra.py`, which keeps the four DomainBed locations and ten classes.
+   Then `python scripts/train_backbone.py terra && python scripts/cache_predictions.py terra`.
+3. `python scripts/features.py <key>` for each benchmark.
+
+Set `DDM_ROOT` if the caches live elsewhere.
 
 ```bash
 pip install -r requirements.txt
 ```
 
-1. Download the benchmarks and the pretrained ERM checkpoints from WILDS into `data/` and
-   `models/`.
-2. Run `notebooks/drift_detection.ipynb`. Section 3 checks the inference path against the released
-   WILDS predictions; section 4 writes `cache/{camelyon17,rxrx1}_cache.npz`, which everything else
-   reads.
-3. For the transformer comparison, produce the embeddings first:
-
-   ```bash
-   git clone https://github.com/recursionpharma/maes_microscopy
-   pip install -e maes_microscopy
-   python scripts/featurize_openphenom.py
-   ```
-
-   The OpenPhenom weights carry a non-commercial licence from Recursion; check it before use.
-4. Then any of the scripts, for example `python scripts/ddm_rxrx1.py`.
-
-## Caveats
-
-- Camelyon17 accuracy runs below the published WILDS figures for the same checkpoint (id_val 0.84
-  here against 0.975 published). Normalisation variants, fp16, key mapping and checkpoint epoch
-  were ruled out; image decoding is the remaining suspect. The relative seen-to-unseen gap is
-  unaffected, but the absolute numbers should not be read as a reproduction. RxRx1 agrees with the
-  released per-sample predictions at 0.998, so the inference path itself is sound.
-- RxRx1 drift is nested: cell type (coarse) on top of experimental batch (fine), and the OOD splits
-  draw from all four cell types. Restricting to one cell type isolates batch drift; conditioning on
-  cell type rather than filtering is the better fix and is not done yet.
-- Images are capped per domain so no single hospital or experiment dominates.
-- All streams have abrupt changepoints. Gradual drift, where DDM-style detectors classically
-  struggle, is not covered yet.
-
 ## References
 
 - J. Gama, P. Medas, G. Castillo, P. Rodrigues. Learning with drift detection. SBIA, 2004.
-- M. Baena-Garcia et al. Early drift detection method. ECML PKDD workshop, 2006.
-- G. Hovakimyan, J. M. Bravo. Evolving strategies in machine learning: a systematic review of
-  concept drift detection. Information 15:786, 2024.
-- Q.-T. Tran, N.-A. Le-Khac, M. Bertolotto. Concept drift detection in image data stream: a survey.
-  Artificial Intelligence Review 59(1):33, 2025.
+- M. Baena-García et al. Early drift detection method. ECML PKDD workshop, 2006.
+- R. S. M. Barros et al. RDDM: reactive drift detection method. Expert Systems with Applications, 2017.
+- A. Bifet, R. Gavaldà. Learning from time-changing data with adaptive windowing. SDM, 2007.
+- C. Raab, M. Heusinger, F.-M. Schleif. Reactive soft prototype computing for concept drift streams. Neurocomputing, 2020.
+- D. Lopez-Paz, M. Oquab. Revisiting classifier two-sample tests. ICLR, 2017.
+- G. Hovakimyan, J. M. Bravo. Label-free visual concept drift detection via classifier two-sample tests and characteristic function embeddings. Journal of Soft Computing and Decision Analytics 4(1), 2026.
 - P. W. Koh et al. WILDS: a benchmark of in-the-wild distribution shifts. ICML, 2021.
+- S. Beery, G. Van Horn, P. Perona. Recognition in terra incognita. ECCV, 2018.

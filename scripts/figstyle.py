@@ -9,6 +9,7 @@ INK = "#0b0b0b"
 INK2 = "#52514e"
 
 SEEN, UNSEEN = BLUE, ORANGE
+GREEN = "#2e8b57"   # third detector, distinguishable from BLUE/ORANGE in greyscale too
 CNN, TRANSFORMER = BLUE, ORANGE
 
 

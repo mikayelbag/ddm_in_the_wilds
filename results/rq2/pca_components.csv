@@ -1,0 +1,265 @@
+benchmark,order,opening domain,components
+Camelyon17,0,0,402
+Camelyon17,1,0,402
+Camelyon17,2,0,402
+Camelyon17,3,0,402
+Camelyon17,4,0,402
+Camelyon17,5,0,402
+Camelyon17,6,0,402
+Camelyon17,7,0,402
+Camelyon17,8,0,402
+Camelyon17,9,0,402
+Camelyon17,10,0,402
+Camelyon17,11,0,402
+Camelyon17,12,0,402
+Camelyon17,13,0,402
+Camelyon17,14,0,402
+Camelyon17,15,0,402
+Camelyon17,16,0,402
+Camelyon17,17,0,402
+Camelyon17,18,0,402
+Camelyon17,19,0,402
+Camelyon17,20,0,402
+Camelyon17,21,0,402
+Camelyon17,22,0,402
+Camelyon17,23,0,402
+Camelyon17,24,1,298
+Camelyon17,25,1,298
+Camelyon17,26,1,298
+Camelyon17,27,1,298
+Camelyon17,28,1,298
+Camelyon17,29,1,298
+Camelyon17,30,1,298
+Camelyon17,31,1,298
+Camelyon17,32,1,298
+Camelyon17,33,1,298
+Camelyon17,34,1,298
+Camelyon17,35,1,298
+Camelyon17,36,1,298
+Camelyon17,37,1,298
+Camelyon17,38,1,298
+Camelyon17,39,1,298
+Camelyon17,40,1,298
+Camelyon17,41,1,298
+Camelyon17,42,1,298
+Camelyon17,43,1,298
+Camelyon17,44,1,298
+Camelyon17,45,1,298
+Camelyon17,46,1,298
+Camelyon17,47,1,298
+Camelyon17,48,2,531
+Camelyon17,49,2,531
+Camelyon17,50,2,531
+Camelyon17,51,2,531
+Camelyon17,52,2,531
+Camelyon17,53,2,531
+Camelyon17,54,2,531
+Camelyon17,55,2,531
+Camelyon17,56,2,531
+Camelyon17,57,2,531
+Camelyon17,58,2,531
+Camelyon17,59,2,531
+Camelyon17,60,2,531
+Camelyon17,61,2,531
+Camelyon17,62,2,531
+Camelyon17,63,2,531
+Camelyon17,64,2,531
+Camelyon17,65,2,531
+Camelyon17,66,2,531
+Camelyon17,67,2,531
+Camelyon17,68,2,531
+Camelyon17,69,2,531
+Camelyon17,70,2,531
+Camelyon17,71,2,531
+Camelyon17,72,3,369
+Camelyon17,73,3,369
+Camelyon17,74,3,369
+Camelyon17,75,3,369
+Camelyon17,76,3,369
+Camelyon17,77,3,369
+Camelyon17,78,3,369
+Camelyon17,79,3,369
+Camelyon17,80,3,369
+Camelyon17,81,3,369
+Camelyon17,82,3,369
+Camelyon17,83,3,369
+Camelyon17,84,3,369
+Camelyon17,85,3,369
+Camelyon17,86,3,369
+Camelyon17,87,3,369
+Camelyon17,88,3,369
+Camelyon17,89,3,369
+Camelyon17,90,3,369
+Camelyon17,91,3,369
+Camelyon17,92,3,369
+Camelyon17,93,3,369
+Camelyon17,94,3,369
+Camelyon17,95,3,369
+Camelyon17,96,4,406
+Camelyon17,97,4,406
+Camelyon17,98,4,406
+Camelyon17,99,4,406
+Camelyon17,100,4,406
+Camelyon17,101,4,406
+Camelyon17,102,4,406
+Camelyon17,103,4,406
+Camelyon17,104,4,406
+Camelyon17,105,4,406
+Camelyon17,106,4,406
+Camelyon17,107,4,406
+Camelyon17,108,4,406
+Camelyon17,109,4,406
+Camelyon17,110,4,406
+Camelyon17,111,4,406
+Camelyon17,112,4,406
+Camelyon17,113,4,406
+Camelyon17,114,4,406
+Camelyon17,115,4,406
+Camelyon17,116,4,406
+Camelyon17,117,4,406
+Camelyon17,118,4,406
+Camelyon17,119,4,406
+RxRx1,0,42,230
+RxRx1,1,37,228
+RxRx1,2,22,205
+RxRx1,3,21,217
+RxRx1,4,9,218
+RxRx1,5,11,210
+RxRx1,6,1,193
+RxRx1,7,22,205
+RxRx1,8,28,220
+RxRx1,9,40,224
+RxRx1,10,20,212
+RxRx1,11,48,186
+RxRx1,12,43,222
+RxRx1,13,32,212
+RxRx1,14,10,225
+RxRx1,15,27,212
+RxRx1,16,3,211
+RxRx1,17,50,194
+RxRx1,18,30,214
+RxRx1,19,45,225
+RxRx1,20,22,205
+RxRx1,21,41,227
+RxRx1,22,28,220
+RxRx1,23,33,205
+RxRx1,24,8,212
+RxRx1,25,15,215
+RxRx1,26,37,228
+RxRx1,27,36,229
+RxRx1,28,1,193
+RxRx1,29,4,213
+RxRx1,30,7,211
+RxRx1,31,46,185
+RxRx1,32,10,225
+RxRx1,33,13,208
+RxRx1,34,11,210
+RxRx1,35,1,193
+RxRx1,36,12,215
+RxRx1,37,19,211
+RxRx1,38,20,212
+RxRx1,39,39,229
+RxRx1,40,11,210
+RxRx1,41,14,211
+RxRx1,42,0,212
+RxRx1,43,1,193
+RxRx1,44,43,222
+RxRx1,45,44,224
+RxRx1,46,42,230
+RxRx1,47,39,229
+RxRx1,48,22,205
+RxRx1,49,49,211
+RxRx1,50,3,211
+RxRx1,51,8,212
+RxRx1,52,30,214
+RxRx1,53,28,220
+RxRx1,54,11,210
+RxRx1,55,31,205
+RxRx1,56,37,228
+RxRx1,57,10,225
+RxRx1,58,21,217
+RxRx1,59,44,224
+RxRx1,60,28,220
+RxRx1,61,11,210
+RxRx1,62,44,224
+RxRx1,63,9,218
+RxRx1,64,9,218
+RxRx1,65,10,225
+RxRx1,66,5,216
+RxRx1,67,44,224
+RxRx1,68,19,211
+RxRx1,69,10,225
+RxRx1,70,13,208
+RxRx1,71,24,210
+RxRx1,72,49,211
+RxRx1,73,18,212
+RxRx1,74,9,218
+RxRx1,75,16,217
+RxRx1,76,12,215
+RxRx1,77,27,212
+RxRx1,78,3,211
+RxRx1,79,27,212
+RxRx1,80,25,206
+RxRx1,81,7,211
+RxRx1,82,50,194
+RxRx1,83,9,218
+RxRx1,84,48,186
+RxRx1,85,28,220
+RxRx1,86,45,225
+RxRx1,87,27,212
+RxRx1,88,12,215
+RxRx1,89,42,230
+RxRx1,90,48,186
+RxRx1,91,47,182
+RxRx1,92,22,205
+RxRx1,93,49,211
+RxRx1,94,15,215
+RxRx1,95,32,212
+RxRx1,96,48,186
+RxRx1,97,32,212
+RxRx1,98,24,210
+RxRx1,99,5,216
+RxRx1,100,31,205
+RxRx1,101,11,210
+RxRx1,102,1,193
+RxRx1,103,46,185
+RxRx1,104,26,207
+RxRx1,105,33,205
+RxRx1,106,33,205
+RxRx1,107,47,182
+RxRx1,108,23,205
+RxRx1,109,29,208
+RxRx1,110,45,225
+RxRx1,111,19,211
+RxRx1,112,7,211
+RxRx1,113,22,205
+RxRx1,114,36,229
+RxRx1,115,21,217
+RxRx1,116,40,224
+RxRx1,117,9,218
+RxRx1,118,15,215
+RxRx1,119,7,211
+Terra Incognita,0,0,356
+Terra Incognita,1,0,356
+Terra Incognita,2,0,356
+Terra Incognita,3,0,356
+Terra Incognita,4,0,356
+Terra Incognita,5,0,356
+Terra Incognita,6,1,356
+Terra Incognita,7,1,356
+Terra Incognita,8,1,356
+Terra Incognita,9,1,356
+Terra Incognita,10,1,356
+Terra Incognita,11,1,356
+Terra Incognita,12,2,376
+Terra Incognita,13,2,376
+Terra Incognita,14,2,376
+Terra Incognita,15,2,376
+Terra Incognita,16,2,376
+Terra Incognita,17,2,376
+Terra Incognita,18,3,395
+Terra Incognita,19,3,395
+Terra Incognita,20,3,395
+Terra Incognita,21,3,395
+Terra Incognita,22,3,395
+Terra Incognita,23,3,395
