@@ -165,14 +165,17 @@ REFERENCE = {"DDM": "adaptive (running minimum of p+s)",
              "ADWIN": "adaptive (the window itself)",
              "EDDM": "adaptive (running maximum of the spacing statistic)",
              "CUSUM": "frozen after warm-up (mu0)",
-             "DDM-frozen": "frozen after warm-up (p_min, s_min)"}
+             "DDM-frozen": "frozen after warm-up (p_min, s_min)",
+             "RDDM": "adaptive (running minimum of p+s over a bounded recent window)"}
 
 REFERENCE_SHORT = {"DDM": "adaptive", "PH": "adaptive", "ADWIN": "adaptive",
-                   "EDDM": "adaptive", "CUSUM": "frozen", "DDM-frozen": "frozen"}
+                   "EDDM": "adaptive", "CUSUM": "frozen", "DDM-frozen": "frozen",
+                   "RDDM": "adaptive"}
 
 FAMILY = {"DDM": "adaptive reference", "PH": "adaptive reference",
           "ADWIN": "adaptive reference", "EDDM": "adaptive reference",
-          "CUSUM": "frozen reference", "DDM-frozen": "frozen reference"}
+          "CUSUM": "frozen reference", "DDM-frozen": "frozen reference",
+          "RDDM": "adaptive reference"}
 
 
 def _selftest():

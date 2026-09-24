@@ -24,13 +24,58 @@ dropping whole blocks, concatenated in permuted orders, and every boundary betwe
 is one change event. Orders are split into four folds; a configuration is chosen on three and
 scored on the fourth.
 
-## The two notebooks
+## Quick start
 
-`notebooks/rq1.ipynb` — the five detectors on the error bit. Fixed false-alarm budget (which
-detector catches the most domain changes?) and fixed recall (what does each spend in false alarms
-and delay?). Three within-domain arrangements (`intact`, `blocks-permuted`, `shuffled`), each
-calibrated separately, a rotation null for every number, and a cluster bootstrap over whole
-streams. Writes `results/rq1/` and `figures/rq1/`; ~70 min on 16 cores.
+Python 3.10 or later, about 1 GB of disk, no GPU.
+
+```bash
+git clone https://github.com/mikayelbag/ddm_in_the_wilds.git
+cd ddm_in_the_wilds
+make setup     # .venv from requirements.txt, then the six cache archives (~490 MB)
+make eda       # notebooks/eda.ipynb, about a minute
+make figures   # paper figures from the committed results, a few seconds
+```
+
+`make rq1` and `make rq2` re-run the two studies end to end. Without `make`:
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+python -m ipykernel install --sys-prefix --name ddm-in-the-wilds --display-name "Python (ddm-in-the-wilds)"
+bash scripts/fetch_cache.sh
+cd notebooks && jupyter notebook     # pick the "Python (ddm-in-the-wilds)" kernel
+```
+
+Conda users can start from `environment.yml` instead of the venv. The versions in
+`requirements.txt` are the ones every committed result was produced with.
+
+## Layout
+
+```
+notebooks/eda.ipynb   what the caches contain, accuracy on seen and unseen domains,
+                      block structure of the errors, domain separability of the activations
+notebooks/rq1.ipynb   RQ1: five detectors on the error bit
+notebooks/rq2.ipynb   RQ2: the same detectors on a C2ST of the activations
+scripts/              cache building, paper figures, cache download
+results/              every table the notebooks write (rq1/, rq2/, eda/)
+figures/              every figure the notebooks write
+archive/              notebooks from earlier designs of the study, kept for provenance
+```
+
+## The notebooks
+
+`notebooks/eda.ipynb` — exploratory analysis before any detector runs. Inventory of the three
+caches, accuracy and confidence on seen and unseen domains, the per-domain error streams RQ1
+builds, how much errors cluster inside a slide, plate or camera-day (ICC and design effect), one
+full stream with its change points, and a cross-validated C2ST between domains on the frozen
+activations. Writes `results/eda/` and `figures/eda/`.
+
+`notebooks/rq1.ipynb` — the five detectors on the error bit, the baseline the rest of the study
+is measured against. Fixed false-alarm budget (which detector catches the most domain changes?)
+and fixed recall (what does each spend in false alarms and delay?). Three within-domain
+arrangements (`intact`, `blocks-permuted`, `shuffled`), each calibrated separately, a rotation
+null for every number, and a cluster bootstrap over whole streams. Writes `results/rq1/` and
+`figures/rq1/`; ~70 min on 16 cores.
 
 `notebooks/rq2.ipynb` — the same detectors reading a two-window C2ST score on the activations,
 against the error bit re-scored under the same grid and span. Three feeds (`held`, `point`,
@@ -38,16 +83,16 @@ against the error bit re-scored under the same grid and span. Three feeds (`held
 contrast and the rank change. Writes `results/rq2/`; the C2ST signals are cached under
 `results/rq2/signals/` (not committed) and the first run computes them.
 
-Both notebooks are self-contained: they import nothing from `scripts/` and read no result from
-disk. They are generated from builder scripts kept outside this repository, so edit the builder,
-not the notebook.
+The notebooks are self-contained: they import nothing from `scripts/` and read nothing but the
+caches. They are generated from builder scripts kept outside this repository, so edit the
+builder, not the notebook.
 
 ## Reproducing the paper's tables and figures
 
 ```
 python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
 python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf
-python scripts/paper_supplement_tables.py  # the paper's generated .tex tables
+python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../paper/
 ```
 
 Every number quoted in the paper is in `results/rq1/` or `results/rq2/`. `events.csv` under
@@ -58,23 +103,20 @@ Every number quoted in the paper is in `results/rq1/` or `results/rq2/`. `events
 `cache/`, `data/` and `models/` are not in the repository. The notebooks read two archives per
 benchmark: `cache/<key>_cache.npz` (error bit, domain, block, split and row id for every
 evaluation image) and `cache/<key>_feat.npz` (frozen ImageNet ResNet-50 activations for the same
-rows, from `scripts/features.py`).
+rows). `scripts/fetch_cache.sh` downloads all six from the `cache-v1` release and checks them
+against `scripts/cache.sha256`. Set `DDM_ROOT` if the caches live elsewhere.
+
+Rebuilding the caches from images needs a GPU and `pip install -r requirements-models.txt`:
 
 1. Camelyon17 and RxRx1 and their ERM checkpoints came from WILDS. CodaLab has returned
    HTTP 500 since April 2026 (p-lambda/wilds#174, #175), so `wilds.get_dataset(download=True)`
-   no longer works; existing local copies are the only route. `notebooks/drift_detection.ipynb`
-   writes the two caches from a local copy.
+   no longer works; existing local copies are the only route, and the published caches are the
+   practical one. `notebooks/drift_detection.ipynb` writes the two caches from a local copy.
 2. Terra Incognita is built from Caltech Camera Traps: put `eccv_18_all_images_sm.tar.gz` and
    `caltech_camera_traps.json.zip` into `data/terra_incognita/_dl/` and run
    `python scripts/prepare_terra.py`, which keeps the four DomainBed locations and ten classes.
    Then `python scripts/train_backbone.py terra && python scripts/cache_predictions.py terra`.
 3. `python scripts/features.py <key>` for each benchmark.
-
-Set `DDM_ROOT` if the caches live elsewhere.
-
-```bash
-pip install -r requirements.txt
-```
 
 ## References
 

@@ -7,3 +7,5 @@ __pycache__/
 results/rq1/events.csv
 results/rq2/signals/
 results/rq2/signals_step1/
+.venv/
+*.part

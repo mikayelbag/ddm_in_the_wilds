@@ -1,13 +1,12 @@
-numpy>=2.2
-scipy>=1.14
-scikit-learn>=1.7
-pandas>=2.3
-numba>=0.61
-matplotlib>=3.10
-pillow>=11.0
-torch>=2.9
-torchvision>=0.24
-timm>=1.0
-wilds>=2.0
-jupyter
-nbformat
+# Analysis: the EDA, RQ1 and RQ2 notebooks and the figure scripts. CPU only.
+# Versions are the ones the committed results were produced with.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.1
+pandas==2.3.1
+numba==0.66.0
+matplotlib==3.10.3
+nbformat==5.10.4
+nbconvert==7.17.0
+ipykernel==7.2.0
+notebook==7.5.4

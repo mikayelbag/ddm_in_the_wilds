@@ -1,0 +1,11 @@
+benchmark,split,images,classes,domains,blocks
+Camelyon17,id_val,12000,2,3,30
+Camelyon17,test,4000,2,1,10
+Camelyon17,val,4000,2,1,10
+RxRx1,id_test,13200,1139,33,132
+RxRx1,test,5600,1129,14,56
+RxRx1,val,1600,883,4,16
+Terra Incognita,id_test,3891,8,1,327
+Terra Incognita,id_val,488,9,1,126
+Terra Incognita,test,14584,10,3,1016
+Terra Incognita,train,5357,10,1,347

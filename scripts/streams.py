@@ -5,34 +5,26 @@ from paths import DATA, load_cache
 
 REF_SIZE = 1500
 
-MAJORITY_GROUPS = [0, 3]
-
 SEEN = {
     "camelyon17": lambda s: s["split"] == "id_val",
     "rxrx1": lambda s: s["split"] == "id_test",
-    "domainnet": lambda s: s["split"] == "id_test",
     "terra": lambda s: s["split"] == "id_test",
-    "waterbirds": lambda s: (s["split"] == "test") & np.isin(s["domain"], MAJORITY_GROUPS),
 }
 
 UNSEEN = {
     "camelyon17": lambda s: np.isin(s["split"], ["val", "test"]),
     "rxrx1": lambda s: np.isin(s["split"], ["val", "test"]),
-    "domainnet": lambda s: s["split"] == "test",
     "terra": lambda s: s["split"] == "test",
-    "waterbirds": lambda s: (s["split"] == "test") & ~np.isin(s["domain"], MAJORITY_GROUPS),
 }
 
-BLOCK_NAME = {"camelyon17": "slide", "rxrx1": "plate", "terra": "camera-day",
-              "domainnet": "class", "waterbirds": "species"}
-DOMAIN_NAME = {"camelyon17": "hospital", "rxrx1": "experiment", "terra": "camera",
-               "domainnet": "domain", "waterbirds": "group"}
+BLOCK_NAME = {"camelyon17": "slide", "rxrx1": "plate", "terra": "camera-day"}
+DOMAIN_NAME = {"camelyon17": "hospital", "rxrx1": "experiment", "terra": "camera"}
 
-REF_SIZES = {"waterbirds": 500, "terra": 500}
+REF_SIZES = {"terra": 500}
 
 ACQUISITION_ORDERED = ["camelyon17", "rxrx1", "terra"]
 
-BENCHMARKS = ["camelyon17", "rxrx1", "domainnet", "terra", "waterbirds"]
+BENCHMARKS = ["camelyon17", "rxrx1", "terra"]
 
 ARCHITECTURES = ["rn50", "dinov2"]
 BASE = {b: b for b in BENCHMARKS}
@@ -254,17 +246,74 @@ def _eddm_at(level):
     return EDDM(warn_level=max(0.95, level), drift_level=level)
 
 
+# RDDM's max/min/warnLimit were tuned by the authors on streams of 100k-3M instances,
+# where a concept runs about 100k samples and max=40000 refreshes the reference several
+# times inside it. The streams here are 2.9k-53k samples and, more to the point, every
+# alarm resets the concept counter, so at the published defaults the refresh never fires
+# once on any benchmark. Scaling by stream length does not fix that either; what sets
+# whether the refresh fires is the interval between alarms. These are therefore derived
+# per benchmark from the CALIBRATION half alone - the same stretch the thresholds are
+# chosen on, so no shift stream is touched - at the published alpha_d, and the paper's
+# own ratios (max:min:warnLimit = 40000:7000:1400) are preserved below max.
+_RDDM_SCALE = {}
+
+
+def rddm_params(key, alpha_d=2.258):
+    """(max_concept, min_concept, warn_limit) for one benchmark, from its calibration half.
+
+    max is the 75th percentile of the intervals between RDDM's own alarms there, so the
+    refresh fires on the longer stable stretches rather than never or constantly. min and
+    warn_limit follow the published ratios, floored at RDDM's own warm-up so the rebuilt
+    reference is never estimated from fewer samples than a cold start would need.
+    """
+    if key in _RDDM_SCALE:
+        return _RDDM_SCALE[key]
+    from rddm import RDDM
+    cal, _ = split_free_stream(key)["calibration"]
+    d, lens, run = RDDM(drift_level=alpha_d), [], 0
+    for e in cal:
+        run += 1
+        if d.update(int(e)) == "drift":
+            lens.append(run)
+            run = 0
+            d.reset()
+    lens.append(run)
+    mx = int(np.percentile(lens, 75))
+    out = (mx, max(129, int(mx / 5.71)), max(30, int(mx / 28.6)))
+    _RDDM_SCALE[key] = out
+    return out
+
+
+def _rddm_at(level, key=None):
+    """RDDM tuned on alpha_d, its drift level, with the warning level clamped below it.
+
+    The knob is the same quantity DDM's lambda is - a multiple of the binomial standard
+    deviation - so the two are calibrated over the same grid and a budget means the same
+    thing for both. The paper's warning default of 1.773 is the ceiling. Passing a
+    benchmark key scales the reactive-step parameters to that stream; without one the
+    published defaults are used, under which the refresh never fires on these streams.
+    """
+    from rddm import RDDM
+    kw = {}
+    if key is not None:
+        mx, mn, wl = rddm_params(key)
+        kw = {"max_concept": mx, "min_concept": mn, "warn_limit": wl}
+    return RDDM(warn_level=min(1.773, level - 0.1), drift_level=level, **kw)
+
+
 FAMILIES = {
     "DDM": (_ddm_at, [round(x, 2) for x in np.arange(1.5, 6.01, 0.1)]),
     "EDDM": (_eddm_at, [round(x, 2) for x in np.arange(0.99, 0.49, -0.01)]),
+    "RDDM": (_rddm_at, [round(x, 2) for x in np.arange(1.5, 6.01, 0.1)]),
 }
 
 
-def rate_curve(streams, family):
+def rate_curve(streams, family, key=None):
     at, grid = FAMILIES[family]
     if isinstance(streams, np.ndarray):
         streams = [streams]
-    return [(level, float(np.mean([alarm_rate(s, lambda: at(level)) for s in streams])))
+    return [(level, float(np.mean([alarm_rate(s, detector_at(family, level, key))
+                                   for s in streams])))
             for level in grid]
 
 
@@ -279,9 +328,9 @@ def rate_at(streams, family, level):
     return float(np.mean([alarm_rate(s, lambda: at(level)) for s in streams]))
 
 
-def rate_band(streams, family, level, lo=2.5, hi=97.5):
-    at, _ = FAMILIES[family]
-    rates = np.array([alarm_rate(s, lambda: at(level)) for s in streams], float)
+def rate_band(streams, family, level, lo=2.5, hi=97.5, key=None):
+    rates = np.array([alarm_rate(s, detector_at(family, level, key)) for s in streams],
+                     float)
     return (float(rates.mean()), float(np.percentile(rates, lo)),
             float(np.percentile(rates, hi)), len(rates))
 
@@ -298,8 +347,11 @@ def calibrate(curve, budget):
     return chosen
 
 
-def detector_at(family, level):
+def detector_at(family, level, key=None):
+    """Factory for one calibrated detector. `key` scales RDDM to that benchmark."""
     at, _ = FAMILIES[family]
+    if family == "RDDM":
+        return lambda: at(level, key=key)
     return lambda: at(level)
 
 

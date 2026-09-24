@@ -1,0 +1,4 @@
+benchmark,domains,shortest segment,longest segment,stream length,blocks,median block,error min,error max
+Camelyon17,5,4000,4000,20000,50,267.5,0.0695,0.5025
+RxRx1,51,400,400,20400,204,99.5,0.365,0.975
+Terra Incognita,4,3898,3900,15596,1139,9.0,0.15366854797331966,0.8376506796614517

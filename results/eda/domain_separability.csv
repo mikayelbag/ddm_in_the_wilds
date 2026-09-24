@@ -1,0 +1,46 @@
+benchmark,comparison,pair,auc
+camelyon17,different domains,0-1,0.9453199999999999
+camelyon17,different domains,0-2,0.9958599999999999
+camelyon17,different domains,0-3,0.8717
+camelyon17,different domains,0-4,0.99892
+camelyon17,different domains,1-2,0.99262
+camelyon17,different domains,1-3,0.9461
+camelyon17,different domains,1-4,0.99678
+camelyon17,different domains,2-3,0.9890999999999999
+camelyon17,different domains,2-4,0.9839399999999999
+camelyon17,different domains,3-4,0.99778
+camelyon17,"same domain, random halves",0-0,0.51
+camelyon17,"same domain, random halves",1-1,0.47846
+camelyon17,"same domain, random halves",2-2,0.49676
+camelyon17,"same domain, random halves",3-3,0.49858000000000013
+camelyon17,"same domain, random halves",4-4,0.46842000000000006
+rxrx1,different domains,32-48,0.999875
+rxrx1,different domains,1-39,0.9921249999999999
+rxrx1,different domains,3-50,0.9739999999999999
+rxrx1,different domains,21-27,0.976625
+rxrx1,different domains,35-47,1.0
+rxrx1,different domains,25-43,0.9991249999999999
+rxrx1,different domains,17-43,0.9914999999999999
+rxrx1,different domains,39-42,0.859375
+rxrx1,different domains,22-43,0.9981249999999999
+rxrx1,different domains,3-6,0.9835
+rxrx1,"same domain, random halves",0-0,0.537875
+rxrx1,"same domain, random halves",1-1,0.486625
+rxrx1,"same domain, random halves",2-2,0.5481250000000001
+rxrx1,"same domain, random halves",3-3,0.4965
+rxrx1,"same domain, random halves",4-4,0.44425
+rxrx1,"same domain, random halves",5-5,0.529625
+rxrx1,"same domain, random halves",6-6,0.430375
+rxrx1,"same domain, random halves",7-7,0.461375
+rxrx1,"same domain, random halves",8-8,0.4647500000000001
+rxrx1,"same domain, random halves",9-9,0.4977499999999999
+terra,different domains,0-1,1.0
+terra,different domains,0-2,0.9999600000000001
+terra,different domains,0-3,1.0
+terra,different domains,1-2,0.99964
+terra,different domains,1-3,1.0
+terra,different domains,2-3,1.0
+terra,"same domain, random halves",0-0,0.4985200000000001
+terra,"same domain, random halves",1-1,0.472
+terra,"same domain, random halves",2-2,0.47768
+terra,"same domain, random halves",3-3,0.51454
