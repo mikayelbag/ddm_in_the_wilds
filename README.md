@@ -26,7 +26,8 @@ scored on the fourth.
 
 ## Quick start
 
-Python 3.10 or later, about 1 GB of disk, no GPU.
+Python 3.10 or later, about 1 GB of disk, no GPU. While the repository is private, the cache
+download needs a GitHub login: run `gh auth login` first, or export `GITHUB_TOKEN`.
 
 ```bash
 git clone https://github.com/mikayelbag/ddm_in_the_wilds.git
