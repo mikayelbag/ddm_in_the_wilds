@@ -20,7 +20,7 @@ use_serif(base=7)
 RQ1 = RESULTS / "rq1"
 OUT = FIGURES / "rq1"
 
-BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita"]
+BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam"]
 DETECTORS = ["DDM", "EDDM", "RDDM", "ADWIN", "KSWIN"]
 
 # Fixed slot per detector. Pairwise OKLab distances: worst normal-vision 16.3,
@@ -77,7 +77,7 @@ def recall_vs_budget():
         columns={"target": "arl0 target"})
     cells = pd.read_csv(RQ1 / "cells.csv")[["benchmark", "arl0 target", "complete"]]
     df = df.merge(cells, on=["benchmark", "arl0 target"], how="left")
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.55), sharey=True)
+    fig, axes = plt.subplots(1, len(BENCHMARKS), figsize=(7.0, 2.55), sharey=True)
     for ax, bench in zip(axes, BENCHMARKS):
         for det in DETECTORS:
             sub = (df[(df.benchmark == bench) & (df.detector == det)]
@@ -111,7 +111,7 @@ def recall_vs_budget():
 # ---------------------------------------------------------------- figure 2
 def fixed_recall():
     df = pd.read_csv(RQ1 / "iso_recall.csv")
-    fig, axes = plt.subplots(2, 3, figsize=(7.0, 4.1), sharex=True)
+    fig, axes = plt.subplots(2, len(BENCHMARKS), figsize=(7.0, 4.1), sharex=True)
     for col, bench in enumerate(BENCHMARKS):
         sub = df[df.benchmark == bench].sort_values("target recall")
         r = sub["target recall"].to_numpy()
@@ -159,7 +159,7 @@ def arrangements():
     wide = df.pivot_table(index=["benchmark", "detector", "target"], columns="arm",
                           values="episode recall").reset_index()
     wide["diff"] = wide["intact"] - wide["shuffled"]
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.45), sharey=True)
+    fig, axes = plt.subplots(1, len(BENCHMARKS), figsize=(7.0, 2.45), sharey=True)
     for ax, bench in zip(axes, BENCHMARKS):
         ax.axhline(0, color=INK2, lw=0.7, zorder=1)
         for det in DETECTORS:
@@ -201,9 +201,9 @@ def two_calibrations():
     reach = pd.read_csv(RQ1 / "reachable.csv")
     reach = reach[(reach.arm == "intact") & (reach["mode"] == "budget")]
     fig = plt.figure(figsize=(7.0, 6.0))
-    gs = fig.add_gridspec(4, 3, height_ratios=[1, 0.22, 1, 1], hspace=0.22, wspace=0.1,
+    gs = fig.add_gridspec(4, len(BENCHMARKS), height_ratios=[1, 0.22, 1, 1], hspace=0.22, wspace=0.1,
                           left=0.085, right=0.995, bottom=0.10, top=0.94)
-    axes = np.array([[fig.add_subplot(gs[r, c]) for c in range(3)] for r in (0, 2, 3)])
+    axes = np.array([[fig.add_subplot(gs[r, c]) for c in range(len(BENCHMARKS))] for r in (0, 2, 3)])
     for col, bench in enumerate(BENCHMARKS):
         top, mid, bot = axes[:, col]
         for det in DETECTORS:

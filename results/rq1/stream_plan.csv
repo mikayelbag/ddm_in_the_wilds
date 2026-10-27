@@ -8,3 +8,9 @@ RxRx1,51,120,False,4,shuffled,90,240,50,12000,20400
 Terra Incognita,4,24,True,4,intact,18,24,3,72,15596
 Terra Incognita,4,24,True,4,blocks-permuted,18,192,3,576,15596
 Terra Incognita,4,24,True,4,shuffled,18,192,3,576,15596
+CivilComments,4,24,True,4,intact,18,24,3,72,15597
+CivilComments,4,24,True,4,blocks-permuted,18,192,3,576,15597
+CivilComments,4,24,True,4,shuffled,18,192,3,576,15597
+iWildCam,4,24,True,4,intact,18,24,3,72,11944
+iWildCam,4,24,True,4,blocks-permuted,18,192,3,576,11944
+iWildCam,4,24,True,4,shuffled,18,192,3,576,11944

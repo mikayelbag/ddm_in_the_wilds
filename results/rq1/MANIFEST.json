@@ -34,7 +34,9 @@
   "benchmarks": [
     "Camelyon17",
     "RxRx1",
-    "Terra Incognita"
+    "Terra Incognita",
+    "CivilComments",
+    "iWildCam"
   ],
   "detectors": [
     "DDM",
@@ -69,7 +71,9 @@
   "delta_max": {
     "Camelyon17": 500,
     "RxRx1": 200,
-    "Terra Incognita": 500
+    "Terra Incognita": 500,
+    "CivilComments": 500,
+    "iWildCam": 500
   },
   "n_rotations": 100,
   "n_bootstrap": 2000,
