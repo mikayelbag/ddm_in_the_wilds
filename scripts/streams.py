@@ -17,8 +17,10 @@ UNSEEN = {
     "terra": lambda s: s["split"] == "test",
 }
 
-BLOCK_NAME = {"camelyon17": "slide", "rxrx1": "plate", "terra": "camera-day"}
-DOMAIN_NAME = {"camelyon17": "hospital", "rxrx1": "experiment", "terra": "camera"}
+BLOCK_NAME = {"camelyon17": "slide", "rxrx1": "plate", "terra": "camera-day",
+              "civil": "article", "iwildcam": "camera-day"}
+DOMAIN_NAME = {"camelyon17": "hospital", "rxrx1": "experiment", "terra": "camera",
+               "civil": "publication", "iwildcam": "camera"}
 
 REF_SIZES = {"terra": 500}
 
@@ -60,7 +62,8 @@ def acquisition_order(key, cache=None):
         rows = meta.loc[c["row"]]
         return np.lexsort((rows["x_coord"].to_numpy(), rows["y_coord"].to_numpy(),
                            rows["slide"].to_numpy(), rows["center"].to_numpy()))
-    if key in ("rxrx1", "terra"):
+    # civil and iwildcam caches are written in capture-time order inside each domain
+    if key in ("rxrx1", "terra", "civil", "iwildcam"):
         return np.lexsort((c["row"], c["domain"]))
     raise ValueError(f"no acquisition order defined for {key}")
 
