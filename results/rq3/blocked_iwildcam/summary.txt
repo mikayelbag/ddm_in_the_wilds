@@ -1,0 +1,26 @@
+streams: PRE units removed; iWildCam 4 domains, 24 orders, segment 2960
+
+== iWildCam: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             pu            cpu
+   250          0.861          1.000          1.000          1.000          1.000          1.000          1.000 
+   500          0.833          1.000          1.000          1.000          1.000          1.000          1.000 
+  1000          0.833          0.944          0.958          1.000*         1.000*         0.986          1.000*
+  2000          0.833          0.861          0.903          0.986*         1.000*         1.000*         1.000*
+  5000          0.750          0.556          0.931*         0.875*         0.861*         0.861*         0.917*
+ 10000          0.236          0.375          0.917*         0.639*         0.722*         0.569*         0.875*
+
+== iWildCam: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             pu            cpu
+   0.5     0.160/0.75     0.190/0.56     0.011/0.50*    0.122/0.56*    0.076/0.54*    0.118/0.54*    0.072/0.65*
+   0.6     0.160/0.75     0.247/0.58     0.046/0.74*    0.088/0.61*    0.053/0.64*    0.141/0.57*    0.072/0.65*
+   0.7     0.160/0.75     0.373/0.72     0.042/0.81*    0.126/0.69*    0.076/0.72*    0.118/0.71*    0.072/0.65*
+   0.8     0.365/0.82     0.468/0.86     0.030/0.86*    0.152/0.82*    0.145/0.83*    0.129/0.92*    0.065/0.89*
+   0.9              --    0.640/0.93     0.057/0.94*    0.331/0.89*    0.232/0.93*    0.171/0.86*    0.072/0.88*
+  0.95              --    1.165/0.93     0.461/0.93*    0.365/0.99*    0.301/0.96*    0.312/0.93*    0.228/0.90*
+
+== paired vs c2st, same streams, per detector (ANY included): cells whose 95% CI excludes 0 (budget: recall; recall mode: false alarms, lower = better)
+  iWildCam         c2stfg  budget cells  39 better  15 worse   0 | recall cells  42 fewer FA  24 more FA   0
+  iWildCam         px      budget cells  36 better  18 worse   1 | recall cells  42 fewer FA  30 more FA   9
+  iWildCam         uw      budget cells  37 better  20 worse   2 | recall cells  42 fewer FA  30 more FA  10
+  iWildCam         pu      budget cells  37 better  20 worse   0 | recall cells  42 fewer FA  30 more FA   8
+  iWildCam         cpu     budget cells  36 better  17 worse   1 | recall cells  42 fewer FA  30 more FA   8

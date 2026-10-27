@@ -1,7 +1,8 @@
 # DDMs in the Wild
 
-Concept drift detection on error streams: five detectors, two calibrations and a label-free
-channel, measured on three image benchmarks whose streams change domain at known points.
+Concept drift detection on error streams: five detectors, two calibrations, a label-free
+channel and unit-aware channels, measured on five benchmarks (four of images, one of text) whose
+streams change domain at known points.
 
 A deployed image classifier loses accuracy when its inputs start coming from a source it never
 trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
@@ -10,14 +11,14 @@ KSWIN on real image streams, holds every detector to the same false-alarm budget
 comparing them, and then replaces the error bit with a per-sample classifier two-sample test on a
 frozen ResNet-50's penultimate-layer activations, leaving the rest of the protocol unchanged.
 
-| | Camelyon17 | RxRx1 | Terra Incognita |
-|---|---|---|---|
-| images | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs |
-| task | tumour / normal | which siRNA (1,139) | which animal (10) |
-| domain | hospital (5) | experiment (51) | camera (4) |
-| block | slide | plate | camera-day |
-| order source | slide, patch coordinates | experiment, plate, well | capture time |
-| classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here |
+| | Camelyon17 | RxRx1 | Terra Incognita | CivilComments | iWildCam |
+|---|---|---|---|---|---|
+| samples | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs | online comments | camera-trap photographs |
+| task | tumour / normal | which siRNA (1,139) | which animal (10) | toxic / not | which animal (182) |
+| domain | hospital (5) | experiment (51) | camera (4) | publication (4) | location (4) |
+| block | slide | plate | camera-day | article | camera-day |
+| order source | slide, patch coordinates | experiment, plate, well | capture time | posting time | capture time |
+| classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here | linear probe on all-MiniLM-L6-v2 | linear probe on ImageNet ResNet-50 |
 
 Within a domain, samples keep their acquisition order. Domains are capped to a common length by
 dropping whole blocks, concatenated in permuted orders, and every boundary between two domains
@@ -57,8 +58,9 @@ notebooks/eda.ipynb   what the caches contain, accuracy on seen and unseen domai
                       block structure of the errors, domain separability of the activations
 notebooks/rq1.ipynb   RQ1: five detectors on the error bit
 notebooks/rq2.ipynb   RQ2: the same detectors on a C2ST of the activations
+notebooks/rq3.ipynb   RQ3: unit-aware C2ST channels learned from labelled source units
 scripts/              cache building, paper figures, cache download
-results/              every table the notebooks write (rq1/, rq2/, eda/)
+results/              every table the notebooks write (rq1/, rq2/, rq3/, eda/)
 figures/              every figure the notebooks write
 archive/              notebooks from earlier designs of the study, kept for provenance
 ```
@@ -84,6 +86,15 @@ against the error bit re-scored under the same grid and span. Three feeds (`held
 contrast and the rank change. Writes `results/rq2/`; the C2ST signals are cached under
 `results/rq2/signals/` (not committed) and the first run computes them.
 
+`notebooks/rq3.ipynb` — channels that are shown, on whole source units set aside from every
+stream (PRE), what an ordinary change of unit looks like. px is a cross-fitted C2ST on 32 PCA
+components of the activations plus colour statistics; uw the same test on PRE-fitted features
+whitened by the between-unit covariance of PRE; pu their mean and cpu the mean with the RQ2 score.
+Error and c2st are recomputed on the same PRE-free streams, and c2stfg gives c2st the same flag
+grid and THR detector, so every comparison is paired. Writes `results/rq3/`; the signals are cached
+under `results/rq3/signals/` (not committed), about 80 minutes per benchmark on 16 cores when
+absent. `results/rq3/blocked_iwildcam/` holds the iWildCam run with contiguous cross-fitting folds.
+
 The notebooks are self-contained: they import nothing from `scripts/` and read nothing but the
 caches. They are generated from builder scripts kept outside this repository, so edit the
 builder, not the notebook.
@@ -93,10 +104,12 @@ builder, not the notebook.
 ```
 python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
 python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf
-python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../paper/
+python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../writing/paper/
+python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
+python scripts/paper_rq3_tables.py         # RQ3 tables
 ```
 
-Every number quoted in the paper is in `results/rq1/` or `results/rq2/`. `events.csv` under
+Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `results/rq3/`. `events.csv` under
 `results/rq1/` (1.8 M rows, one per scored change) is not committed; the notebook regenerates it.
 
 ## Inputs
@@ -105,7 +118,9 @@ Every number quoted in the paper is in `results/rq1/` or `results/rq2/`. `events
 benchmark: `cache/<key>_cache.npz` (error bit, domain, block, split and row id for every
 evaluation image) and `cache/<key>_feat.npz` (frozen ImageNet ResNet-50 activations for the same
 rows). `scripts/fetch_cache.sh` downloads all six from the `cache-v1` release and checks them
-against `scripts/cache.sha256`. Set `DDM_ROOT` if the caches live elsewhere.
+against `scripts/cache.sha256`. The CivilComments and iWildCam archives, and the `_phys` and
+`_layers` archives RQ3 reads, are not in `cache-v1`; the steps below build them. Set `DDM_ROOT`
+if the caches live elsewhere.
 
 Rebuilding the caches from images needs a GPU and `pip install -r requirements-models.txt`:
 
@@ -118,6 +133,14 @@ Rebuilding the caches from images needs a GPU and `pip install -r requirements-m
    `python scripts/prepare_terra.py`, which keeps the four DomainBed locations and ten classes.
    Then `python scripts/train_backbone.py terra && python scripts/cache_predictions.py terra`.
 3. `python scripts/features.py <key>` for each benchmark.
+4. CivilComments: `all_data_with_identities.csv` of the WILDS v1.0 release in
+   `data/civilcomments_v1.0/`, then `python scripts/build_civil_cache.py`. iWildCam:
+   `iwildcam_v2.0.tar.gz` of the WILDS release in `data/` with its `metadata.csv` extracted to
+   `data/iwildcam_v2.0/`, then `python scripts/build_iwildcam_cache.py`. Both write all four
+   archives (`_cache`, `_feat`, `_phys`, `_layers`).
+5. RQ3 also reads `cache/<key>_phys.npz` (`python scripts/physics_feats.py <key>`) and
+   `cache/<key>_layers.npz` (`python scripts/extract_layers.py <key>`) for the first three
+   benchmarks.
 
 ## References
 
@@ -130,3 +153,5 @@ Rebuilding the caches from images needs a GPU and `pip install -r requirements-m
 - G. Hovakimyan, J. M. Bravo. Label-free visual concept drift detection via classifier two-sample tests and characteristic function embeddings. Journal of Soft Computing and Decision Analytics 4(1), 2026.
 - P. W. Koh et al. WILDS: a benchmark of in-the-wild distribution shifts. ICML, 2021.
 - S. Beery, G. Van Horn, P. Perona. Recognition in terra incognita. ECCV, 2018.
+- D. Borkan et al. Nuanced metrics for measuring unintended bias with real data for text classification. WWW Companion, 2019.
+- S. Beery, A. Agarwal, E. Cole, V. Birodkar. The iWildCam 2021 competition dataset. arXiv:2105.03494, 2021.
