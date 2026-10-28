@@ -93,7 +93,8 @@ whitened by the between-unit covariance of PRE; pu their mean and cpu the mean w
 Error and c2st are recomputed on the same PRE-free streams, and c2stfg gives c2st the same flag
 grid and THR detector, so every comparison is paired. Writes `results/rq3/`; the signals are cached
 under `results/rq3/signals/` (not committed), about 80 minutes per benchmark on 16 cores when
-absent. `results/rq3/blocked_iwildcam/` holds the iWildCam run with contiguous cross-fitting folds.
+absent. Section 8 recomputes px and uw with contiguous cross-fitting folds on Terra Incognita,
+CivilComments and iWildCam and writes `results/rq3/blocked/`.
 
 The notebooks are self-contained: they import nothing from `scripts/` and read nothing but the
 caches. They are generated from builder scripts kept outside this repository, so edit the

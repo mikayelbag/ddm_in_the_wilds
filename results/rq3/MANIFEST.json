@@ -7,7 +7,9 @@
     "paired",
     "headline",
     "paired_counts",
-    "neighbour_similarity"
+    "neighbour_similarity",
+    "blocked/results",
+    "blocked/paired"
   ],
   "figures": [
     "recall_vs_budget"

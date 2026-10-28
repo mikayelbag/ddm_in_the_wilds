@@ -4,7 +4,8 @@
 
 Writes, next to the paper sources:
   14_t_rq3_summary.tex   inline: mean recall over the strict budgets, mean false alarms at high recall
-  15_rq3_tables.tex      appendix: every budget and recall target, detector ANY, paired marks
+  15_rq3_tables.tex      appendix: every budget and recall target, detector ANY, paired marks;
+                         random against contiguous cross-fitting folds (results/rq3/blocked/)
 """
 from pathlib import Path
 
@@ -25,16 +26,21 @@ res = pd.read_csv(RES / "results.csv")
 paired = pd.read_csv(RES / "paired.csv")
 anyr = res[res["detector"] == "ANY"]
 anyp = paired[paired["detector"] == "ANY"]
+blocked_res = pd.read_csv(RES / "blocked" / "results.csv")
+blocked_paired = pd.read_csv(RES / "blocked" / "paired.csv")
+BLOCKED = {"r": blocked_res[blocked_res["detector"] == "ANY"], "p": blocked_paired[blocked_paired["detector"] == "ANY"]}
 
 
-def value(b, ch, mode, t, col):
-    s = anyr[(anyr["benchmark"] == b) & (anyr["channel"] == ch) & (anyr["mode"] == mode) & (anyr["target"] == t)]
+def value(b, ch, mode, t, col, r=None):
+    r = anyr if r is None else r
+    s = r[(r["benchmark"] == b) & (r["channel"] == ch) & (r["mode"] == mode) & (r["target"] == t)]
     return float(s[col].iloc[0]) if len(s) else np.nan
 
 
-def mark(b, ch, mode, t, ref):
-    p = anyp[(anyp["benchmark"] == b) & (anyp["channel"] == ch) & (anyp["vs"] == ref) & (anyp["mode"] == mode)
-             & (anyp["target"] == t)]
+def mark(b, ch, mode, t, ref, pp=None):
+    pp = anyp if pp is None else pp
+    p = pp[(pp["benchmark"] == b) & (pp["channel"] == ch) & (pp["vs"] == ref) & (pp["mode"] == mode)
+           & (pp["target"] == t)]
     if p.empty:
         return ""
     p = p.iloc[0]
@@ -97,6 +103,35 @@ for b in BENCH:
                 cells.append(fmt(v) + sup)
         out.append(" & ".join(cells) + r" \\")
     out.append(r"\midrule" if b != BENCH[-1] else r"\bottomrule")
-out += [r"\end{tabular}", r"\end{table*}"]
+out += [r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ appendix: random against contiguous folds
+bench_b = [b for b in BENCH if b in set(BLOCKED["r"]["benchmark"])]
+out += [r"\begin{table}[t]",
+        r"\caption{Random against contiguous cross-fitting folds for px and uw, detector ANY, held-out folds."
+        r" Recall at the strict budgets and false alarms per 1\,000 samples at recall 0.8 and 0.9; c2st and"
+        r" c2stfg do not cross-fit and appear once. Superscripts as in Table~\ref{tab:rq3full}, each against"
+        r" the references on the same streams.}",
+        r"\label{tab:rq3blocked}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.5pt}",
+        r"\begin{tabular}{lll" + "c" * len(STRICT) + "|" + "c" * len(HIGH) + "}", r"\toprule",
+        " & folds & & " + " & ".join(f"{t:,}".replace(",", r"\,") for t in STRICT) + " & "
+        + " & ".join(f"{t:g}" for t in HIGH) + r" \\", r"\midrule"]
+for b in bench_b:
+    first = True
+    for folds, src in (("", None), ("random", None), ("contiguous", BLOCKED)):
+        chans = ["c2st", "c2stfg"] if folds == "" else ["px", "uw", "pu", "cpu"]
+        r, pp = (src["r"], src["p"]) if src else (None, None)
+        for i, ch in enumerate(chans):
+            cells = [SHORT.get(b, b) if first else "", folds if i == 0 else "", ch]
+            first = False
+            for mode, targets, col in (("budget", STRICT, "recall"), ("recall", HIGH, "fa per 1000")):
+                for t in targets:
+                    v = value(b, ch, mode, t, col, r)
+                    m1, m2 = ((mark(b, ch, mode, t, "c2st", pp), mark(b, ch, mode, t, "c2stfg", pp))
+                              if ch not in ("c2st", "c2stfg") else ("", ""))
+                    cells.append(fmt(v) + (f"$^{{{m1 or '.'}{m2 or '.'}}}$" if (m1 or m2) else ""))
+            out.append(" & ".join(cells) + r" \\")
+    out.append(r"\midrule" if b != bench_b[-1] else r"\bottomrule")
+out += [r"\end{tabular}", r"\end{table}"]
 (PAPER / "15_rq3_tables.tex").write_text("\n".join(out) + "\n")
 print("wrote 14_t_rq3_summary.tex and 15_rq3_tables.tex")
