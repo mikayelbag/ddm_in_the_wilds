@@ -21,7 +21,7 @@ use_serif(base=7)
 RQ2 = RESULTS / "rq2"
 OUT = FIGURES / "rq2"
 
-BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita"]
+BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam"]
 DETECTORS = ["DDM", "EDDM", "RDDM", "ADWIN", "KSWIN"]
 CHANNELS = ["error", "c2st"]
 LABEL = {"error": "error bit", "c2st": "activations"}
@@ -56,7 +56,7 @@ def legend(fig, y, ncol=2):
 # ---------------------------------------------------------------- figure 1
 def recall_by_channel():
     w = points()
-    fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.55), sharey=True)
+    fig, axes = plt.subplots(1, len(BENCHMARKS), figsize=(7.0, 2.55), sharey=True)
     for ax, bench in zip(axes, BENCHMARKS):
         sub = w[w.benchmark == bench]
         for ch in CHANNELS:
@@ -125,7 +125,7 @@ def fixed_recall_cost():
     df = pd.read_csv(RQ2 / "results.csv")
     df = df[(df.feed == "held") & (df["mode"] == "recall")]
     targets = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
-    fig, axes = plt.subplots(3, 5, figsize=(7.0, 4.6), sharex=True, sharey=True)
+    fig, axes = plt.subplots(len(BENCHMARKS), 5, figsize=(7.0, 1.55 * len(BENCHMARKS)), sharex=True, sharey=True)
     for row, bench in enumerate(BENCHMARKS):
         for col, det in enumerate(DETECTORS):
             ax = axes[row, col]

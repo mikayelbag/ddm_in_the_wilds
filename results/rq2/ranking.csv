@@ -3,6 +3,11 @@ Camelyon17,250,3.0,5.0,4.0,1.0,2.0,held,error
 Camelyon17,500,2.0,5.0,4.0,1.0,3.0,held,error
 Camelyon17,1000,2.0,5.0,3.0,1.0,4.0,held,error
 Camelyon17,2000,3.0,2.0,1.0,5.0,4.0,held,error
+CivilComments,250,3.5,3.5,5.0,2.0,1.0,held,error
+CivilComments,1000,3.0,4.0,5.0,1.0,2.0,held,error
+CivilComments,2000,1.0,2.0,3.0,5.0,4.0,held,error
+CivilComments,5000,1.0,2.0,5.0,4.0,3.0,held,error
+CivilComments,10000,5.0,3.0,3.0,3.0,1.0,held,error
 RxRx1,250,4.0,5.0,2.0,3.0,1.0,held,error
 RxRx1,500,4.0,3.0,5.0,2.0,1.0,held,error
 RxRx1,1000,2.0,4.0,5.0,3.0,1.0,held,error
@@ -12,8 +17,16 @@ Terra Incognita,250,3.0,5.0,4.0,1.5,1.5,held,error
 Terra Incognita,500,5.0,3.0,4.0,2.0,1.0,held,error
 Terra Incognita,1000,4.0,5.0,3.0,2.0,1.0,held,error
 Terra Incognita,2000,3.5,3.5,5.0,2.0,1.0,held,error
+iWildCam,250,3.5,3.5,5.0,1.0,2.0,held,error
+iWildCam,500,3.0,5.0,4.0,1.5,1.5,held,error
+iWildCam,1000,4.0,5.0,3.0,2.0,1.0,held,error
+iWildCam,2000,4.0,5.0,3.0,2.0,1.0,held,error
+iWildCam,5000,4.0,5.0,3.0,2.0,1.0,held,error
 Camelyon17,250,2.5,2.5,5.0,2.5,2.5,held,c2st
 Camelyon17,500,2.0,2.0,4.0,2.0,5.0,held,c2st
+CivilComments,250,2.0,2.0,5.0,4.0,2.0,held,c2st
+CivilComments,500,1.0,3.0,5.0,2.0,4.0,held,c2st
+CivilComments,1000,3.0,2.0,1.0,4.0,5.0,held,c2st
 RxRx1,250,2.0,4.0,3.0,5.0,1.0,held,c2st
 RxRx1,500,2.0,1.0,3.0,5.0,4.0,held,c2st
 RxRx1,1000,2.0,1.0,3.0,5.0,4.0,held,c2st
@@ -22,10 +35,19 @@ Terra Incognita,250,1.5,1.5,5.0,3.5,3.5,held,c2st
 Terra Incognita,500,2.5,4.0,5.0,1.0,2.5,held,c2st
 Terra Incognita,1000,5.0,4.0,3.0,1.0,2.0,held,c2st
 Terra Incognita,2000,3.5,5.0,3.5,1.0,2.0,held,c2st
+iWildCam,250,2.0,4.5,2.0,4.5,2.0,held,c2st
+iWildCam,500,4.5,3.0,4.5,1.0,2.0,held,c2st
+iWildCam,1000,1.0,3.0,4.0,2.0,5.0,held,c2st
+iWildCam,2000,2.0,3.0,4.0,1.0,5.0,held,c2st
 Camelyon17,250,3.0,5.0,4.0,1.0,2.0,point,error
 Camelyon17,500,2.0,5.0,4.0,1.0,3.0,point,error
 Camelyon17,1000,2.0,5.0,3.0,1.0,4.0,point,error
 Camelyon17,2000,3.0,2.0,1.0,5.0,4.0,point,error
+CivilComments,250,3.5,3.5,5.0,2.0,1.0,point,error
+CivilComments,1000,3.0,4.0,5.0,1.0,2.0,point,error
+CivilComments,2000,1.0,2.0,3.0,5.0,4.0,point,error
+CivilComments,5000,1.0,2.0,5.0,4.0,3.0,point,error
+CivilComments,10000,5.0,3.0,3.0,3.0,1.0,point,error
 RxRx1,250,4.0,5.0,2.0,3.0,1.0,point,error
 RxRx1,500,4.0,3.0,5.0,2.0,1.0,point,error
 RxRx1,1000,2.0,4.0,5.0,3.0,1.0,point,error
@@ -35,12 +57,22 @@ Terra Incognita,250,3.0,5.0,4.0,1.5,1.5,point,error
 Terra Incognita,500,5.0,3.0,4.0,2.0,1.0,point,error
 Terra Incognita,1000,4.0,5.0,3.0,2.0,1.0,point,error
 Terra Incognita,2000,3.5,3.5,5.0,2.0,1.0,point,error
+iWildCam,250,3.5,3.5,5.0,1.0,2.0,point,error
+iWildCam,500,3.0,5.0,4.0,1.5,1.5,point,error
+iWildCam,1000,4.0,5.0,3.0,2.0,1.0,point,error
+iWildCam,2000,4.0,5.0,3.0,2.0,1.0,point,error
+iWildCam,5000,4.0,5.0,3.0,2.0,1.0,point,error
 Camelyon17,250,2.5,2.5,2.5,5.0,2.5,point,c2st
 Camelyon17,500,1.5,1.5,5.0,4.0,3.0,point,c2st
 Camelyon17,1000,2.5,2.5,5.0,4.0,1.0,point,c2st
 Camelyon17,2000,3.0,1.0,5.0,4.0,2.0,point,c2st
 Camelyon17,5000,1.0,2.0,3.0,5.0,4.0,point,c2st
 Camelyon17,10000,1.0,2.0,3.0,5.0,4.0,point,c2st
+CivilComments,500,3.0,1.5,4.0,5.0,1.5,point,c2st
+CivilComments,1000,5.0,2.5,2.5,4.0,1.0,point,c2st
+CivilComments,2000,3.0,4.0,2.0,5.0,1.0,point,c2st
+CivilComments,5000,1.5,4.0,5.0,3.0,1.5,point,c2st
+CivilComments,10000,1.0,3.0,4.0,5.0,2.0,point,c2st
 RxRx1,1000,3.0,1.0,2.0,5.0,4.0,point,c2st
 RxRx1,2000,2.0,1.0,4.0,5.0,3.0,point,c2st
 RxRx1,5000,1.0,2.0,3.0,5.0,4.0,point,c2st
@@ -50,10 +82,21 @@ Terra Incognita,1000,3.0,4.0,5.0,2.0,1.0,point,c2st
 Terra Incognita,2000,4.5,2.0,4.5,1.0,3.0,point,c2st
 Terra Incognita,5000,1.0,2.5,4.0,5.0,2.5,point,c2st
 Terra Incognita,10000,2.0,1.0,3.0,5.0,4.0,point,c2st
+iWildCam,250,5.0,3.0,1.5,4.0,1.5,point,c2st
+iWildCam,500,5.0,3.0,4.0,2.0,1.0,point,c2st
+iWildCam,1000,5.0,4.0,2.0,3.0,1.0,point,c2st
+iWildCam,2000,3.0,4.0,5.0,2.0,1.0,point,c2st
+iWildCam,5000,4.5,4.5,3.0,2.0,1.0,point,c2st
+iWildCam,10000,5.0,4.0,2.0,3.0,1.0,point,c2st
 Camelyon17,250,3.0,5.0,4.0,1.0,2.0,every,error
 Camelyon17,500,2.0,5.0,4.0,1.0,3.0,every,error
 Camelyon17,1000,2.0,5.0,3.0,1.0,4.0,every,error
 Camelyon17,2000,3.0,2.0,1.0,5.0,4.0,every,error
+CivilComments,250,3.5,3.5,5.0,2.0,1.0,every,error
+CivilComments,1000,3.0,4.0,5.0,1.0,2.0,every,error
+CivilComments,2000,1.0,2.0,3.0,5.0,4.0,every,error
+CivilComments,5000,1.0,2.0,5.0,4.0,3.0,every,error
+CivilComments,10000,5.0,3.0,3.0,3.0,1.0,every,error
 RxRx1,250,4.0,5.0,2.0,3.0,1.0,every,error
 RxRx1,500,4.0,3.0,5.0,2.0,1.0,every,error
 RxRx1,1000,2.0,4.0,5.0,3.0,1.0,every,error
@@ -63,8 +106,16 @@ Terra Incognita,250,3.0,5.0,4.0,1.5,1.5,every,error
 Terra Incognita,500,5.0,3.0,4.0,2.0,1.0,every,error
 Terra Incognita,1000,4.0,5.0,3.0,2.0,1.0,every,error
 Terra Incognita,2000,3.5,3.5,5.0,2.0,1.0,every,error
+iWildCam,250,3.5,3.5,5.0,1.0,2.0,every,error
+iWildCam,500,3.0,5.0,4.0,1.5,1.5,every,error
+iWildCam,1000,4.0,5.0,3.0,2.0,1.0,every,error
+iWildCam,2000,4.0,5.0,3.0,2.0,1.0,every,error
+iWildCam,5000,4.0,5.0,3.0,2.0,1.0,every,error
 Camelyon17,250,5.0,4.0,3.0,1.5,1.5,every,c2st
 Camelyon17,500,4.0,3.0,2.0,1.0,5.0,every,c2st
+CivilComments,250,3.0,1.5,4.5,1.5,4.5,every,c2st
+CivilComments,500,3.5,3.5,5.0,2.0,1.0,every,c2st
+CivilComments,1000,2.0,4.0,1.0,3.0,5.0,every,c2st
 RxRx1,250,3.0,2.0,4.0,5.0,1.0,every,c2st
 RxRx1,500,1.0,3.0,2.0,5.0,4.0,every,c2st
 RxRx1,2000,2.0,1.0,3.0,5.0,4.0,every,c2st
@@ -72,3 +123,4 @@ Terra Incognita,250,1.5,4.0,5.0,3.0,1.5,every,c2st
 Terra Incognita,500,4.0,3.0,5.0,1.0,2.0,every,c2st
 Terra Incognita,1000,1.0,3.0,4.0,2.0,5.0,every,c2st
 Terra Incognita,2000,4.0,3.0,2.0,1.0,5.0,every,c2st
+iWildCam,250,3.0,4.0,5.0,2.0,1.0,every,c2st

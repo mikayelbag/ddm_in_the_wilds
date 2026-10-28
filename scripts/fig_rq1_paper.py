@@ -201,7 +201,7 @@ def two_calibrations():
     reach = pd.read_csv(RQ1 / "reachable.csv")
     reach = reach[(reach.arm == "intact") & (reach["mode"] == "budget")]
     fig = plt.figure(figsize=(7.0, 6.0))
-    gs = fig.add_gridspec(4, len(BENCHMARKS), height_ratios=[1, 0.22, 1, 1], hspace=0.22, wspace=0.1,
+    gs = fig.add_gridspec(4, len(BENCHMARKS), height_ratios=[1, 0.22, 1, 1], hspace=0.22, wspace=0.28,
                           left=0.085, right=0.995, bottom=0.10, top=0.94)
     axes = np.array([[fig.add_subplot(gs[r, c]) for c in range(len(BENCHMARKS))] for r in (0, 2, 3)])
     for col, bench in enumerate(BENCHMARKS):

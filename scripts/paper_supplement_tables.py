@@ -11,9 +11,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 RQ1, RQ2 = ROOT / "results" / "rq1", ROOT / "results" / "rq2"
-PAPER = ROOT.parent / "paper"
+PAPER = ROOT.parent / "writing" / "paper"
 DET = ["DDM", "EDDM", "RDDM", "ADWIN", "KSWIN"]
-BENCH = ["Camelyon17", "RxRx1", "Terra Incognita"]
+BENCH = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam"]
 ARL0 = [250, 500, 1000, 2000, 5000, 10000]
 ARMS = ["intact", "blocks-permuted", "shuffled"]
 
