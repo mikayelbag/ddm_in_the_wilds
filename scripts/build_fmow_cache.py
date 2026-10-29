@@ -114,6 +114,10 @@ for r in REGIONS:
     pre_sites += keep
     parts.append(e[e.site.isin(keep)].assign(split="pre"))
 cache = pd.concat(parts).sort_values(["region", "t", "file"], kind="stable").reset_index(drop=True)
+# streams order a domain by unit id, then row: number the sites by first capture so that they
+# arrive in capture order (the bare site name starts with the class and would sort by class)
+first = {u: i for i, u in enumerate(pd.unique(cache.uid))}
+cache["uid"] = [f"{u.split('/', 1)[0]}/{first[u]:05d}/{u.split('/', 1)[1]}" for u in cache.uid]
 probe = tr[~tr.site.isin(pre_sites)]
 probe = probe.iloc[rng.choice(len(probe), min(PROBE_ROWS, len(probe)), replace=False)]
 print(f"cache rows {len(cache)} (pre {int((cache.split == 'pre').sum())}), probe rows {len(probe)}", flush=True)
