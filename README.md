@@ -90,11 +90,19 @@ contrast and the rank change. Writes `results/rq2/`; the C2ST signals are cached
 stream (PRE), what an ordinary change of unit looks like. px is a cross-fitted C2ST on 32 PCA
 components of the activations plus colour statistics; uw the same test on PRE-fitted features
 whitened by the between-unit covariance of PRE; pu their mean and cpu the mean with the RQ2 score.
-Error and c2st are recomputed on the same PRE-free streams, and c2stfg gives c2st the same flag
-grid and THR detector, so every comparison is paired. Writes `results/rq3/`; the signals are cached
-under `results/rq3/signals/` (not committed), about 80 minutes per benchmark on 16 cores when
-absent. Section 8 recomputes px and uw with contiguous cross-fitting folds on Terra Incognita,
-CivilComments and iWildCam and writes `results/rq3/blocked/`.
+Both cross-fit with contiguous folds. Error and c2st are recomputed on the same PRE-free streams,
+c2stfg gives c2st the same flag grid and THR detector, and the KS, MMD and BBSD shift tests run
+through the same protocol, so every comparison is paired. Runs on the five benchmarks and fMoW.
+Writes `results/rq3/`; section 8 is the random-fold ablation (`results/rq3/random/`). The signals
+are cached under `results/rq3/signals/` (not committed); a window that recurs across domain orders
+is computed once. Robustness variants run the same notebook with `RQ3_SEED=1` or `2`, or
+`RQ3_BACKBONE=dinov2`, and write `results/rq3/<variant>/`; `RQ3_BENCH` restricts the benchmarks
+(the seed variants run on the five, fMoW is run at seed 0 on both backbones):
+
+```
+RQ3_SEED=1 RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam \
+  jupyter nbconvert --to notebook --execute notebooks/rq3.ipynb --output rq3_seed1.ipynb
+```
 
 The notebooks are self-contained: they import nothing from `scripts/` and read nothing but the
 caches. They are generated from builder scripts kept outside this repository, so edit the
@@ -107,7 +115,7 @@ python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
 python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf
 python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../writing/paper/
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
-python scripts/paper_rq3_tables.py         # RQ3 tables
+python scripts/paper_rq3_tables.py         # RQ3 tables, ablation and robustness
 ```
 
 Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `results/rq3/`. `events.csv` under
@@ -119,7 +127,7 @@ Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `result
 benchmark: `cache/<key>_cache.npz` (error bit, domain, block, split and row id for every
 evaluation image) and `cache/<key>_feat.npz` (frozen ImageNet ResNet-50 activations for the same
 rows). `scripts/fetch_cache.sh` downloads all six from the `cache-v1` release and checks them
-against `scripts/cache.sha256`. The CivilComments and iWildCam archives, and the `_phys` and
+against `scripts/cache.sha256`. The CivilComments, iWildCam and fMoW archives, and the `_phys` and
 `_layers` archives RQ3 reads, are not in `cache-v1`; the steps below build them. Set `DDM_ROOT`
 if the caches live elsewhere.
 
@@ -138,8 +146,14 @@ Rebuilding the caches from images needs a GPU and `pip install -r requirements-m
    `data/civilcomments_v1.0/`, then `python scripts/build_civil_cache.py`. iWildCam:
    `iwildcam_v2.0.tar.gz` of the WILDS release in `data/` with its `metadata.csv` extracted to
    `data/iwildcam_v2.0/`, then `python scripts/build_iwildcam_cache.py`. Both write all four
-   archives (`_cache`, `_feat`, `_phys`, `_layers`).
-5. RQ3 also reads `cache/<key>_phys.npz` (`python scripts/physics_feats.py <key>`) and
+   archives (`_cache`, `_feat`, `_phys`, `_layers`). For the second backbone,
+   `python scripts/civil_second_encoder.py` puts all-mpnet-base-v2 in the CivilComments `dinov2`
+   slot, and `python scripts/iwildcam_dinov2.py` fills the iWildCam slot of an existing cache.
+5. fMoW: the RGB baseline crops (`jbourcier/fmow-rgb-baseline` on Hugging Face) in `data/fmow/`:
+   `train-metadata.tar.gz`, `val-metadata.tar.gz`, `splits/`, and `country_code_mapping.csv`
+   from lukes/ISO-3166-Countries-with-Regional-Codes. `python scripts/build_fmow_cache.py`
+   streams the images it needs out of the image archives and writes all four archives.
+6. RQ3 also reads `cache/<key>_phys.npz` (`python scripts/physics_feats.py <key>`) and
    `cache/<key>_layers.npz` (`python scripts/extract_layers.py <key>`) for the first three
    benchmarks.
 
@@ -156,3 +170,7 @@ Rebuilding the caches from images needs a GPU and `pip install -r requirements-m
 - S. Beery, G. Van Horn, P. Perona. Recognition in terra incognita. ECCV, 2018.
 - D. Borkan et al. Nuanced metrics for measuring unintended bias with real data for text classification. WWW Companion, 2019.
 - S. Beery, A. Agarwal, E. Cole, V. Birodkar. The iWildCam 2021 competition dataset. arXiv:2105.03494, 2021.
+- G. Christie, N. Fendley, J. Wilson, R. Mukherjee. Functional map of the world. CVPR, 2018.
+- S. Rabanser, S. Günnemann, Z. C. Lipton. Failing loudly: an empirical study of methods for detecting dataset shift. NeurIPS, 2019.
+- A. Gretton et al. A kernel two-sample test. JMLR 13, 2012.
+- M. Oquab et al. DINOv2: learning robust visual features without supervision. TMLR, 2024.

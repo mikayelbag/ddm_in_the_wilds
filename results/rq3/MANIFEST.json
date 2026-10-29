@@ -8,8 +8,8 @@
     "headline",
     "paired_counts",
     "neighbour_similarity",
-    "blocked/results",
-    "blocked/paired"
+    "random/results",
+    "random/paired"
   ],
   "figures": [
     "recall_vs_budget"
@@ -19,7 +19,8 @@
     "rxrx1",
     "terra",
     "civil",
-    "iwildcam"
+    "iwildcam",
+    "fmow"
   ],
   "channels": [
     "error",
@@ -27,9 +28,11 @@
     "c2stfg",
     "px",
     "uw",
+    "ks",
+    "mmd",
+    "bbsd",
     "pu",
-    "cpu",
-    "cu"
+    "cpu"
   ],
   "arl0_targets": [
     250,

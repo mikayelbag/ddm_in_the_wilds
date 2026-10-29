@@ -6,7 +6,8 @@ PRE (labelled source units for uw): train-split comments of the same publication
 never enter the stream pool (split label "pre").
 Deployed model: logistic probe for toxicity >= 0.5 on the frozen sentence embedding, fitted on a
 separate train-split sample. Text stands in for images group by group:
-  rn50 / dinov2 slot : mean-pooled last layer of all-MiniLM-L6-v2 (384)
+  rn50 / dinov2 slot : mean-pooled last layer of all-MiniLM-L6-v2 (384); scripts/civil_second_encoder.py
+                       then puts all-mpnet-base-v2 in the dinov2 slot
   early (l1/l2)      : mean and std over tokens of hidden layers 1 and 2 (4 x 384)
   proc (7)           : length, words, mean word length, upper-case, punctuation, digit, ! or ? share
   dev (acq, 10)      : non-ascii, url, newline, quote shares, repeated characters, sentences, words per

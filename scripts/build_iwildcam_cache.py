@@ -6,7 +6,7 @@ Unit = camera-day; order = capture time. Stream pool: whole camera-days, about 1
 PRE (labelled source units for uw): every other camera-day of the eight largest train locations, at most
 PRE_PER_LOCATION images each (split label "pre"). Deployed model: multinomial logistic probe on frozen
 ImageNet ResNet-50 features, fitted on PROBE_ROWS train images from the remaining train locations.
-Features exactly as for Terra: rn50 pooled (2048) at Resize 256 / CenterCrop 224; layer1/layer2 channel
+Features exactly as for Terra: rn50 pooled (2048) and DINOv2 ViT-S/14 (384) at Resize 256 / CenterCrop 224; layer1/layer2 channel
 mean and std; physics_feats.feats on the raw image (proc = colour, dev = acquisition statistics).
 
     python scripts/build_iwildcam_cache.py
@@ -21,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import timm
 import torch
 from PIL import Image
 from sklearn.linear_model import LogisticRegression
@@ -134,25 +135,32 @@ cnn = cnn.to(dev, memory_format=torch.channels_last).eval()
 hooks = {}
 for i in (1, 2):
     getattr(cnn, f"layer{i}").register_forward_hook(lambda m, a, o, i=i: hooks.__setitem__(i, o))
+# second backbone, as features.py gives the other image benchmarks; weights from the local Hugging Face cache
+WEIGHTS = next((Path.home() / ".cache" / "huggingface" / "hub" / "models--timm--vit_small_patch14_dinov2.lvd142m")
+               .rglob("model.safetensors"))
+vit = timm.create_model("vit_small_patch14_dinov2.lvd142m", pretrained=True, num_classes=0, img_size=224,
+                        pretrained_cfg_overlay={"file": str(WEIGHTS)}).to(dev).eval()
 
 
 @torch.no_grad()
 def run(names, physics):
-    emb, lay, phy = [], [], []
+    emb, dino, lay, phy = [], [], [], []
     for b, (x, ph) in enumerate(DataLoader(Files(names, physics), batch_size=64, num_workers=15, pin_memory=True)):
         if b % 20 == 0:
             print(f"  {b * 64}/{len(names)} {time.time() - t0:.0f}s", flush=True)
         with torch.autocast("cuda", dtype=torch.float16):
-            z = cnn(x.to(dev, non_blocking=True).to(memory_format=torch.channels_last))
+            x = x.to(dev, non_blocking=True)
+            z = cnn(x.to(memory_format=torch.channels_last))
+            dino.append(vit(x).float().cpu().numpy())
         emb.append(z.float().cpu().numpy())
         f1, f2 = hooks[1].float(), hooks[2].float()
         lay.append(torch.cat([f1.mean((2, 3)), f1.std((2, 3)), f2.mean((2, 3)), f2.std((2, 3))], 1).cpu().numpy())
         phy.append(ph.numpy())
-    return np.vstack(emb), np.vstack(lay), np.vstack(phy)
+    return np.vstack(emb), np.vstack(dino), np.vstack(lay), np.vstack(phy)
 
 
-E, L, X = run(cache.filename, True)
-Ep, _, _ = run(probe.filename, False)
+E, D, L, X = run(cache.filename, True)
+Ep, _, _, _ = run(probe.filename, False)
 print(f"features {time.time() - t0:.0f}s", flush=True)
 
 # ------------------------------------------------------------------ deployed model (probe)
@@ -178,7 +186,7 @@ for cache_dir in (CACHE,):
     np.savez(cache_dir / f"{KEY}_cache.npz", y=y, pred=pred.astype(np.int64), conf=conf.astype(np.float32),
              entropy=ent.astype(np.float32), margin=margin.astype(np.float32), emb=E.astype(np.float16),
              domain=domain, split=split, unit=unit, row=row)
-    np.savez(cache_dir / f"{KEY}_feat.npz", rn50=E.astype(np.float16), dinov2=E[:, :384].astype(np.float16), y=y,
+    np.savez(cache_dir / f"{KEY}_feat.npz", rn50=E.astype(np.float16), dinov2=D.astype(np.float16), y=y,
              domain=domain, split=split, unit=unit, row=row)
 np.savez(CACHE / f"{KEY}_phys.npz", X=X.astype(np.float32), names=np.array(PHYS_NAMES), row=row)
 np.savez(CACHE / f"{KEY}_layers.npz", l1m=L[:, :256].astype(np.float16),
