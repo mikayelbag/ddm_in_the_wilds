@@ -78,20 +78,25 @@ is measured against. Fixed false-alarm budget (which detector catches the most d
 and fixed recall (what does each spend in false alarms and delay?). Three within-domain
 arrangements (`intact`, `blocks-permuted`, `shuffled`), each calibrated separately, a rotation
 null for every number, and a cluster bootstrap over whole streams. Writes `results/rq1/` and
-`figures/rq1/`; ~70 min on 16 cores.
+`figures/rq1/`; ~70 min on 16 cores. `RQ1_SEED=1` or `2` redraws every random choice (domain
+orders, the blocks kept in capping, folds, rotation offsets, bootstrap) and writes
+`results/rq1/seed<n>/` and `figures/rq1/seed<n>/`.
 
 `notebooks/rq2.ipynb` — the same detectors reading a two-window C2ST score on the activations,
 against the error bit re-scored under the same grid and span. Three feeds (`held`, `point`,
 `every`), a null check on what the score does between changes, the per-detector channel
 contrast and the rank change. Writes `results/rq2/`; the C2ST signals are cached under
-`results/rq2/signals/` (not committed) and the first run computes them.
+`results/rq2/signals/` (not committed) and the first run computes them. `RQ2_SEED=1` or `2`
+does the same as `RQ1_SEED` and writes `results/rq2/seed<n>/` with its own signal cache.
 
 `notebooks/rq3.ipynb` — channels that are shown, on whole source units set aside from every
-stream (PRE), what an ordinary change of unit looks like. px is a cross-fitted C2ST on 32 PCA
-components of the activations plus colour statistics; uw the same test on PRE-fitted features
-whitened by the between-unit covariance of PRE; pu their mean and cpu the mean with the RQ2 score.
+stream (PRE), what an ordinary change of unit looks like. The result files keep the short channel ids; the
+paper's names are in brackets. px (CF) is a cross-fitted C2ST on 32 PCA
+components of the activations plus colour statistics; uw (UW) the same test on PRE-fitted features
+whitened by the between-unit covariance of PRE; pu (UA) their mean and cpu (UA+R) the mean with
+the RQ2 score.
 Both cross-fit with contiguous folds. Error and c2st are recomputed on the same PRE-free streams,
-c2stfg gives c2st the same flag grid and THR detector, and the KS, MMD and BBSD shift tests run
+c2stfg (C2ST-G) gives c2st the same flag grid and THR detector, and the KS, MMD and BBSD shift tests run
 through the same protocol, so every comparison is paired. Runs on the five benchmarks and fMoW.
 Writes `results/rq3/`; section 8 is the random-fold ablation (`results/rq3/random/`). The signals
 are cached under `results/rq3/signals/` (not committed); a window that recurs across domain orders

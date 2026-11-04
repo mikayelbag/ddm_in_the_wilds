@@ -1,8 +1,8 @@
 """The RQ3 figure for the paper, read from results/rq3/.
 
 Share of domain changes caught against the false-alarm budget, detector ANY, held-out folds,
-for the error bit, the representation channel (c2st, and c2stfg under the RQ3 flag grid), the
-three shift tests and the two unit-aware channels, on the five benchmarks of RQ1 and RQ2 and on
+for the error bit, the representation channel (C2ST, and C2ST-G under the RQ3 flag grid), the
+three shift tests and the two unit-aware channels (UA, UA+R), on the five benchmarks of RQ1 and RQ2 and on
 fMoW, which enters RQ3 only. Same arrangement as the RQ1 and RQ2 figures: higher is better, and
 the budget runs from lenient on the left to strict on the right.
 """
@@ -18,8 +18,8 @@ OUT = FIGURES / "rq3"
 
 BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam", "fMoW"]
 CHANNELS = ["error", "c2st", "c2stfg", "ks", "mmd", "bbsd", "pu", "cpu"]
-LABEL = {"error": "error bit", "c2st": "c2st", "c2stfg": "c2stfg", "ks": "ks", "mmd": "mmd",
-         "bbsd": "bbsd", "pu": "pu", "cpu": "cpu"}
+LABEL = {"error": "error bit", "c2st": "C2ST", "c2stfg": "C2ST-G", "ks": "KS", "mmd": "MMD",
+         "bbsd": "BBSD", "pu": "UA", "cpu": "UA+R"}
 # error bit and c2st keep their RQ2 colours; the shift tests are greys, the new channels strong
 COLOUR = {"error": "#2a78d6", "c2st": "#eb6834", "c2stfg": "#f2a37a", "ks": "#9a9a9a",
           "mmd": "#6f6f6f", "bbsd": "#b8a36b", "pu": "#7b52ab", "cpu": "#2b2b2b"}

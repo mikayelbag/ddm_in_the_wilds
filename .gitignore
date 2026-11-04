@@ -5,8 +5,11 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 results/rq1/events.csv
+results/rq1/*/events.csv
 results/rq2/signals/
 results/rq2/signals_step1/
+results/rq2/*/signals/
+results/rq2/*/signals_step1/
 .venv/
 *.part
 results/rq3/signals/

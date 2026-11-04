@@ -1,0 +1,1801 @@
+feed,benchmark,channel,detector,mode,target,usable,variants chosen
+held,Camelyon17,error,DDM,budget,250.0,True,error
+held,Camelyon17,error,DDM,budget,500.0,True,error
+held,Camelyon17,error,DDM,budget,1000.0,True,error
+held,Camelyon17,error,DDM,budget,2000.0,True,error
+held,Camelyon17,error,DDM,budget,5000.0,True,error
+held,Camelyon17,error,DDM,budget,10000.0,True,error
+held,Camelyon17,error,DDM,recall,0.3,True,error
+held,Camelyon17,error,DDM,recall,0.4,True,error
+held,Camelyon17,error,DDM,recall,0.5,True,error
+held,Camelyon17,error,DDM,recall,0.6,True,error
+held,Camelyon17,error,DDM,recall,0.7,True,error
+held,Camelyon17,error,DDM,recall,0.8,True,error
+held,Camelyon17,error,EDDM,budget,250.0,True,error
+held,Camelyon17,error,EDDM,budget,500.0,True,error
+held,Camelyon17,error,EDDM,budget,1000.0,True,error
+held,Camelyon17,error,EDDM,budget,2000.0,True,error
+held,Camelyon17,error,EDDM,budget,5000.0,True,error
+held,Camelyon17,error,EDDM,budget,10000.0,True,error
+held,Camelyon17,error,EDDM,recall,0.3,True,error
+held,Camelyon17,error,EDDM,recall,0.4,True,error
+held,Camelyon17,error,EDDM,recall,0.5,True,error
+held,Camelyon17,error,EDDM,recall,0.6,True,error
+held,Camelyon17,error,EDDM,recall,0.7,True,error
+held,Camelyon17,error,EDDM,recall,0.8,False,
+held,Camelyon17,error,RDDM,budget,250.0,True,error
+held,Camelyon17,error,RDDM,budget,500.0,True,error
+held,Camelyon17,error,RDDM,budget,1000.0,True,error
+held,Camelyon17,error,RDDM,budget,2000.0,True,error
+held,Camelyon17,error,RDDM,budget,5000.0,True,error
+held,Camelyon17,error,RDDM,budget,10000.0,False,
+held,Camelyon17,error,RDDM,recall,0.3,True,error
+held,Camelyon17,error,RDDM,recall,0.4,True,error
+held,Camelyon17,error,RDDM,recall,0.5,True,error
+held,Camelyon17,error,RDDM,recall,0.6,True,error
+held,Camelyon17,error,RDDM,recall,0.7,True,error
+held,Camelyon17,error,RDDM,recall,0.8,True,error
+held,Camelyon17,error,ADWIN,budget,250.0,True,error
+held,Camelyon17,error,ADWIN,budget,500.0,True,error
+held,Camelyon17,error,ADWIN,budget,1000.0,True,error
+held,Camelyon17,error,ADWIN,budget,2000.0,True,error
+held,Camelyon17,error,ADWIN,budget,5000.0,False,
+held,Camelyon17,error,ADWIN,budget,10000.0,False,
+held,Camelyon17,error,ADWIN,recall,0.3,True,error
+held,Camelyon17,error,ADWIN,recall,0.4,True,error
+held,Camelyon17,error,ADWIN,recall,0.5,True,error
+held,Camelyon17,error,ADWIN,recall,0.6,True,error
+held,Camelyon17,error,ADWIN,recall,0.7,True,error
+held,Camelyon17,error,ADWIN,recall,0.8,True,error
+held,Camelyon17,error,KSWIN,budget,250.0,True,error
+held,Camelyon17,error,KSWIN,budget,500.0,True,error
+held,Camelyon17,error,KSWIN,budget,1000.0,True,error
+held,Camelyon17,error,KSWIN,budget,2000.0,True,error
+held,Camelyon17,error,KSWIN,budget,5000.0,False,
+held,Camelyon17,error,KSWIN,budget,10000.0,False,
+held,Camelyon17,error,KSWIN,recall,0.3,True,error
+held,Camelyon17,error,KSWIN,recall,0.4,True,error
+held,Camelyon17,error,KSWIN,recall,0.5,True,error
+held,Camelyon17,error,KSWIN,recall,0.6,True,error
+held,Camelyon17,error,KSWIN,recall,0.7,True,error
+held,Camelyon17,error,KSWIN,recall,0.8,True,error
+held,Camelyon17,c2st,DDM,budget,250.0,True,c2st|100|100
+held,Camelyon17,c2st,DDM,budget,500.0,True,c2st|100|100
+held,Camelyon17,c2st,DDM,budget,1000.0,True,c2st|200|200
+held,Camelyon17,c2st,DDM,budget,2000.0,True,c2st|400|200
+held,Camelyon17,c2st,DDM,budget,5000.0,True,c2st|400|200
+held,Camelyon17,c2st,DDM,budget,10000.0,True,c2st|400|200
+held,Camelyon17,c2st,DDM,recall,0.3,True,c2st|800|200
+held,Camelyon17,c2st,DDM,recall,0.4,True,c2st|400|200
+held,Camelyon17,c2st,DDM,recall,0.5,True,c2st|400|200
+held,Camelyon17,c2st,DDM,recall,0.6,True,c2st|400|200
+held,Camelyon17,c2st,DDM,recall,0.7,True,c2st|100|100
+held,Camelyon17,c2st,DDM,recall,0.8,True,c2st|200|200 c2st|400|200
+held,Camelyon17,c2st,EDDM,budget,250.0,True,c2st|100|100
+held,Camelyon17,c2st,EDDM,budget,500.0,True,c2st|100|100
+held,Camelyon17,c2st,EDDM,budget,1000.0,True,c2st|400|100
+held,Camelyon17,c2st,EDDM,budget,2000.0,True,c2st|400|200
+held,Camelyon17,c2st,EDDM,budget,5000.0,True,c2st|400|100
+held,Camelyon17,c2st,EDDM,budget,10000.0,True,c2st|200|100
+held,Camelyon17,c2st,EDDM,recall,0.3,True,c2st|800|200
+held,Camelyon17,c2st,EDDM,recall,0.4,True,c2st|400|100
+held,Camelyon17,c2st,EDDM,recall,0.5,True,c2st|400|100
+held,Camelyon17,c2st,EDDM,recall,0.6,True,c2st|400|200
+held,Camelyon17,c2st,EDDM,recall,0.7,True,c2st|200|100 c2st|400|100
+held,Camelyon17,c2st,EDDM,recall,0.8,True,c2st|200|200
+held,Camelyon17,c2st,RDDM,budget,250.0,True,c2st|100|100
+held,Camelyon17,c2st,RDDM,budget,500.0,True,c2st|400|200
+held,Camelyon17,c2st,RDDM,budget,1000.0,True,c2st|400|200
+held,Camelyon17,c2st,RDDM,budget,2000.0,True,c2st|400|200
+held,Camelyon17,c2st,RDDM,budget,5000.0,True,c2st|400|100 c2st|400|200
+held,Camelyon17,c2st,RDDM,budget,10000.0,True,c2st|800|200
+held,Camelyon17,c2st,RDDM,recall,0.3,True,c2st|400|100
+held,Camelyon17,c2st,RDDM,recall,0.4,True,c2st|400|200
+held,Camelyon17,c2st,RDDM,recall,0.5,True,c2st|400|200
+held,Camelyon17,c2st,RDDM,recall,0.6,True,c2st|400|200 c2st|800|200
+held,Camelyon17,c2st,RDDM,recall,0.7,True,c2st|400|200
+held,Camelyon17,c2st,RDDM,recall,0.8,True,c2st|400|200
+held,Camelyon17,c2st,ADWIN,budget,250.0,True,c2st|400|200
+held,Camelyon17,c2st,ADWIN,budget,500.0,True,c2st|800|200
+held,Camelyon17,c2st,ADWIN,budget,1000.0,True,c2st|100|50 c2st|200|100
+held,Camelyon17,c2st,ADWIN,budget,2000.0,True,c2st|200|200
+held,Camelyon17,c2st,ADWIN,budget,5000.0,True,c2st|50|50
+held,Camelyon17,c2st,ADWIN,budget,10000.0,True,c2st|50|50
+held,Camelyon17,c2st,ADWIN,recall,0.3,True,c2st|100|100 c2st|100|50
+held,Camelyon17,c2st,ADWIN,recall,0.4,True,c2st|200|200
+held,Camelyon17,c2st,ADWIN,recall,0.5,True,c2st|200|200
+held,Camelyon17,c2st,ADWIN,recall,0.6,True,c2st|200|100 c2st|200|50
+held,Camelyon17,c2st,ADWIN,recall,0.7,True,c2st|100|50 c2st|200|50
+held,Camelyon17,c2st,ADWIN,recall,0.8,True,c2st|100|50
+held,Camelyon17,c2st,KSWIN,budget,250.0,True,c2st|100|50
+held,Camelyon17,c2st,KSWIN,budget,500.0,True,c2st|50|50
+held,Camelyon17,c2st,KSWIN,budget,1000.0,False,
+held,Camelyon17,c2st,KSWIN,budget,2000.0,False,
+held,Camelyon17,c2st,KSWIN,budget,5000.0,False,
+held,Camelyon17,c2st,KSWIN,budget,10000.0,False,
+held,Camelyon17,c2st,KSWIN,recall,0.3,True,c2st|50|50
+held,Camelyon17,c2st,KSWIN,recall,0.4,True,c2st|50|50
+held,Camelyon17,c2st,KSWIN,recall,0.5,True,c2st|50|50
+held,Camelyon17,c2st,KSWIN,recall,0.6,True,c2st|50|50
+held,Camelyon17,c2st,KSWIN,recall,0.7,True,c2st|50|50
+held,Camelyon17,c2st,KSWIN,recall,0.8,True,c2st|50|50
+held,RxRx1,error,DDM,budget,250.0,True,error
+held,RxRx1,error,DDM,budget,500.0,True,error
+held,RxRx1,error,DDM,budget,1000.0,True,error
+held,RxRx1,error,DDM,budget,2000.0,True,error
+held,RxRx1,error,DDM,budget,5000.0,True,error
+held,RxRx1,error,DDM,budget,10000.0,True,error
+held,RxRx1,error,DDM,recall,0.3,True,error
+held,RxRx1,error,DDM,recall,0.4,True,error
+held,RxRx1,error,DDM,recall,0.5,True,error
+held,RxRx1,error,DDM,recall,0.6,True,error
+held,RxRx1,error,DDM,recall,0.7,True,error
+held,RxRx1,error,DDM,recall,0.8,False,
+held,RxRx1,error,EDDM,budget,250.0,True,error
+held,RxRx1,error,EDDM,budget,500.0,True,error
+held,RxRx1,error,EDDM,budget,1000.0,True,error
+held,RxRx1,error,EDDM,budget,2000.0,True,error
+held,RxRx1,error,EDDM,budget,5000.0,True,error
+held,RxRx1,error,EDDM,budget,10000.0,True,error
+held,RxRx1,error,EDDM,recall,0.3,True,error
+held,RxRx1,error,EDDM,recall,0.4,True,error
+held,RxRx1,error,EDDM,recall,0.5,True,error
+held,RxRx1,error,EDDM,recall,0.6,True,error
+held,RxRx1,error,EDDM,recall,0.7,True,error
+held,RxRx1,error,EDDM,recall,0.8,True,error
+held,RxRx1,error,RDDM,budget,250.0,True,error
+held,RxRx1,error,RDDM,budget,500.0,True,error
+held,RxRx1,error,RDDM,budget,1000.0,True,error
+held,RxRx1,error,RDDM,budget,2000.0,True,error
+held,RxRx1,error,RDDM,budget,5000.0,True,error
+held,RxRx1,error,RDDM,budget,10000.0,True,error
+held,RxRx1,error,RDDM,recall,0.3,True,error
+held,RxRx1,error,RDDM,recall,0.4,True,error
+held,RxRx1,error,RDDM,recall,0.5,True,error
+held,RxRx1,error,RDDM,recall,0.6,True,error
+held,RxRx1,error,RDDM,recall,0.7,True,error
+held,RxRx1,error,RDDM,recall,0.8,False,
+held,RxRx1,error,ADWIN,budget,250.0,True,error
+held,RxRx1,error,ADWIN,budget,500.0,True,error
+held,RxRx1,error,ADWIN,budget,1000.0,True,error
+held,RxRx1,error,ADWIN,budget,2000.0,True,error
+held,RxRx1,error,ADWIN,budget,5000.0,True,error
+held,RxRx1,error,ADWIN,budget,10000.0,True,error
+held,RxRx1,error,ADWIN,recall,0.3,True,error
+held,RxRx1,error,ADWIN,recall,0.4,True,error
+held,RxRx1,error,ADWIN,recall,0.5,True,error
+held,RxRx1,error,ADWIN,recall,0.6,True,error
+held,RxRx1,error,ADWIN,recall,0.7,True,error
+held,RxRx1,error,ADWIN,recall,0.8,False,
+held,RxRx1,error,KSWIN,budget,250.0,True,error
+held,RxRx1,error,KSWIN,budget,500.0,True,error
+held,RxRx1,error,KSWIN,budget,1000.0,True,error
+held,RxRx1,error,KSWIN,budget,2000.0,True,error
+held,RxRx1,error,KSWIN,budget,5000.0,True,error
+held,RxRx1,error,KSWIN,budget,10000.0,True,error
+held,RxRx1,error,KSWIN,recall,0.3,True,error
+held,RxRx1,error,KSWIN,recall,0.4,True,error
+held,RxRx1,error,KSWIN,recall,0.5,True,error
+held,RxRx1,error,KSWIN,recall,0.6,True,error
+held,RxRx1,error,KSWIN,recall,0.7,True,error
+held,RxRx1,error,KSWIN,recall,0.8,True,error
+held,RxRx1,c2st,DDM,budget,250.0,True,c2st|100|100
+held,RxRx1,c2st,DDM,budget,500.0,True,c2st|200|100
+held,RxRx1,c2st,DDM,budget,1000.0,True,c2st|200|50
+held,RxRx1,c2st,DDM,budget,2000.0,True,c2st|200|50
+held,RxRx1,c2st,DDM,budget,5000.0,True,c2st|200|50
+held,RxRx1,c2st,DDM,budget,10000.0,True,c2st|200|100
+held,RxRx1,c2st,DDM,recall,0.3,True,c2st|200|100
+held,RxRx1,c2st,DDM,recall,0.4,True,c2st|200|100 c2st|200|50
+held,RxRx1,c2st,DDM,recall,0.5,True,c2st|200|100 c2st|200|50
+held,RxRx1,c2st,DDM,recall,0.6,True,c2st|200|100
+held,RxRx1,c2st,DDM,recall,0.7,True,c2st|200|100
+held,RxRx1,c2st,DDM,recall,0.8,True,c2st|200|100
+held,RxRx1,c2st,EDDM,budget,250.0,True,c2st|100|100 c2st|100|50
+held,RxRx1,c2st,EDDM,budget,500.0,True,c2st|200|100
+held,RxRx1,c2st,EDDM,budget,1000.0,True,c2st|200|100
+held,RxRx1,c2st,EDDM,budget,2000.0,True,c2st|200|50
+held,RxRx1,c2st,EDDM,budget,5000.0,True,c2st|200|100 c2st|200|50
+held,RxRx1,c2st,EDDM,budget,10000.0,True,c2st|200|50
+held,RxRx1,c2st,EDDM,recall,0.3,True,c2st|200|50
+held,RxRx1,c2st,EDDM,recall,0.4,True,c2st|200|50
+held,RxRx1,c2st,EDDM,recall,0.5,True,c2st|200|50
+held,RxRx1,c2st,EDDM,recall,0.6,True,c2st|200|50
+held,RxRx1,c2st,EDDM,recall,0.7,True,c2st|200|50
+held,RxRx1,c2st,EDDM,recall,0.8,True,c2st|200|100
+held,RxRx1,c2st,RDDM,budget,250.0,True,c2st|200|100
+held,RxRx1,c2st,RDDM,budget,500.0,True,c2st|200|100
+held,RxRx1,c2st,RDDM,budget,1000.0,True,c2st|200|100
+held,RxRx1,c2st,RDDM,budget,2000.0,True,c2st|200|100
+held,RxRx1,c2st,RDDM,budget,5000.0,True,c2st|200|100
+held,RxRx1,c2st,RDDM,budget,10000.0,True,c2st|200|100
+held,RxRx1,c2st,RDDM,recall,0.3,True,c2st|200|100
+held,RxRx1,c2st,RDDM,recall,0.4,True,c2st|200|100
+held,RxRx1,c2st,RDDM,recall,0.5,True,c2st|200|100
+held,RxRx1,c2st,RDDM,recall,0.6,True,c2st|200|100
+held,RxRx1,c2st,RDDM,recall,0.7,True,c2st|200|100
+held,RxRx1,c2st,RDDM,recall,0.8,True,c2st|200|100
+held,RxRx1,c2st,ADWIN,budget,250.0,True,c2st|50|50
+held,RxRx1,c2st,ADWIN,budget,500.0,True,c2st|200|100
+held,RxRx1,c2st,ADWIN,budget,1000.0,True,c2st|100|50
+held,RxRx1,c2st,ADWIN,budget,2000.0,True,c2st|100|100
+held,RxRx1,c2st,ADWIN,budget,5000.0,True,c2st|100|100
+held,RxRx1,c2st,ADWIN,budget,10000.0,True,c2st|100|100 c2st|200|50
+held,RxRx1,c2st,ADWIN,recall,0.3,True,c2st|100|100
+held,RxRx1,c2st,ADWIN,recall,0.4,True,c2st|100|100
+held,RxRx1,c2st,ADWIN,recall,0.5,True,c2st|100|100
+held,RxRx1,c2st,ADWIN,recall,0.6,True,c2st|200|50
+held,RxRx1,c2st,ADWIN,recall,0.7,True,c2st|100|100
+held,RxRx1,c2st,ADWIN,recall,0.8,True,c2st|50|50
+held,RxRx1,c2st,KSWIN,budget,250.0,True,c2st|100|100
+held,RxRx1,c2st,KSWIN,budget,500.0,True,c2st|50|50
+held,RxRx1,c2st,KSWIN,budget,1000.0,True,c2st|100|100 c2st|100|50
+held,RxRx1,c2st,KSWIN,budget,2000.0,True,c2st|50|50
+held,RxRx1,c2st,KSWIN,budget,5000.0,False,
+held,RxRx1,c2st,KSWIN,budget,10000.0,False,
+held,RxRx1,c2st,KSWIN,recall,0.3,True,c2st|50|50
+held,RxRx1,c2st,KSWIN,recall,0.4,True,c2st|50|50
+held,RxRx1,c2st,KSWIN,recall,0.5,True,c2st|100|50
+held,RxRx1,c2st,KSWIN,recall,0.6,True,c2st|100|50
+held,RxRx1,c2st,KSWIN,recall,0.7,True,c2st|50|50
+held,RxRx1,c2st,KSWIN,recall,0.8,True,c2st|100|50
+held,Terra Incognita,error,DDM,budget,250.0,True,error
+held,Terra Incognita,error,DDM,budget,500.0,True,error
+held,Terra Incognita,error,DDM,budget,1000.0,True,error
+held,Terra Incognita,error,DDM,budget,2000.0,True,error
+held,Terra Incognita,error,DDM,budget,5000.0,True,error
+held,Terra Incognita,error,DDM,budget,10000.0,True,error
+held,Terra Incognita,error,DDM,recall,0.3,True,error
+held,Terra Incognita,error,DDM,recall,0.4,True,error
+held,Terra Incognita,error,DDM,recall,0.5,True,error
+held,Terra Incognita,error,DDM,recall,0.6,True,error
+held,Terra Incognita,error,DDM,recall,0.7,True,error
+held,Terra Incognita,error,DDM,recall,0.8,True,error
+held,Terra Incognita,error,EDDM,budget,250.0,True,error
+held,Terra Incognita,error,EDDM,budget,500.0,True,error
+held,Terra Incognita,error,EDDM,budget,1000.0,True,error
+held,Terra Incognita,error,EDDM,budget,2000.0,True,error
+held,Terra Incognita,error,EDDM,budget,5000.0,True,error
+held,Terra Incognita,error,EDDM,budget,10000.0,True,error
+held,Terra Incognita,error,EDDM,recall,0.3,True,error
+held,Terra Incognita,error,EDDM,recall,0.4,True,error
+held,Terra Incognita,error,EDDM,recall,0.5,True,error
+held,Terra Incognita,error,EDDM,recall,0.6,True,error
+held,Terra Incognita,error,EDDM,recall,0.7,True,error
+held,Terra Incognita,error,EDDM,recall,0.8,True,error
+held,Terra Incognita,error,RDDM,budget,250.0,True,error
+held,Terra Incognita,error,RDDM,budget,500.0,True,error
+held,Terra Incognita,error,RDDM,budget,1000.0,True,error
+held,Terra Incognita,error,RDDM,budget,2000.0,True,error
+held,Terra Incognita,error,RDDM,budget,5000.0,True,error
+held,Terra Incognita,error,RDDM,budget,10000.0,True,error
+held,Terra Incognita,error,RDDM,recall,0.3,True,error
+held,Terra Incognita,error,RDDM,recall,0.4,True,error
+held,Terra Incognita,error,RDDM,recall,0.5,True,error
+held,Terra Incognita,error,RDDM,recall,0.6,True,error
+held,Terra Incognita,error,RDDM,recall,0.7,True,error
+held,Terra Incognita,error,RDDM,recall,0.8,True,error
+held,Terra Incognita,error,ADWIN,budget,250.0,True,error
+held,Terra Incognita,error,ADWIN,budget,500.0,True,error
+held,Terra Incognita,error,ADWIN,budget,1000.0,True,error
+held,Terra Incognita,error,ADWIN,budget,2000.0,True,error
+held,Terra Incognita,error,ADWIN,budget,5000.0,False,
+held,Terra Incognita,error,ADWIN,budget,10000.0,False,
+held,Terra Incognita,error,ADWIN,recall,0.3,True,error
+held,Terra Incognita,error,ADWIN,recall,0.4,True,error
+held,Terra Incognita,error,ADWIN,recall,0.5,True,error
+held,Terra Incognita,error,ADWIN,recall,0.6,True,error
+held,Terra Incognita,error,ADWIN,recall,0.7,True,error
+held,Terra Incognita,error,ADWIN,recall,0.8,True,error
+held,Terra Incognita,error,KSWIN,budget,250.0,True,error
+held,Terra Incognita,error,KSWIN,budget,500.0,True,error
+held,Terra Incognita,error,KSWIN,budget,1000.0,True,error
+held,Terra Incognita,error,KSWIN,budget,2000.0,True,error
+held,Terra Incognita,error,KSWIN,budget,5000.0,True,error
+held,Terra Incognita,error,KSWIN,budget,10000.0,True,error
+held,Terra Incognita,error,KSWIN,recall,0.3,True,error
+held,Terra Incognita,error,KSWIN,recall,0.4,True,error
+held,Terra Incognita,error,KSWIN,recall,0.5,True,error
+held,Terra Incognita,error,KSWIN,recall,0.6,True,error
+held,Terra Incognita,error,KSWIN,recall,0.7,True,error
+held,Terra Incognita,error,KSWIN,recall,0.8,True,error
+held,Terra Incognita,c2st,DDM,budget,250.0,True,c2st|100|100
+held,Terra Incognita,c2st,DDM,budget,500.0,True,c2st|200|200
+held,Terra Incognita,c2st,DDM,budget,1000.0,True,c2st|100|100 c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,DDM,budget,2000.0,True,c2st|100|100
+held,Terra Incognita,c2st,DDM,budget,5000.0,True,c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,DDM,budget,10000.0,True,c2st|200|100 c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,DDM,recall,0.3,True,c2st|200|100 c2st|200|200
+held,Terra Incognita,c2st,DDM,recall,0.4,True,c2st|200|100 c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,DDM,recall,0.5,True,c2st|100|100 c2st|200|200
+held,Terra Incognita,c2st,DDM,recall,0.6,True,c2st|100|100 c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,DDM,recall,0.7,True,c2st|200|100 c2st|400|100 c2st|50|50
+held,Terra Incognita,c2st,DDM,recall,0.8,True,c2st|50|50
+held,Terra Incognita,c2st,EDDM,budget,250.0,True,c2st|50|50
+held,Terra Incognita,c2st,EDDM,budget,500.0,True,c2st|200|200
+held,Terra Incognita,c2st,EDDM,budget,1000.0,True,c2st|100|100
+held,Terra Incognita,c2st,EDDM,budget,2000.0,True,c2st|400|100 c2st|800|200
+held,Terra Incognita,c2st,EDDM,budget,5000.0,True,c2st|200|100 c2st|800|200
+held,Terra Incognita,c2st,EDDM,budget,10000.0,True,c2st|200|100
+held,Terra Incognita,c2st,EDDM,recall,0.3,True,c2st|200|100
+held,Terra Incognita,c2st,EDDM,recall,0.4,True,c2st|200|100 c2st|800|200
+held,Terra Incognita,c2st,EDDM,recall,0.5,True,c2st|400|100 c2st|800|200
+held,Terra Incognita,c2st,EDDM,recall,0.6,True,c2st|200|100 c2st|200|200
+held,Terra Incognita,c2st,EDDM,recall,0.7,True,c2st|100|100
+held,Terra Incognita,c2st,EDDM,recall,0.8,True,c2st|100|100
+held,Terra Incognita,c2st,RDDM,budget,250.0,True,c2st|200|200
+held,Terra Incognita,c2st,RDDM,budget,500.0,True,c2st|200|200
+held,Terra Incognita,c2st,RDDM,budget,1000.0,True,c2st|100|100
+held,Terra Incognita,c2st,RDDM,budget,2000.0,True,c2st|200|200
+held,Terra Incognita,c2st,RDDM,budget,5000.0,True,c2st|200|100
+held,Terra Incognita,c2st,RDDM,budget,10000.0,True,c2st|200|200 c2st|400|100 c2st|800|200
+held,Terra Incognita,c2st,RDDM,recall,0.3,True,c2st|200|100 c2st|200|200
+held,Terra Incognita,c2st,RDDM,recall,0.4,True,c2st|200|100 c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,RDDM,recall,0.5,True,c2st|200|100 c2st|200|200 c2st|400|100
+held,Terra Incognita,c2st,RDDM,recall,0.6,True,c2st|100|100 c2st|200|200
+held,Terra Incognita,c2st,RDDM,recall,0.7,True,c2st|200|200
+held,Terra Incognita,c2st,RDDM,recall,0.8,True,c2st|200|200
+held,Terra Incognita,c2st,ADWIN,budget,250.0,True,c2st|200|100 c2st|400|100
+held,Terra Incognita,c2st,ADWIN,budget,500.0,True,c2st|200|200 c2st|800|200
+held,Terra Incognita,c2st,ADWIN,budget,1000.0,True,c2st|200|200
+held,Terra Incognita,c2st,ADWIN,budget,2000.0,True,c2st|800|200
+held,Terra Incognita,c2st,ADWIN,budget,5000.0,True,c2st|100|50 c2st|200|100
+held,Terra Incognita,c2st,ADWIN,budget,10000.0,True,c2st|100|100
+held,Terra Incognita,c2st,ADWIN,recall,0.3,True,c2st|200|100 c2st|200|200
+held,Terra Incognita,c2st,ADWIN,recall,0.4,True,c2st|200|100 c2st|200|200
+held,Terra Incognita,c2st,ADWIN,recall,0.5,True,c2st|200|100 c2st|200|200
+held,Terra Incognita,c2st,ADWIN,recall,0.6,True,c2st|200|100 c2st|800|200
+held,Terra Incognita,c2st,ADWIN,recall,0.7,True,c2st|200|100 c2st|800|200
+held,Terra Incognita,c2st,ADWIN,recall,0.8,True,c2st|400|100 c2st|400|200
+held,Terra Incognita,c2st,KSWIN,budget,250.0,True,c2st|200|50 c2st|400|100
+held,Terra Incognita,c2st,KSWIN,budget,500.0,True,c2st|200|50 c2st|50|50
+held,Terra Incognita,c2st,KSWIN,budget,1000.0,True,c2st|100|100 c2st|50|50
+held,Terra Incognita,c2st,KSWIN,budget,2000.0,False,
+held,Terra Incognita,c2st,KSWIN,budget,5000.0,False,
+held,Terra Incognita,c2st,KSWIN,budget,10000.0,False,
+held,Terra Incognita,c2st,KSWIN,recall,0.3,True,c2st|50|50
+held,Terra Incognita,c2st,KSWIN,recall,0.4,True,c2st|50|50
+held,Terra Incognita,c2st,KSWIN,recall,0.5,True,c2st|50|50
+held,Terra Incognita,c2st,KSWIN,recall,0.6,True,c2st|100|100 c2st|50|50
+held,Terra Incognita,c2st,KSWIN,recall,0.7,True,c2st|100|100 c2st|50|50
+held,Terra Incognita,c2st,KSWIN,recall,0.8,True,c2st|100|100 c2st|100|50
+held,CivilComments,error,DDM,budget,250.0,True,error
+held,CivilComments,error,DDM,budget,500.0,False,
+held,CivilComments,error,DDM,budget,1000.0,True,error
+held,CivilComments,error,DDM,budget,2000.0,True,error
+held,CivilComments,error,DDM,budget,5000.0,True,error
+held,CivilComments,error,DDM,budget,10000.0,True,error
+held,CivilComments,error,DDM,recall,0.3,True,error
+held,CivilComments,error,DDM,recall,0.4,True,error
+held,CivilComments,error,DDM,recall,0.5,True,error
+held,CivilComments,error,DDM,recall,0.6,True,error
+held,CivilComments,error,DDM,recall,0.7,True,error
+held,CivilComments,error,DDM,recall,0.8,True,error
+held,CivilComments,error,EDDM,budget,250.0,True,error
+held,CivilComments,error,EDDM,budget,500.0,True,error
+held,CivilComments,error,EDDM,budget,1000.0,True,error
+held,CivilComments,error,EDDM,budget,2000.0,True,error
+held,CivilComments,error,EDDM,budget,5000.0,True,error
+held,CivilComments,error,EDDM,budget,10000.0,True,error
+held,CivilComments,error,EDDM,recall,0.3,True,error
+held,CivilComments,error,EDDM,recall,0.4,True,error
+held,CivilComments,error,EDDM,recall,0.5,True,error
+held,CivilComments,error,EDDM,recall,0.6,True,error
+held,CivilComments,error,EDDM,recall,0.7,True,error
+held,CivilComments,error,EDDM,recall,0.8,True,error
+held,CivilComments,error,RDDM,budget,250.0,True,error
+held,CivilComments,error,RDDM,budget,500.0,True,error
+held,CivilComments,error,RDDM,budget,1000.0,True,error
+held,CivilComments,error,RDDM,budget,2000.0,True,error
+held,CivilComments,error,RDDM,budget,5000.0,True,error
+held,CivilComments,error,RDDM,budget,10000.0,True,error
+held,CivilComments,error,RDDM,recall,0.3,True,error
+held,CivilComments,error,RDDM,recall,0.4,True,error
+held,CivilComments,error,RDDM,recall,0.5,True,error
+held,CivilComments,error,RDDM,recall,0.6,True,error
+held,CivilComments,error,RDDM,recall,0.7,True,error
+held,CivilComments,error,RDDM,recall,0.8,True,error
+held,CivilComments,error,ADWIN,budget,250.0,True,error
+held,CivilComments,error,ADWIN,budget,500.0,True,error
+held,CivilComments,error,ADWIN,budget,1000.0,True,error
+held,CivilComments,error,ADWIN,budget,2000.0,True,error
+held,CivilComments,error,ADWIN,budget,5000.0,True,error
+held,CivilComments,error,ADWIN,budget,10000.0,True,error
+held,CivilComments,error,ADWIN,recall,0.3,True,error
+held,CivilComments,error,ADWIN,recall,0.4,True,error
+held,CivilComments,error,ADWIN,recall,0.5,True,error
+held,CivilComments,error,ADWIN,recall,0.6,True,error
+held,CivilComments,error,ADWIN,recall,0.7,True,error
+held,CivilComments,error,ADWIN,recall,0.8,True,error
+held,CivilComments,error,KSWIN,budget,250.0,True,error
+held,CivilComments,error,KSWIN,budget,500.0,True,error
+held,CivilComments,error,KSWIN,budget,1000.0,True,error
+held,CivilComments,error,KSWIN,budget,2000.0,True,error
+held,CivilComments,error,KSWIN,budget,5000.0,True,error
+held,CivilComments,error,KSWIN,budget,10000.0,True,error
+held,CivilComments,error,KSWIN,recall,0.3,True,error
+held,CivilComments,error,KSWIN,recall,0.4,True,error
+held,CivilComments,error,KSWIN,recall,0.5,True,error
+held,CivilComments,error,KSWIN,recall,0.6,True,error
+held,CivilComments,error,KSWIN,recall,0.7,True,error
+held,CivilComments,error,KSWIN,recall,0.8,True,error
+held,CivilComments,c2st,DDM,budget,250.0,True,c2st|400|100
+held,CivilComments,c2st,DDM,budget,500.0,True,c2st|100|100 c2st|800|200
+held,CivilComments,c2st,DDM,budget,1000.0,True,c2st|800|200
+held,CivilComments,c2st,DDM,budget,2000.0,True,c2st|800|200
+held,CivilComments,c2st,DDM,budget,5000.0,True,c2st|800|200
+held,CivilComments,c2st,DDM,budget,10000.0,True,c2st|800|200
+held,CivilComments,c2st,DDM,recall,0.3,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,DDM,recall,0.4,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,DDM,recall,0.5,True,c2st|800|200
+held,CivilComments,c2st,DDM,recall,0.6,True,c2st|800|200
+held,CivilComments,c2st,DDM,recall,0.7,True,c2st|800|200
+held,CivilComments,c2st,DDM,recall,0.8,True,c2st|800|200
+held,CivilComments,c2st,EDDM,budget,250.0,True,c2st|200|100 c2st|400|100
+held,CivilComments,c2st,EDDM,budget,500.0,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,EDDM,budget,1000.0,True,c2st|400|100 c2st|400|200 c2st|800|200
+held,CivilComments,c2st,EDDM,budget,2000.0,True,c2st|400|200
+held,CivilComments,c2st,EDDM,budget,5000.0,True,c2st|200|200 c2st|400|200
+held,CivilComments,c2st,EDDM,budget,10000.0,True,c2st|200|200 c2st|400|200 c2st|800|200
+held,CivilComments,c2st,EDDM,recall,0.3,True,c2st|200|200 c2st|400|200
+held,CivilComments,c2st,EDDM,recall,0.4,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,EDDM,recall,0.5,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,EDDM,recall,0.6,True,c2st|200|200 c2st|800|200
+held,CivilComments,c2st,EDDM,recall,0.7,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,EDDM,recall,0.8,True,c2st|400|100 c2st|400|200
+held,CivilComments,c2st,RDDM,budget,250.0,True,c2st|800|200
+held,CivilComments,c2st,RDDM,budget,500.0,True,c2st|800|200
+held,CivilComments,c2st,RDDM,budget,1000.0,True,c2st|800|200
+held,CivilComments,c2st,RDDM,budget,2000.0,True,c2st|800|200
+held,CivilComments,c2st,RDDM,budget,5000.0,True,c2st|800|200
+held,CivilComments,c2st,RDDM,budget,10000.0,True,c2st|800|200
+held,CivilComments,c2st,RDDM,recall,0.3,True,c2st|800|200
+held,CivilComments,c2st,RDDM,recall,0.4,True,c2st|800|200
+held,CivilComments,c2st,RDDM,recall,0.5,True,c2st|800|200
+held,CivilComments,c2st,RDDM,recall,0.6,True,c2st|800|200
+held,CivilComments,c2st,RDDM,recall,0.7,True,c2st|800|200
+held,CivilComments,c2st,RDDM,recall,0.8,True,c2st|800|200
+held,CivilComments,c2st,ADWIN,budget,250.0,True,c2st|200|100
+held,CivilComments,c2st,ADWIN,budget,500.0,True,c2st|200|200
+held,CivilComments,c2st,ADWIN,budget,1000.0,True,c2st|200|50 c2st|400|100 c2st|400|200
+held,CivilComments,c2st,ADWIN,budget,2000.0,True,c2st|400|200 c2st|800|200
+held,CivilComments,c2st,ADWIN,budget,5000.0,True,c2st|200|200
+held,CivilComments,c2st,ADWIN,budget,10000.0,True,c2st|200|200
+held,CivilComments,c2st,ADWIN,recall,0.3,True,c2st|200|200
+held,CivilComments,c2st,ADWIN,recall,0.4,True,c2st|200|200 c2st|400|200
+held,CivilComments,c2st,ADWIN,recall,0.5,True,c2st|400|200
+held,CivilComments,c2st,ADWIN,recall,0.6,True,c2st|400|200
+held,CivilComments,c2st,ADWIN,recall,0.7,True,c2st|200|50 c2st|800|200
+held,CivilComments,c2st,ADWIN,recall,0.8,True,c2st|100|50 c2st|200|50
+held,CivilComments,c2st,KSWIN,budget,250.0,True,c2st|100|100 c2st|200|100 c2st|200|50 c2st|400|200
+held,CivilComments,c2st,KSWIN,budget,500.0,True,c2st|100|100 c2st|200|50 c2st|50|50
+held,CivilComments,c2st,KSWIN,budget,1000.0,True,c2st|50|50
+held,CivilComments,c2st,KSWIN,budget,2000.0,False,
+held,CivilComments,c2st,KSWIN,budget,5000.0,False,
+held,CivilComments,c2st,KSWIN,budget,10000.0,False,
+held,CivilComments,c2st,KSWIN,recall,0.3,True,c2st|50|50
+held,CivilComments,c2st,KSWIN,recall,0.4,True,c2st|50|50
+held,CivilComments,c2st,KSWIN,recall,0.5,True,c2st|50|50
+held,CivilComments,c2st,KSWIN,recall,0.6,True,c2st|50|50
+held,CivilComments,c2st,KSWIN,recall,0.7,True,c2st|50|50
+held,CivilComments,c2st,KSWIN,recall,0.8,True,c2st|100|100 c2st|200|50 c2st|50|50
+held,iWildCam,error,DDM,budget,250.0,True,error
+held,iWildCam,error,DDM,budget,500.0,True,error
+held,iWildCam,error,DDM,budget,1000.0,True,error
+held,iWildCam,error,DDM,budget,2000.0,True,error
+held,iWildCam,error,DDM,budget,5000.0,True,error
+held,iWildCam,error,DDM,budget,10000.0,True,error
+held,iWildCam,error,DDM,recall,0.3,True,error
+held,iWildCam,error,DDM,recall,0.4,True,error
+held,iWildCam,error,DDM,recall,0.5,True,error
+held,iWildCam,error,DDM,recall,0.6,False,
+held,iWildCam,error,DDM,recall,0.7,False,
+held,iWildCam,error,DDM,recall,0.8,False,
+held,iWildCam,error,EDDM,budget,250.0,True,error
+held,iWildCam,error,EDDM,budget,500.0,True,error
+held,iWildCam,error,EDDM,budget,1000.0,True,error
+held,iWildCam,error,EDDM,budget,2000.0,True,error
+held,iWildCam,error,EDDM,budget,5000.0,True,error
+held,iWildCam,error,EDDM,budget,10000.0,True,error
+held,iWildCam,error,EDDM,recall,0.3,True,error
+held,iWildCam,error,EDDM,recall,0.4,True,error
+held,iWildCam,error,EDDM,recall,0.5,False,
+held,iWildCam,error,EDDM,recall,0.6,False,
+held,iWildCam,error,EDDM,recall,0.7,False,
+held,iWildCam,error,EDDM,recall,0.8,False,
+held,iWildCam,error,RDDM,budget,250.0,True,error
+held,iWildCam,error,RDDM,budget,500.0,True,error
+held,iWildCam,error,RDDM,budget,1000.0,True,error
+held,iWildCam,error,RDDM,budget,2000.0,True,error
+held,iWildCam,error,RDDM,budget,5000.0,True,error
+held,iWildCam,error,RDDM,budget,10000.0,False,
+held,iWildCam,error,RDDM,recall,0.3,True,error
+held,iWildCam,error,RDDM,recall,0.4,True,error
+held,iWildCam,error,RDDM,recall,0.5,False,
+held,iWildCam,error,RDDM,recall,0.6,False,
+held,iWildCam,error,RDDM,recall,0.7,False,
+held,iWildCam,error,RDDM,recall,0.8,False,
+held,iWildCam,error,ADWIN,budget,250.0,True,error
+held,iWildCam,error,ADWIN,budget,500.0,True,error
+held,iWildCam,error,ADWIN,budget,1000.0,True,error
+held,iWildCam,error,ADWIN,budget,2000.0,True,error
+held,iWildCam,error,ADWIN,budget,5000.0,True,error
+held,iWildCam,error,ADWIN,budget,10000.0,False,
+held,iWildCam,error,ADWIN,recall,0.3,True,error
+held,iWildCam,error,ADWIN,recall,0.4,True,error
+held,iWildCam,error,ADWIN,recall,0.5,True,error
+held,iWildCam,error,ADWIN,recall,0.6,True,error
+held,iWildCam,error,ADWIN,recall,0.7,True,error
+held,iWildCam,error,ADWIN,recall,0.8,True,error
+held,iWildCam,error,KSWIN,budget,250.0,True,error
+held,iWildCam,error,KSWIN,budget,500.0,True,error
+held,iWildCam,error,KSWIN,budget,1000.0,True,error
+held,iWildCam,error,KSWIN,budget,2000.0,True,error
+held,iWildCam,error,KSWIN,budget,5000.0,True,error
+held,iWildCam,error,KSWIN,budget,10000.0,True,error
+held,iWildCam,error,KSWIN,recall,0.3,True,error
+held,iWildCam,error,KSWIN,recall,0.4,True,error
+held,iWildCam,error,KSWIN,recall,0.5,True,error
+held,iWildCam,error,KSWIN,recall,0.6,True,error
+held,iWildCam,error,KSWIN,recall,0.7,True,error
+held,iWildCam,error,KSWIN,recall,0.8,True,error
+held,iWildCam,c2st,DDM,budget,250.0,True,c2st|100|50 c2st|400|200
+held,iWildCam,c2st,DDM,budget,500.0,True,c2st|400|100
+held,iWildCam,c2st,DDM,budget,1000.0,True,c2st|200|200 c2st|400|100
+held,iWildCam,c2st,DDM,budget,2000.0,True,c2st|400|100
+held,iWildCam,c2st,DDM,budget,5000.0,True,c2st|400|100
+held,iWildCam,c2st,DDM,budget,10000.0,True,c2st|100|50 c2st|200|50
+held,iWildCam,c2st,DDM,recall,0.3,True,c2st|100|50 c2st|400|100
+held,iWildCam,c2st,DDM,recall,0.4,True,c2st|200|200 c2st|400|100
+held,iWildCam,c2st,DDM,recall,0.5,True,c2st|200|200 c2st|400|100
+held,iWildCam,c2st,DDM,recall,0.6,True,c2st|200|100 c2st|400|100
+held,iWildCam,c2st,DDM,recall,0.7,True,c2st|400|100
+held,iWildCam,c2st,DDM,recall,0.8,True,c2st|400|100 c2st|800|200
+held,iWildCam,c2st,EDDM,budget,250.0,True,c2st|200|100 c2st|400|100 c2st|50|50
+held,iWildCam,c2st,EDDM,budget,500.0,True,c2st|200|200
+held,iWildCam,c2st,EDDM,budget,1000.0,True,c2st|100|100 c2st|400|200 c2st|50|50
+held,iWildCam,c2st,EDDM,budget,2000.0,True,c2st|400|200
+held,iWildCam,c2st,EDDM,budget,5000.0,True,c2st|100|50 c2st|200|100 c2st|200|50
+held,iWildCam,c2st,EDDM,budget,10000.0,True,c2st|200|100
+held,iWildCam,c2st,EDDM,recall,0.3,True,c2st|100|100
+held,iWildCam,c2st,EDDM,recall,0.4,True,c2st|800|200
+held,iWildCam,c2st,EDDM,recall,0.5,True,c2st|400|100 c2st|400|200
+held,iWildCam,c2st,EDDM,recall,0.6,True,c2st|400|200 c2st|800|200
+held,iWildCam,c2st,EDDM,recall,0.7,True,c2st|100|100
+held,iWildCam,c2st,EDDM,recall,0.8,True,c2st|100|100
+held,iWildCam,c2st,RDDM,budget,250.0,True,c2st|100|100 c2st|200|200 c2st|400|100
+held,iWildCam,c2st,RDDM,budget,500.0,True,c2st|200|200 c2st|800|200
+held,iWildCam,c2st,RDDM,budget,1000.0,True,c2st|400|100 c2st|800|200
+held,iWildCam,c2st,RDDM,budget,2000.0,True,c2st|400|100 c2st|400|200
+held,iWildCam,c2st,RDDM,budget,5000.0,True,c2st|400|200
+held,iWildCam,c2st,RDDM,budget,10000.0,True,c2st|400|100 c2st|400|200 c2st|800|200
+held,iWildCam,c2st,RDDM,recall,0.3,True,c2st|400|100 c2st|400|200
+held,iWildCam,c2st,RDDM,recall,0.4,True,c2st|400|100 c2st|400|200
+held,iWildCam,c2st,RDDM,recall,0.5,True,c2st|400|100 c2st|400|200
+held,iWildCam,c2st,RDDM,recall,0.6,True,c2st|400|100 c2st|400|200
+held,iWildCam,c2st,RDDM,recall,0.7,True,c2st|400|100
+held,iWildCam,c2st,RDDM,recall,0.8,True,c2st|400|100
+held,iWildCam,c2st,ADWIN,budget,250.0,True,c2st|100|50 c2st|200|50 c2st|400|200
+held,iWildCam,c2st,ADWIN,budget,500.0,True,c2st|400|200 c2st|800|200
+held,iWildCam,c2st,ADWIN,budget,1000.0,True,c2st|800|200
+held,iWildCam,c2st,ADWIN,budget,2000.0,True,c2st|100|50
+held,iWildCam,c2st,ADWIN,budget,5000.0,True,c2st|200|200 c2st|400|200
+held,iWildCam,c2st,ADWIN,budget,10000.0,False,
+held,iWildCam,c2st,ADWIN,recall,0.3,True,c2st|200|200
+held,iWildCam,c2st,ADWIN,recall,0.4,True,c2st|200|200 c2st|400|200
+held,iWildCam,c2st,ADWIN,recall,0.5,True,c2st|200|200 c2st|400|200
+held,iWildCam,c2st,ADWIN,recall,0.6,True,c2st|400|200 c2st|800|200
+held,iWildCam,c2st,ADWIN,recall,0.7,True,c2st|200|200 c2st|800|200
+held,iWildCam,c2st,ADWIN,recall,0.8,True,c2st|800|200
+held,iWildCam,c2st,KSWIN,budget,250.0,True,c2st|200|50 c2st|50|50
+held,iWildCam,c2st,KSWIN,budget,500.0,True,c2st|200|100 c2st|400|100
+held,iWildCam,c2st,KSWIN,budget,1000.0,True,c2st|50|50
+held,iWildCam,c2st,KSWIN,budget,2000.0,False,
+held,iWildCam,c2st,KSWIN,budget,5000.0,False,
+held,iWildCam,c2st,KSWIN,budget,10000.0,False,
+held,iWildCam,c2st,KSWIN,recall,0.3,True,c2st|50|50
+held,iWildCam,c2st,KSWIN,recall,0.4,True,c2st|50|50
+held,iWildCam,c2st,KSWIN,recall,0.5,True,c2st|50|50
+held,iWildCam,c2st,KSWIN,recall,0.6,True,c2st|50|50
+held,iWildCam,c2st,KSWIN,recall,0.7,True,c2st|100|100 c2st|50|50
+held,iWildCam,c2st,KSWIN,recall,0.8,True,c2st|100|100
+point,Camelyon17,error,DDM,budget,250.0,True,error
+point,Camelyon17,error,DDM,budget,500.0,True,error
+point,Camelyon17,error,DDM,budget,1000.0,True,error
+point,Camelyon17,error,DDM,budget,2000.0,True,error
+point,Camelyon17,error,DDM,budget,5000.0,True,error
+point,Camelyon17,error,DDM,budget,10000.0,True,error
+point,Camelyon17,error,DDM,recall,0.3,True,error
+point,Camelyon17,error,DDM,recall,0.4,True,error
+point,Camelyon17,error,DDM,recall,0.5,True,error
+point,Camelyon17,error,DDM,recall,0.6,True,error
+point,Camelyon17,error,DDM,recall,0.7,True,error
+point,Camelyon17,error,DDM,recall,0.8,True,error
+point,Camelyon17,error,EDDM,budget,250.0,True,error
+point,Camelyon17,error,EDDM,budget,500.0,True,error
+point,Camelyon17,error,EDDM,budget,1000.0,True,error
+point,Camelyon17,error,EDDM,budget,2000.0,True,error
+point,Camelyon17,error,EDDM,budget,5000.0,True,error
+point,Camelyon17,error,EDDM,budget,10000.0,True,error
+point,Camelyon17,error,EDDM,recall,0.3,True,error
+point,Camelyon17,error,EDDM,recall,0.4,True,error
+point,Camelyon17,error,EDDM,recall,0.5,True,error
+point,Camelyon17,error,EDDM,recall,0.6,True,error
+point,Camelyon17,error,EDDM,recall,0.7,True,error
+point,Camelyon17,error,EDDM,recall,0.8,False,
+point,Camelyon17,error,RDDM,budget,250.0,True,error
+point,Camelyon17,error,RDDM,budget,500.0,True,error
+point,Camelyon17,error,RDDM,budget,1000.0,True,error
+point,Camelyon17,error,RDDM,budget,2000.0,True,error
+point,Camelyon17,error,RDDM,budget,5000.0,True,error
+point,Camelyon17,error,RDDM,budget,10000.0,False,
+point,Camelyon17,error,RDDM,recall,0.3,True,error
+point,Camelyon17,error,RDDM,recall,0.4,True,error
+point,Camelyon17,error,RDDM,recall,0.5,True,error
+point,Camelyon17,error,RDDM,recall,0.6,True,error
+point,Camelyon17,error,RDDM,recall,0.7,True,error
+point,Camelyon17,error,RDDM,recall,0.8,True,error
+point,Camelyon17,error,ADWIN,budget,250.0,True,error
+point,Camelyon17,error,ADWIN,budget,500.0,True,error
+point,Camelyon17,error,ADWIN,budget,1000.0,True,error
+point,Camelyon17,error,ADWIN,budget,2000.0,True,error
+point,Camelyon17,error,ADWIN,budget,5000.0,False,
+point,Camelyon17,error,ADWIN,budget,10000.0,False,
+point,Camelyon17,error,ADWIN,recall,0.3,True,error
+point,Camelyon17,error,ADWIN,recall,0.4,True,error
+point,Camelyon17,error,ADWIN,recall,0.5,True,error
+point,Camelyon17,error,ADWIN,recall,0.6,True,error
+point,Camelyon17,error,ADWIN,recall,0.7,True,error
+point,Camelyon17,error,ADWIN,recall,0.8,True,error
+point,Camelyon17,error,KSWIN,budget,250.0,True,error
+point,Camelyon17,error,KSWIN,budget,500.0,True,error
+point,Camelyon17,error,KSWIN,budget,1000.0,True,error
+point,Camelyon17,error,KSWIN,budget,2000.0,True,error
+point,Camelyon17,error,KSWIN,budget,5000.0,False,
+point,Camelyon17,error,KSWIN,budget,10000.0,False,
+point,Camelyon17,error,KSWIN,recall,0.3,True,error
+point,Camelyon17,error,KSWIN,recall,0.4,True,error
+point,Camelyon17,error,KSWIN,recall,0.5,True,error
+point,Camelyon17,error,KSWIN,recall,0.6,True,error
+point,Camelyon17,error,KSWIN,recall,0.7,True,error
+point,Camelyon17,error,KSWIN,recall,0.8,True,error
+point,Camelyon17,c2st,DDM,budget,250.0,True,c2st|100|50
+point,Camelyon17,c2st,DDM,budget,500.0,True,c2st|100|100
+point,Camelyon17,c2st,DDM,budget,1000.0,True,c2st|200|200
+point,Camelyon17,c2st,DDM,budget,2000.0,True,c2st|400|200
+point,Camelyon17,c2st,DDM,budget,5000.0,True,c2st|400|200
+point,Camelyon17,c2st,DDM,budget,10000.0,True,c2st|400|200
+point,Camelyon17,c2st,DDM,recall,0.3,True,c2st|400|200
+point,Camelyon17,c2st,DDM,recall,0.4,True,c2st|400|200
+point,Camelyon17,c2st,DDM,recall,0.5,True,c2st|400|200
+point,Camelyon17,c2st,DDM,recall,0.6,True,c2st|400|200
+point,Camelyon17,c2st,DDM,recall,0.7,True,c2st|200|200 c2st|200|50
+point,Camelyon17,c2st,DDM,recall,0.8,True,c2st|200|100 c2st|200|200
+point,Camelyon17,c2st,EDDM,budget,250.0,True,c2st|100|50
+point,Camelyon17,c2st,EDDM,budget,500.0,True,c2st|100|100
+point,Camelyon17,c2st,EDDM,budget,1000.0,True,c2st|400|100
+point,Camelyon17,c2st,EDDM,budget,2000.0,True,c2st|400|100 c2st|400|200
+point,Camelyon17,c2st,EDDM,budget,5000.0,True,c2st|400|100
+point,Camelyon17,c2st,EDDM,budget,10000.0,True,c2st|200|100
+point,Camelyon17,c2st,EDDM,recall,0.3,True,c2st|100|50 c2st|800|200
+point,Camelyon17,c2st,EDDM,recall,0.4,True,c2st|400|100
+point,Camelyon17,c2st,EDDM,recall,0.5,True,c2st|400|100
+point,Camelyon17,c2st,EDDM,recall,0.6,True,c2st|400|100
+point,Camelyon17,c2st,EDDM,recall,0.7,True,c2st|800|200
+point,Camelyon17,c2st,EDDM,recall,0.8,True,c2st|400|100
+point,Camelyon17,c2st,RDDM,budget,250.0,True,c2st|50|50
+point,Camelyon17,c2st,RDDM,budget,500.0,True,c2st|800|200
+point,Camelyon17,c2st,RDDM,budget,1000.0,True,c2st|400|200
+point,Camelyon17,c2st,RDDM,budget,2000.0,True,c2st|400|200 c2st|800|200
+point,Camelyon17,c2st,RDDM,budget,5000.0,True,c2st|400|200
+point,Camelyon17,c2st,RDDM,budget,10000.0,True,c2st|400|100
+point,Camelyon17,c2st,RDDM,recall,0.3,True,c2st|400|200 c2st|800|200
+point,Camelyon17,c2st,RDDM,recall,0.4,True,c2st|400|200 c2st|800|200
+point,Camelyon17,c2st,RDDM,recall,0.5,True,c2st|400|200
+point,Camelyon17,c2st,RDDM,recall,0.6,True,c2st|400|100
+point,Camelyon17,c2st,RDDM,recall,0.7,True,c2st|100|100 c2st|200|50
+point,Camelyon17,c2st,RDDM,recall,0.8,True,c2st|100|100
+point,Camelyon17,c2st,ADWIN,budget,250.0,True,c2st|800|200
+point,Camelyon17,c2st,ADWIN,budget,500.0,True,c2st|200|100
+point,Camelyon17,c2st,ADWIN,budget,1000.0,True,c2st|200|100
+point,Camelyon17,c2st,ADWIN,budget,2000.0,True,c2st|100|100
+point,Camelyon17,c2st,ADWIN,budget,5000.0,True,c2st|50|50 c2st|800|200
+point,Camelyon17,c2st,ADWIN,budget,10000.0,True,c2st|50|50
+point,Camelyon17,c2st,ADWIN,recall,0.3,True,c2st|100|100
+point,Camelyon17,c2st,ADWIN,recall,0.4,True,c2st|100|100
+point,Camelyon17,c2st,ADWIN,recall,0.5,True,c2st|100|50 c2st|200|100
+point,Camelyon17,c2st,ADWIN,recall,0.6,True,c2st|200|100
+point,Camelyon17,c2st,ADWIN,recall,0.7,True,c2st|200|100
+point,Camelyon17,c2st,ADWIN,recall,0.8,True,c2st|200|100
+point,Camelyon17,c2st,KSWIN,budget,250.0,True,c2st|200|200
+point,Camelyon17,c2st,KSWIN,budget,500.0,True,c2st|400|200
+point,Camelyon17,c2st,KSWIN,budget,1000.0,True,c2st|800|200
+point,Camelyon17,c2st,KSWIN,budget,2000.0,True,c2st|800|200
+point,Camelyon17,c2st,KSWIN,budget,5000.0,True,c2st|200|100
+point,Camelyon17,c2st,KSWIN,budget,10000.0,True,c2st|200|50
+point,Camelyon17,c2st,KSWIN,recall,0.3,True,c2st|200|200
+point,Camelyon17,c2st,KSWIN,recall,0.4,True,c2st|400|100 c2st|400|200
+point,Camelyon17,c2st,KSWIN,recall,0.5,True,c2st|800|200
+point,Camelyon17,c2st,KSWIN,recall,0.6,True,c2st|800|200
+point,Camelyon17,c2st,KSWIN,recall,0.7,True,c2st|400|100 c2st|400|200
+point,Camelyon17,c2st,KSWIN,recall,0.8,True,c2st|400|200 c2st|800|200
+point,RxRx1,error,DDM,budget,250.0,True,error
+point,RxRx1,error,DDM,budget,500.0,True,error
+point,RxRx1,error,DDM,budget,1000.0,True,error
+point,RxRx1,error,DDM,budget,2000.0,True,error
+point,RxRx1,error,DDM,budget,5000.0,True,error
+point,RxRx1,error,DDM,budget,10000.0,True,error
+point,RxRx1,error,DDM,recall,0.3,True,error
+point,RxRx1,error,DDM,recall,0.4,True,error
+point,RxRx1,error,DDM,recall,0.5,True,error
+point,RxRx1,error,DDM,recall,0.6,True,error
+point,RxRx1,error,DDM,recall,0.7,True,error
+point,RxRx1,error,DDM,recall,0.8,False,
+point,RxRx1,error,EDDM,budget,250.0,True,error
+point,RxRx1,error,EDDM,budget,500.0,True,error
+point,RxRx1,error,EDDM,budget,1000.0,True,error
+point,RxRx1,error,EDDM,budget,2000.0,True,error
+point,RxRx1,error,EDDM,budget,5000.0,True,error
+point,RxRx1,error,EDDM,budget,10000.0,True,error
+point,RxRx1,error,EDDM,recall,0.3,True,error
+point,RxRx1,error,EDDM,recall,0.4,True,error
+point,RxRx1,error,EDDM,recall,0.5,True,error
+point,RxRx1,error,EDDM,recall,0.6,True,error
+point,RxRx1,error,EDDM,recall,0.7,True,error
+point,RxRx1,error,EDDM,recall,0.8,True,error
+point,RxRx1,error,RDDM,budget,250.0,True,error
+point,RxRx1,error,RDDM,budget,500.0,True,error
+point,RxRx1,error,RDDM,budget,1000.0,True,error
+point,RxRx1,error,RDDM,budget,2000.0,True,error
+point,RxRx1,error,RDDM,budget,5000.0,True,error
+point,RxRx1,error,RDDM,budget,10000.0,True,error
+point,RxRx1,error,RDDM,recall,0.3,True,error
+point,RxRx1,error,RDDM,recall,0.4,True,error
+point,RxRx1,error,RDDM,recall,0.5,True,error
+point,RxRx1,error,RDDM,recall,0.6,True,error
+point,RxRx1,error,RDDM,recall,0.7,True,error
+point,RxRx1,error,RDDM,recall,0.8,False,
+point,RxRx1,error,ADWIN,budget,250.0,True,error
+point,RxRx1,error,ADWIN,budget,500.0,True,error
+point,RxRx1,error,ADWIN,budget,1000.0,True,error
+point,RxRx1,error,ADWIN,budget,2000.0,True,error
+point,RxRx1,error,ADWIN,budget,5000.0,True,error
+point,RxRx1,error,ADWIN,budget,10000.0,True,error
+point,RxRx1,error,ADWIN,recall,0.3,True,error
+point,RxRx1,error,ADWIN,recall,0.4,True,error
+point,RxRx1,error,ADWIN,recall,0.5,True,error
+point,RxRx1,error,ADWIN,recall,0.6,True,error
+point,RxRx1,error,ADWIN,recall,0.7,True,error
+point,RxRx1,error,ADWIN,recall,0.8,False,
+point,RxRx1,error,KSWIN,budget,250.0,True,error
+point,RxRx1,error,KSWIN,budget,500.0,True,error
+point,RxRx1,error,KSWIN,budget,1000.0,True,error
+point,RxRx1,error,KSWIN,budget,2000.0,True,error
+point,RxRx1,error,KSWIN,budget,5000.0,True,error
+point,RxRx1,error,KSWIN,budget,10000.0,True,error
+point,RxRx1,error,KSWIN,recall,0.3,True,error
+point,RxRx1,error,KSWIN,recall,0.4,True,error
+point,RxRx1,error,KSWIN,recall,0.5,True,error
+point,RxRx1,error,KSWIN,recall,0.6,True,error
+point,RxRx1,error,KSWIN,recall,0.7,True,error
+point,RxRx1,error,KSWIN,recall,0.8,True,error
+point,RxRx1,c2st,DDM,budget,250.0,True,c2st|200|100
+point,RxRx1,c2st,DDM,budget,500.0,True,c2st|200|50
+point,RxRx1,c2st,DDM,budget,1000.0,True,c2st|100|100 c2st|100|50
+point,RxRx1,c2st,DDM,budget,2000.0,True,c2st|200|50
+point,RxRx1,c2st,DDM,budget,5000.0,True,c2st|100|100 c2st|100|50
+point,RxRx1,c2st,DDM,budget,10000.0,True,c2st|200|100
+point,RxRx1,c2st,DDM,recall,0.3,True,c2st|200|100
+point,RxRx1,c2st,DDM,recall,0.4,True,c2st|200|100
+point,RxRx1,c2st,DDM,recall,0.5,True,c2st|200|100
+point,RxRx1,c2st,DDM,recall,0.6,True,c2st|200|100
+point,RxRx1,c2st,DDM,recall,0.7,True,c2st|200|100
+point,RxRx1,c2st,DDM,recall,0.8,True,c2st|200|100
+point,RxRx1,c2st,EDDM,budget,250.0,True,c2st|200|100 c2st|200|50
+point,RxRx1,c2st,EDDM,budget,500.0,True,c2st|200|100
+point,RxRx1,c2st,EDDM,budget,1000.0,True,c2st|200|100
+point,RxRx1,c2st,EDDM,budget,2000.0,True,c2st|200|100
+point,RxRx1,c2st,EDDM,budget,5000.0,True,c2st|200|50
+point,RxRx1,c2st,EDDM,budget,10000.0,True,c2st|200|50
+point,RxRx1,c2st,EDDM,recall,0.3,True,c2st|200|50
+point,RxRx1,c2st,EDDM,recall,0.4,True,c2st|200|50
+point,RxRx1,c2st,EDDM,recall,0.5,True,c2st|200|100 c2st|200|50
+point,RxRx1,c2st,EDDM,recall,0.6,True,c2st|200|100 c2st|200|50
+point,RxRx1,c2st,EDDM,recall,0.7,True,c2st|200|50
+point,RxRx1,c2st,EDDM,recall,0.8,True,c2st|200|50
+point,RxRx1,c2st,RDDM,budget,250.0,True,c2st|200|100
+point,RxRx1,c2st,RDDM,budget,500.0,True,c2st|200|100
+point,RxRx1,c2st,RDDM,budget,1000.0,True,c2st|200|100
+point,RxRx1,c2st,RDDM,budget,2000.0,True,c2st|200|50
+point,RxRx1,c2st,RDDM,budget,5000.0,True,c2st|100|100
+point,RxRx1,c2st,RDDM,budget,10000.0,True,c2st|200|50
+point,RxRx1,c2st,RDDM,recall,0.3,True,c2st|100|100
+point,RxRx1,c2st,RDDM,recall,0.4,True,c2st|200|100
+point,RxRx1,c2st,RDDM,recall,0.5,True,c2st|200|100
+point,RxRx1,c2st,RDDM,recall,0.6,True,c2st|200|100
+point,RxRx1,c2st,RDDM,recall,0.7,True,c2st|200|100
+point,RxRx1,c2st,RDDM,recall,0.8,True,c2st|200|100
+point,RxRx1,c2st,ADWIN,budget,250.0,False,
+point,RxRx1,c2st,ADWIN,budget,500.0,False,
+point,RxRx1,c2st,ADWIN,budget,1000.0,True,c2st|200|100
+point,RxRx1,c2st,ADWIN,budget,2000.0,True,c2st|200|100
+point,RxRx1,c2st,ADWIN,budget,5000.0,True,c2st|200|100
+point,RxRx1,c2st,ADWIN,budget,10000.0,True,c2st|200|100
+point,RxRx1,c2st,ADWIN,recall,0.3,False,
+point,RxRx1,c2st,ADWIN,recall,0.4,False,
+point,RxRx1,c2st,ADWIN,recall,0.5,False,
+point,RxRx1,c2st,ADWIN,recall,0.6,False,
+point,RxRx1,c2st,ADWIN,recall,0.7,False,
+point,RxRx1,c2st,ADWIN,recall,0.8,False,
+point,RxRx1,c2st,KSWIN,budget,250.0,True,c2st|200|100
+point,RxRx1,c2st,KSWIN,budget,500.0,True,c2st|200|100
+point,RxRx1,c2st,KSWIN,budget,1000.0,True,c2st|200|100 c2st|200|50
+point,RxRx1,c2st,KSWIN,budget,2000.0,True,c2st|200|50
+point,RxRx1,c2st,KSWIN,budget,5000.0,True,c2st|200|50
+point,RxRx1,c2st,KSWIN,budget,10000.0,True,c2st|200|100
+point,RxRx1,c2st,KSWIN,recall,0.3,True,c2st|200|100 c2st|200|50
+point,RxRx1,c2st,KSWIN,recall,0.4,True,c2st|100|50
+point,RxRx1,c2st,KSWIN,recall,0.5,True,c2st|200|100
+point,RxRx1,c2st,KSWIN,recall,0.6,True,c2st|100|50
+point,RxRx1,c2st,KSWIN,recall,0.7,True,c2st|100|100
+point,RxRx1,c2st,KSWIN,recall,0.8,True,c2st|200|100 c2st|200|50
+point,Terra Incognita,error,DDM,budget,250.0,True,error
+point,Terra Incognita,error,DDM,budget,500.0,True,error
+point,Terra Incognita,error,DDM,budget,1000.0,True,error
+point,Terra Incognita,error,DDM,budget,2000.0,True,error
+point,Terra Incognita,error,DDM,budget,5000.0,True,error
+point,Terra Incognita,error,DDM,budget,10000.0,True,error
+point,Terra Incognita,error,DDM,recall,0.3,True,error
+point,Terra Incognita,error,DDM,recall,0.4,True,error
+point,Terra Incognita,error,DDM,recall,0.5,True,error
+point,Terra Incognita,error,DDM,recall,0.6,True,error
+point,Terra Incognita,error,DDM,recall,0.7,True,error
+point,Terra Incognita,error,DDM,recall,0.8,True,error
+point,Terra Incognita,error,EDDM,budget,250.0,True,error
+point,Terra Incognita,error,EDDM,budget,500.0,True,error
+point,Terra Incognita,error,EDDM,budget,1000.0,True,error
+point,Terra Incognita,error,EDDM,budget,2000.0,True,error
+point,Terra Incognita,error,EDDM,budget,5000.0,True,error
+point,Terra Incognita,error,EDDM,budget,10000.0,True,error
+point,Terra Incognita,error,EDDM,recall,0.3,True,error
+point,Terra Incognita,error,EDDM,recall,0.4,True,error
+point,Terra Incognita,error,EDDM,recall,0.5,True,error
+point,Terra Incognita,error,EDDM,recall,0.6,True,error
+point,Terra Incognita,error,EDDM,recall,0.7,True,error
+point,Terra Incognita,error,EDDM,recall,0.8,True,error
+point,Terra Incognita,error,RDDM,budget,250.0,True,error
+point,Terra Incognita,error,RDDM,budget,500.0,True,error
+point,Terra Incognita,error,RDDM,budget,1000.0,True,error
+point,Terra Incognita,error,RDDM,budget,2000.0,True,error
+point,Terra Incognita,error,RDDM,budget,5000.0,True,error
+point,Terra Incognita,error,RDDM,budget,10000.0,True,error
+point,Terra Incognita,error,RDDM,recall,0.3,True,error
+point,Terra Incognita,error,RDDM,recall,0.4,True,error
+point,Terra Incognita,error,RDDM,recall,0.5,True,error
+point,Terra Incognita,error,RDDM,recall,0.6,True,error
+point,Terra Incognita,error,RDDM,recall,0.7,True,error
+point,Terra Incognita,error,RDDM,recall,0.8,True,error
+point,Terra Incognita,error,ADWIN,budget,250.0,True,error
+point,Terra Incognita,error,ADWIN,budget,500.0,True,error
+point,Terra Incognita,error,ADWIN,budget,1000.0,True,error
+point,Terra Incognita,error,ADWIN,budget,2000.0,True,error
+point,Terra Incognita,error,ADWIN,budget,5000.0,False,
+point,Terra Incognita,error,ADWIN,budget,10000.0,False,
+point,Terra Incognita,error,ADWIN,recall,0.3,True,error
+point,Terra Incognita,error,ADWIN,recall,0.4,True,error
+point,Terra Incognita,error,ADWIN,recall,0.5,True,error
+point,Terra Incognita,error,ADWIN,recall,0.6,True,error
+point,Terra Incognita,error,ADWIN,recall,0.7,True,error
+point,Terra Incognita,error,ADWIN,recall,0.8,True,error
+point,Terra Incognita,error,KSWIN,budget,250.0,True,error
+point,Terra Incognita,error,KSWIN,budget,500.0,True,error
+point,Terra Incognita,error,KSWIN,budget,1000.0,True,error
+point,Terra Incognita,error,KSWIN,budget,2000.0,True,error
+point,Terra Incognita,error,KSWIN,budget,5000.0,True,error
+point,Terra Incognita,error,KSWIN,budget,10000.0,True,error
+point,Terra Incognita,error,KSWIN,recall,0.3,True,error
+point,Terra Incognita,error,KSWIN,recall,0.4,True,error
+point,Terra Incognita,error,KSWIN,recall,0.5,True,error
+point,Terra Incognita,error,KSWIN,recall,0.6,True,error
+point,Terra Incognita,error,KSWIN,recall,0.7,True,error
+point,Terra Incognita,error,KSWIN,recall,0.8,True,error
+point,Terra Incognita,c2st,DDM,budget,250.0,True,c2st|50|50
+point,Terra Incognita,c2st,DDM,budget,500.0,True,c2st|50|50
+point,Terra Incognita,c2st,DDM,budget,1000.0,True,c2st|200|200
+point,Terra Incognita,c2st,DDM,budget,2000.0,True,c2st|100|100
+point,Terra Incognita,c2st,DDM,budget,5000.0,True,c2st|100|100 c2st|200|200
+point,Terra Incognita,c2st,DDM,budget,10000.0,True,c2st|200|100 c2st|400|100
+point,Terra Incognita,c2st,DDM,recall,0.3,True,c2st|200|100
+point,Terra Incognita,c2st,DDM,recall,0.4,True,c2st|200|100 c2st|400|100
+point,Terra Incognita,c2st,DDM,recall,0.5,True,c2st|100|100 c2st|200|200
+point,Terra Incognita,c2st,DDM,recall,0.6,True,c2st|200|50
+point,Terra Incognita,c2st,DDM,recall,0.7,True,c2st|50|50
+point,Terra Incognita,c2st,DDM,recall,0.8,True,c2st|50|50
+point,Terra Incognita,c2st,EDDM,budget,250.0,True,c2st|50|50
+point,Terra Incognita,c2st,EDDM,budget,500.0,True,c2st|100|100
+point,Terra Incognita,c2st,EDDM,budget,1000.0,True,c2st|200|100 c2st|200|200
+point,Terra Incognita,c2st,EDDM,budget,2000.0,True,c2st|200|200 c2st|200|50 c2st|400|100
+point,Terra Incognita,c2st,EDDM,budget,5000.0,True,c2st|200|100
+point,Terra Incognita,c2st,EDDM,budget,10000.0,True,c2st|200|100 c2st|200|200 c2st|400|100
+point,Terra Incognita,c2st,EDDM,recall,0.3,True,c2st|200|100 c2st|400|100
+point,Terra Incognita,c2st,EDDM,recall,0.4,True,c2st|200|100 c2st|200|200 c2st|200|50
+point,Terra Incognita,c2st,EDDM,recall,0.5,True,c2st|200|200 c2st|400|200
+point,Terra Incognita,c2st,EDDM,recall,0.6,True,c2st|200|100 c2st|200|200
+point,Terra Incognita,c2st,EDDM,recall,0.7,True,c2st|100|100 c2st|50|50
+point,Terra Incognita,c2st,EDDM,recall,0.8,True,c2st|100|100
+point,Terra Incognita,c2st,RDDM,budget,250.0,True,c2st|100|50
+point,Terra Incognita,c2st,RDDM,budget,500.0,True,c2st|400|100
+point,Terra Incognita,c2st,RDDM,budget,1000.0,True,c2st|200|200
+point,Terra Incognita,c2st,RDDM,budget,2000.0,True,c2st|200|200
+point,Terra Incognita,c2st,RDDM,budget,5000.0,True,c2st|200|200 c2st|400|200
+point,Terra Incognita,c2st,RDDM,budget,10000.0,True,c2st|200|200
+point,Terra Incognita,c2st,RDDM,recall,0.3,True,c2st|100|100 c2st|200|200
+point,Terra Incognita,c2st,RDDM,recall,0.4,True,c2st|100|100
+point,Terra Incognita,c2st,RDDM,recall,0.5,True,c2st|100|100 c2st|200|200 c2st|400|100
+point,Terra Incognita,c2st,RDDM,recall,0.6,True,c2st|200|50 c2st|400|100
+point,Terra Incognita,c2st,RDDM,recall,0.7,True,c2st|100|50
+point,Terra Incognita,c2st,RDDM,recall,0.8,True,c2st|100|50
+point,Terra Incognita,c2st,ADWIN,budget,250.0,False,
+point,Terra Incognita,c2st,ADWIN,budget,500.0,True,c2st|400|200 c2st|800|200
+point,Terra Incognita,c2st,ADWIN,budget,1000.0,True,c2st|400|200 c2st|800|200
+point,Terra Incognita,c2st,ADWIN,budget,2000.0,True,c2st|200|100
+point,Terra Incognita,c2st,ADWIN,budget,5000.0,True,c2st|100|50 c2st|200|100
+point,Terra Incognita,c2st,ADWIN,budget,10000.0,True,c2st|100|100 c2st|100|50 c2st|200|200
+point,Terra Incognita,c2st,ADWIN,recall,0.3,True,c2st|200|100
+point,Terra Incognita,c2st,ADWIN,recall,0.4,True,c2st|200|100
+point,Terra Incognita,c2st,ADWIN,recall,0.5,True,c2st|200|100
+point,Terra Incognita,c2st,ADWIN,recall,0.6,True,c2st|400|200
+point,Terra Incognita,c2st,ADWIN,recall,0.7,True,c2st|800|200
+point,Terra Incognita,c2st,ADWIN,recall,0.8,False,
+point,Terra Incognita,c2st,KSWIN,budget,250.0,True,c2st|400|200
+point,Terra Incognita,c2st,KSWIN,budget,500.0,True,c2st|200|100 c2st|400|100
+point,Terra Incognita,c2st,KSWIN,budget,1000.0,True,c2st|800|200
+point,Terra Incognita,c2st,KSWIN,budget,2000.0,True,c2st|400|200 c2st|800|200
+point,Terra Incognita,c2st,KSWIN,budget,5000.0,True,c2st|200|100 c2st|200|200 c2st|800|200
+point,Terra Incognita,c2st,KSWIN,budget,10000.0,True,c2st|400|200
+point,Terra Incognita,c2st,KSWIN,recall,0.3,True,c2st|400|200
+point,Terra Incognita,c2st,KSWIN,recall,0.4,True,c2st|200|200 c2st|400|200
+point,Terra Incognita,c2st,KSWIN,recall,0.5,True,c2st|200|100 c2st|400|200 c2st|800|200
+point,Terra Incognita,c2st,KSWIN,recall,0.6,True,c2st|400|200
+point,Terra Incognita,c2st,KSWIN,recall,0.7,True,c2st|400|200
+point,Terra Incognita,c2st,KSWIN,recall,0.8,True,c2st|100|100 c2st|200|50
+point,CivilComments,error,DDM,budget,250.0,True,error
+point,CivilComments,error,DDM,budget,500.0,False,
+point,CivilComments,error,DDM,budget,1000.0,True,error
+point,CivilComments,error,DDM,budget,2000.0,True,error
+point,CivilComments,error,DDM,budget,5000.0,True,error
+point,CivilComments,error,DDM,budget,10000.0,True,error
+point,CivilComments,error,DDM,recall,0.3,True,error
+point,CivilComments,error,DDM,recall,0.4,True,error
+point,CivilComments,error,DDM,recall,0.5,True,error
+point,CivilComments,error,DDM,recall,0.6,True,error
+point,CivilComments,error,DDM,recall,0.7,True,error
+point,CivilComments,error,DDM,recall,0.8,True,error
+point,CivilComments,error,EDDM,budget,250.0,True,error
+point,CivilComments,error,EDDM,budget,500.0,True,error
+point,CivilComments,error,EDDM,budget,1000.0,True,error
+point,CivilComments,error,EDDM,budget,2000.0,True,error
+point,CivilComments,error,EDDM,budget,5000.0,True,error
+point,CivilComments,error,EDDM,budget,10000.0,True,error
+point,CivilComments,error,EDDM,recall,0.3,True,error
+point,CivilComments,error,EDDM,recall,0.4,True,error
+point,CivilComments,error,EDDM,recall,0.5,True,error
+point,CivilComments,error,EDDM,recall,0.6,True,error
+point,CivilComments,error,EDDM,recall,0.7,True,error
+point,CivilComments,error,EDDM,recall,0.8,True,error
+point,CivilComments,error,RDDM,budget,250.0,True,error
+point,CivilComments,error,RDDM,budget,500.0,True,error
+point,CivilComments,error,RDDM,budget,1000.0,True,error
+point,CivilComments,error,RDDM,budget,2000.0,True,error
+point,CivilComments,error,RDDM,budget,5000.0,True,error
+point,CivilComments,error,RDDM,budget,10000.0,True,error
+point,CivilComments,error,RDDM,recall,0.3,True,error
+point,CivilComments,error,RDDM,recall,0.4,True,error
+point,CivilComments,error,RDDM,recall,0.5,True,error
+point,CivilComments,error,RDDM,recall,0.6,True,error
+point,CivilComments,error,RDDM,recall,0.7,True,error
+point,CivilComments,error,RDDM,recall,0.8,True,error
+point,CivilComments,error,ADWIN,budget,250.0,True,error
+point,CivilComments,error,ADWIN,budget,500.0,True,error
+point,CivilComments,error,ADWIN,budget,1000.0,True,error
+point,CivilComments,error,ADWIN,budget,2000.0,True,error
+point,CivilComments,error,ADWIN,budget,5000.0,True,error
+point,CivilComments,error,ADWIN,budget,10000.0,True,error
+point,CivilComments,error,ADWIN,recall,0.3,True,error
+point,CivilComments,error,ADWIN,recall,0.4,True,error
+point,CivilComments,error,ADWIN,recall,0.5,True,error
+point,CivilComments,error,ADWIN,recall,0.6,True,error
+point,CivilComments,error,ADWIN,recall,0.7,True,error
+point,CivilComments,error,ADWIN,recall,0.8,True,error
+point,CivilComments,error,KSWIN,budget,250.0,True,error
+point,CivilComments,error,KSWIN,budget,500.0,True,error
+point,CivilComments,error,KSWIN,budget,1000.0,True,error
+point,CivilComments,error,KSWIN,budget,2000.0,True,error
+point,CivilComments,error,KSWIN,budget,5000.0,True,error
+point,CivilComments,error,KSWIN,budget,10000.0,True,error
+point,CivilComments,error,KSWIN,recall,0.3,True,error
+point,CivilComments,error,KSWIN,recall,0.4,True,error
+point,CivilComments,error,KSWIN,recall,0.5,True,error
+point,CivilComments,error,KSWIN,recall,0.6,True,error
+point,CivilComments,error,KSWIN,recall,0.7,True,error
+point,CivilComments,error,KSWIN,recall,0.8,True,error
+point,CivilComments,c2st,DDM,budget,250.0,True,c2st|100|100 c2st|800|200
+point,CivilComments,c2st,DDM,budget,500.0,True,c2st|100|100
+point,CivilComments,c2st,DDM,budget,1000.0,True,c2st|800|200
+point,CivilComments,c2st,DDM,budget,2000.0,True,c2st|800|200
+point,CivilComments,c2st,DDM,budget,5000.0,True,c2st|800|200
+point,CivilComments,c2st,DDM,budget,10000.0,True,c2st|800|200
+point,CivilComments,c2st,DDM,recall,0.3,True,c2st|800|200
+point,CivilComments,c2st,DDM,recall,0.4,True,c2st|800|200
+point,CivilComments,c2st,DDM,recall,0.5,True,c2st|800|200
+point,CivilComments,c2st,DDM,recall,0.6,True,c2st|100|50 c2st|800|200
+point,CivilComments,c2st,DDM,recall,0.7,True,c2st|100|50 c2st|800|200
+point,CivilComments,c2st,DDM,recall,0.8,True,c2st|100|50 c2st|800|200
+point,CivilComments,c2st,EDDM,budget,250.0,True,c2st|200|100 c2st|800|200
+point,CivilComments,c2st,EDDM,budget,500.0,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,EDDM,budget,1000.0,True,c2st|200|200 c2st|400|200 c2st|800|200
+point,CivilComments,c2st,EDDM,budget,2000.0,True,c2st|800|200
+point,CivilComments,c2st,EDDM,budget,5000.0,True,c2st|400|200
+point,CivilComments,c2st,EDDM,budget,10000.0,True,c2st|200|200 c2st|400|200
+point,CivilComments,c2st,EDDM,recall,0.3,True,c2st|400|200
+point,CivilComments,c2st,EDDM,recall,0.4,True,c2st|400|200
+point,CivilComments,c2st,EDDM,recall,0.5,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,EDDM,recall,0.6,True,c2st|800|200
+point,CivilComments,c2st,EDDM,recall,0.7,True,c2st|200|200 c2st|800|200
+point,CivilComments,c2st,EDDM,recall,0.8,True,c2st|400|100 c2st|400|200
+point,CivilComments,c2st,RDDM,budget,250.0,True,c2st|200|200
+point,CivilComments,c2st,RDDM,budget,500.0,True,c2st|800|200
+point,CivilComments,c2st,RDDM,budget,1000.0,True,c2st|800|200
+point,CivilComments,c2st,RDDM,budget,2000.0,True,c2st|800|200
+point,CivilComments,c2st,RDDM,budget,5000.0,True,c2st|800|200
+point,CivilComments,c2st,RDDM,budget,10000.0,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,RDDM,recall,0.3,True,c2st|800|200
+point,CivilComments,c2st,RDDM,recall,0.4,True,c2st|800|200
+point,CivilComments,c2st,RDDM,recall,0.5,True,c2st|800|200
+point,CivilComments,c2st,RDDM,recall,0.6,True,c2st|800|200
+point,CivilComments,c2st,RDDM,recall,0.7,True,c2st|800|200
+point,CivilComments,c2st,RDDM,recall,0.8,True,c2st|800|200
+point,CivilComments,c2st,ADWIN,budget,250.0,False,
+point,CivilComments,c2st,ADWIN,budget,500.0,True,c2st|800|200
+point,CivilComments,c2st,ADWIN,budget,1000.0,True,c2st|800|200
+point,CivilComments,c2st,ADWIN,budget,2000.0,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,ADWIN,budget,5000.0,True,c2st|200|200
+point,CivilComments,c2st,ADWIN,budget,10000.0,True,c2st|200|200
+point,CivilComments,c2st,ADWIN,recall,0.3,True,c2st|200|200 c2st|400|100
+point,CivilComments,c2st,ADWIN,recall,0.4,True,c2st|400|200
+point,CivilComments,c2st,ADWIN,recall,0.5,True,c2st|400|200
+point,CivilComments,c2st,ADWIN,recall,0.6,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,ADWIN,recall,0.7,False,
+point,CivilComments,c2st,ADWIN,recall,0.8,False,
+point,CivilComments,c2st,KSWIN,budget,250.0,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,budget,500.0,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,budget,1000.0,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,budget,2000.0,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,budget,5000.0,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,budget,10000.0,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,recall,0.3,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,KSWIN,recall,0.4,True,c2st|400|200 c2st|800|200
+point,CivilComments,c2st,KSWIN,recall,0.5,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,recall,0.6,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,recall,0.7,True,c2st|800|200
+point,CivilComments,c2st,KSWIN,recall,0.8,True,c2st|800|200
+point,iWildCam,error,DDM,budget,250.0,True,error
+point,iWildCam,error,DDM,budget,500.0,True,error
+point,iWildCam,error,DDM,budget,1000.0,True,error
+point,iWildCam,error,DDM,budget,2000.0,True,error
+point,iWildCam,error,DDM,budget,5000.0,True,error
+point,iWildCam,error,DDM,budget,10000.0,True,error
+point,iWildCam,error,DDM,recall,0.3,True,error
+point,iWildCam,error,DDM,recall,0.4,True,error
+point,iWildCam,error,DDM,recall,0.5,True,error
+point,iWildCam,error,DDM,recall,0.6,False,
+point,iWildCam,error,DDM,recall,0.7,False,
+point,iWildCam,error,DDM,recall,0.8,False,
+point,iWildCam,error,EDDM,budget,250.0,True,error
+point,iWildCam,error,EDDM,budget,500.0,True,error
+point,iWildCam,error,EDDM,budget,1000.0,True,error
+point,iWildCam,error,EDDM,budget,2000.0,True,error
+point,iWildCam,error,EDDM,budget,5000.0,True,error
+point,iWildCam,error,EDDM,budget,10000.0,True,error
+point,iWildCam,error,EDDM,recall,0.3,True,error
+point,iWildCam,error,EDDM,recall,0.4,True,error
+point,iWildCam,error,EDDM,recall,0.5,False,
+point,iWildCam,error,EDDM,recall,0.6,False,
+point,iWildCam,error,EDDM,recall,0.7,False,
+point,iWildCam,error,EDDM,recall,0.8,False,
+point,iWildCam,error,RDDM,budget,250.0,True,error
+point,iWildCam,error,RDDM,budget,500.0,True,error
+point,iWildCam,error,RDDM,budget,1000.0,True,error
+point,iWildCam,error,RDDM,budget,2000.0,True,error
+point,iWildCam,error,RDDM,budget,5000.0,True,error
+point,iWildCam,error,RDDM,budget,10000.0,False,
+point,iWildCam,error,RDDM,recall,0.3,True,error
+point,iWildCam,error,RDDM,recall,0.4,True,error
+point,iWildCam,error,RDDM,recall,0.5,False,
+point,iWildCam,error,RDDM,recall,0.6,False,
+point,iWildCam,error,RDDM,recall,0.7,False,
+point,iWildCam,error,RDDM,recall,0.8,False,
+point,iWildCam,error,ADWIN,budget,250.0,True,error
+point,iWildCam,error,ADWIN,budget,500.0,True,error
+point,iWildCam,error,ADWIN,budget,1000.0,True,error
+point,iWildCam,error,ADWIN,budget,2000.0,True,error
+point,iWildCam,error,ADWIN,budget,5000.0,True,error
+point,iWildCam,error,ADWIN,budget,10000.0,False,
+point,iWildCam,error,ADWIN,recall,0.3,True,error
+point,iWildCam,error,ADWIN,recall,0.4,True,error
+point,iWildCam,error,ADWIN,recall,0.5,True,error
+point,iWildCam,error,ADWIN,recall,0.6,True,error
+point,iWildCam,error,ADWIN,recall,0.7,True,error
+point,iWildCam,error,ADWIN,recall,0.8,True,error
+point,iWildCam,error,KSWIN,budget,250.0,True,error
+point,iWildCam,error,KSWIN,budget,500.0,True,error
+point,iWildCam,error,KSWIN,budget,1000.0,True,error
+point,iWildCam,error,KSWIN,budget,2000.0,True,error
+point,iWildCam,error,KSWIN,budget,5000.0,True,error
+point,iWildCam,error,KSWIN,budget,10000.0,True,error
+point,iWildCam,error,KSWIN,recall,0.3,True,error
+point,iWildCam,error,KSWIN,recall,0.4,True,error
+point,iWildCam,error,KSWIN,recall,0.5,True,error
+point,iWildCam,error,KSWIN,recall,0.6,True,error
+point,iWildCam,error,KSWIN,recall,0.7,True,error
+point,iWildCam,error,KSWIN,recall,0.8,True,error
+point,iWildCam,c2st,DDM,budget,250.0,True,c2st|200|200 c2st|400|100
+point,iWildCam,c2st,DDM,budget,500.0,True,c2st|100|100 c2st|200|200
+point,iWildCam,c2st,DDM,budget,1000.0,True,c2st|400|100 c2st|800|200
+point,iWildCam,c2st,DDM,budget,2000.0,True,c2st|400|100
+point,iWildCam,c2st,DDM,budget,5000.0,True,c2st|400|100
+point,iWildCam,c2st,DDM,budget,10000.0,True,c2st|100|50 c2st|200|50 c2st|50|50
+point,iWildCam,c2st,DDM,recall,0.3,True,c2st|400|100 c2st|400|200
+point,iWildCam,c2st,DDM,recall,0.4,True,c2st|200|100 c2st|400|100 c2st|400|200
+point,iWildCam,c2st,DDM,recall,0.5,True,c2st|200|100 c2st|400|100
+point,iWildCam,c2st,DDM,recall,0.6,True,c2st|400|100
+point,iWildCam,c2st,DDM,recall,0.7,True,c2st|400|100
+point,iWildCam,c2st,DDM,recall,0.8,True,c2st|400|100 c2st|800|200
+point,iWildCam,c2st,EDDM,budget,250.0,True,c2st|400|100
+point,iWildCam,c2st,EDDM,budget,500.0,True,c2st|200|200
+point,iWildCam,c2st,EDDM,budget,1000.0,True,c2st|100|100
+point,iWildCam,c2st,EDDM,budget,2000.0,True,c2st|400|200 c2st|800|200
+point,iWildCam,c2st,EDDM,budget,5000.0,True,c2st|200|100 c2st|800|200
+point,iWildCam,c2st,EDDM,budget,10000.0,True,c2st|100|50 c2st|200|100
+point,iWildCam,c2st,EDDM,recall,0.3,True,c2st|200|200 c2st|200|50
+point,iWildCam,c2st,EDDM,recall,0.4,True,c2st|200|200 c2st|800|200
+point,iWildCam,c2st,EDDM,recall,0.5,True,c2st|400|100 c2st|400|200 c2st|800|200
+point,iWildCam,c2st,EDDM,recall,0.6,True,c2st|400|200 c2st|800|200
+point,iWildCam,c2st,EDDM,recall,0.7,True,c2st|100|100
+point,iWildCam,c2st,EDDM,recall,0.8,True,c2st|100|100
+point,iWildCam,c2st,RDDM,budget,250.0,True,c2st|100|50
+point,iWildCam,c2st,RDDM,budget,500.0,True,c2st|800|200
+point,iWildCam,c2st,RDDM,budget,1000.0,True,c2st|800|200
+point,iWildCam,c2st,RDDM,budget,2000.0,True,c2st|100|100
+point,iWildCam,c2st,RDDM,budget,5000.0,True,c2st|400|100
+point,iWildCam,c2st,RDDM,budget,10000.0,True,c2st|200|100
+point,iWildCam,c2st,RDDM,recall,0.3,True,c2st|400|100
+point,iWildCam,c2st,RDDM,recall,0.4,True,c2st|400|100
+point,iWildCam,c2st,RDDM,recall,0.5,True,c2st|100|100 c2st|400|200
+point,iWildCam,c2st,RDDM,recall,0.6,True,c2st|400|200
+point,iWildCam,c2st,RDDM,recall,0.7,True,c2st|800|200
+point,iWildCam,c2st,RDDM,recall,0.8,True,c2st|800|200
+point,iWildCam,c2st,ADWIN,budget,250.0,True,c2st|800|200
+point,iWildCam,c2st,ADWIN,budget,500.0,True,c2st|800|200
+point,iWildCam,c2st,ADWIN,budget,1000.0,True,c2st|800|200
+point,iWildCam,c2st,ADWIN,budget,2000.0,True,c2st|200|200
+point,iWildCam,c2st,ADWIN,budget,5000.0,True,c2st|400|100 c2st|400|200
+point,iWildCam,c2st,ADWIN,budget,10000.0,True,c2st|400|100
+point,iWildCam,c2st,ADWIN,recall,0.3,True,c2st|400|100 c2st|400|200
+point,iWildCam,c2st,ADWIN,recall,0.4,True,c2st|200|200 c2st|400|200
+point,iWildCam,c2st,ADWIN,recall,0.5,True,c2st|200|200
+point,iWildCam,c2st,ADWIN,recall,0.6,True,c2st|200|200 c2st|400|200
+point,iWildCam,c2st,ADWIN,recall,0.7,True,c2st|400|200 c2st|800|200
+point,iWildCam,c2st,ADWIN,recall,0.8,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,budget,250.0,True,c2st|100|50 c2st|400|200
+point,iWildCam,c2st,KSWIN,budget,500.0,True,c2st|200|200 c2st|400|100
+point,iWildCam,c2st,KSWIN,budget,1000.0,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,budget,2000.0,True,c2st|400|100 c2st|800|200
+point,iWildCam,c2st,KSWIN,budget,5000.0,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,budget,10000.0,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,recall,0.3,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,recall,0.4,True,c2st|400|200 c2st|800|200
+point,iWildCam,c2st,KSWIN,recall,0.5,True,c2st|400|200 c2st|800|200
+point,iWildCam,c2st,KSWIN,recall,0.6,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,recall,0.7,True,c2st|800|200
+point,iWildCam,c2st,KSWIN,recall,0.8,True,c2st|400|100 c2st|800|200
+every,Camelyon17,error,DDM,budget,250.0,True,error
+every,Camelyon17,error,DDM,budget,500.0,True,error
+every,Camelyon17,error,DDM,budget,1000.0,True,error
+every,Camelyon17,error,DDM,budget,2000.0,True,error
+every,Camelyon17,error,DDM,budget,5000.0,True,error
+every,Camelyon17,error,DDM,budget,10000.0,True,error
+every,Camelyon17,error,DDM,recall,0.3,True,error
+every,Camelyon17,error,DDM,recall,0.4,True,error
+every,Camelyon17,error,DDM,recall,0.5,True,error
+every,Camelyon17,error,DDM,recall,0.6,True,error
+every,Camelyon17,error,DDM,recall,0.7,True,error
+every,Camelyon17,error,DDM,recall,0.8,True,error
+every,Camelyon17,error,EDDM,budget,250.0,True,error
+every,Camelyon17,error,EDDM,budget,500.0,True,error
+every,Camelyon17,error,EDDM,budget,1000.0,True,error
+every,Camelyon17,error,EDDM,budget,2000.0,True,error
+every,Camelyon17,error,EDDM,budget,5000.0,True,error
+every,Camelyon17,error,EDDM,budget,10000.0,True,error
+every,Camelyon17,error,EDDM,recall,0.3,True,error
+every,Camelyon17,error,EDDM,recall,0.4,True,error
+every,Camelyon17,error,EDDM,recall,0.5,True,error
+every,Camelyon17,error,EDDM,recall,0.6,True,error
+every,Camelyon17,error,EDDM,recall,0.7,True,error
+every,Camelyon17,error,EDDM,recall,0.8,False,
+every,Camelyon17,error,RDDM,budget,250.0,True,error
+every,Camelyon17,error,RDDM,budget,500.0,True,error
+every,Camelyon17,error,RDDM,budget,1000.0,True,error
+every,Camelyon17,error,RDDM,budget,2000.0,True,error
+every,Camelyon17,error,RDDM,budget,5000.0,True,error
+every,Camelyon17,error,RDDM,budget,10000.0,False,
+every,Camelyon17,error,RDDM,recall,0.3,True,error
+every,Camelyon17,error,RDDM,recall,0.4,True,error
+every,Camelyon17,error,RDDM,recall,0.5,True,error
+every,Camelyon17,error,RDDM,recall,0.6,True,error
+every,Camelyon17,error,RDDM,recall,0.7,True,error
+every,Camelyon17,error,RDDM,recall,0.8,True,error
+every,Camelyon17,error,ADWIN,budget,250.0,True,error
+every,Camelyon17,error,ADWIN,budget,500.0,True,error
+every,Camelyon17,error,ADWIN,budget,1000.0,True,error
+every,Camelyon17,error,ADWIN,budget,2000.0,True,error
+every,Camelyon17,error,ADWIN,budget,5000.0,False,
+every,Camelyon17,error,ADWIN,budget,10000.0,False,
+every,Camelyon17,error,ADWIN,recall,0.3,True,error
+every,Camelyon17,error,ADWIN,recall,0.4,True,error
+every,Camelyon17,error,ADWIN,recall,0.5,True,error
+every,Camelyon17,error,ADWIN,recall,0.6,True,error
+every,Camelyon17,error,ADWIN,recall,0.7,True,error
+every,Camelyon17,error,ADWIN,recall,0.8,True,error
+every,Camelyon17,error,KSWIN,budget,250.0,True,error
+every,Camelyon17,error,KSWIN,budget,500.0,True,error
+every,Camelyon17,error,KSWIN,budget,1000.0,True,error
+every,Camelyon17,error,KSWIN,budget,2000.0,True,error
+every,Camelyon17,error,KSWIN,budget,5000.0,False,
+every,Camelyon17,error,KSWIN,budget,10000.0,False,
+every,Camelyon17,error,KSWIN,recall,0.3,True,error
+every,Camelyon17,error,KSWIN,recall,0.4,True,error
+every,Camelyon17,error,KSWIN,recall,0.5,True,error
+every,Camelyon17,error,KSWIN,recall,0.6,True,error
+every,Camelyon17,error,KSWIN,recall,0.7,True,error
+every,Camelyon17,error,KSWIN,recall,0.8,True,error
+every,Camelyon17,c2st,DDM,budget,250.0,True,c2st|400|200
+every,Camelyon17,c2st,DDM,budget,500.0,True,c2st|400|200
+every,Camelyon17,c2st,DDM,budget,1000.0,True,c2st|400|200
+every,Camelyon17,c2st,DDM,budget,2000.0,True,c2st|400|200
+every,Camelyon17,c2st,DDM,budget,5000.0,True,c2st|400|200
+every,Camelyon17,c2st,DDM,budget,10000.0,True,c2st|400|200
+every,Camelyon17,c2st,DDM,recall,0.3,True,c2st|400|200
+every,Camelyon17,c2st,DDM,recall,0.4,True,c2st|400|200
+every,Camelyon17,c2st,DDM,recall,0.5,True,c2st|400|200
+every,Camelyon17,c2st,DDM,recall,0.6,True,c2st|400|200
+every,Camelyon17,c2st,DDM,recall,0.7,True,c2st|400|200
+every,Camelyon17,c2st,DDM,recall,0.8,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,budget,250.0,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,budget,500.0,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,budget,1000.0,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,budget,2000.0,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,budget,5000.0,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,budget,10000.0,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,recall,0.3,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,recall,0.4,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,recall,0.5,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,recall,0.6,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,recall,0.7,True,c2st|400|200
+every,Camelyon17,c2st,EDDM,recall,0.8,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,budget,250.0,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,budget,500.0,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,budget,1000.0,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,budget,2000.0,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,budget,5000.0,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,budget,10000.0,False,
+every,Camelyon17,c2st,RDDM,recall,0.3,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,recall,0.4,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,recall,0.5,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,recall,0.6,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,recall,0.7,True,c2st|400|200
+every,Camelyon17,c2st,RDDM,recall,0.8,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,budget,250.0,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,budget,500.0,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,budget,1000.0,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,budget,2000.0,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,budget,5000.0,False,
+every,Camelyon17,c2st,ADWIN,budget,10000.0,False,
+every,Camelyon17,c2st,ADWIN,recall,0.3,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,recall,0.4,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,recall,0.5,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,recall,0.6,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,recall,0.7,True,c2st|400|200
+every,Camelyon17,c2st,ADWIN,recall,0.8,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,budget,250.0,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,budget,500.0,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,budget,1000.0,False,
+every,Camelyon17,c2st,KSWIN,budget,2000.0,False,
+every,Camelyon17,c2st,KSWIN,budget,5000.0,False,
+every,Camelyon17,c2st,KSWIN,budget,10000.0,False,
+every,Camelyon17,c2st,KSWIN,recall,0.3,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,recall,0.4,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,recall,0.5,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,recall,0.6,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,recall,0.7,True,c2st|400|200
+every,Camelyon17,c2st,KSWIN,recall,0.8,True,c2st|400|200
+every,RxRx1,error,DDM,budget,250.0,True,error
+every,RxRx1,error,DDM,budget,500.0,True,error
+every,RxRx1,error,DDM,budget,1000.0,True,error
+every,RxRx1,error,DDM,budget,2000.0,True,error
+every,RxRx1,error,DDM,budget,5000.0,True,error
+every,RxRx1,error,DDM,budget,10000.0,True,error
+every,RxRx1,error,DDM,recall,0.3,True,error
+every,RxRx1,error,DDM,recall,0.4,True,error
+every,RxRx1,error,DDM,recall,0.5,True,error
+every,RxRx1,error,DDM,recall,0.6,True,error
+every,RxRx1,error,DDM,recall,0.7,True,error
+every,RxRx1,error,DDM,recall,0.8,False,
+every,RxRx1,error,EDDM,budget,250.0,True,error
+every,RxRx1,error,EDDM,budget,500.0,True,error
+every,RxRx1,error,EDDM,budget,1000.0,True,error
+every,RxRx1,error,EDDM,budget,2000.0,True,error
+every,RxRx1,error,EDDM,budget,5000.0,True,error
+every,RxRx1,error,EDDM,budget,10000.0,True,error
+every,RxRx1,error,EDDM,recall,0.3,True,error
+every,RxRx1,error,EDDM,recall,0.4,True,error
+every,RxRx1,error,EDDM,recall,0.5,True,error
+every,RxRx1,error,EDDM,recall,0.6,True,error
+every,RxRx1,error,EDDM,recall,0.7,True,error
+every,RxRx1,error,EDDM,recall,0.8,True,error
+every,RxRx1,error,RDDM,budget,250.0,True,error
+every,RxRx1,error,RDDM,budget,500.0,True,error
+every,RxRx1,error,RDDM,budget,1000.0,True,error
+every,RxRx1,error,RDDM,budget,2000.0,True,error
+every,RxRx1,error,RDDM,budget,5000.0,True,error
+every,RxRx1,error,RDDM,budget,10000.0,True,error
+every,RxRx1,error,RDDM,recall,0.3,True,error
+every,RxRx1,error,RDDM,recall,0.4,True,error
+every,RxRx1,error,RDDM,recall,0.5,True,error
+every,RxRx1,error,RDDM,recall,0.6,True,error
+every,RxRx1,error,RDDM,recall,0.7,True,error
+every,RxRx1,error,RDDM,recall,0.8,False,
+every,RxRx1,error,ADWIN,budget,250.0,True,error
+every,RxRx1,error,ADWIN,budget,500.0,True,error
+every,RxRx1,error,ADWIN,budget,1000.0,True,error
+every,RxRx1,error,ADWIN,budget,2000.0,True,error
+every,RxRx1,error,ADWIN,budget,5000.0,True,error
+every,RxRx1,error,ADWIN,budget,10000.0,True,error
+every,RxRx1,error,ADWIN,recall,0.3,True,error
+every,RxRx1,error,ADWIN,recall,0.4,True,error
+every,RxRx1,error,ADWIN,recall,0.5,True,error
+every,RxRx1,error,ADWIN,recall,0.6,True,error
+every,RxRx1,error,ADWIN,recall,0.7,True,error
+every,RxRx1,error,ADWIN,recall,0.8,False,
+every,RxRx1,error,KSWIN,budget,250.0,True,error
+every,RxRx1,error,KSWIN,budget,500.0,True,error
+every,RxRx1,error,KSWIN,budget,1000.0,True,error
+every,RxRx1,error,KSWIN,budget,2000.0,True,error
+every,RxRx1,error,KSWIN,budget,5000.0,True,error
+every,RxRx1,error,KSWIN,budget,10000.0,True,error
+every,RxRx1,error,KSWIN,recall,0.3,True,error
+every,RxRx1,error,KSWIN,recall,0.4,True,error
+every,RxRx1,error,KSWIN,recall,0.5,True,error
+every,RxRx1,error,KSWIN,recall,0.6,True,error
+every,RxRx1,error,KSWIN,recall,0.7,True,error
+every,RxRx1,error,KSWIN,recall,0.8,True,error
+every,RxRx1,c2st,DDM,budget,250.0,True,c2st|200|100
+every,RxRx1,c2st,DDM,budget,500.0,True,c2st|200|100
+every,RxRx1,c2st,DDM,budget,1000.0,True,c2st|200|100
+every,RxRx1,c2st,DDM,budget,2000.0,True,c2st|200|100
+every,RxRx1,c2st,DDM,budget,5000.0,True,c2st|200|100
+every,RxRx1,c2st,DDM,budget,10000.0,True,c2st|200|100
+every,RxRx1,c2st,DDM,recall,0.3,True,c2st|200|100
+every,RxRx1,c2st,DDM,recall,0.4,True,c2st|200|100
+every,RxRx1,c2st,DDM,recall,0.5,True,c2st|200|100
+every,RxRx1,c2st,DDM,recall,0.6,True,c2st|200|100
+every,RxRx1,c2st,DDM,recall,0.7,True,c2st|200|100
+every,RxRx1,c2st,DDM,recall,0.8,True,c2st|200|100
+every,RxRx1,c2st,EDDM,budget,250.0,True,c2st|200|100
+every,RxRx1,c2st,EDDM,budget,500.0,True,c2st|200|100
+every,RxRx1,c2st,EDDM,budget,1000.0,True,c2st|200|100
+every,RxRx1,c2st,EDDM,budget,2000.0,True,c2st|200|100
+every,RxRx1,c2st,EDDM,budget,5000.0,True,c2st|200|100
+every,RxRx1,c2st,EDDM,budget,10000.0,True,c2st|200|100
+every,RxRx1,c2st,EDDM,recall,0.3,True,c2st|200|100
+every,RxRx1,c2st,EDDM,recall,0.4,True,c2st|200|100
+every,RxRx1,c2st,EDDM,recall,0.5,True,c2st|200|100
+every,RxRx1,c2st,EDDM,recall,0.6,True,c2st|200|100
+every,RxRx1,c2st,EDDM,recall,0.7,True,c2st|200|100
+every,RxRx1,c2st,EDDM,recall,0.8,True,c2st|200|100
+every,RxRx1,c2st,RDDM,budget,250.0,True,c2st|200|100
+every,RxRx1,c2st,RDDM,budget,500.0,True,c2st|200|100
+every,RxRx1,c2st,RDDM,budget,1000.0,True,c2st|200|100
+every,RxRx1,c2st,RDDM,budget,2000.0,True,c2st|200|100
+every,RxRx1,c2st,RDDM,budget,5000.0,True,c2st|200|100
+every,RxRx1,c2st,RDDM,budget,10000.0,True,c2st|200|100
+every,RxRx1,c2st,RDDM,recall,0.3,True,c2st|200|100
+every,RxRx1,c2st,RDDM,recall,0.4,True,c2st|200|100
+every,RxRx1,c2st,RDDM,recall,0.5,True,c2st|200|100
+every,RxRx1,c2st,RDDM,recall,0.6,True,c2st|200|100
+every,RxRx1,c2st,RDDM,recall,0.7,True,c2st|200|100
+every,RxRx1,c2st,RDDM,recall,0.8,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,budget,250.0,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,budget,500.0,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,budget,1000.0,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,budget,2000.0,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,budget,5000.0,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,budget,10000.0,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,recall,0.3,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,recall,0.4,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,recall,0.5,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,recall,0.6,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,recall,0.7,True,c2st|200|100
+every,RxRx1,c2st,ADWIN,recall,0.8,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,budget,250.0,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,budget,500.0,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,budget,1000.0,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,budget,2000.0,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,budget,5000.0,False,
+every,RxRx1,c2st,KSWIN,budget,10000.0,False,
+every,RxRx1,c2st,KSWIN,recall,0.3,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,recall,0.4,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,recall,0.5,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,recall,0.6,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,recall,0.7,True,c2st|200|100
+every,RxRx1,c2st,KSWIN,recall,0.8,True,c2st|200|100
+every,Terra Incognita,error,DDM,budget,250.0,True,error
+every,Terra Incognita,error,DDM,budget,500.0,True,error
+every,Terra Incognita,error,DDM,budget,1000.0,True,error
+every,Terra Incognita,error,DDM,budget,2000.0,True,error
+every,Terra Incognita,error,DDM,budget,5000.0,True,error
+every,Terra Incognita,error,DDM,budget,10000.0,True,error
+every,Terra Incognita,error,DDM,recall,0.3,True,error
+every,Terra Incognita,error,DDM,recall,0.4,True,error
+every,Terra Incognita,error,DDM,recall,0.5,True,error
+every,Terra Incognita,error,DDM,recall,0.6,True,error
+every,Terra Incognita,error,DDM,recall,0.7,True,error
+every,Terra Incognita,error,DDM,recall,0.8,True,error
+every,Terra Incognita,error,EDDM,budget,250.0,True,error
+every,Terra Incognita,error,EDDM,budget,500.0,True,error
+every,Terra Incognita,error,EDDM,budget,1000.0,True,error
+every,Terra Incognita,error,EDDM,budget,2000.0,True,error
+every,Terra Incognita,error,EDDM,budget,5000.0,True,error
+every,Terra Incognita,error,EDDM,budget,10000.0,True,error
+every,Terra Incognita,error,EDDM,recall,0.3,True,error
+every,Terra Incognita,error,EDDM,recall,0.4,True,error
+every,Terra Incognita,error,EDDM,recall,0.5,True,error
+every,Terra Incognita,error,EDDM,recall,0.6,True,error
+every,Terra Incognita,error,EDDM,recall,0.7,True,error
+every,Terra Incognita,error,EDDM,recall,0.8,True,error
+every,Terra Incognita,error,RDDM,budget,250.0,True,error
+every,Terra Incognita,error,RDDM,budget,500.0,True,error
+every,Terra Incognita,error,RDDM,budget,1000.0,True,error
+every,Terra Incognita,error,RDDM,budget,2000.0,True,error
+every,Terra Incognita,error,RDDM,budget,5000.0,True,error
+every,Terra Incognita,error,RDDM,budget,10000.0,True,error
+every,Terra Incognita,error,RDDM,recall,0.3,True,error
+every,Terra Incognita,error,RDDM,recall,0.4,True,error
+every,Terra Incognita,error,RDDM,recall,0.5,True,error
+every,Terra Incognita,error,RDDM,recall,0.6,True,error
+every,Terra Incognita,error,RDDM,recall,0.7,True,error
+every,Terra Incognita,error,RDDM,recall,0.8,True,error
+every,Terra Incognita,error,ADWIN,budget,250.0,True,error
+every,Terra Incognita,error,ADWIN,budget,500.0,True,error
+every,Terra Incognita,error,ADWIN,budget,1000.0,True,error
+every,Terra Incognita,error,ADWIN,budget,2000.0,True,error
+every,Terra Incognita,error,ADWIN,budget,5000.0,False,
+every,Terra Incognita,error,ADWIN,budget,10000.0,False,
+every,Terra Incognita,error,ADWIN,recall,0.3,True,error
+every,Terra Incognita,error,ADWIN,recall,0.4,True,error
+every,Terra Incognita,error,ADWIN,recall,0.5,True,error
+every,Terra Incognita,error,ADWIN,recall,0.6,True,error
+every,Terra Incognita,error,ADWIN,recall,0.7,True,error
+every,Terra Incognita,error,ADWIN,recall,0.8,True,error
+every,Terra Incognita,error,KSWIN,budget,250.0,True,error
+every,Terra Incognita,error,KSWIN,budget,500.0,True,error
+every,Terra Incognita,error,KSWIN,budget,1000.0,True,error
+every,Terra Incognita,error,KSWIN,budget,2000.0,True,error
+every,Terra Incognita,error,KSWIN,budget,5000.0,True,error
+every,Terra Incognita,error,KSWIN,budget,10000.0,True,error
+every,Terra Incognita,error,KSWIN,recall,0.3,True,error
+every,Terra Incognita,error,KSWIN,recall,0.4,True,error
+every,Terra Incognita,error,KSWIN,recall,0.5,True,error
+every,Terra Incognita,error,KSWIN,recall,0.6,True,error
+every,Terra Incognita,error,KSWIN,recall,0.7,True,error
+every,Terra Incognita,error,KSWIN,recall,0.8,True,error
+every,Terra Incognita,c2st,DDM,budget,250.0,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,budget,500.0,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,budget,1000.0,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,budget,2000.0,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,budget,5000.0,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,budget,10000.0,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,recall,0.3,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,recall,0.4,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,recall,0.5,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,recall,0.6,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,recall,0.7,True,c2st|200|200
+every,Terra Incognita,c2st,DDM,recall,0.8,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,budget,250.0,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,budget,500.0,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,budget,1000.0,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,budget,2000.0,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,budget,5000.0,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,budget,10000.0,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,recall,0.3,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,recall,0.4,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,recall,0.5,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,recall,0.6,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,recall,0.7,True,c2st|200|200
+every,Terra Incognita,c2st,EDDM,recall,0.8,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,budget,250.0,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,budget,500.0,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,budget,1000.0,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,budget,2000.0,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,budget,5000.0,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,budget,10000.0,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,recall,0.3,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,recall,0.4,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,recall,0.5,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,recall,0.6,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,recall,0.7,True,c2st|200|200
+every,Terra Incognita,c2st,RDDM,recall,0.8,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,budget,250.0,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,budget,500.0,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,budget,1000.0,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,budget,2000.0,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,budget,5000.0,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,budget,10000.0,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,recall,0.3,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,recall,0.4,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,recall,0.5,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,recall,0.6,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,recall,0.7,True,c2st|200|200
+every,Terra Incognita,c2st,ADWIN,recall,0.8,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,budget,250.0,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,budget,500.0,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,budget,1000.0,False,
+every,Terra Incognita,c2st,KSWIN,budget,2000.0,False,
+every,Terra Incognita,c2st,KSWIN,budget,5000.0,False,
+every,Terra Incognita,c2st,KSWIN,budget,10000.0,False,
+every,Terra Incognita,c2st,KSWIN,recall,0.3,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,recall,0.4,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,recall,0.5,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,recall,0.6,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,recall,0.7,True,c2st|200|200
+every,Terra Incognita,c2st,KSWIN,recall,0.8,True,c2st|200|200
+every,CivilComments,error,DDM,budget,250.0,True,error
+every,CivilComments,error,DDM,budget,500.0,False,
+every,CivilComments,error,DDM,budget,1000.0,True,error
+every,CivilComments,error,DDM,budget,2000.0,True,error
+every,CivilComments,error,DDM,budget,5000.0,True,error
+every,CivilComments,error,DDM,budget,10000.0,True,error
+every,CivilComments,error,DDM,recall,0.3,True,error
+every,CivilComments,error,DDM,recall,0.4,True,error
+every,CivilComments,error,DDM,recall,0.5,True,error
+every,CivilComments,error,DDM,recall,0.6,True,error
+every,CivilComments,error,DDM,recall,0.7,True,error
+every,CivilComments,error,DDM,recall,0.8,True,error
+every,CivilComments,error,EDDM,budget,250.0,True,error
+every,CivilComments,error,EDDM,budget,500.0,True,error
+every,CivilComments,error,EDDM,budget,1000.0,True,error
+every,CivilComments,error,EDDM,budget,2000.0,True,error
+every,CivilComments,error,EDDM,budget,5000.0,True,error
+every,CivilComments,error,EDDM,budget,10000.0,True,error
+every,CivilComments,error,EDDM,recall,0.3,True,error
+every,CivilComments,error,EDDM,recall,0.4,True,error
+every,CivilComments,error,EDDM,recall,0.5,True,error
+every,CivilComments,error,EDDM,recall,0.6,True,error
+every,CivilComments,error,EDDM,recall,0.7,True,error
+every,CivilComments,error,EDDM,recall,0.8,True,error
+every,CivilComments,error,RDDM,budget,250.0,True,error
+every,CivilComments,error,RDDM,budget,500.0,True,error
+every,CivilComments,error,RDDM,budget,1000.0,True,error
+every,CivilComments,error,RDDM,budget,2000.0,True,error
+every,CivilComments,error,RDDM,budget,5000.0,True,error
+every,CivilComments,error,RDDM,budget,10000.0,True,error
+every,CivilComments,error,RDDM,recall,0.3,True,error
+every,CivilComments,error,RDDM,recall,0.4,True,error
+every,CivilComments,error,RDDM,recall,0.5,True,error
+every,CivilComments,error,RDDM,recall,0.6,True,error
+every,CivilComments,error,RDDM,recall,0.7,True,error
+every,CivilComments,error,RDDM,recall,0.8,True,error
+every,CivilComments,error,ADWIN,budget,250.0,True,error
+every,CivilComments,error,ADWIN,budget,500.0,True,error
+every,CivilComments,error,ADWIN,budget,1000.0,True,error
+every,CivilComments,error,ADWIN,budget,2000.0,True,error
+every,CivilComments,error,ADWIN,budget,5000.0,True,error
+every,CivilComments,error,ADWIN,budget,10000.0,True,error
+every,CivilComments,error,ADWIN,recall,0.3,True,error
+every,CivilComments,error,ADWIN,recall,0.4,True,error
+every,CivilComments,error,ADWIN,recall,0.5,True,error
+every,CivilComments,error,ADWIN,recall,0.6,True,error
+every,CivilComments,error,ADWIN,recall,0.7,True,error
+every,CivilComments,error,ADWIN,recall,0.8,True,error
+every,CivilComments,error,KSWIN,budget,250.0,True,error
+every,CivilComments,error,KSWIN,budget,500.0,True,error
+every,CivilComments,error,KSWIN,budget,1000.0,True,error
+every,CivilComments,error,KSWIN,budget,2000.0,True,error
+every,CivilComments,error,KSWIN,budget,5000.0,True,error
+every,CivilComments,error,KSWIN,budget,10000.0,True,error
+every,CivilComments,error,KSWIN,recall,0.3,True,error
+every,CivilComments,error,KSWIN,recall,0.4,True,error
+every,CivilComments,error,KSWIN,recall,0.5,True,error
+every,CivilComments,error,KSWIN,recall,0.6,True,error
+every,CivilComments,error,KSWIN,recall,0.7,True,error
+every,CivilComments,error,KSWIN,recall,0.8,True,error
+every,CivilComments,c2st,DDM,budget,250.0,True,c2st|800|200
+every,CivilComments,c2st,DDM,budget,500.0,True,c2st|800|200
+every,CivilComments,c2st,DDM,budget,1000.0,True,c2st|800|200
+every,CivilComments,c2st,DDM,budget,2000.0,True,c2st|800|200
+every,CivilComments,c2st,DDM,budget,5000.0,True,c2st|800|200
+every,CivilComments,c2st,DDM,budget,10000.0,True,c2st|800|200
+every,CivilComments,c2st,DDM,recall,0.3,True,c2st|800|200
+every,CivilComments,c2st,DDM,recall,0.4,True,c2st|800|200
+every,CivilComments,c2st,DDM,recall,0.5,True,c2st|800|200
+every,CivilComments,c2st,DDM,recall,0.6,True,c2st|800|200
+every,CivilComments,c2st,DDM,recall,0.7,True,c2st|800|200
+every,CivilComments,c2st,DDM,recall,0.8,True,c2st|800|200
+every,CivilComments,c2st,EDDM,budget,250.0,True,c2st|800|200
+every,CivilComments,c2st,EDDM,budget,500.0,True,c2st|800|200
+every,CivilComments,c2st,EDDM,budget,1000.0,True,c2st|800|200
+every,CivilComments,c2st,EDDM,budget,2000.0,True,c2st|800|200
+every,CivilComments,c2st,EDDM,budget,5000.0,True,c2st|800|200
+every,CivilComments,c2st,EDDM,budget,10000.0,True,c2st|800|200
+every,CivilComments,c2st,EDDM,recall,0.3,True,c2st|800|200
+every,CivilComments,c2st,EDDM,recall,0.4,True,c2st|800|200
+every,CivilComments,c2st,EDDM,recall,0.5,True,c2st|800|200
+every,CivilComments,c2st,EDDM,recall,0.6,True,c2st|800|200
+every,CivilComments,c2st,EDDM,recall,0.7,True,c2st|800|200
+every,CivilComments,c2st,EDDM,recall,0.8,True,c2st|800|200
+every,CivilComments,c2st,RDDM,budget,250.0,True,c2st|800|200
+every,CivilComments,c2st,RDDM,budget,500.0,True,c2st|800|200
+every,CivilComments,c2st,RDDM,budget,1000.0,True,c2st|800|200
+every,CivilComments,c2st,RDDM,budget,2000.0,True,c2st|800|200
+every,CivilComments,c2st,RDDM,budget,5000.0,True,c2st|800|200
+every,CivilComments,c2st,RDDM,budget,10000.0,True,c2st|800|200
+every,CivilComments,c2st,RDDM,recall,0.3,True,c2st|800|200
+every,CivilComments,c2st,RDDM,recall,0.4,True,c2st|800|200
+every,CivilComments,c2st,RDDM,recall,0.5,True,c2st|800|200
+every,CivilComments,c2st,RDDM,recall,0.6,True,c2st|800|200
+every,CivilComments,c2st,RDDM,recall,0.7,True,c2st|800|200
+every,CivilComments,c2st,RDDM,recall,0.8,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,budget,250.0,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,budget,500.0,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,budget,1000.0,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,budget,2000.0,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,budget,5000.0,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,budget,10000.0,False,
+every,CivilComments,c2st,ADWIN,recall,0.3,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,recall,0.4,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,recall,0.5,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,recall,0.6,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,recall,0.7,True,c2st|800|200
+every,CivilComments,c2st,ADWIN,recall,0.8,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,budget,250.0,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,budget,500.0,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,budget,1000.0,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,budget,2000.0,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,budget,5000.0,False,
+every,CivilComments,c2st,KSWIN,budget,10000.0,False,
+every,CivilComments,c2st,KSWIN,recall,0.3,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,recall,0.4,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,recall,0.5,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,recall,0.6,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,recall,0.7,True,c2st|800|200
+every,CivilComments,c2st,KSWIN,recall,0.8,True,c2st|800|200
+every,iWildCam,error,DDM,budget,250.0,True,error
+every,iWildCam,error,DDM,budget,500.0,True,error
+every,iWildCam,error,DDM,budget,1000.0,True,error
+every,iWildCam,error,DDM,budget,2000.0,True,error
+every,iWildCam,error,DDM,budget,5000.0,True,error
+every,iWildCam,error,DDM,budget,10000.0,True,error
+every,iWildCam,error,DDM,recall,0.3,True,error
+every,iWildCam,error,DDM,recall,0.4,True,error
+every,iWildCam,error,DDM,recall,0.5,True,error
+every,iWildCam,error,DDM,recall,0.6,False,
+every,iWildCam,error,DDM,recall,0.7,False,
+every,iWildCam,error,DDM,recall,0.8,False,
+every,iWildCam,error,EDDM,budget,250.0,True,error
+every,iWildCam,error,EDDM,budget,500.0,True,error
+every,iWildCam,error,EDDM,budget,1000.0,True,error
+every,iWildCam,error,EDDM,budget,2000.0,True,error
+every,iWildCam,error,EDDM,budget,5000.0,True,error
+every,iWildCam,error,EDDM,budget,10000.0,True,error
+every,iWildCam,error,EDDM,recall,0.3,True,error
+every,iWildCam,error,EDDM,recall,0.4,True,error
+every,iWildCam,error,EDDM,recall,0.5,False,
+every,iWildCam,error,EDDM,recall,0.6,False,
+every,iWildCam,error,EDDM,recall,0.7,False,
+every,iWildCam,error,EDDM,recall,0.8,False,
+every,iWildCam,error,RDDM,budget,250.0,True,error
+every,iWildCam,error,RDDM,budget,500.0,True,error
+every,iWildCam,error,RDDM,budget,1000.0,True,error
+every,iWildCam,error,RDDM,budget,2000.0,True,error
+every,iWildCam,error,RDDM,budget,5000.0,True,error
+every,iWildCam,error,RDDM,budget,10000.0,False,
+every,iWildCam,error,RDDM,recall,0.3,True,error
+every,iWildCam,error,RDDM,recall,0.4,True,error
+every,iWildCam,error,RDDM,recall,0.5,False,
+every,iWildCam,error,RDDM,recall,0.6,False,
+every,iWildCam,error,RDDM,recall,0.7,False,
+every,iWildCam,error,RDDM,recall,0.8,False,
+every,iWildCam,error,ADWIN,budget,250.0,True,error
+every,iWildCam,error,ADWIN,budget,500.0,True,error
+every,iWildCam,error,ADWIN,budget,1000.0,True,error
+every,iWildCam,error,ADWIN,budget,2000.0,True,error
+every,iWildCam,error,ADWIN,budget,5000.0,True,error
+every,iWildCam,error,ADWIN,budget,10000.0,False,
+every,iWildCam,error,ADWIN,recall,0.3,True,error
+every,iWildCam,error,ADWIN,recall,0.4,True,error
+every,iWildCam,error,ADWIN,recall,0.5,True,error
+every,iWildCam,error,ADWIN,recall,0.6,True,error
+every,iWildCam,error,ADWIN,recall,0.7,True,error
+every,iWildCam,error,ADWIN,recall,0.8,True,error
+every,iWildCam,error,KSWIN,budget,250.0,True,error
+every,iWildCam,error,KSWIN,budget,500.0,True,error
+every,iWildCam,error,KSWIN,budget,1000.0,True,error
+every,iWildCam,error,KSWIN,budget,2000.0,True,error
+every,iWildCam,error,KSWIN,budget,5000.0,True,error
+every,iWildCam,error,KSWIN,budget,10000.0,True,error
+every,iWildCam,error,KSWIN,recall,0.3,True,error
+every,iWildCam,error,KSWIN,recall,0.4,True,error
+every,iWildCam,error,KSWIN,recall,0.5,True,error
+every,iWildCam,error,KSWIN,recall,0.6,True,error
+every,iWildCam,error,KSWIN,recall,0.7,True,error
+every,iWildCam,error,KSWIN,recall,0.8,True,error
+every,iWildCam,c2st,DDM,budget,250.0,True,c2st|400|100
+every,iWildCam,c2st,DDM,budget,500.0,True,c2st|400|100
+every,iWildCam,c2st,DDM,budget,1000.0,True,c2st|400|100
+every,iWildCam,c2st,DDM,budget,2000.0,True,c2st|400|100
+every,iWildCam,c2st,DDM,budget,5000.0,True,c2st|400|100
+every,iWildCam,c2st,DDM,budget,10000.0,True,c2st|400|100
+every,iWildCam,c2st,DDM,recall,0.3,True,c2st|400|100
+every,iWildCam,c2st,DDM,recall,0.4,True,c2st|400|100
+every,iWildCam,c2st,DDM,recall,0.5,True,c2st|400|100
+every,iWildCam,c2st,DDM,recall,0.6,True,c2st|400|100
+every,iWildCam,c2st,DDM,recall,0.7,True,c2st|400|100
+every,iWildCam,c2st,DDM,recall,0.8,True,c2st|400|100
+every,iWildCam,c2st,EDDM,budget,250.0,True,c2st|400|100
+every,iWildCam,c2st,EDDM,budget,500.0,True,c2st|400|100
+every,iWildCam,c2st,EDDM,budget,1000.0,True,c2st|400|100
+every,iWildCam,c2st,EDDM,budget,2000.0,True,c2st|400|100
+every,iWildCam,c2st,EDDM,budget,5000.0,True,c2st|400|100
+every,iWildCam,c2st,EDDM,budget,10000.0,True,c2st|400|100
+every,iWildCam,c2st,EDDM,recall,0.3,True,c2st|400|100
+every,iWildCam,c2st,EDDM,recall,0.4,True,c2st|400|100
+every,iWildCam,c2st,EDDM,recall,0.5,True,c2st|400|100
+every,iWildCam,c2st,EDDM,recall,0.6,True,c2st|400|100
+every,iWildCam,c2st,EDDM,recall,0.7,True,c2st|400|100
+every,iWildCam,c2st,EDDM,recall,0.8,True,c2st|400|100
+every,iWildCam,c2st,RDDM,budget,250.0,True,c2st|400|100
+every,iWildCam,c2st,RDDM,budget,500.0,True,c2st|400|100
+every,iWildCam,c2st,RDDM,budget,1000.0,True,c2st|400|100
+every,iWildCam,c2st,RDDM,budget,2000.0,True,c2st|400|100
+every,iWildCam,c2st,RDDM,budget,5000.0,True,c2st|400|100
+every,iWildCam,c2st,RDDM,budget,10000.0,True,c2st|400|100
+every,iWildCam,c2st,RDDM,recall,0.3,True,c2st|400|100
+every,iWildCam,c2st,RDDM,recall,0.4,True,c2st|400|100
+every,iWildCam,c2st,RDDM,recall,0.5,True,c2st|400|100
+every,iWildCam,c2st,RDDM,recall,0.6,True,c2st|400|100
+every,iWildCam,c2st,RDDM,recall,0.7,True,c2st|400|100
+every,iWildCam,c2st,RDDM,recall,0.8,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,budget,250.0,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,budget,500.0,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,budget,1000.0,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,budget,2000.0,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,budget,5000.0,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,budget,10000.0,False,
+every,iWildCam,c2st,ADWIN,recall,0.3,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,recall,0.4,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,recall,0.5,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,recall,0.6,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,recall,0.7,True,c2st|400|100
+every,iWildCam,c2st,ADWIN,recall,0.8,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,budget,250.0,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,budget,500.0,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,budget,1000.0,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,budget,2000.0,False,
+every,iWildCam,c2st,KSWIN,budget,5000.0,False,
+every,iWildCam,c2st,KSWIN,budget,10000.0,False,
+every,iWildCam,c2st,KSWIN,recall,0.3,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,recall,0.4,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,recall,0.5,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,recall,0.6,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,recall,0.7,True,c2st|400|100
+every,iWildCam,c2st,KSWIN,recall,0.8,True,c2st|400|100

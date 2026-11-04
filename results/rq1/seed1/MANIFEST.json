@@ -1,0 +1,81 @@
+{
+  "tables": [
+    "calibration",
+    "cells",
+    "chosen_configs",
+    "domains",
+    "events",
+    "fa_transfer",
+    "floors",
+    "iso_recall",
+    "pairwise",
+    "pairwise_summary",
+    "primary_intact",
+    "ranking",
+    "reachable",
+    "results",
+    "selection_optimism",
+    "small_subset",
+    "stream_plan",
+    "texture_arms",
+    "transitions",
+    "tuning_range"
+  ],
+  "figures": [
+    "caught_vs_drift_size",
+    "caught_vs_fa",
+    "fa_transfer",
+    "isorecall_cost",
+    "isorecall_delay",
+    "ranking_heatmap",
+    "skill_vs_fa",
+    "texture_arms"
+  ],
+  "benchmarks": [
+    "Camelyon17",
+    "RxRx1",
+    "Terra Incognita",
+    "CivilComments",
+    "iWildCam"
+  ],
+  "detectors": [
+    "DDM",
+    "EDDM",
+    "RDDM",
+    "ADWIN",
+    "KSWIN"
+  ],
+  "arms": [
+    "intact",
+    "blocks-permuted",
+    "shuffled"
+  ],
+  "n_folds": 4,
+  "arl0_targets": [
+    250,
+    500,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "recall_targets": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "band_width": 3.0,
+  "delta_max": {
+    "Camelyon17": 500,
+    "RxRx1": 200,
+    "Terra Incognita": 500,
+    "CivilComments": 500,
+    "iWildCam": 500
+  },
+  "n_rotations": 100,
+  "n_bootstrap": 2000,
+  "seed": 1
+}
