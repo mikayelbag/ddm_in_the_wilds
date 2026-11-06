@@ -1,401 +1,401 @@
 benchmark,channel,vs,detector,budget cells,recall better,recall worse,recall cells,fewer FA,more FA
-Camelyon17,c2st,c2stfg,ANY,6,0,2,6,0,3
-Camelyon17,c2st,ks,ANY,6,2,0,6,5,0
-Camelyon17,c2st,mmd,ANY,6,3,0,6,6,0
-Camelyon17,c2st,bbsd,ANY,6,2,1,6,4,1
-Camelyon17,c2stfg,c2st,ANY,6,2,0,6,3,0
-Camelyon17,c2stfg,ks,ANY,6,4,0,6,5,0
-Camelyon17,c2stfg,mmd,ANY,6,3,0,6,6,0
-Camelyon17,c2stfg,bbsd,ANY,6,3,0,6,5,1
-Camelyon17,px,c2st,ANY,6,2,1,6,4,2
-Camelyon17,px,c2stfg,ANY,6,1,1,6,3,2
+Camelyon17,c2st,c2stfg,ANY,6,0,3,6,0,6
+Camelyon17,c2st,ks,ANY,6,0,1,6,1,4
+Camelyon17,c2st,mmd,ANY,6,0,0,6,1,4
+Camelyon17,c2st,bbsd,ANY,6,0,2,6,1,3
+Camelyon17,c2stfg,c2st,ANY,6,3,0,6,6,0
+Camelyon17,c2stfg,ks,ANY,6,1,0,6,3,1
+Camelyon17,c2stfg,mmd,ANY,6,1,0,6,6,0
+Camelyon17,c2stfg,bbsd,ANY,6,3,0,6,4,0
+Camelyon17,px,c2st,ANY,6,4,0,6,6,0
+Camelyon17,px,c2stfg,ANY,6,4,0,6,6,0
 Camelyon17,px,ks,ANY,6,4,0,6,6,0
 Camelyon17,px,mmd,ANY,6,4,0,6,6,0
-Camelyon17,px,bbsd,ANY,6,3,0,6,6,0
-Camelyon17,uw,c2st,ANY,6,3,0,6,5,1
-Camelyon17,uw,c2stfg,ANY,6,3,0,6,5,1
+Camelyon17,px,bbsd,ANY,6,4,0,6,6,0
+Camelyon17,uw,c2st,ANY,6,4,0,6,6,0
+Camelyon17,uw,c2stfg,ANY,6,4,0,6,6,0
 Camelyon17,uw,ks,ANY,6,4,0,6,6,0
 Camelyon17,uw,mmd,ANY,6,4,0,6,6,0
 Camelyon17,uw,bbsd,ANY,6,4,0,6,6,0
-Camelyon17,ks,c2st,ANY,6,0,2,6,0,5
-Camelyon17,ks,c2stfg,ANY,6,0,4,6,0,5
+Camelyon17,ks,c2st,ANY,6,1,0,6,4,1
+Camelyon17,ks,c2stfg,ANY,6,0,1,6,1,3
 Camelyon17,ks,mmd,ANY,6,1,0,6,3,1
-Camelyon17,ks,bbsd,ANY,6,2,1,6,4,2
-Camelyon17,mmd,c2st,ANY,6,0,3,6,0,6
-Camelyon17,mmd,c2stfg,ANY,6,0,3,6,0,6
+Camelyon17,ks,bbsd,ANY,6,1,0,6,5,1
+Camelyon17,mmd,c2st,ANY,6,0,0,6,4,1
+Camelyon17,mmd,c2stfg,ANY,6,0,1,6,0,6
 Camelyon17,mmd,ks,ANY,6,0,1,6,1,3
-Camelyon17,mmd,bbsd,ANY,6,3,1,6,3,3
-Camelyon17,bbsd,c2st,ANY,6,1,2,6,1,4
-Camelyon17,bbsd,c2stfg,ANY,6,0,3,6,1,5
-Camelyon17,bbsd,ks,ANY,6,1,2,6,2,4
-Camelyon17,bbsd,mmd,ANY,6,1,3,6,3,3
-Camelyon17,pu,c2st,ANY,6,3,0,6,5,1
-Camelyon17,pu,c2stfg,ANY,6,2,0,6,4,1
+Camelyon17,mmd,bbsd,ANY,6,1,0,6,3,2
+Camelyon17,bbsd,c2st,ANY,6,2,0,6,3,1
+Camelyon17,bbsd,c2stfg,ANY,6,0,3,6,0,4
+Camelyon17,bbsd,ks,ANY,6,0,1,6,1,5
+Camelyon17,bbsd,mmd,ANY,6,0,1,6,2,3
+Camelyon17,pu,c2st,ANY,6,4,0,6,6,0
+Camelyon17,pu,c2stfg,ANY,6,4,0,6,6,0
 Camelyon17,pu,ks,ANY,6,4,0,6,6,0
 Camelyon17,pu,mmd,ANY,6,4,0,6,6,0
-Camelyon17,pu,bbsd,ANY,6,3,0,6,6,0
-Camelyon17,cpu,c2st,ANY,6,3,0,6,6,0
-Camelyon17,cpu,c2stfg,ANY,6,3,0,6,6,0
+Camelyon17,pu,bbsd,ANY,6,4,0,6,6,0
+Camelyon17,cpu,c2st,ANY,6,4,0,6,6,0
+Camelyon17,cpu,c2stfg,ANY,6,4,0,6,6,0
 Camelyon17,cpu,ks,ANY,6,4,0,6,6,0
 Camelyon17,cpu,mmd,ANY,6,4,0,6,6,0
 Camelyon17,cpu,bbsd,ANY,6,4,0,6,6,0
-RxRx1,c2st,c2stfg,ANY,6,1,2,6,0,1
-RxRx1,c2st,ks,ANY,6,4,2,6,3,1
-RxRx1,c2st,mmd,ANY,6,4,2,6,6,0
+RxRx1,c2st,c2stfg,ANY,6,0,3,6,0,2
+RxRx1,c2st,ks,ANY,6,0,5,6,2,2
+RxRx1,c2st,mmd,ANY,6,0,4,6,4,2
 RxRx1,c2st,bbsd,ANY,6,5,1,6,6,0
-RxRx1,c2stfg,c2st,ANY,6,2,1,6,1,0
-RxRx1,c2stfg,ks,ANY,6,4,2,6,3,0
-RxRx1,c2stfg,mmd,ANY,6,4,2,6,6,0
+RxRx1,c2stfg,c2st,ANY,6,3,0,6,2,0
+RxRx1,c2stfg,ks,ANY,6,1,3,6,3,1
+RxRx1,c2stfg,mmd,ANY,6,1,0,6,5,1
 RxRx1,c2stfg,bbsd,ANY,6,5,1,6,6,0
-RxRx1,px,c2st,ANY,6,4,0,6,0,2
-RxRx1,px,c2stfg,ANY,6,3,0,6,0,3
+RxRx1,px,c2st,ANY,6,6,0,6,2,1
+RxRx1,px,c2stfg,ANY,6,5,0,6,2,1
 RxRx1,px,ks,ANY,6,4,0,6,3,1
 RxRx1,px,mmd,ANY,6,3,0,6,5,0
 RxRx1,px,bbsd,ANY,6,5,0,6,6,0
-RxRx1,uw,c2st,ANY,6,6,0,6,4,0
-RxRx1,uw,c2stfg,ANY,6,6,0,6,4,0
+RxRx1,uw,c2st,ANY,6,6,0,6,3,0
+RxRx1,uw,c2stfg,ANY,6,6,0,6,3,0
 RxRx1,uw,ks,ANY,6,5,0,6,5,0
 RxRx1,uw,mmd,ANY,6,5,0,6,6,0
 RxRx1,uw,bbsd,ANY,6,5,0,6,6,0
-RxRx1,ks,c2st,ANY,6,2,4,6,1,3
-RxRx1,ks,c2stfg,ANY,6,2,4,6,0,3
+RxRx1,ks,c2st,ANY,6,5,0,6,2,2
+RxRx1,ks,c2stfg,ANY,6,3,1,6,1,3
 RxRx1,ks,mmd,ANY,6,2,0,6,6,0
 RxRx1,ks,bbsd,ANY,6,5,0,6,6,0
-RxRx1,mmd,c2st,ANY,6,2,4,6,0,6
-RxRx1,mmd,c2stfg,ANY,6,2,4,6,0,6
+RxRx1,mmd,c2st,ANY,6,4,0,6,2,4
+RxRx1,mmd,c2stfg,ANY,6,1,1,6,1,5
 RxRx1,mmd,ks,ANY,6,0,2,6,0,6
 RxRx1,mmd,bbsd,ANY,6,5,0,6,5,1
 RxRx1,bbsd,c2st,ANY,6,1,5,6,0,6
 RxRx1,bbsd,c2stfg,ANY,6,1,5,6,0,6
 RxRx1,bbsd,ks,ANY,6,0,5,6,0,6
 RxRx1,bbsd,mmd,ANY,6,0,5,6,1,5
-RxRx1,pu,c2st,ANY,6,5,0,6,4,0
-RxRx1,pu,c2stfg,ANY,6,4,0,6,4,0
+RxRx1,pu,c2st,ANY,6,6,0,6,3,0
+RxRx1,pu,c2stfg,ANY,6,5,0,6,3,0
 RxRx1,pu,ks,ANY,6,4,0,6,5,0
 RxRx1,pu,mmd,ANY,6,4,0,6,6,0
 RxRx1,pu,bbsd,ANY,6,5,0,6,6,0
 RxRx1,cpu,c2st,ANY,6,5,0,6,3,0
-RxRx1,cpu,c2stfg,ANY,6,3,0,6,3,0
-RxRx1,cpu,ks,ANY,6,4,0,6,5,0
+RxRx1,cpu,c2stfg,ANY,6,4,0,6,3,0
+RxRx1,cpu,ks,ANY,6,4,1,6,5,0
 RxRx1,cpu,mmd,ANY,6,4,0,6,6,0
-RxRx1,cpu,bbsd,ANY,6,5,0,6,6,0
-Terra Incognita,c2st,c2stfg,ANY,6,0,1,6,0,5
-Terra Incognita,c2st,ks,ANY,6,3,0,6,4,2
-Terra Incognita,c2st,mmd,ANY,6,2,1,6,4,2
-Terra Incognita,c2st,bbsd,ANY,6,0,0,6,1,2
-Terra Incognita,c2stfg,c2st,ANY,6,1,0,6,5,0
+RxRx1,cpu,bbsd,ANY,6,5,1,6,6,0
+Terra Incognita,c2st,c2stfg,ANY,6,0,3,6,0,6
+Terra Incognita,c2st,ks,ANY,6,2,1,6,4,2
+Terra Incognita,c2st,mmd,ANY,6,2,1,6,3,2
+Terra Incognita,c2st,bbsd,ANY,6,0,1,6,0,4
+Terra Incognita,c2stfg,c2st,ANY,6,3,0,6,6,0
 Terra Incognita,c2stfg,ks,ANY,6,3,0,6,5,1
 Terra Incognita,c2stfg,mmd,ANY,6,2,0,6,5,1
-Terra Incognita,c2stfg,bbsd,ANY,6,1,0,6,3,0
+Terra Incognita,c2stfg,bbsd,ANY,6,2,0,6,4,0
 Terra Incognita,px,c2st,ANY,6,3,0,6,6,0
-Terra Incognita,px,c2stfg,ANY,6,2,0,6,5,0
-Terra Incognita,px,ks,ANY,6,3,0,6,6,0
-Terra Incognita,px,mmd,ANY,6,3,0,6,6,0
+Terra Incognita,px,c2stfg,ANY,6,1,0,6,6,0
+Terra Incognita,px,ks,ANY,6,4,0,6,6,0
+Terra Incognita,px,mmd,ANY,6,2,0,6,6,0
 Terra Incognita,px,bbsd,ANY,6,3,0,6,6,0
 Terra Incognita,uw,c2st,ANY,6,4,0,6,6,0
-Terra Incognita,uw,c2stfg,ANY,6,3,0,6,6,0
-Terra Incognita,uw,ks,ANY,6,3,0,6,6,0
+Terra Incognita,uw,c2stfg,ANY,6,1,0,6,6,0
+Terra Incognita,uw,ks,ANY,6,4,0,6,6,0
 Terra Incognita,uw,mmd,ANY,6,3,0,6,6,0
 Terra Incognita,uw,bbsd,ANY,6,4,0,6,6,0
-Terra Incognita,ks,c2st,ANY,6,0,3,6,2,4
-Terra Incognita,ks,c2stfg,ANY,6,0,2,6,1,5
-Terra Incognita,ks,mmd,ANY,6,0,0,6,0,0
-Terra Incognita,ks,bbsd,ANY,6,1,3,6,2,4
-Terra Incognita,mmd,c2st,ANY,6,1,2,6,2,4
+Terra Incognita,ks,c2st,ANY,6,1,2,6,2,4
+Terra Incognita,ks,c2stfg,ANY,6,0,3,6,1,5
+Terra Incognita,ks,mmd,ANY,6,0,1,6,0,0
+Terra Incognita,ks,bbsd,ANY,6,1,4,6,2,4
+Terra Incognita,mmd,c2st,ANY,6,1,2,6,2,3
 Terra Incognita,mmd,c2stfg,ANY,6,0,2,6,1,5
-Terra Incognita,mmd,ks,ANY,6,0,0,6,0,0
-Terra Incognita,mmd,bbsd,ANY,6,1,2,6,2,4
-Terra Incognita,bbsd,c2st,ANY,6,0,0,6,2,1
-Terra Incognita,bbsd,c2stfg,ANY,6,0,1,6,0,3
-Terra Incognita,bbsd,ks,ANY,6,3,1,6,4,2
-Terra Incognita,bbsd,mmd,ANY,6,2,1,6,4,2
+Terra Incognita,mmd,ks,ANY,6,1,1,6,0,0
+Terra Incognita,mmd,bbsd,ANY,6,0,2,6,2,4
+Terra Incognita,bbsd,c2st,ANY,6,1,0,6,4,0
+Terra Incognita,bbsd,c2stfg,ANY,6,0,2,6,0,4
+Terra Incognita,bbsd,ks,ANY,6,4,1,6,4,2
+Terra Incognita,bbsd,mmd,ANY,6,2,0,6,4,2
 Terra Incognita,pu,c2st,ANY,6,4,0,6,6,0
 Terra Incognita,pu,c2stfg,ANY,6,3,0,6,6,0
 Terra Incognita,pu,ks,ANY,6,3,0,6,6,0
 Terra Incognita,pu,mmd,ANY,6,3,0,6,6,0
 Terra Incognita,pu,bbsd,ANY,6,4,0,6,6,0
 Terra Incognita,cpu,c2st,ANY,6,3,0,6,6,0
-Terra Incognita,cpu,c2stfg,ANY,6,2,0,6,6,0
-Terra Incognita,cpu,ks,ANY,6,3,0,6,6,0
+Terra Incognita,cpu,c2stfg,ANY,6,1,0,6,6,0
+Terra Incognita,cpu,ks,ANY,6,4,0,6,6,0
 Terra Incognita,cpu,mmd,ANY,6,2,0,6,6,0
 Terra Incognita,cpu,bbsd,ANY,6,3,0,6,6,0
-CivilComments,c2st,c2stfg,ANY,6,0,1,6,0,3
-CivilComments,c2st,ks,ANY,6,1,0,6,4,0
-CivilComments,c2st,mmd,ANY,6,2,1,6,3,3
-CivilComments,c2st,bbsd,ANY,6,3,1,6,3,1
-CivilComments,c2stfg,c2st,ANY,6,1,0,6,3,0
-CivilComments,c2stfg,ks,ANY,6,4,0,6,5,0
-CivilComments,c2stfg,mmd,ANY,6,2,0,6,4,0
-CivilComments,c2stfg,bbsd,ANY,6,4,0,6,5,0
-CivilComments,px,c2st,ANY,6,1,0,6,3,0
-CivilComments,px,c2stfg,ANY,6,0,0,6,0,1
+CivilComments,c2st,c2stfg,ANY,6,0,0,6,0,5
+CivilComments,c2st,ks,ANY,6,0,0,6,0,4
+CivilComments,c2st,mmd,ANY,6,0,1,6,1,3
+CivilComments,c2st,bbsd,ANY,6,0,1,6,2,3
+CivilComments,c2stfg,c2st,ANY,6,0,0,6,5,0
+CivilComments,c2stfg,ks,ANY,6,0,1,6,2,1
+CivilComments,c2stfg,mmd,ANY,6,0,1,6,2,1
+CivilComments,c2stfg,bbsd,ANY,6,1,0,6,3,1
+CivilComments,px,c2st,ANY,6,4,0,6,6,0
+CivilComments,px,c2stfg,ANY,6,4,0,6,4,0
 CivilComments,px,ks,ANY,6,2,0,6,6,0
 CivilComments,px,mmd,ANY,6,2,0,6,4,1
 CivilComments,px,bbsd,ANY,6,3,0,6,5,0
-CivilComments,uw,c2st,ANY,6,0,0,6,3,0
-CivilComments,uw,c2stfg,ANY,6,0,1,6,0,1
-CivilComments,uw,ks,ANY,6,2,0,6,5,0
+CivilComments,uw,c2st,ANY,6,3,0,6,6,0
+CivilComments,uw,c2stfg,ANY,6,3,0,6,4,0
+CivilComments,uw,ks,ANY,6,3,0,6,5,0
 CivilComments,uw,mmd,ANY,6,2,1,6,4,1
 CivilComments,uw,bbsd,ANY,6,3,0,6,5,0
-CivilComments,ks,c2st,ANY,6,0,1,6,0,4
-CivilComments,ks,c2stfg,ANY,6,0,4,6,0,5
+CivilComments,ks,c2st,ANY,6,0,0,6,4,0
+CivilComments,ks,c2stfg,ANY,6,1,0,6,1,2
 CivilComments,ks,mmd,ANY,6,1,1,6,2,3
-CivilComments,ks,bbsd,ANY,6,2,1,6,2,3
-CivilComments,mmd,c2st,ANY,6,1,2,6,3,3
-CivilComments,mmd,c2stfg,ANY,6,0,2,6,0,4
+CivilComments,ks,bbsd,ANY,6,2,1,6,2,2
+CivilComments,mmd,c2st,ANY,6,1,0,6,3,1
+CivilComments,mmd,c2stfg,ANY,6,1,0,6,1,2
 CivilComments,mmd,ks,ANY,6,1,1,6,3,2
 CivilComments,mmd,bbsd,ANY,6,1,0,6,3,1
-CivilComments,bbsd,c2st,ANY,6,1,3,6,1,3
-CivilComments,bbsd,c2stfg,ANY,6,0,4,6,0,5
+CivilComments,bbsd,c2st,ANY,6,1,0,6,3,2
+CivilComments,bbsd,c2stfg,ANY,6,1,1,6,1,3
 CivilComments,bbsd,ks,ANY,6,1,2,6,2,2
 CivilComments,bbsd,mmd,ANY,6,0,1,6,1,3
-CivilComments,pu,c2st,ANY,6,1,0,6,3,0
-CivilComments,pu,c2stfg,ANY,6,0,0,6,0,0
+CivilComments,pu,c2st,ANY,6,4,0,6,6,0
+CivilComments,pu,c2stfg,ANY,6,4,0,6,4,0
 CivilComments,pu,ks,ANY,6,3,0,6,6,0
 CivilComments,pu,mmd,ANY,6,2,0,6,4,1
 CivilComments,pu,bbsd,ANY,6,4,0,6,5,0
-CivilComments,cpu,c2st,ANY,6,2,0,6,3,0
-CivilComments,cpu,c2stfg,ANY,6,0,0,6,0,1
-CivilComments,cpu,ks,ANY,6,3,0,6,6,0
+CivilComments,cpu,c2st,ANY,6,4,0,6,6,0
+CivilComments,cpu,c2stfg,ANY,6,4,0,6,4,0
+CivilComments,cpu,ks,ANY,6,4,0,6,6,0
 CivilComments,cpu,mmd,ANY,6,2,0,6,4,2
 CivilComments,cpu,bbsd,ANY,6,4,0,6,5,1
-iWildCam,c2st,c2stfg,ANY,6,0,3,6,0,6
-iWildCam,c2st,ks,ANY,6,2,0,6,1,1
-iWildCam,c2st,mmd,ANY,6,1,0,6,0,2
+iWildCam,c2st,c2stfg,ANY,6,0,2,6,0,6
+iWildCam,c2st,ks,ANY,6,1,0,6,2,1
+iWildCam,c2st,mmd,ANY,6,1,1,6,3,1
 iWildCam,c2st,bbsd,ANY,6,0,4,6,0,6
-iWildCam,c2stfg,c2st,ANY,6,3,0,6,6,0
-iWildCam,c2stfg,ks,ANY,6,3,0,6,6,0
-iWildCam,c2stfg,mmd,ANY,6,2,0,6,6,0
-iWildCam,c2stfg,bbsd,ANY,6,1,0,6,1,0
-iWildCam,px,c2st,ANY,6,3,0,6,6,0
-iWildCam,px,c2stfg,ANY,6,1,1,6,0,2
+iWildCam,c2stfg,c2st,ANY,6,2,0,6,6,0
+iWildCam,c2stfg,ks,ANY,6,3,0,6,5,0
+iWildCam,c2stfg,mmd,ANY,6,2,0,6,5,0
+iWildCam,c2stfg,bbsd,ANY,6,0,1,6,0,4
+iWildCam,px,c2st,ANY,6,4,0,6,6,0
+iWildCam,px,c2stfg,ANY,6,1,0,6,3,0
 iWildCam,px,ks,ANY,6,4,0,6,6,0
 iWildCam,px,mmd,ANY,6,3,0,6,6,0
 iWildCam,px,bbsd,ANY,6,1,0,6,0,2
 iWildCam,uw,c2st,ANY,6,4,0,6,6,0
-iWildCam,uw,c2stfg,ANY,6,1,1,6,3,1
+iWildCam,uw,c2stfg,ANY,6,2,0,6,5,0
 iWildCam,uw,ks,ANY,6,4,0,6,6,0
 iWildCam,uw,mmd,ANY,6,4,0,6,6,0
 iWildCam,uw,bbsd,ANY,6,0,0,6,3,0
-iWildCam,ks,c2st,ANY,6,0,2,6,1,1
-iWildCam,ks,c2stfg,ANY,6,0,3,6,0,6
-iWildCam,ks,mmd,ANY,6,0,1,6,0,2
+iWildCam,ks,c2st,ANY,6,0,1,6,1,2
+iWildCam,ks,c2stfg,ANY,6,0,3,6,0,5
+iWildCam,ks,mmd,ANY,6,0,1,6,1,1
 iWildCam,ks,bbsd,ANY,6,0,4,6,0,6
-iWildCam,mmd,c2st,ANY,6,0,1,6,2,0
-iWildCam,mmd,c2stfg,ANY,6,0,2,6,0,6
-iWildCam,mmd,ks,ANY,6,1,0,6,2,0
+iWildCam,mmd,c2st,ANY,6,1,1,6,1,3
+iWildCam,mmd,c2stfg,ANY,6,0,2,6,0,5
+iWildCam,mmd,ks,ANY,6,1,0,6,1,1
 iWildCam,mmd,bbsd,ANY,6,0,4,6,0,6
 iWildCam,bbsd,c2st,ANY,6,4,0,6,6,0
-iWildCam,bbsd,c2stfg,ANY,6,0,1,6,0,1
+iWildCam,bbsd,c2stfg,ANY,6,1,0,6,5,0
 iWildCam,bbsd,ks,ANY,6,4,0,6,6,0
 iWildCam,bbsd,mmd,ANY,6,4,0,6,6,0
-iWildCam,pu,c2st,ANY,6,3,0,6,6,0
-iWildCam,pu,c2stfg,ANY,6,1,1,6,0,1
+iWildCam,pu,c2st,ANY,6,4,0,6,6,0
+iWildCam,pu,c2stfg,ANY,6,1,0,6,4,0
 iWildCam,pu,ks,ANY,6,4,0,6,6,0
 iWildCam,pu,mmd,ANY,6,3,0,6,6,0
 iWildCam,pu,bbsd,ANY,6,0,0,6,0,0
 iWildCam,cpu,c2st,ANY,6,4,0,6,6,0
-iWildCam,cpu,c2stfg,ANY,6,2,0,6,4,0
+iWildCam,cpu,c2stfg,ANY,6,1,0,6,4,0
 iWildCam,cpu,ks,ANY,6,4,0,6,6,0
 iWildCam,cpu,mmd,ANY,6,4,0,6,6,0
-iWildCam,cpu,bbsd,ANY,6,0,0,6,5,0
-Camelyon17,c2st,c2stfg,all,38,0,16,42,0,21
-Camelyon17,c2st,ks,all,34,3,13,42,21,19
-Camelyon17,c2st,mmd,all,34,7,9,42,21,18
-Camelyon17,c2st,bbsd,all,36,8,10,42,23,17
-Camelyon17,c2stfg,c2st,all,38,16,0,42,21,0
-Camelyon17,c2stfg,ks,all,34,15,2,42,35,5
-Camelyon17,c2stfg,mmd,all,34,18,1,42,37,3
-Camelyon17,c2stfg,bbsd,all,36,19,2,42,34,6
-Camelyon17,px,c2st,all,38,20,5,42,26,14
-Camelyon17,px,c2stfg,all,38,7,8,42,13,22
-Camelyon17,px,ks,all,34,17,2,42,30,7
-Camelyon17,px,mmd,all,34,17,0,42,35,4
-Camelyon17,px,bbsd,all,36,16,1,42,32,6
-Camelyon17,uw,c2st,all,38,22,1,42,30,11
-Camelyon17,uw,c2stfg,all,38,14,2,42,23,12
-Camelyon17,uw,ks,all,34,17,2,42,32,6
-Camelyon17,uw,mmd,all,34,17,0,42,38,3
-Camelyon17,uw,bbsd,all,36,20,2,42,36,4
-Camelyon17,ks,c2st,all,34,13,4,42,19,21
-Camelyon17,ks,c2stfg,all,34,2,15,42,5,35
-Camelyon17,ks,mmd,all,33,7,0,42,27,8
-Camelyon17,ks,bbsd,all,34,10,4,42,24,15
-Camelyon17,mmd,c2st,all,34,9,7,42,18,21
-Camelyon17,mmd,c2stfg,all,34,1,17,42,3,37
-Camelyon17,mmd,ks,all,33,0,7,42,8,27
-Camelyon17,mmd,bbsd,all,34,8,7,42,12,29
-Camelyon17,bbsd,c2st,all,36,10,8,42,17,23
-Camelyon17,bbsd,c2stfg,all,36,2,19,42,6,34
-Camelyon17,bbsd,ks,all,34,4,10,42,16,24
-Camelyon17,bbsd,mmd,all,34,7,8,42,29,12
-Camelyon17,pu,c2st,all,38,21,2,42,28,9
-Camelyon17,pu,c2stfg,all,38,11,2,42,23,11
-Camelyon17,pu,ks,all,34,17,1,42,35,6
-Camelyon17,pu,mmd,all,34,18,0,42,38,3
-Camelyon17,pu,bbsd,all,36,19,2,42,37,4
-Camelyon17,cpu,c2st,all,38,24,2,42,32,7
-Camelyon17,cpu,c2stfg,all,38,15,2,42,29,8
-Camelyon17,cpu,ks,all,34,19,1,42,36,6
-Camelyon17,cpu,mmd,all,34,20,0,42,36,3
-Camelyon17,cpu,bbsd,all,36,21,1,42,35,6
-RxRx1,c2st,c2stfg,all,40,2,15,42,0,14
-RxRx1,c2st,ks,all,39,14,16,42,18,21
-RxRx1,c2st,mmd,all,36,17,9,42,29,12
-RxRx1,c2st,bbsd,all,40,30,6,35,32,2
-RxRx1,c2stfg,c2st,all,40,15,2,42,14,0
-RxRx1,c2stfg,ks,all,39,20,14,42,18,19
-RxRx1,c2stfg,mmd,all,36,25,6,42,34,7
-RxRx1,c2stfg,bbsd,all,40,33,5,35,33,2
-RxRx1,px,c2st,all,39,21,7,42,8,20
-RxRx1,px,c2stfg,all,39,14,11,42,6,24
-RxRx1,px,ks,all,39,21,10,42,14,22
-RxRx1,px,mmd,all,36,20,8,42,25,13
-RxRx1,px,bbsd,all,39,32,3,35,31,3
-RxRx1,uw,c2st,all,39,33,2,42,30,5
-RxRx1,uw,c2stfg,all,39,30,4,42,29,5
-RxRx1,uw,ks,all,39,27,5,42,29,6
-RxRx1,uw,mmd,all,36,29,1,42,35,5
-RxRx1,uw,bbsd,all,39,33,1,35,33,1
-RxRx1,ks,c2st,all,39,16,14,42,21,18
-RxRx1,ks,c2stfg,all,39,14,20,42,19,18
-RxRx1,ks,mmd,all,36,16,4,42,32,7
-RxRx1,ks,bbsd,all,39,33,1,35,33,1
-RxRx1,mmd,c2st,all,36,8,17,42,12,29
-RxRx1,mmd,c2stfg,all,36,6,25,42,7,34
-RxRx1,mmd,ks,all,36,4,16,42,7,32
-RxRx1,mmd,bbsd,all,36,26,5,35,25,8
-RxRx1,bbsd,c2st,all,40,6,30,35,2,32
-RxRx1,bbsd,c2stfg,all,40,5,33,35,2,33
-RxRx1,bbsd,ks,all,39,1,33,35,1,33
-RxRx1,bbsd,mmd,all,36,5,26,35,8,25
-RxRx1,pu,c2st,all,40,31,4,42,29,5
-RxRx1,pu,c2stfg,all,40,24,4,42,28,6
-RxRx1,pu,ks,all,39,23,6,42,23,9
-RxRx1,pu,mmd,all,36,26,5,42,34,8
-RxRx1,pu,bbsd,all,40,33,3,35,33,1
-RxRx1,cpu,c2st,all,40,31,1,42,28,5
-RxRx1,cpu,c2stfg,all,40,23,5,42,28,5
-RxRx1,cpu,ks,all,39,22,6,42,23,8
-RxRx1,cpu,mmd,all,36,25,4,42,34,6
-RxRx1,cpu,bbsd,all,40,34,1,35,33,2
-Terra Incognita,c2st,c2stfg,all,40,0,13,42,0,23
-Terra Incognita,c2st,ks,all,36,7,6,42,22,15
-Terra Incognita,c2st,mmd,all,36,5,5,42,24,13
-Terra Incognita,c2st,bbsd,all,37,1,12,42,16,19
-Terra Incognita,c2stfg,c2st,all,40,13,0,42,23,0
-Terra Incognita,c2stfg,ks,all,36,17,1,42,37,3
-Terra Incognita,c2stfg,mmd,all,36,14,2,42,35,2
-Terra Incognita,c2stfg,bbsd,all,37,5,2,42,27,1
-Terra Incognita,px,c2st,all,38,19,1,42,32,6
-Terra Incognita,px,c2stfg,all,38,6,2,42,24,7
-Terra Incognita,px,ks,all,34,16,0,42,37,1
-Terra Incognita,px,mmd,all,34,16,3,42,33,4
-Terra Incognita,px,bbsd,all,37,11,1,42,35,0
-Terra Incognita,uw,c2st,all,37,22,0,42,35,4
-Terra Incognita,uw,c2stfg,all,37,13,3,42,22,10
-Terra Incognita,uw,ks,all,33,14,0,42,36,1
-Terra Incognita,uw,mmd,all,33,14,0,42,33,5
-Terra Incognita,uw,bbsd,all,36,13,2,42,31,6
-Terra Incognita,ks,c2st,all,36,6,7,42,15,21
-Terra Incognita,ks,c2stfg,all,36,1,16,42,3,37
-Terra Incognita,ks,mmd,all,36,3,2,42,20,7
-Terra Incognita,ks,bbsd,all,34,2,15,42,8,31
-Terra Incognita,mmd,c2st,all,36,4,5,42,13,25
-Terra Incognita,mmd,c2stfg,all,36,2,14,42,2,35
-Terra Incognita,mmd,ks,all,36,2,3,42,7,20
-Terra Incognita,mmd,bbsd,all,34,3,15,42,10,28
-Terra Incognita,bbsd,c2st,all,37,12,2,42,19,16
-Terra Incognita,bbsd,c2stfg,all,37,2,6,42,1,27
-Terra Incognita,bbsd,ks,all,34,15,2,42,31,8
-Terra Incognita,bbsd,mmd,all,34,15,3,42,28,10
-Terra Incognita,pu,c2st,all,37,24,0,42,35,5
-Terra Incognita,pu,c2stfg,all,37,15,0,42,34,5
-Terra Incognita,pu,ks,all,33,17,0,42,39,1
-Terra Incognita,pu,mmd,all,33,18,1,42,36,4
-Terra Incognita,pu,bbsd,all,36,19,1,42,38,0
-Terra Incognita,cpu,c2st,all,37,21,1,42,34,3
-Terra Incognita,cpu,c2stfg,all,37,9,2,42,26,3
-Terra Incognita,cpu,ks,all,33,13,1,42,40,1
-Terra Incognita,cpu,mmd,all,33,15,1,42,36,2
-Terra Incognita,cpu,bbsd,all,36,13,2,42,34,1
-CivilComments,c2st,c2stfg,all,39,1,8,42,0,15
-CivilComments,c2st,ks,all,34,7,1,42,27,5
-CivilComments,c2st,mmd,all,35,7,5,42,26,10
-CivilComments,c2st,bbsd,all,39,16,5,42,28,8
-CivilComments,c2stfg,c2st,all,39,8,1,42,15,0
-CivilComments,c2stfg,ks,all,34,18,0,42,36,1
-CivilComments,c2stfg,mmd,all,35,9,0,42,31,2
-CivilComments,c2stfg,bbsd,all,39,21,2,42,33,4
-CivilComments,px,c2st,all,38,8,0,42,21,11
-CivilComments,px,c2stfg,all,38,3,1,42,11,15
-CivilComments,px,ks,all,34,13,0,42,38,3
-CivilComments,px,mmd,all,34,9,1,42,28,8
-CivilComments,px,bbsd,all,38,19,1,42,31,6
-CivilComments,uw,c2st,all,38,10,0,42,26,5
-CivilComments,uw,c2stfg,all,38,5,1,42,19,7
-CivilComments,uw,ks,all,34,17,0,42,38,0
-CivilComments,uw,mmd,all,34,13,1,42,30,9
-CivilComments,uw,bbsd,all,38,23,0,42,34,4
-CivilComments,ks,c2st,all,34,1,8,42,5,27
-CivilComments,ks,c2stfg,all,34,0,18,42,1,36
-CivilComments,ks,mmd,all,33,6,6,42,21,16
-CivilComments,ks,bbsd,all,34,10,6,42,17,16
-CivilComments,mmd,c2st,all,35,5,7,42,10,26
-CivilComments,mmd,c2stfg,all,35,0,9,42,2,31
-CivilComments,mmd,ks,all,33,6,6,42,16,21
-CivilComments,mmd,bbsd,all,35,7,7,42,17,14
-CivilComments,bbsd,c2st,all,39,4,16,42,8,28
-CivilComments,bbsd,c2stfg,all,39,2,21,42,4,33
-CivilComments,bbsd,ks,all,34,6,10,42,15,17
-CivilComments,bbsd,mmd,all,35,7,6,42,14,17
-CivilComments,pu,c2st,all,38,11,0,42,22,7
-CivilComments,pu,c2stfg,all,38,5,1,42,11,10
-CivilComments,pu,ks,all,34,14,0,42,39,0
-CivilComments,pu,mmd,all,34,10,1,42,30,7
-CivilComments,pu,bbsd,all,38,24,1,42,33,4
-CivilComments,cpu,c2st,all,38,14,0,42,23,7
-CivilComments,cpu,c2stfg,all,38,6,0,42,14,10
-CivilComments,cpu,ks,all,34,15,0,42,38,1
-CivilComments,cpu,mmd,all,34,11,1,42,30,9
-CivilComments,cpu,bbsd,all,38,24,1,42,32,6
-iWildCam,c2st,c2stfg,all,38,0,14,42,0,24
-iWildCam,c2st,ks,all,35,5,4,42,22,11
-iWildCam,c2st,mmd,all,35,12,3,40,20,8
-iWildCam,c2st,bbsd,all,33,1,17,42,12,27
-iWildCam,c2stfg,c2st,all,38,14,0,42,24,0
-iWildCam,c2stfg,ks,all,35,16,0,42,40,0
-iWildCam,c2stfg,mmd,all,35,21,1,40,35,1
-iWildCam,c2stfg,bbsd,all,33,5,2,42,19,4
-iWildCam,px,c2st,all,36,19,1,42,30,9
-iWildCam,px,c2stfg,all,36,8,5,42,8,15
-iWildCam,px,ks,all,33,18,1,42,35,1
-iWildCam,px,mmd,all,33,20,0,40,34,2
-iWildCam,px,bbsd,all,33,5,1,42,19,7
-iWildCam,uw,c2st,all,37,19,1,42,30,8
-iWildCam,uw,c2stfg,all,37,8,5,42,14,18
-iWildCam,uw,ks,all,34,17,0,42,36,0
-iWildCam,uw,mmd,all,34,23,0,40,35,2
-iWildCam,uw,bbsd,all,33,5,3,42,24,9
-iWildCam,ks,c2st,all,35,4,5,42,11,22
-iWildCam,ks,c2stfg,all,35,0,15,42,0,40
-iWildCam,ks,mmd,all,36,8,4,40,19,7
-iWildCam,ks,bbsd,all,32,0,15,42,5,31
-iWildCam,mmd,c2st,all,35,2,12,40,8,20
-iWildCam,mmd,c2stfg,all,35,1,21,40,1,35
-iWildCam,mmd,ks,all,36,4,8,40,7,19
-iWildCam,mmd,bbsd,all,32,0,20,40,3,33
-iWildCam,bbsd,c2st,all,33,17,1,42,27,12
-iWildCam,bbsd,c2stfg,all,33,2,5,42,4,19
-iWildCam,bbsd,ks,all,32,15,0,42,32,5
-iWildCam,bbsd,mmd,all,32,20,0,40,33,3
-iWildCam,pu,c2st,all,37,20,1,42,30,7
-iWildCam,pu,c2stfg,all,37,9,3,42,8,11
-iWildCam,pu,ks,all,34,18,0,42,36,0
-iWildCam,pu,mmd,all,34,21,0,40,35,2
-iWildCam,pu,bbsd,all,33,4,1,42,22,3
-iWildCam,cpu,c2st,all,36,20,1,42,30,7
-iWildCam,cpu,c2stfg,all,36,10,2,42,19,11
-iWildCam,cpu,ks,all,33,18,1,42,34,0
-iWildCam,cpu,mmd,all,33,23,0,40,36,2
-iWildCam,cpu,bbsd,all,33,6,1,42,29,2
+iWildCam,cpu,bbsd,ANY,6,1,0,6,0,0
+Camelyon17,c2st,c2stfg,all,39,0,16,42,0,24
+Camelyon17,c2st,ks,all,35,3,12,42,11,26
+Camelyon17,c2st,mmd,all,34,5,12,42,14,23
+Camelyon17,c2st,bbsd,all,36,6,15,42,11,26
+Camelyon17,c2stfg,c2st,all,39,16,0,42,24,0
+Camelyon17,c2stfg,ks,all,35,10,1,42,25,9
+Camelyon17,c2stfg,mmd,all,34,13,2,42,32,6
+Camelyon17,c2stfg,bbsd,all,36,17,4,42,24,13
+Camelyon17,px,c2st,all,38,23,3,42,32,10
+Camelyon17,px,c2stfg,all,38,19,4,42,32,10
+Camelyon17,px,ks,all,35,17,1,42,29,5
+Camelyon17,px,mmd,all,33,17,1,42,35,3
+Camelyon17,px,bbsd,all,36,21,3,42,31,10
+Camelyon17,uw,c2st,all,38,23,3,42,32,9
+Camelyon17,uw,c2stfg,all,38,18,4,42,32,9
+Camelyon17,uw,ks,all,35,17,1,42,33,4
+Camelyon17,uw,mmd,all,33,17,0,42,38,2
+Camelyon17,uw,bbsd,all,36,21,1,42,32,8
+Camelyon17,ks,c2st,all,35,12,3,42,26,11
+Camelyon17,ks,c2stfg,all,35,1,10,42,9,25
+Camelyon17,ks,mmd,all,33,6,1,42,26,6
+Camelyon17,ks,bbsd,all,35,8,9,42,15,25
+Camelyon17,mmd,c2st,all,34,12,5,42,23,14
+Camelyon17,mmd,c2stfg,all,34,2,13,42,6,32
+Camelyon17,mmd,ks,all,33,1,6,42,6,26
+Camelyon17,mmd,bbsd,all,33,6,7,42,11,27
+Camelyon17,bbsd,c2st,all,36,15,6,42,27,11
+Camelyon17,bbsd,c2stfg,all,36,4,17,42,13,24
+Camelyon17,bbsd,ks,all,35,9,8,42,25,15
+Camelyon17,bbsd,mmd,all,33,7,6,42,27,11
+Camelyon17,pu,c2st,all,38,24,3,42,31,9
+Camelyon17,pu,c2stfg,all,38,20,4,42,31,9
+Camelyon17,pu,ks,all,35,18,0,42,36,5
+Camelyon17,pu,mmd,all,33,17,0,42,38,3
+Camelyon17,pu,bbsd,all,36,21,2,42,31,9
+Camelyon17,cpu,c2st,all,38,25,2,42,31,9
+Camelyon17,cpu,c2stfg,all,38,19,2,42,30,9
+Camelyon17,cpu,ks,all,35,18,0,42,34,6
+Camelyon17,cpu,mmd,all,33,17,0,42,37,3
+Camelyon17,cpu,bbsd,all,36,21,0,42,29,10
+RxRx1,c2st,c2stfg,all,40,0,18,40,0,17
+RxRx1,c2st,ks,all,39,8,26,40,10,24
+RxRx1,c2st,mmd,all,36,10,20,40,18,20
+RxRx1,c2st,bbsd,all,40,27,12,35,27,6
+RxRx1,c2stfg,c2st,all,40,18,0,40,17,0
+RxRx1,c2stfg,ks,all,39,13,19,42,12,21
+RxRx1,c2stfg,mmd,all,36,17,9,42,27,15
+RxRx1,c2stfg,bbsd,all,40,29,9,35,29,4
+RxRx1,px,c2st,all,39,30,6,40,21,10
+RxRx1,px,c2stfg,all,39,23,9,42,17,15
+RxRx1,px,ks,all,39,20,10,42,14,22
+RxRx1,px,mmd,all,36,20,7,42,25,13
+RxRx1,px,bbsd,all,39,33,2,35,31,3
+RxRx1,uw,c2st,all,39,34,4,40,29,2
+RxRx1,uw,c2stfg,all,39,33,4,42,31,2
+RxRx1,uw,ks,all,39,29,5,42,28,5
+RxRx1,uw,mmd,all,36,27,1,42,34,5
+RxRx1,uw,bbsd,all,39,36,1,35,34,0
+RxRx1,ks,c2st,all,39,26,8,40,24,10
+RxRx1,ks,c2stfg,all,39,19,13,42,21,12
+RxRx1,ks,mmd,all,36,16,5,42,32,8
+RxRx1,ks,bbsd,all,39,35,1,35,33,1
+RxRx1,mmd,c2st,all,36,20,10,40,20,18
+RxRx1,mmd,c2stfg,all,36,10,17,42,15,27
+RxRx1,mmd,ks,all,36,5,16,42,8,32
+RxRx1,mmd,bbsd,all,36,27,4,35,25,8
+RxRx1,bbsd,c2st,all,40,12,27,35,6,27
+RxRx1,bbsd,c2stfg,all,40,9,29,35,4,29
+RxRx1,bbsd,ks,all,39,1,35,35,1,33
+RxRx1,bbsd,mmd,all,36,4,27,35,8,25
+RxRx1,pu,c2st,all,40,35,5,40,30,2
+RxRx1,pu,c2stfg,all,40,32,5,42,32,2
+RxRx1,pu,ks,all,39,22,6,42,22,8
+RxRx1,pu,mmd,all,36,25,4,42,34,7
+RxRx1,pu,bbsd,all,40,35,1,35,33,1
+RxRx1,cpu,c2st,all,40,34,4,40,30,3
+RxRx1,cpu,c2stfg,all,40,30,5,42,32,3
+RxRx1,cpu,ks,all,39,19,11,42,23,10
+RxRx1,cpu,mmd,all,36,24,6,42,33,7
+RxRx1,cpu,bbsd,all,40,35,2,35,32,3
+Terra Incognita,c2st,c2stfg,all,40,0,13,42,0,24
+Terra Incognita,c2st,ks,all,36,8,4,42,18,16
+Terra Incognita,c2st,mmd,all,36,5,6,42,19,12
+Terra Incognita,c2st,bbsd,all,37,4,13,42,12,22
+Terra Incognita,c2stfg,c2st,all,40,13,0,42,24,0
+Terra Incognita,c2stfg,ks,all,36,15,0,42,32,5
+Terra Incognita,c2stfg,mmd,all,36,15,2,42,32,4
+Terra Incognita,c2stfg,bbsd,all,37,8,2,42,26,5
+Terra Incognita,px,c2st,all,38,20,2,42,33,4
+Terra Incognita,px,c2stfg,all,38,9,3,42,27,4
+Terra Incognita,px,ks,all,34,15,0,42,35,2
+Terra Incognita,px,mmd,all,34,15,3,42,31,5
+Terra Incognita,px,bbsd,all,37,11,1,42,34,3
+Terra Incognita,uw,c2st,all,37,21,0,42,35,4
+Terra Incognita,uw,c2stfg,all,37,12,1,42,27,8
+Terra Incognita,uw,ks,all,33,18,0,42,35,1
+Terra Incognita,uw,mmd,all,33,15,0,42,31,3
+Terra Incognita,uw,bbsd,all,36,15,2,42,32,6
+Terra Incognita,ks,c2st,all,36,4,8,42,16,18
+Terra Incognita,ks,c2stfg,all,36,0,15,42,5,32
+Terra Incognita,ks,mmd,all,36,3,7,42,18,7
+Terra Incognita,ks,bbsd,all,33,1,13,42,7,32
+Terra Incognita,mmd,c2st,all,36,6,5,42,13,19
+Terra Incognita,mmd,c2stfg,all,36,2,15,42,4,32
+Terra Incognita,mmd,ks,all,36,7,4,42,7,18
+Terra Incognita,mmd,bbsd,all,33,2,13,42,10,30
+Terra Incognita,bbsd,c2st,all,37,12,4,42,22,12
+Terra Incognita,bbsd,c2stfg,all,37,2,8,42,5,27
+Terra Incognita,bbsd,ks,all,33,13,1,42,32,7
+Terra Incognita,bbsd,mmd,all,33,13,2,42,30,10
+Terra Incognita,pu,c2st,all,38,22,3,42,37,4
+Terra Incognita,pu,c2stfg,all,38,16,3,42,35,4
+Terra Incognita,pu,ks,all,34,16,0,42,38,0
+Terra Incognita,pu,mmd,all,34,16,2,42,35,3
+Terra Incognita,pu,bbsd,all,37,15,0,42,38,1
+Terra Incognita,cpu,c2st,all,38,22,1,42,36,3
+Terra Incognita,cpu,c2stfg,all,38,13,2,42,33,4
+Terra Incognita,cpu,ks,all,34,19,0,42,38,1
+Terra Incognita,cpu,mmd,all,34,15,1,42,34,4
+Terra Incognita,cpu,bbsd,all,37,18,0,42,38,1
+CivilComments,c2st,c2stfg,all,40,0,9,42,1,22
+CivilComments,c2st,ks,all,34,4,6,42,14,23
+CivilComments,c2st,mmd,all,36,9,6,42,16,13
+CivilComments,c2st,bbsd,all,39,6,5,42,21,12
+CivilComments,c2stfg,c2st,all,40,9,0,42,22,1
+CivilComments,c2stfg,ks,all,34,10,1,42,29,6
+CivilComments,c2stfg,mmd,all,36,11,3,42,26,6
+CivilComments,c2stfg,bbsd,all,39,14,0,42,27,4
+CivilComments,px,c2st,all,38,17,3,42,31,7
+CivilComments,px,c2stfg,all,38,13,4,42,24,8
+CivilComments,px,ks,all,34,14,0,42,38,1
+CivilComments,px,mmd,all,34,11,1,42,27,8
+CivilComments,px,bbsd,all,38,19,0,42,31,5
+CivilComments,uw,c2st,all,38,18,2,42,35,6
+CivilComments,uw,c2stfg,all,38,13,2,42,31,6
+CivilComments,uw,ks,all,34,17,0,42,40,0
+CivilComments,uw,mmd,all,34,13,1,42,31,9
+CivilComments,uw,bbsd,all,38,21,0,42,35,4
+CivilComments,ks,c2st,all,34,6,4,42,23,14
+CivilComments,ks,c2stfg,all,34,1,10,42,6,29
+CivilComments,ks,mmd,all,33,7,5,42,19,15
+CivilComments,ks,bbsd,all,34,9,5,42,18,15
+CivilComments,mmd,c2st,all,36,6,9,42,13,17
+CivilComments,mmd,c2stfg,all,36,3,12,42,6,26
+CivilComments,mmd,ks,all,33,5,7,42,15,19
+CivilComments,mmd,bbsd,all,35,6,7,42,17,12
+CivilComments,bbsd,c2st,all,39,4,6,42,12,21
+CivilComments,bbsd,c2stfg,all,39,1,14,42,4,27
+CivilComments,bbsd,ks,all,34,5,9,42,15,18
+CivilComments,bbsd,mmd,all,35,7,6,42,12,17
+CivilComments,pu,c2st,all,38,19,2,42,33,6
+CivilComments,pu,c2stfg,all,38,15,3,42,28,6
+CivilComments,pu,ks,all,34,13,0,42,41,0
+CivilComments,pu,mmd,all,34,11,1,42,31,8
+CivilComments,pu,bbsd,all,38,22,0,42,34,4
+CivilComments,cpu,c2st,all,38,18,1,42,34,6
+CivilComments,cpu,c2stfg,all,38,16,2,42,26,6
+CivilComments,cpu,ks,all,34,19,0,42,40,1
+CivilComments,cpu,mmd,all,34,12,0,42,30,7
+CivilComments,cpu,bbsd,all,38,22,0,42,35,6
+iWildCam,c2st,c2stfg,all,38,0,12,42,0,24
+iWildCam,c2st,ks,all,35,5,1,42,24,7
+iWildCam,c2st,mmd,all,35,18,2,40,29,5
+iWildCam,c2st,bbsd,all,33,2,14,42,14,27
+iWildCam,c2stfg,c2st,all,38,12,0,42,24,0
+iWildCam,c2stfg,ks,all,35,19,0,42,39,0
+iWildCam,c2stfg,mmd,all,35,24,0,40,38,0
+iWildCam,c2stfg,bbsd,all,33,3,5,42,22,13
+iWildCam,px,c2st,all,36,20,3,42,30,11
+iWildCam,px,c2stfg,all,36,7,3,42,15,13
+iWildCam,px,ks,all,33,18,1,42,33,2
+iWildCam,px,mmd,all,33,24,0,40,37,2
+iWildCam,px,bbsd,all,33,5,2,42,19,9
+iWildCam,uw,c2st,all,37,18,3,42,32,10
+iWildCam,uw,c2stfg,all,37,8,5,42,21,17
+iWildCam,uw,ks,all,34,15,1,42,36,1
+iWildCam,uw,mmd,all,34,25,0,40,36,2
+iWildCam,uw,bbsd,all,33,5,4,42,23,10
+iWildCam,ks,c2st,all,35,0,5,42,7,24
+iWildCam,ks,c2stfg,all,35,0,19,42,0,39
+iWildCam,ks,mmd,all,36,12,4,40,24,5
+iWildCam,ks,bbsd,all,32,0,15,42,5,34
+iWildCam,mmd,c2st,all,35,2,18,40,5,29
+iWildCam,mmd,c2stfg,all,35,0,24,40,0,38
+iWildCam,mmd,ks,all,36,4,12,40,5,24
+iWildCam,mmd,bbsd,all,32,0,25,40,3,35
+iWildCam,bbsd,c2st,all,33,14,2,42,27,15
+iWildCam,bbsd,c2stfg,all,33,5,3,42,15,21
+iWildCam,bbsd,ks,all,32,15,0,42,34,5
+iWildCam,bbsd,mmd,all,32,24,0,40,35,3
+iWildCam,pu,c2st,all,36,19,3,42,31,11
+iWildCam,pu,c2stfg,all,36,7,3,42,17,13
+iWildCam,pu,ks,all,33,17,1,42,35,1
+iWildCam,pu,mmd,all,33,22,0,40,36,2
+iWildCam,pu,bbsd,all,33,3,2,42,19,6
+iWildCam,cpu,c2st,all,36,18,1,42,30,10
+iWildCam,cpu,c2stfg,all,36,10,2,42,23,10
+iWildCam,cpu,ks,all,33,18,1,42,38,0
+iWildCam,cpu,mmd,all,33,24,0,40,38,2
+iWildCam,cpu,bbsd,all,33,9,2,42,27,2

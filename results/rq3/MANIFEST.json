@@ -9,7 +9,9 @@
     "paired_counts",
     "neighbour_similarity",
     "random/results",
-    "random/paired"
+    "random/paired",
+    "ablation/results",
+    "ablation/paired"
   ],
   "figures": [
     "recall_vs_budget"
@@ -31,6 +33,10 @@
     "ks",
     "mmd",
     "bbsd",
+    "pre",
+    "tw",
+    "sh",
+    "ax",
     "pu",
     "cpu"
   ],

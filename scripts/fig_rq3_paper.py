@@ -17,16 +17,16 @@ RQ3 = RESULTS / "rq3"
 OUT = FIGURES / "rq3"
 
 BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam", "fMoW"]
-CHANNELS = ["error", "c2st", "c2stfg", "ks", "mmd", "bbsd", "pu", "cpu"]
+CHANNELS = ["error", "c2st", "c2stfg", "ks", "mmd", "bbsd", "uw", "pu", "cpu"]
 LABEL = {"error": "error bit", "c2st": "C2ST", "c2stfg": "C2ST-G", "ks": "KS", "mmd": "MMD",
-         "bbsd": "BBSD", "pu": "UA", "cpu": "UA+R"}
+         "bbsd": "BBSD", "uw": "UW", "pu": "UA", "cpu": "UA+R"}
 # error bit and c2st keep their RQ2 colours; the shift tests are greys, the new channels strong
 COLOUR = {"error": "#2a78d6", "c2st": "#eb6834", "c2stfg": "#f2a37a", "ks": "#9a9a9a",
-          "mmd": "#6f6f6f", "bbsd": "#b8a36b", "pu": "#7b52ab", "cpu": "#2b2b2b"}
+          "mmd": "#6f6f6f", "bbsd": "#b8a36b", "uw": "#2e8b57", "pu": "#7b52ab", "cpu": "#2b2b2b"}
 MARKER = {"error": "o", "c2st": "s", "c2stfg": "s", "ks": "v", "mmd": "^", "bbsd": "D",
-          "pu": "o", "cpu": "o"}
+          "uw": "D", "pu": "o", "cpu": "o"}
 DASH = {"error": (3, 1.5), "c2st": (), "c2stfg": (3, 1.5), "ks": (1, 1.5), "mmd": (1, 1.5),
-        "bbsd": (1, 1.5), "pu": (), "cpu": ()}
+        "bbsd": (1, 1.5), "uw": (), "pu": (), "cpu": ()}
 WIDTH = {"pu": 1.6, "cpu": 1.6}
 
 ARL0 = [250, 500, 1000, 2000, 5000, 10000]

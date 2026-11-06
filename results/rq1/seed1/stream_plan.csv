@@ -5,9 +5,9 @@ Camelyon17,5,120,True,4,shuffled,90,240,4,960,20000
 RxRx1,51,120,False,4,intact,90,120,50,6000,20400
 RxRx1,51,120,False,4,blocks-permuted,90,240,50,12000,20400
 RxRx1,51,120,False,4,shuffled,90,240,50,12000,20400
-Terra Incognita,4,24,True,4,intact,18,24,3,72,15599
-Terra Incognita,4,24,True,4,blocks-permuted,18,192,3,576,15599
-Terra Incognita,4,24,True,4,shuffled,18,192,3,576,15599
+Terra Incognita,4,24,True,4,intact,18,24,3,72,15584
+Terra Incognita,4,24,True,4,blocks-permuted,18,192,3,576,15584
+Terra Incognita,4,24,True,4,shuffled,18,192,3,576,15584
 CivilComments,4,24,True,4,intact,18,24,3,72,15598
 CivilComments,4,24,True,4,blocks-permuted,18,192,3,576,15598
 CivilComments,4,24,True,4,shuffled,18,192,3,576,15598

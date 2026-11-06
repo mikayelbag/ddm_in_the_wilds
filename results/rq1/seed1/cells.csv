@@ -2,9 +2,9 @@ benchmark,arl0 target,detectors,complete,missing
 Camelyon17,250,5,True,-
 Camelyon17,500,5,True,-
 Camelyon17,1000,5,True,-
-Camelyon17,2000,4,False,KSWIN
-Camelyon17,5000,3,False,"ADWIN, KSWIN"
-Camelyon17,10000,2,False,"RDDM, ADWIN, KSWIN"
+Camelyon17,2000,5,True,-
+Camelyon17,5000,5,True,-
+Camelyon17,10000,3,False,"ADWIN, KSWIN"
 CivilComments,250,5,True,-
 CivilComments,500,4,False,DDM
 CivilComments,1000,5,True,-
@@ -21,7 +21,7 @@ Terra Incognita,250,5,True,-
 Terra Incognita,500,5,True,-
 Terra Incognita,1000,5,True,-
 Terra Incognita,2000,5,True,-
-Terra Incognita,5000,5,True,-
+Terra Incognita,5000,4,False,ADWIN
 Terra Incognita,10000,4,False,ADWIN
 iWildCam,250,5,True,-
 iWildCam,500,5,True,-

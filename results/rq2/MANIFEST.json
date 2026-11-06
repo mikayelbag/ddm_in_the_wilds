@@ -210,9 +210,9 @@
     ]
   },
   "every_pair": {
-    "camelyon17": "c2st|400|200",
+    "camelyon17": "c2st|200|200",
     "rxrx1": "c2st|200|100",
-    "terra": "c2st|400|100",
+    "terra": "c2st|200|200",
     "civil": "c2st|800|200",
     "iwildcam": "c2st|800|200"
   },
