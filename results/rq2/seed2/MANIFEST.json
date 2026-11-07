@@ -30,7 +30,8 @@
   ],
   "feeds": [
     "held",
-    "point"
+    "point",
+    "every"
   ],
   "grid": {
     "camelyon17": [

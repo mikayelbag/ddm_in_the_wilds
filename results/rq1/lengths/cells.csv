@@ -1,0 +1,31 @@
+benchmark,arl0 target,detectors,complete,missing
+Camelyon17,250,5,True,-
+Camelyon17,500,5,True,-
+Camelyon17,1000,5,True,-
+Camelyon17,2000,5,True,-
+Camelyon17,5000,5,True,-
+Camelyon17,10000,2,False,"RDDM, ADWIN, KSWIN"
+CivilComments,250,5,True,-
+CivilComments,500,5,True,-
+CivilComments,1000,5,True,-
+CivilComments,2000,5,True,-
+CivilComments,5000,5,True,-
+CivilComments,10000,5,True,-
+RxRx1,250,4,False,RDDM
+RxRx1,500,5,True,-
+RxRx1,1000,5,True,-
+RxRx1,2000,5,True,-
+RxRx1,5000,5,True,-
+RxRx1,10000,5,True,-
+Terra Incognita,250,5,True,-
+Terra Incognita,500,5,True,-
+Terra Incognita,1000,5,True,-
+Terra Incognita,2000,5,True,-
+Terra Incognita,5000,4,False,ADWIN
+Terra Incognita,10000,4,False,ADWIN
+iWildCam,250,5,True,-
+iWildCam,500,5,True,-
+iWildCam,1000,5,True,-
+iWildCam,2000,5,True,-
+iWildCam,5000,3,False,"ADWIN, KSWIN"
+iWildCam,10000,2,False,"RDDM, ADWIN, KSWIN"

@@ -1,0 +1,11 @@
+benchmark,architecture,samples,error rate,shift error rate,gap,standardized gap,shifts,ICC,design effect
+Camelyon17,ResNet-50,5611,0.119,0.138,0.019,0.06,2,0.044,17.4
+Camelyon17,DINOv2 ViT-S/14,5611,0.108,0.14,0.031,0.101,2,0.06,23.3
+RxRx1,ResNet-50,6593,0.993,0.993,-0.0,-0.004,18,0.002,1.2
+RxRx1,DINOv2 ViT-S/14,6593,0.986,0.985,-0.001,-0.007,18,0.008,1.8
+DomainNet,ResNet-50,26382,0.242,0.891,0.648,1.514,3,0.127,10.6
+DomainNet,DINOv2 ViT-S/14,26382,0.182,0.79,0.607,1.573,3,0.124,10.4
+Terra Incognita,ResNet-50,3891,0.215,0.776,0.56,1.364,3,0.206,3.2
+Terra Incognita,DINOv2 ViT-S/14,3891,0.234,0.728,0.494,1.166,3,0.215,3.3
+Waterbirds,ResNet-50,2897,0.046,0.417,0.371,1.767,2,0.068,1.9
+Waterbirds,DINOv2 ViT-S/14,2897,0.022,0.293,0.271,1.844,2,0.16,3.2

@@ -1,0 +1,4 @@
+benchmark,calibration n,distinct block runs,mean run length
+Camelyon17,6000,19,315.7894736842105
+RxRx1,6600,66,100.0
+Terra Incognita,1945,183,10.628415300546449

@@ -84,6 +84,7 @@ never saw the scored domain, selection that never saw a change position, and Pag
 Writes `results/rq1/` and `figures/rq1/`; ~10 min on 16 cores. `RQ1_SEED=1` or `2` redraws every
 random choice (domain orders, the blocks kept in capping, folds, clock phases, rotation offsets,
 bootstrap) and writes `results/rq1/seed<n>/` and `figures/rq1/seed<n>/`.
+`scripts/domain_length_check.py` reruns it with unequal domain lengths into `results/rq1/lengths/`.
 
 `notebooks/rq2.ipynb` — the same detectors reading a two-window C2ST score on the activations,
 against the error bit re-scored under the same grid and span. Three feeds (`held`, `point`,

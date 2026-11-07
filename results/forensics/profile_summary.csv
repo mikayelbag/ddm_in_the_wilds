@@ -1,0 +1,4 @@
+benchmark,R,T,tau,in-domain mean s,in-domain sd s,in-domain P(s>=tau),peak mean s,peak offset,half-height width,mean s at 2(R+T),mean s at 3(R+T)
+Camelyon17,400,200,0.6,0.673,0.144,0.663,0.952,200,260,0.744,0.644
+RxRx1,200,100,0.65,0.557,0.099,0.145,0.925,-300,310,0.688,0.925
+Terra Incognita,400,100,0.65,0.838,0.115,0.912,0.99,100,250,0.752,0.875

@@ -1,0 +1,10 @@
+benchmark,domains,orders,orders exhaustive,arm,selection streams,report streams,drifts per stream,stream length
+Camelyon17,5,120,True,intact,30,90,4,20000
+Camelyon17,5,120,True,blocks-permuted,30,180,4,20000
+Camelyon17,5,120,True,shuffled,30,180,4,20000
+RxRx1,51,120,False,intact,30,90,50,20400
+RxRx1,51,120,False,blocks-permuted,30,180,50,20400
+RxRx1,51,120,False,shuffled,30,180,50,20400
+Terra Incognita,4,24,True,intact,8,16,3,15600
+Terra Incognita,4,24,True,blocks-permuted,32,176,3,15600
+Terra Incognita,4,24,True,shuffled,32,176,3,15600

@@ -1,0 +1,6 @@
+benchmark,n,published max_concept,reachable,published min_concept,fits in the stream,"silent recomputations, published","scaled (max, min, warn)","silent recomputations, scaled"
+Camelyon17,12000,40000,False,7000,True,0,"(1200, 210, 42)",3
+RxRx1,13200,40000,False,7000,True,0,"(1320, 231, 46)",6
+Terra Incognita,3891,40000,False,7000,False,0,"(389, 129, 30)",5
+DomainNet,52764,40000,True,7000,True,0,"(5276, 923, 184)",8
+Waterbirds,2897,40000,False,7000,False,0,"(289, 129, 30)",6

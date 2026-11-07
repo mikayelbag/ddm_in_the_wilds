@@ -1,0 +1,4 @@
+benchmark,events,crossed,median_first_crossing,median_raised_run,p90_raised_run,median_peak
+Camelyon17,480,480,0.0,262.0,575.0,1.0
+RxRx1,6000,6000,4.0,1.0,3.0,1.0
+Terra Incognita,72,72,0.0,10.0,223.29999999999993,1.0

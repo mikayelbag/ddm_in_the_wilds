@@ -81,3 +81,44 @@ iWildCam,1000,5.0,3.0,4.0,2.0,1.0,point,c2st
 iWildCam,2000,3.5,3.5,5.0,1.0,2.0,point,c2st
 iWildCam,5000,4.5,2.0,4.5,3.0,1.0,point,c2st
 iWildCam,10000,3.0,1.0,4.0,5.0,2.0,point,c2st
+Camelyon17,250,2.0,4.0,5.0,1.0,3.0,every,error
+Camelyon17,500,3.0,5.0,4.0,1.0,2.0,every,error
+Camelyon17,1000,5.0,4.0,3.0,1.0,2.0,every,error
+Camelyon17,2000,3.0,2.0,4.0,1.0,5.0,every,error
+CivilComments,250,1.5,4.0,5.0,3.0,1.5,every,error
+CivilComments,1000,2.0,3.0,5.0,1.0,4.0,every,error
+CivilComments,2000,2.0,3.0,4.0,1.0,5.0,every,error
+CivilComments,5000,4.5,2.5,2.5,1.0,4.5,every,error
+CivilComments,10000,4.5,1.5,1.5,3.0,4.5,every,error
+RxRx1,250,4.0,5.0,2.0,3.0,1.0,every,error
+RxRx1,500,4.0,3.0,5.0,2.0,1.0,every,error
+RxRx1,1000,2.0,4.0,5.0,3.0,1.0,every,error
+RxRx1,2000,4.0,2.0,3.0,5.0,1.0,every,error
+RxRx1,5000,3.0,4.0,5.0,2.0,1.0,every,error
+RxRx1,10000,3.0,4.0,2.0,5.0,1.0,every,error
+Terra Incognita,250,3.0,4.0,5.0,1.5,1.5,every,error
+Terra Incognita,500,5.0,3.0,4.0,2.0,1.0,every,error
+Terra Incognita,1000,4.0,5.0,3.0,2.0,1.0,every,error
+Terra Incognita,2000,3.5,3.5,5.0,2.0,1.0,every,error
+iWildCam,250,3.0,4.5,4.5,1.0,2.0,every,error
+iWildCam,500,3.0,5.0,4.0,1.0,2.0,every,error
+iWildCam,1000,4.0,5.0,3.0,2.0,1.0,every,error
+iWildCam,2000,3.0,5.0,4.0,2.0,1.0,every,error
+Camelyon17,250,2.5,2.5,5.0,2.5,2.5,every,c2st
+Camelyon17,500,1.0,4.0,5.0,3.0,2.0,every,c2st
+Camelyon17,1000,1.0,2.0,5.0,3.0,4.0,every,c2st
+Camelyon17,2000,3.0,2.0,1.0,4.0,5.0,every,c2st
+Camelyon17,5000,2.0,1.0,3.0,4.0,5.0,every,c2st
+Camelyon17,10000,2.0,1.0,3.0,4.0,5.0,every,c2st
+CivilComments,250,2.5,2.5,2.5,5.0,2.5,every,c2st
+CivilComments,500,2.0,1.0,5.0,3.0,4.0,every,c2st
+RxRx1,250,2.0,3.0,5.0,4.0,1.0,every,c2st
+RxRx1,500,2.0,3.0,4.0,5.0,1.0,every,c2st
+RxRx1,1000,1.0,3.0,5.0,4.0,2.0,every,c2st
+RxRx1,2000,1.0,3.0,4.0,5.0,2.0,every,c2st
+Terra Incognita,250,1.5,3.5,5.0,3.5,1.5,every,c2st
+Terra Incognita,500,5.0,1.0,4.0,2.0,3.0,every,c2st
+Terra Incognita,1000,5.0,2.0,4.0,3.0,1.0,every,c2st
+Terra Incognita,2000,1.5,5.0,1.5,3.0,4.0,every,c2st
+iWildCam,250,3.0,3.0,3.0,3.0,3.0,every,c2st
+iWildCam,500,4.0,3.0,5.0,1.0,2.0,every,c2st

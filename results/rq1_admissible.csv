@@ -1,0 +1,271 @@
+benchmark,arm,detector,arl0 target,admissible configs
+Camelyon17,intact,DDM,250,62
+Camelyon17,intact,DDM,500,59
+Camelyon17,intact,DDM,1000,52
+Camelyon17,intact,DDM,2000,35
+Camelyon17,intact,DDM,5000,4
+Camelyon17,intact,DDM,10000,0
+Camelyon17,intact,EDDM,250,62
+Camelyon17,intact,EDDM,500,59
+Camelyon17,intact,EDDM,1000,57
+Camelyon17,intact,EDDM,2000,51
+Camelyon17,intact,EDDM,5000,42
+Camelyon17,intact,EDDM,10000,25
+Camelyon17,intact,RDDM,250,60
+Camelyon17,intact,RDDM,500,49
+Camelyon17,intact,RDDM,1000,20
+Camelyon17,intact,RDDM,2000,1
+Camelyon17,intact,RDDM,5000,0
+Camelyon17,intact,RDDM,10000,0
+Camelyon17,intact,ADWIN,250,65
+Camelyon17,intact,ADWIN,500,5
+Camelyon17,intact,ADWIN,1000,0
+Camelyon17,intact,ADWIN,2000,0
+Camelyon17,intact,ADWIN,5000,0
+Camelyon17,intact,ADWIN,10000,0
+Camelyon17,intact,KSWIN,250,42
+Camelyon17,intact,KSWIN,500,31
+Camelyon17,intact,KSWIN,1000,0
+Camelyon17,intact,KSWIN,2000,0
+Camelyon17,intact,KSWIN,5000,0
+Camelyon17,intact,KSWIN,10000,0
+Camelyon17,blocks-permuted,DDM,250,63
+Camelyon17,blocks-permuted,DDM,500,61
+Camelyon17,blocks-permuted,DDM,1000,55
+Camelyon17,blocks-permuted,DDM,2000,38
+Camelyon17,blocks-permuted,DDM,5000,10
+Camelyon17,blocks-permuted,DDM,10000,0
+Camelyon17,blocks-permuted,EDDM,250,62
+Camelyon17,blocks-permuted,EDDM,500,60
+Camelyon17,blocks-permuted,EDDM,1000,57
+Camelyon17,blocks-permuted,EDDM,2000,52
+Camelyon17,blocks-permuted,EDDM,5000,43
+Camelyon17,blocks-permuted,EDDM,10000,27
+Camelyon17,blocks-permuted,RDDM,250,60
+Camelyon17,blocks-permuted,RDDM,500,55
+Camelyon17,blocks-permuted,RDDM,1000,28
+Camelyon17,blocks-permuted,RDDM,2000,4
+Camelyon17,blocks-permuted,RDDM,5000,0
+Camelyon17,blocks-permuted,RDDM,10000,0
+Camelyon17,blocks-permuted,ADWIN,250,60
+Camelyon17,blocks-permuted,ADWIN,500,3
+Camelyon17,blocks-permuted,ADWIN,1000,0
+Camelyon17,blocks-permuted,ADWIN,2000,0
+Camelyon17,blocks-permuted,ADWIN,5000,0
+Camelyon17,blocks-permuted,ADWIN,10000,0
+Camelyon17,blocks-permuted,KSWIN,250,42
+Camelyon17,blocks-permuted,KSWIN,500,30
+Camelyon17,blocks-permuted,KSWIN,1000,1
+Camelyon17,blocks-permuted,KSWIN,2000,0
+Camelyon17,blocks-permuted,KSWIN,5000,0
+Camelyon17,blocks-permuted,KSWIN,10000,0
+Camelyon17,shuffled,DDM,250,62
+Camelyon17,shuffled,DDM,500,62
+Camelyon17,shuffled,DDM,1000,61
+Camelyon17,shuffled,DDM,2000,60
+Camelyon17,shuffled,DDM,5000,57
+Camelyon17,shuffled,DDM,10000,57
+Camelyon17,shuffled,EDDM,250,62
+Camelyon17,shuffled,EDDM,500,60
+Camelyon17,shuffled,EDDM,1000,59
+Camelyon17,shuffled,EDDM,2000,56
+Camelyon17,shuffled,EDDM,5000,52
+Camelyon17,shuffled,EDDM,10000,42
+Camelyon17,shuffled,RDDM,250,60
+Camelyon17,shuffled,RDDM,500,58
+Camelyon17,shuffled,RDDM,1000,57
+Camelyon17,shuffled,RDDM,2000,55
+Camelyon17,shuffled,RDDM,5000,53
+Camelyon17,shuffled,RDDM,10000,50
+Camelyon17,shuffled,ADWIN,250,120
+Camelyon17,shuffled,ADWIN,500,120
+Camelyon17,shuffled,ADWIN,1000,118
+Camelyon17,shuffled,ADWIN,2000,91
+Camelyon17,shuffled,ADWIN,5000,9
+Camelyon17,shuffled,ADWIN,10000,0
+Camelyon17,shuffled,KSWIN,250,43
+Camelyon17,shuffled,KSWIN,500,40
+Camelyon17,shuffled,KSWIN,1000,36
+Camelyon17,shuffled,KSWIN,2000,32
+Camelyon17,shuffled,KSWIN,5000,28
+Camelyon17,shuffled,KSWIN,10000,25
+RxRx1,intact,DDM,250,62
+RxRx1,intact,DDM,500,62
+RxRx1,intact,DDM,1000,61
+RxRx1,intact,DDM,2000,55
+RxRx1,intact,DDM,5000,36
+RxRx1,intact,DDM,10000,28
+RxRx1,intact,EDDM,250,60
+RxRx1,intact,EDDM,500,58
+RxRx1,intact,EDDM,1000,56
+RxRx1,intact,EDDM,2000,52
+RxRx1,intact,EDDM,5000,48
+RxRx1,intact,EDDM,10000,42
+RxRx1,intact,RDDM,250,60
+RxRx1,intact,RDDM,500,60
+RxRx1,intact,RDDM,1000,57
+RxRx1,intact,RDDM,2000,51
+RxRx1,intact,RDDM,5000,43
+RxRx1,intact,RDDM,10000,31
+RxRx1,intact,ADWIN,250,108
+RxRx1,intact,ADWIN,500,26
+RxRx1,intact,ADWIN,1000,0
+RxRx1,intact,ADWIN,2000,0
+RxRx1,intact,ADWIN,5000,0
+RxRx1,intact,ADWIN,10000,0
+RxRx1,intact,KSWIN,250,42
+RxRx1,intact,KSWIN,500,36
+RxRx1,intact,KSWIN,1000,33
+RxRx1,intact,KSWIN,2000,31
+RxRx1,intact,KSWIN,5000,25
+RxRx1,intact,KSWIN,10000,20
+RxRx1,blocks-permuted,DDM,250,63
+RxRx1,blocks-permuted,DDM,500,62
+RxRx1,blocks-permuted,DDM,1000,61
+RxRx1,blocks-permuted,DDM,2000,55
+RxRx1,blocks-permuted,DDM,5000,36
+RxRx1,blocks-permuted,DDM,10000,31
+RxRx1,blocks-permuted,EDDM,250,60
+RxRx1,blocks-permuted,EDDM,500,58
+RxRx1,blocks-permuted,EDDM,1000,57
+RxRx1,blocks-permuted,EDDM,2000,53
+RxRx1,blocks-permuted,EDDM,5000,47
+RxRx1,blocks-permuted,EDDM,10000,41
+RxRx1,blocks-permuted,RDDM,250,61
+RxRx1,blocks-permuted,RDDM,500,60
+RxRx1,blocks-permuted,RDDM,1000,57
+RxRx1,blocks-permuted,RDDM,2000,50
+RxRx1,blocks-permuted,RDDM,5000,40
+RxRx1,blocks-permuted,RDDM,10000,32
+RxRx1,blocks-permuted,ADWIN,250,108
+RxRx1,blocks-permuted,ADWIN,500,28
+RxRx1,blocks-permuted,ADWIN,1000,0
+RxRx1,blocks-permuted,ADWIN,2000,0
+RxRx1,blocks-permuted,ADWIN,5000,0
+RxRx1,blocks-permuted,ADWIN,10000,0
+RxRx1,blocks-permuted,KSWIN,250,42
+RxRx1,blocks-permuted,KSWIN,500,36
+RxRx1,blocks-permuted,KSWIN,1000,32
+RxRx1,blocks-permuted,KSWIN,2000,30
+RxRx1,blocks-permuted,KSWIN,5000,25
+RxRx1,blocks-permuted,KSWIN,10000,21
+RxRx1,shuffled,DDM,250,62
+RxRx1,shuffled,DDM,500,62
+RxRx1,shuffled,DDM,1000,61
+RxRx1,shuffled,DDM,2000,55
+RxRx1,shuffled,DDM,5000,36
+RxRx1,shuffled,DDM,10000,28
+RxRx1,shuffled,EDDM,250,60
+RxRx1,shuffled,EDDM,500,58
+RxRx1,shuffled,EDDM,1000,57
+RxRx1,shuffled,EDDM,2000,53
+RxRx1,shuffled,EDDM,5000,48
+RxRx1,shuffled,EDDM,10000,43
+RxRx1,shuffled,RDDM,250,61
+RxRx1,shuffled,RDDM,500,60
+RxRx1,shuffled,RDDM,1000,59
+RxRx1,shuffled,RDDM,2000,52
+RxRx1,shuffled,RDDM,5000,42
+RxRx1,shuffled,RDDM,10000,32
+RxRx1,shuffled,ADWIN,250,108
+RxRx1,shuffled,ADWIN,500,29
+RxRx1,shuffled,ADWIN,1000,0
+RxRx1,shuffled,ADWIN,2000,0
+RxRx1,shuffled,ADWIN,5000,0
+RxRx1,shuffled,ADWIN,10000,0
+RxRx1,shuffled,KSWIN,250,42
+RxRx1,shuffled,KSWIN,500,37
+RxRx1,shuffled,KSWIN,1000,35
+RxRx1,shuffled,KSWIN,2000,31
+RxRx1,shuffled,KSWIN,5000,27
+RxRx1,shuffled,KSWIN,10000,22
+Terra Incognita,intact,DDM,250,61
+Terra Incognita,intact,DDM,500,59
+Terra Incognita,intact,DDM,1000,57
+Terra Incognita,intact,DDM,2000,51
+Terra Incognita,intact,DDM,5000,27
+Terra Incognita,intact,DDM,10000,15
+Terra Incognita,intact,EDDM,250,59
+Terra Incognita,intact,EDDM,500,55
+Terra Incognita,intact,EDDM,1000,52
+Terra Incognita,intact,EDDM,2000,46
+Terra Incognita,intact,EDDM,5000,39
+Terra Incognita,intact,EDDM,10000,27
+Terra Incognita,intact,RDDM,250,56
+Terra Incognita,intact,RDDM,500,53
+Terra Incognita,intact,RDDM,1000,44
+Terra Incognita,intact,RDDM,2000,37
+Terra Incognita,intact,RDDM,5000,18
+Terra Incognita,intact,RDDM,10000,8
+Terra Incognita,intact,ADWIN,250,100
+Terra Incognita,intact,ADWIN,500,74
+Terra Incognita,intact,ADWIN,1000,12
+Terra Incognita,intact,ADWIN,2000,0
+Terra Incognita,intact,ADWIN,5000,0
+Terra Incognita,intact,ADWIN,10000,0
+Terra Incognita,intact,KSWIN,250,37
+Terra Incognita,intact,KSWIN,500,27
+Terra Incognita,intact,KSWIN,1000,16
+Terra Incognita,intact,KSWIN,2000,5
+Terra Incognita,intact,KSWIN,5000,0
+Terra Incognita,intact,KSWIN,10000,0
+Terra Incognita,blocks-permuted,DDM,250,61
+Terra Incognita,blocks-permuted,DDM,500,59
+Terra Incognita,blocks-permuted,DDM,1000,57
+Terra Incognita,blocks-permuted,DDM,2000,54
+Terra Incognita,blocks-permuted,DDM,5000,49
+Terra Incognita,blocks-permuted,DDM,10000,43
+Terra Incognita,blocks-permuted,EDDM,250,58
+Terra Incognita,blocks-permuted,EDDM,500,56
+Terra Incognita,blocks-permuted,EDDM,1000,53
+Terra Incognita,blocks-permuted,EDDM,2000,49
+Terra Incognita,blocks-permuted,EDDM,5000,41
+Terra Incognita,blocks-permuted,EDDM,10000,34
+Terra Incognita,blocks-permuted,RDDM,250,56
+Terra Incognita,blocks-permuted,RDDM,500,53
+Terra Incognita,blocks-permuted,RDDM,1000,50
+Terra Incognita,blocks-permuted,RDDM,2000,45
+Terra Incognita,blocks-permuted,RDDM,5000,40
+Terra Incognita,blocks-permuted,RDDM,10000,25
+Terra Incognita,blocks-permuted,ADWIN,250,106
+Terra Incognita,blocks-permuted,ADWIN,500,94
+Terra Incognita,blocks-permuted,ADWIN,1000,81
+Terra Incognita,blocks-permuted,ADWIN,2000,64
+Terra Incognita,blocks-permuted,ADWIN,5000,34
+Terra Incognita,blocks-permuted,ADWIN,10000,0
+Terra Incognita,blocks-permuted,KSWIN,250,36
+Terra Incognita,blocks-permuted,KSWIN,500,24
+Terra Incognita,blocks-permuted,KSWIN,1000,13
+Terra Incognita,blocks-permuted,KSWIN,2000,5
+Terra Incognita,blocks-permuted,KSWIN,5000,0
+Terra Incognita,blocks-permuted,KSWIN,10000,0
+Terra Incognita,shuffled,DDM,250,62
+Terra Incognita,shuffled,DDM,500,62
+Terra Incognita,shuffled,DDM,1000,61
+Terra Incognita,shuffled,DDM,2000,61
+Terra Incognita,shuffled,DDM,5000,58
+Terra Incognita,shuffled,DDM,10000,57
+Terra Incognita,shuffled,EDDM,250,61
+Terra Incognita,shuffled,EDDM,500,60
+Terra Incognita,shuffled,EDDM,1000,58
+Terra Incognita,shuffled,EDDM,2000,55
+Terra Incognita,shuffled,EDDM,5000,49
+Terra Incognita,shuffled,EDDM,10000,42
+Terra Incognita,shuffled,RDDM,250,60
+Terra Incognita,shuffled,RDDM,500,60
+Terra Incognita,shuffled,RDDM,1000,58
+Terra Incognita,shuffled,RDDM,2000,57
+Terra Incognita,shuffled,RDDM,5000,54
+Terra Incognita,shuffled,RDDM,10000,43
+Terra Incognita,shuffled,ADWIN,250,120
+Terra Incognita,shuffled,ADWIN,500,120
+Terra Incognita,shuffled,ADWIN,1000,118
+Terra Incognita,shuffled,ADWIN,2000,114
+Terra Incognita,shuffled,ADWIN,5000,107
+Terra Incognita,shuffled,ADWIN,10000,83
+Terra Incognita,shuffled,KSWIN,250,43
+Terra Incognita,shuffled,KSWIN,500,40
+Terra Incognita,shuffled,KSWIN,1000,37
+Terra Incognita,shuffled,KSWIN,2000,34
+Terra Incognita,shuffled,KSWIN,5000,30
+Terra Incognita,shuffled,KSWIN,10000,27

@@ -1,0 +1,32 @@
+resnet50 on terra: 5357 fit, 488 selection, 30 epochs, lr 0.003, batch 48
+epoch   1  loss 0.8717  selection acc 0.7582  38s
+epoch   2  loss 0.5143  selection acc 0.7869  20s
+epoch   3  loss 0.4029  selection acc 0.8279  20s
+epoch   4  loss 0.3316  selection acc 0.8381  20s
+epoch   5  loss 0.2583  selection acc 0.8258  20s
+epoch   6  loss 0.2052  selection acc 0.8115  20s
+epoch   7  loss 0.1769  selection acc 0.8340  20s
+epoch   8  loss 0.1500  selection acc 0.8340  20s
+epoch   9  loss 0.1193  selection acc 0.7848  20s
+epoch  10  loss 0.1099  selection acc 0.8832  20s
+epoch  11  loss 0.0948  selection acc 0.8893  20s
+epoch  12  loss 0.0884  selection acc 0.8566  20s
+epoch  13  loss 0.0841  selection acc 0.8648  20s
+epoch  14  loss 0.0561  selection acc 0.8238  20s
+epoch  15  loss 0.0509  selection acc 0.8893  20s
+epoch  16  loss 0.0486  selection acc 0.8176  20s
+epoch  17  loss 0.0463  selection acc 0.8811  20s
+epoch  18  loss 0.0390  selection acc 0.8996  19s
+epoch  19  loss 0.0280  selection acc 0.9016  19s
+epoch  20  loss 0.0358  selection acc 0.8975  19s
+epoch  21  loss 0.0245  selection acc 0.8914  19s
+epoch  22  loss 0.0247  selection acc 0.8914  19s
+epoch  23  loss 0.0206  selection acc 0.8750  19s
+epoch  24  loss 0.0225  selection acc 0.8873  19s
+epoch  25  loss 0.0199  selection acc 0.8832  19s
+epoch  26  loss 0.0200  selection acc 0.8975  19s
+epoch  27  loss 0.0221  selection acc 0.8975  19s
+epoch  28  loss 0.0203  selection acc 0.8996  19s
+epoch  29  loss 0.0226  selection acc 0.8934  19s
+epoch  30  loss 0.0167  selection acc 0.8914  19s
+kept the checkpoint at selection accuracy 0.9016

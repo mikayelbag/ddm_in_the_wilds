@@ -1,0 +1,3 @@
+benchmark,split,domain,domains,per-domain min/median/max,uncapped n,blocks,uncapped mean block,rho (capped),uncapped Deff at fixed rho
+camelyon17,id_val,hospital,3,6011/12879/14670,33560,30,1118.7,0.193,216.7
+rxrx1,id_test,experiment,33,1216/1232/1232,40612,132,307.7,0.098,31.1

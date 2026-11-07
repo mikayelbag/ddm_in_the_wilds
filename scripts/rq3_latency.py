@@ -1,0 +1,55 @@
+"""Cost of one score update per channel, one core, features already computed.
+
+    python scripts/rq3_latency.py
+
+Times the statistic on a reference and a current window of synthetic Gaussian rows, at the feature widths
+the channels use. Run on an idle machine. Writes results/rq3/latency.csv.
+"""
+import json
+import os
+from pathlib import Path
+
+for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[name] = "1"
+ROOT = Path(__file__).resolve().parent.parent
+os.chdir(ROOT / "notebooks")
+os.environ.setdefault("RQ3_BENCH", "terra")
+REPS = 200
+
+for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text())["cells"]):
+    source = "".join(cell["source"])
+    if cell["cell_type"] != "code" or source.startswith("started = time.time()\ncompute_signals"):
+        continue
+    if source.startswith("RES, PAIRED = evaluate"):
+        break
+    exec(compile(source, f"rq3_cell_{i}", "exec"), globals())
+
+from time import perf_counter
+
+
+def timed(fn):
+    fn()
+    out = []
+    for _ in range(REPS):
+        t = perf_counter()
+        fn()
+        out.append(perf_counter() - t)
+    return 1000 * float(np.median(out)), 1000 * float(np.percentile(out, 95))
+
+
+rows = []
+rng = np.random.default_rng(0)
+for R, T in ((100, 100), (200, 100), (400, 200)):
+    def pair(d):
+        return rng.normal(size=(R, d)), rng.normal(0.2, 1, size=(T, d))
+
+    for name, d, fn in (("CF", 39, lambda A, B: c2st_cv_blocked(A, B, CV_FOLDS)),
+                        ("UW", 99, lambda A, B: c2st_cv_blocked(A, B, CV_FOLDS)),
+                        ("KS", 32, ks_logp),
+                        ("MMD", 32, lambda A, B: mmd_logp(A, B, 0.01, np.random.default_rng(1)))):
+        A, B = pair(d)
+        median, p95 = timed(lambda: fn(A, B))
+        rows.append({"channel": name, "reference": R, "window": T, "features": d, "median ms": median, "p95 ms": p95})
+table = pd.DataFrame(rows)
+table.to_csv(ROOT / "results" / "rq3" / "latency.csv", index=False)
+print(table.round(2).to_string(index=False))

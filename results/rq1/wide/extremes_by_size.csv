@@ -1,0 +1,607 @@
+benchmark,detector,target,domain,size,changes,caught
+Camelyon17,ADWIN,1000,after,"1,000 to 10,000",159,94
+Camelyon17,ADWIN,1000,after,"over 10,000",208,129
+Camelyon17,ADWIN,1000,after,"under 1,000",113,61
+Camelyon17,ADWIN,1000,before,"1,000 to 10,000",156,89
+Camelyon17,ADWIN,1000,before,"over 10,000",206,132
+Camelyon17,ADWIN,1000,before,"under 1,000",118,63
+Camelyon17,ADWIN,2000,after,"1,000 to 10,000",159,56
+Camelyon17,ADWIN,2000,after,"over 10,000",208,87
+Camelyon17,ADWIN,2000,after,"under 1,000",113,36
+Camelyon17,ADWIN,2000,before,"1,000 to 10,000",156,46
+Camelyon17,ADWIN,2000,before,"over 10,000",206,83
+Camelyon17,ADWIN,2000,before,"under 1,000",118,50
+Camelyon17,ADWIN,5000,after,"1,000 to 10,000",159,24
+Camelyon17,ADWIN,5000,after,"over 10,000",208,26
+Camelyon17,ADWIN,5000,after,"under 1,000",113,10
+Camelyon17,ADWIN,5000,before,"1,000 to 10,000",156,15
+Camelyon17,ADWIN,5000,before,"over 10,000",206,25
+Camelyon17,ADWIN,5000,before,"under 1,000",118,20
+Camelyon17,DDM,1000,after,"1,000 to 10,000",159,55
+Camelyon17,DDM,1000,after,"over 10,000",208,84
+Camelyon17,DDM,1000,after,"under 1,000",113,41
+Camelyon17,DDM,1000,before,"1,000 to 10,000",156,62
+Camelyon17,DDM,1000,before,"over 10,000",206,78
+Camelyon17,DDM,1000,before,"under 1,000",118,40
+Camelyon17,DDM,2000,after,"1,000 to 10,000",159,42
+Camelyon17,DDM,2000,after,"over 10,000",208,66
+Camelyon17,DDM,2000,after,"under 1,000",113,31
+Camelyon17,DDM,2000,before,"1,000 to 10,000",156,53
+Camelyon17,DDM,2000,before,"over 10,000",206,51
+Camelyon17,DDM,2000,before,"under 1,000",118,35
+Camelyon17,DDM,5000,after,"1,000 to 10,000",159,27
+Camelyon17,DDM,5000,after,"over 10,000",208,49
+Camelyon17,DDM,5000,after,"under 1,000",113,18
+Camelyon17,DDM,5000,before,"1,000 to 10,000",156,43
+Camelyon17,DDM,5000,before,"over 10,000",206,26
+Camelyon17,DDM,5000,before,"under 1,000",118,25
+Camelyon17,EDDM,1000,after,"1,000 to 10,000",159,39
+Camelyon17,EDDM,1000,after,"over 10,000",208,61
+Camelyon17,EDDM,1000,after,"under 1,000",113,30
+Camelyon17,EDDM,1000,before,"1,000 to 10,000",156,54
+Camelyon17,EDDM,1000,before,"over 10,000",206,42
+Camelyon17,EDDM,1000,before,"under 1,000",118,34
+Camelyon17,EDDM,2000,after,"1,000 to 10,000",159,19
+Camelyon17,EDDM,2000,after,"over 10,000",208,28
+Camelyon17,EDDM,2000,after,"under 1,000",113,13
+Camelyon17,EDDM,2000,before,"1,000 to 10,000",156,30
+Camelyon17,EDDM,2000,before,"over 10,000",206,14
+Camelyon17,EDDM,2000,before,"under 1,000",118,16
+Camelyon17,EDDM,5000,after,"1,000 to 10,000",159,17
+Camelyon17,EDDM,5000,after,"over 10,000",208,26
+Camelyon17,EDDM,5000,after,"under 1,000",113,11
+Camelyon17,EDDM,5000,before,"1,000 to 10,000",156,26
+Camelyon17,EDDM,5000,before,"over 10,000",206,11
+Camelyon17,EDDM,5000,before,"under 1,000",118,17
+Camelyon17,KSWIN,1000,after,"1,000 to 10,000",159,87
+Camelyon17,KSWIN,1000,after,"over 10,000",208,118
+Camelyon17,KSWIN,1000,after,"under 1,000",113,68
+Camelyon17,KSWIN,1000,before,"1,000 to 10,000",156,77
+Camelyon17,KSWIN,1000,before,"over 10,000",206,130
+Camelyon17,KSWIN,1000,before,"under 1,000",118,66
+Camelyon17,KSWIN,2000,after,"1,000 to 10,000",159,68
+Camelyon17,KSWIN,2000,after,"over 10,000",208,88
+Camelyon17,KSWIN,2000,after,"under 1,000",113,51
+Camelyon17,KSWIN,2000,before,"1,000 to 10,000",156,65
+Camelyon17,KSWIN,2000,before,"over 10,000",206,97
+Camelyon17,KSWIN,2000,before,"under 1,000",118,45
+Camelyon17,KSWIN,5000,after,"1,000 to 10,000",159,12
+Camelyon17,KSWIN,5000,after,"over 10,000",208,21
+Camelyon17,KSWIN,5000,after,"under 1,000",113,6
+Camelyon17,KSWIN,5000,before,"1,000 to 10,000",156,14
+Camelyon17,KSWIN,5000,before,"over 10,000",206,17
+Camelyon17,KSWIN,5000,before,"under 1,000",118,8
+Camelyon17,RDDM,1000,after,"1,000 to 10,000",159,63
+Camelyon17,RDDM,1000,after,"over 10,000",208,95
+Camelyon17,RDDM,1000,after,"under 1,000",113,40
+Camelyon17,RDDM,1000,before,"1,000 to 10,000",156,63
+Camelyon17,RDDM,1000,before,"over 10,000",206,86
+Camelyon17,RDDM,1000,before,"under 1,000",118,49
+Camelyon17,RDDM,2000,after,"1,000 to 10,000",159,46
+Camelyon17,RDDM,2000,after,"over 10,000",208,66
+Camelyon17,RDDM,2000,after,"under 1,000",113,30
+Camelyon17,RDDM,2000,before,"1,000 to 10,000",156,47
+Camelyon17,RDDM,2000,before,"over 10,000",206,61
+Camelyon17,RDDM,2000,before,"under 1,000",118,34
+Camelyon17,RDDM,5000,after,"1,000 to 10,000",159,31
+Camelyon17,RDDM,5000,after,"over 10,000",208,46
+Camelyon17,RDDM,5000,after,"under 1,000",113,24
+Camelyon17,RDDM,5000,before,"1,000 to 10,000",156,32
+Camelyon17,RDDM,5000,before,"over 10,000",206,49
+Camelyon17,RDDM,5000,before,"under 1,000",118,20
+Camelyon17,memoryless,1000,after,"1,000 to 10,000",159,53
+Camelyon17,memoryless,1000,after,"over 10,000",208,84
+Camelyon17,memoryless,1000,after,"under 1,000",113,39
+Camelyon17,memoryless,1000,before,"1,000 to 10,000",156,60
+Camelyon17,memoryless,1000,before,"over 10,000",206,77
+Camelyon17,memoryless,1000,before,"under 1,000",118,39
+Camelyon17,memoryless,2000,after,"1,000 to 10,000",159,26
+Camelyon17,memoryless,2000,after,"over 10,000",208,47
+Camelyon17,memoryless,2000,after,"under 1,000",113,11
+Camelyon17,memoryless,2000,before,"1,000 to 10,000",156,31
+Camelyon17,memoryless,2000,before,"over 10,000",206,32
+Camelyon17,memoryless,2000,before,"under 1,000",118,21
+Camelyon17,memoryless,5000,after,"1,000 to 10,000",159,18
+Camelyon17,memoryless,5000,after,"over 10,000",208,27
+Camelyon17,memoryless,5000,after,"under 1,000",113,9
+Camelyon17,memoryless,5000,before,"1,000 to 10,000",156,18
+Camelyon17,memoryless,5000,before,"over 10,000",206,22
+Camelyon17,memoryless,5000,before,"under 1,000",118,14
+Camelyon17,periodic,1000,after,"1,000 to 10,000",159,80
+Camelyon17,periodic,1000,after,"over 10,000",208,113
+Camelyon17,periodic,1000,after,"under 1,000",113,40
+Camelyon17,periodic,1000,before,"1,000 to 10,000",156,75
+Camelyon17,periodic,1000,before,"over 10,000",206,104
+Camelyon17,periodic,1000,before,"under 1,000",118,54
+Camelyon17,periodic,2000,after,"1,000 to 10,000",159,41
+Camelyon17,periodic,2000,after,"over 10,000",208,58
+Camelyon17,periodic,2000,after,"under 1,000",113,18
+Camelyon17,periodic,2000,before,"1,000 to 10,000",156,45
+Camelyon17,periodic,2000,before,"over 10,000",206,45
+Camelyon17,periodic,2000,before,"under 1,000",118,27
+Camelyon17,periodic,5000,after,"1,000 to 10,000",159,15
+Camelyon17,periodic,5000,after,"over 10,000",208,19
+Camelyon17,periodic,5000,after,"under 1,000",113,13
+Camelyon17,periodic,5000,before,"1,000 to 10,000",156,16
+Camelyon17,periodic,5000,before,"over 10,000",206,20
+Camelyon17,periodic,5000,before,"under 1,000",118,11
+CivilComments,ADWIN,1000,after,"1,000 to 10,000",23,13
+CivilComments,ADWIN,1000,after,"over 10,000",32,13
+CivilComments,ADWIN,1000,after,"under 1,000",17,8
+CivilComments,ADWIN,1000,before,"1,000 to 10,000",24,11
+CivilComments,ADWIN,1000,before,"over 10,000",34,20
+CivilComments,ADWIN,1000,before,"under 1,000",14,3
+CivilComments,ADWIN,2000,after,"1,000 to 10,000",23,4
+CivilComments,ADWIN,2000,after,"over 10,000",32,7
+CivilComments,ADWIN,2000,after,"under 1,000",17,2
+CivilComments,ADWIN,2000,before,"1,000 to 10,000",24,4
+CivilComments,ADWIN,2000,before,"over 10,000",34,7
+CivilComments,ADWIN,2000,before,"under 1,000",14,2
+CivilComments,ADWIN,5000,after,"1,000 to 10,000",23,2
+CivilComments,ADWIN,5000,after,"over 10,000",32,5
+CivilComments,ADWIN,5000,after,"under 1,000",17,0
+CivilComments,ADWIN,5000,before,"1,000 to 10,000",24,1
+CivilComments,ADWIN,5000,before,"over 10,000",34,3
+CivilComments,ADWIN,5000,before,"under 1,000",14,3
+CivilComments,DDM,1000,after,"1,000 to 10,000",23,14
+CivilComments,DDM,1000,after,"over 10,000",32,12
+CivilComments,DDM,1000,after,"under 1,000",17,4
+CivilComments,DDM,1000,before,"1,000 to 10,000",24,8
+CivilComments,DDM,1000,before,"over 10,000",34,15
+CivilComments,DDM,1000,before,"under 1,000",14,7
+CivilComments,DDM,2000,after,"1,000 to 10,000",23,7
+CivilComments,DDM,2000,after,"over 10,000",32,6
+CivilComments,DDM,2000,after,"under 1,000",17,1
+CivilComments,DDM,2000,before,"1,000 to 10,000",24,6
+CivilComments,DDM,2000,before,"over 10,000",34,6
+CivilComments,DDM,2000,before,"under 1,000",14,2
+CivilComments,DDM,5000,after,"1,000 to 10,000",23,7
+CivilComments,DDM,5000,after,"over 10,000",32,4
+CivilComments,DDM,5000,after,"under 1,000",17,6
+CivilComments,DDM,5000,before,"1,000 to 10,000",24,5
+CivilComments,DDM,5000,before,"over 10,000",34,7
+CivilComments,DDM,5000,before,"under 1,000",14,5
+CivilComments,EDDM,1000,after,"1,000 to 10,000",23,10
+CivilComments,EDDM,1000,after,"over 10,000",32,12
+CivilComments,EDDM,1000,after,"under 1,000",17,7
+CivilComments,EDDM,1000,before,"1,000 to 10,000",24,10
+CivilComments,EDDM,1000,before,"over 10,000",34,14
+CivilComments,EDDM,1000,before,"under 1,000",14,5
+CivilComments,EDDM,2000,after,"1,000 to 10,000",23,8
+CivilComments,EDDM,2000,after,"over 10,000",32,9
+CivilComments,EDDM,2000,after,"under 1,000",17,8
+CivilComments,EDDM,2000,before,"1,000 to 10,000",24,10
+CivilComments,EDDM,2000,before,"over 10,000",34,6
+CivilComments,EDDM,2000,before,"under 1,000",14,9
+CivilComments,EDDM,5000,after,"1,000 to 10,000",23,6
+CivilComments,EDDM,5000,after,"over 10,000",32,4
+CivilComments,EDDM,5000,after,"under 1,000",17,5
+CivilComments,EDDM,5000,before,"1,000 to 10,000",24,5
+CivilComments,EDDM,5000,before,"over 10,000",34,5
+CivilComments,EDDM,5000,before,"under 1,000",14,5
+CivilComments,KSWIN,1000,after,"1,000 to 10,000",23,8
+CivilComments,KSWIN,1000,after,"over 10,000",32,10
+CivilComments,KSWIN,1000,after,"under 1,000",17,3
+CivilComments,KSWIN,1000,before,"1,000 to 10,000",24,6
+CivilComments,KSWIN,1000,before,"over 10,000",34,13
+CivilComments,KSWIN,1000,before,"under 1,000",14,2
+CivilComments,KSWIN,2000,after,"1,000 to 10,000",23,4
+CivilComments,KSWIN,2000,after,"over 10,000",32,7
+CivilComments,KSWIN,2000,after,"under 1,000",17,1
+CivilComments,KSWIN,2000,before,"1,000 to 10,000",24,3
+CivilComments,KSWIN,2000,before,"over 10,000",34,7
+CivilComments,KSWIN,2000,before,"under 1,000",14,2
+CivilComments,KSWIN,5000,after,"1,000 to 10,000",23,2
+CivilComments,KSWIN,5000,after,"over 10,000",32,2
+CivilComments,KSWIN,5000,after,"under 1,000",17,1
+CivilComments,KSWIN,5000,before,"1,000 to 10,000",24,3
+CivilComments,KSWIN,5000,before,"over 10,000",34,2
+CivilComments,KSWIN,5000,before,"under 1,000",14,0
+CivilComments,RDDM,1000,after,"1,000 to 10,000",23,13
+CivilComments,RDDM,1000,after,"over 10,000",32,12
+CivilComments,RDDM,1000,after,"under 1,000",17,4
+CivilComments,RDDM,1000,before,"1,000 to 10,000",24,11
+CivilComments,RDDM,1000,before,"over 10,000",34,13
+CivilComments,RDDM,1000,before,"under 1,000",14,5
+CivilComments,RDDM,2000,after,"1,000 to 10,000",23,8
+CivilComments,RDDM,2000,after,"over 10,000",32,6
+CivilComments,RDDM,2000,after,"under 1,000",17,1
+CivilComments,RDDM,2000,before,"1,000 to 10,000",24,6
+CivilComments,RDDM,2000,before,"over 10,000",34,9
+CivilComments,RDDM,2000,before,"under 1,000",14,0
+CivilComments,RDDM,5000,after,"1,000 to 10,000",23,3
+CivilComments,RDDM,5000,after,"over 10,000",32,1
+CivilComments,RDDM,5000,after,"under 1,000",17,0
+CivilComments,RDDM,5000,before,"1,000 to 10,000",24,1
+CivilComments,RDDM,5000,before,"over 10,000",34,3
+CivilComments,RDDM,5000,before,"under 1,000",14,0
+CivilComments,memoryless,1000,after,"1,000 to 10,000",23,7
+CivilComments,memoryless,1000,after,"over 10,000",32,12
+CivilComments,memoryless,1000,after,"under 1,000",17,5
+CivilComments,memoryless,1000,before,"1,000 to 10,000",24,8
+CivilComments,memoryless,1000,before,"over 10,000",34,10
+CivilComments,memoryless,1000,before,"under 1,000",14,6
+CivilComments,memoryless,2000,after,"1,000 to 10,000",23,3
+CivilComments,memoryless,2000,after,"over 10,000",32,8
+CivilComments,memoryless,2000,after,"under 1,000",17,3
+CivilComments,memoryless,2000,before,"1,000 to 10,000",24,3
+CivilComments,memoryless,2000,before,"over 10,000",34,7
+CivilComments,memoryless,2000,before,"under 1,000",14,4
+CivilComments,memoryless,5000,after,"1,000 to 10,000",23,3
+CivilComments,memoryless,5000,after,"over 10,000",32,7
+CivilComments,memoryless,5000,after,"under 1,000",17,0
+CivilComments,memoryless,5000,before,"1,000 to 10,000",24,0
+CivilComments,memoryless,5000,before,"over 10,000",34,5
+CivilComments,memoryless,5000,before,"under 1,000",14,5
+CivilComments,periodic,1000,after,"1,000 to 10,000",23,7
+CivilComments,periodic,1000,after,"over 10,000",32,13
+CivilComments,periodic,1000,after,"under 1,000",17,3
+CivilComments,periodic,1000,before,"1,000 to 10,000",24,8
+CivilComments,periodic,1000,before,"over 10,000",34,11
+CivilComments,periodic,1000,before,"under 1,000",14,4
+CivilComments,periodic,2000,after,"1,000 to 10,000",23,7
+CivilComments,periodic,2000,after,"over 10,000",32,11
+CivilComments,periodic,2000,after,"under 1,000",17,5
+CivilComments,periodic,2000,before,"1,000 to 10,000",24,6
+CivilComments,periodic,2000,before,"over 10,000",34,10
+CivilComments,periodic,2000,before,"under 1,000",14,7
+CivilComments,periodic,5000,after,"1,000 to 10,000",23,2
+CivilComments,periodic,5000,after,"over 10,000",32,4
+CivilComments,periodic,5000,after,"under 1,000",17,1
+CivilComments,periodic,5000,before,"1,000 to 10,000",24,2
+CivilComments,periodic,5000,before,"over 10,000",34,2
+CivilComments,periodic,5000,before,"under 1,000",14,3
+RxRx1,ADWIN,1000,after,"1,000 to 10,000",212,166
+RxRx1,ADWIN,1000,after,"over 10,000",257,203
+RxRx1,ADWIN,1000,after,"under 1,000",131,100
+RxRx1,ADWIN,1000,before,"1,000 to 10,000",216,170
+RxRx1,ADWIN,1000,before,"over 10,000",253,193
+RxRx1,ADWIN,1000,before,"under 1,000",131,106
+RxRx1,ADWIN,2000,after,"1,000 to 10,000",212,157
+RxRx1,ADWIN,2000,after,"over 10,000",257,198
+RxRx1,ADWIN,2000,after,"under 1,000",131,94
+RxRx1,ADWIN,2000,before,"1,000 to 10,000",216,162
+RxRx1,ADWIN,2000,before,"over 10,000",253,186
+RxRx1,ADWIN,2000,before,"under 1,000",131,101
+RxRx1,ADWIN,5000,after,"1,000 to 10,000",212,158
+RxRx1,ADWIN,5000,after,"over 10,000",257,203
+RxRx1,ADWIN,5000,after,"under 1,000",131,96
+RxRx1,ADWIN,5000,before,"1,000 to 10,000",216,165
+RxRx1,ADWIN,5000,before,"over 10,000",253,191
+RxRx1,ADWIN,5000,before,"under 1,000",131,101
+RxRx1,DDM,2000,after,"1,000 to 10,000",212,30
+RxRx1,DDM,2000,after,"over 10,000",257,43
+RxRx1,DDM,2000,after,"under 1,000",131,17
+RxRx1,DDM,2000,before,"1,000 to 10,000",216,41
+RxRx1,DDM,2000,before,"over 10,000",253,33
+RxRx1,DDM,2000,before,"under 1,000",131,16
+RxRx1,EDDM,1000,after,"1,000 to 10,000",212,31
+RxRx1,EDDM,1000,after,"over 10,000",257,45
+RxRx1,EDDM,1000,after,"under 1,000",131,9
+RxRx1,EDDM,1000,before,"1,000 to 10,000",216,44
+RxRx1,EDDM,1000,before,"over 10,000",253,27
+RxRx1,EDDM,1000,before,"under 1,000",131,14
+RxRx1,EDDM,2000,after,"1,000 to 10,000",212,9
+RxRx1,EDDM,2000,after,"over 10,000",257,21
+RxRx1,EDDM,2000,after,"under 1,000",131,6
+RxRx1,EDDM,2000,before,"1,000 to 10,000",216,16
+RxRx1,EDDM,2000,before,"over 10,000",253,10
+RxRx1,EDDM,2000,before,"under 1,000",131,10
+RxRx1,EDDM,5000,after,"1,000 to 10,000",212,9
+RxRx1,EDDM,5000,after,"over 10,000",257,10
+RxRx1,EDDM,5000,after,"under 1,000",131,9
+RxRx1,EDDM,5000,before,"1,000 to 10,000",216,17
+RxRx1,EDDM,5000,before,"over 10,000",253,7
+RxRx1,EDDM,5000,before,"under 1,000",131,4
+RxRx1,KSWIN,1000,after,"1,000 to 10,000",212,113
+RxRx1,KSWIN,1000,after,"over 10,000",257,138
+RxRx1,KSWIN,1000,after,"under 1,000",131,69
+RxRx1,KSWIN,1000,before,"1,000 to 10,000",216,122
+RxRx1,KSWIN,1000,before,"over 10,000",253,148
+RxRx1,KSWIN,1000,before,"under 1,000",131,50
+RxRx1,KSWIN,2000,after,"1,000 to 10,000",212,124
+RxRx1,KSWIN,2000,after,"over 10,000",257,158
+RxRx1,KSWIN,2000,after,"under 1,000",131,70
+RxRx1,KSWIN,2000,before,"1,000 to 10,000",216,135
+RxRx1,KSWIN,2000,before,"over 10,000",253,142
+RxRx1,KSWIN,2000,before,"under 1,000",131,75
+RxRx1,KSWIN,5000,after,"1,000 to 10,000",212,117
+RxRx1,KSWIN,5000,after,"over 10,000",257,147
+RxRx1,KSWIN,5000,after,"under 1,000",131,66
+RxRx1,KSWIN,5000,before,"1,000 to 10,000",216,129
+RxRx1,KSWIN,5000,before,"over 10,000",253,155
+RxRx1,KSWIN,5000,before,"under 1,000",131,46
+RxRx1,RDDM,2000,after,"1,000 to 10,000",212,65
+RxRx1,RDDM,2000,after,"over 10,000",257,98
+RxRx1,RDDM,2000,after,"under 1,000",131,37
+RxRx1,RDDM,2000,before,"1,000 to 10,000",216,72
+RxRx1,RDDM,2000,before,"over 10,000",253,89
+RxRx1,RDDM,2000,before,"under 1,000",131,39
+RxRx1,RDDM,5000,after,"1,000 to 10,000",212,66
+RxRx1,RDDM,5000,after,"over 10,000",257,97
+RxRx1,RDDM,5000,after,"under 1,000",131,37
+RxRx1,RDDM,5000,before,"1,000 to 10,000",216,71
+RxRx1,RDDM,5000,before,"over 10,000",253,83
+RxRx1,RDDM,5000,before,"under 1,000",131,46
+RxRx1,memoryless,1000,after,"1,000 to 10,000",212,28
+RxRx1,memoryless,1000,after,"over 10,000",257,46
+RxRx1,memoryless,1000,after,"under 1,000",131,21
+RxRx1,memoryless,1000,before,"1,000 to 10,000",216,36
+RxRx1,memoryless,1000,before,"over 10,000",253,43
+RxRx1,memoryless,1000,before,"under 1,000",131,16
+RxRx1,memoryless,2000,after,"1,000 to 10,000",212,12
+RxRx1,memoryless,2000,after,"over 10,000",257,21
+RxRx1,memoryless,2000,after,"under 1,000",131,13
+RxRx1,memoryless,2000,before,"1,000 to 10,000",216,21
+RxRx1,memoryless,2000,before,"over 10,000",253,11
+RxRx1,memoryless,2000,before,"under 1,000",131,14
+RxRx1,memoryless,5000,after,"1,000 to 10,000",212,7
+RxRx1,memoryless,5000,after,"over 10,000",257,8
+RxRx1,memoryless,5000,after,"under 1,000",131,4
+RxRx1,memoryless,5000,before,"1,000 to 10,000",216,3
+RxRx1,memoryless,5000,before,"over 10,000",253,10
+RxRx1,memoryless,5000,before,"under 1,000",131,6
+RxRx1,periodic,1000,after,"1,000 to 10,000",212,29
+RxRx1,periodic,1000,after,"over 10,000",257,45
+RxRx1,periodic,1000,after,"under 1,000",131,20
+RxRx1,periodic,1000,before,"1,000 to 10,000",216,37
+RxRx1,periodic,1000,before,"over 10,000",253,38
+RxRx1,periodic,1000,before,"under 1,000",131,19
+RxRx1,periodic,2000,after,"1,000 to 10,000",212,18
+RxRx1,periodic,2000,after,"over 10,000",257,31
+RxRx1,periodic,2000,after,"under 1,000",131,18
+RxRx1,periodic,2000,before,"1,000 to 10,000",216,31
+RxRx1,periodic,2000,before,"over 10,000",253,24
+RxRx1,periodic,2000,before,"under 1,000",131,12
+RxRx1,periodic,5000,after,"1,000 to 10,000",212,4
+RxRx1,periodic,5000,after,"over 10,000",257,12
+RxRx1,periodic,5000,after,"under 1,000",131,8
+RxRx1,periodic,5000,before,"1,000 to 10,000",216,10
+RxRx1,periodic,5000,before,"over 10,000",253,9
+RxRx1,periodic,5000,before,"under 1,000",131,5
+Terra Incognita,ADWIN,1000,after,"1,000 to 10,000",30,23
+Terra Incognita,ADWIN,1000,after,"over 10,000",28,22
+Terra Incognita,ADWIN,1000,after,"under 1,000",14,9
+Terra Incognita,ADWIN,1000,before,"1,000 to 10,000",25,19
+Terra Incognita,ADWIN,1000,before,"over 10,000",31,26
+Terra Incognita,ADWIN,1000,before,"under 1,000",16,9
+Terra Incognita,ADWIN,2000,after,"1,000 to 10,000",30,22
+Terra Incognita,ADWIN,2000,after,"over 10,000",28,22
+Terra Incognita,ADWIN,2000,after,"under 1,000",14,11
+Terra Incognita,ADWIN,2000,before,"1,000 to 10,000",25,20
+Terra Incognita,ADWIN,2000,before,"over 10,000",31,25
+Terra Incognita,ADWIN,2000,before,"under 1,000",16,10
+Terra Incognita,ADWIN,5000,after,"1,000 to 10,000",30,18
+Terra Incognita,ADWIN,5000,after,"over 10,000",28,11
+Terra Incognita,ADWIN,5000,after,"under 1,000",14,5
+Terra Incognita,ADWIN,5000,before,"1,000 to 10,000",25,16
+Terra Incognita,ADWIN,5000,before,"over 10,000",31,12
+Terra Incognita,ADWIN,5000,before,"under 1,000",16,6
+Terra Incognita,DDM,1000,after,"1,000 to 10,000",30,15
+Terra Incognita,DDM,1000,after,"over 10,000",28,9
+Terra Incognita,DDM,1000,after,"under 1,000",14,6
+Terra Incognita,DDM,1000,before,"1,000 to 10,000",25,8
+Terra Incognita,DDM,1000,before,"over 10,000",31,15
+Terra Incognita,DDM,1000,before,"under 1,000",16,7
+Terra Incognita,DDM,2000,after,"1,000 to 10,000",30,10
+Terra Incognita,DDM,2000,after,"over 10,000",28,5
+Terra Incognita,DDM,2000,after,"under 1,000",14,6
+Terra Incognita,DDM,2000,before,"1,000 to 10,000",25,6
+Terra Incognita,DDM,2000,before,"over 10,000",31,11
+Terra Incognita,DDM,2000,before,"under 1,000",16,4
+Terra Incognita,DDM,5000,after,"1,000 to 10,000",30,7
+Terra Incognita,DDM,5000,after,"over 10,000",28,4
+Terra Incognita,DDM,5000,after,"under 1,000",14,2
+Terra Incognita,DDM,5000,before,"1,000 to 10,000",25,4
+Terra Incognita,DDM,5000,before,"over 10,000",31,8
+Terra Incognita,DDM,5000,before,"under 1,000",16,1
+Terra Incognita,EDDM,1000,after,"1,000 to 10,000",30,14
+Terra Incognita,EDDM,1000,after,"over 10,000",28,9
+Terra Incognita,EDDM,1000,after,"under 1,000",14,6
+Terra Incognita,EDDM,1000,before,"1,000 to 10,000",25,10
+Terra Incognita,EDDM,1000,before,"over 10,000",31,11
+Terra Incognita,EDDM,1000,before,"under 1,000",16,8
+Terra Incognita,EDDM,2000,after,"1,000 to 10,000",30,7
+Terra Incognita,EDDM,2000,after,"over 10,000",28,6
+Terra Incognita,EDDM,2000,after,"under 1,000",14,5
+Terra Incognita,EDDM,2000,before,"1,000 to 10,000",25,5
+Terra Incognita,EDDM,2000,before,"over 10,000",31,6
+Terra Incognita,EDDM,2000,before,"under 1,000",16,7
+Terra Incognita,EDDM,5000,after,"1,000 to 10,000",30,7
+Terra Incognita,EDDM,5000,after,"over 10,000",28,3
+Terra Incognita,EDDM,5000,after,"under 1,000",14,1
+Terra Incognita,EDDM,5000,before,"1,000 to 10,000",25,6
+Terra Incognita,EDDM,5000,before,"over 10,000",31,1
+Terra Incognita,EDDM,5000,before,"under 1,000",16,4
+Terra Incognita,KSWIN,1000,after,"1,000 to 10,000",30,25
+Terra Incognita,KSWIN,1000,after,"over 10,000",28,24
+Terra Incognita,KSWIN,1000,after,"under 1,000",14,12
+Terra Incognita,KSWIN,1000,before,"1,000 to 10,000",25,22
+Terra Incognita,KSWIN,1000,before,"over 10,000",31,26
+Terra Incognita,KSWIN,1000,before,"under 1,000",16,13
+Terra Incognita,KSWIN,2000,after,"1,000 to 10,000",30,20
+Terra Incognita,KSWIN,2000,after,"over 10,000",28,21
+Terra Incognita,KSWIN,2000,after,"under 1,000",14,7
+Terra Incognita,KSWIN,2000,before,"1,000 to 10,000",25,19
+Terra Incognita,KSWIN,2000,before,"over 10,000",31,21
+Terra Incognita,KSWIN,2000,before,"under 1,000",16,8
+Terra Incognita,KSWIN,5000,after,"1,000 to 10,000",30,19
+Terra Incognita,KSWIN,5000,after,"over 10,000",28,20
+Terra Incognita,KSWIN,5000,after,"under 1,000",14,7
+Terra Incognita,KSWIN,5000,before,"1,000 to 10,000",25,19
+Terra Incognita,KSWIN,5000,before,"over 10,000",31,20
+Terra Incognita,KSWIN,5000,before,"under 1,000",16,7
+Terra Incognita,RDDM,1000,after,"1,000 to 10,000",30,13
+Terra Incognita,RDDM,1000,after,"over 10,000",28,7
+Terra Incognita,RDDM,1000,after,"under 1,000",14,5
+Terra Incognita,RDDM,1000,before,"1,000 to 10,000",25,8
+Terra Incognita,RDDM,1000,before,"over 10,000",31,12
+Terra Incognita,RDDM,1000,before,"under 1,000",16,5
+Terra Incognita,RDDM,2000,after,"1,000 to 10,000",30,11
+Terra Incognita,RDDM,2000,after,"over 10,000",28,7
+Terra Incognita,RDDM,2000,after,"under 1,000",14,3
+Terra Incognita,RDDM,2000,before,"1,000 to 10,000",25,7
+Terra Incognita,RDDM,2000,before,"over 10,000",31,10
+Terra Incognita,RDDM,2000,before,"under 1,000",16,4
+Terra Incognita,RDDM,5000,after,"1,000 to 10,000",30,12
+Terra Incognita,RDDM,5000,after,"over 10,000",28,7
+Terra Incognita,RDDM,5000,after,"under 1,000",14,2
+Terra Incognita,RDDM,5000,before,"1,000 to 10,000",25,7
+Terra Incognita,RDDM,5000,before,"over 10,000",31,11
+Terra Incognita,RDDM,5000,before,"under 1,000",16,3
+Terra Incognita,memoryless,1000,after,"1,000 to 10,000",30,10
+Terra Incognita,memoryless,1000,after,"over 10,000",28,13
+Terra Incognita,memoryless,1000,after,"under 1,000",14,4
+Terra Incognita,memoryless,1000,before,"1,000 to 10,000",25,9
+Terra Incognita,memoryless,1000,before,"over 10,000",31,9
+Terra Incognita,memoryless,1000,before,"under 1,000",16,9
+Terra Incognita,memoryless,2000,after,"1,000 to 10,000",30,2
+Terra Incognita,memoryless,2000,after,"over 10,000",28,3
+Terra Incognita,memoryless,2000,after,"under 1,000",14,2
+Terra Incognita,memoryless,2000,before,"1,000 to 10,000",25,3
+Terra Incognita,memoryless,2000,before,"over 10,000",31,2
+Terra Incognita,memoryless,2000,before,"under 1,000",16,2
+Terra Incognita,memoryless,5000,after,"1,000 to 10,000",30,2
+Terra Incognita,memoryless,5000,after,"over 10,000",28,3
+Terra Incognita,memoryless,5000,after,"under 1,000",14,0
+Terra Incognita,memoryless,5000,before,"1,000 to 10,000",25,0
+Terra Incognita,memoryless,5000,before,"over 10,000",31,1
+Terra Incognita,memoryless,5000,before,"under 1,000",16,4
+Terra Incognita,periodic,1000,after,"1,000 to 10,000",30,19
+Terra Incognita,periodic,1000,after,"over 10,000",28,14
+Terra Incognita,periodic,1000,after,"under 1,000",14,5
+Terra Incognita,periodic,1000,before,"1,000 to 10,000",25,14
+Terra Incognita,periodic,1000,before,"over 10,000",31,16
+Terra Incognita,periodic,1000,before,"under 1,000",16,8
+Terra Incognita,periodic,2000,after,"1,000 to 10,000",30,7
+Terra Incognita,periodic,2000,after,"over 10,000",28,3
+Terra Incognita,periodic,2000,after,"under 1,000",14,6
+Terra Incognita,periodic,2000,before,"1,000 to 10,000",25,4
+Terra Incognita,periodic,2000,before,"over 10,000",31,7
+Terra Incognita,periodic,2000,before,"under 1,000",16,5
+Terra Incognita,periodic,5000,after,"1,000 to 10,000",30,3
+Terra Incognita,periodic,5000,after,"over 10,000",28,2
+Terra Incognita,periodic,5000,after,"under 1,000",14,0
+Terra Incognita,periodic,5000,before,"1,000 to 10,000",25,3
+Terra Incognita,periodic,5000,before,"over 10,000",31,1
+Terra Incognita,periodic,5000,before,"under 1,000",16,1
+iWildCam,ADWIN,1000,after,"1,000 to 10,000",21,15
+iWildCam,ADWIN,1000,after,"over 10,000",31,25
+iWildCam,ADWIN,1000,after,"under 1,000",20,8
+iWildCam,ADWIN,1000,before,"1,000 to 10,000",22,17
+iWildCam,ADWIN,1000,before,"over 10,000",32,17
+iWildCam,ADWIN,1000,before,"under 1,000",18,14
+iWildCam,ADWIN,2000,after,"1,000 to 10,000",21,14
+iWildCam,ADWIN,2000,after,"over 10,000",31,25
+iWildCam,ADWIN,2000,after,"under 1,000",20,9
+iWildCam,ADWIN,2000,before,"1,000 to 10,000",22,17
+iWildCam,ADWIN,2000,before,"over 10,000",32,18
+iWildCam,ADWIN,2000,before,"under 1,000",18,13
+iWildCam,ADWIN,5000,after,"1,000 to 10,000",21,12
+iWildCam,ADWIN,5000,after,"over 10,000",31,22
+iWildCam,ADWIN,5000,after,"under 1,000",20,9
+iWildCam,ADWIN,5000,before,"1,000 to 10,000",22,16
+iWildCam,ADWIN,5000,before,"over 10,000",32,17
+iWildCam,ADWIN,5000,before,"under 1,000",18,10
+iWildCam,DDM,1000,after,"1,000 to 10,000",21,7
+iWildCam,DDM,1000,after,"over 10,000",31,13
+iWildCam,DDM,1000,after,"under 1,000",20,7
+iWildCam,DDM,1000,before,"1,000 to 10,000",22,11
+iWildCam,DDM,1000,before,"over 10,000",32,10
+iWildCam,DDM,1000,before,"under 1,000",18,6
+iWildCam,DDM,2000,after,"1,000 to 10,000",21,4
+iWildCam,DDM,2000,after,"over 10,000",31,13
+iWildCam,DDM,2000,after,"under 1,000",20,4
+iWildCam,DDM,2000,before,"1,000 to 10,000",22,10
+iWildCam,DDM,2000,before,"over 10,000",32,8
+iWildCam,DDM,2000,before,"under 1,000",18,3
+iWildCam,DDM,5000,after,"1,000 to 10,000",21,4
+iWildCam,DDM,5000,after,"over 10,000",31,12
+iWildCam,DDM,5000,after,"under 1,000",20,3
+iWildCam,DDM,5000,before,"1,000 to 10,000",22,9
+iWildCam,DDM,5000,before,"over 10,000",32,9
+iWildCam,DDM,5000,before,"under 1,000",18,1
+iWildCam,EDDM,1000,after,"1,000 to 10,000",21,1
+iWildCam,EDDM,1000,after,"over 10,000",31,11
+iWildCam,EDDM,1000,after,"under 1,000",20,4
+iWildCam,EDDM,1000,before,"1,000 to 10,000",22,7
+iWildCam,EDDM,1000,before,"over 10,000",32,4
+iWildCam,EDDM,1000,before,"under 1,000",18,5
+iWildCam,EDDM,2000,after,"1,000 to 10,000",21,3
+iWildCam,EDDM,2000,after,"over 10,000",31,10
+iWildCam,EDDM,2000,after,"under 1,000",20,3
+iWildCam,EDDM,2000,before,"1,000 to 10,000",22,8
+iWildCam,EDDM,2000,before,"over 10,000",32,3
+iWildCam,EDDM,2000,before,"under 1,000",18,5
+iWildCam,EDDM,5000,after,"1,000 to 10,000",21,2
+iWildCam,EDDM,5000,after,"over 10,000",31,11
+iWildCam,EDDM,5000,after,"under 1,000",20,3
+iWildCam,EDDM,5000,before,"1,000 to 10,000",22,9
+iWildCam,EDDM,5000,before,"over 10,000",32,3
+iWildCam,EDDM,5000,before,"under 1,000",18,4
+iWildCam,KSWIN,1000,after,"1,000 to 10,000",21,15
+iWildCam,KSWIN,1000,after,"over 10,000",31,26
+iWildCam,KSWIN,1000,after,"under 1,000",20,12
+iWildCam,KSWIN,1000,before,"1,000 to 10,000",22,17
+iWildCam,KSWIN,1000,before,"over 10,000",32,23
+iWildCam,KSWIN,1000,before,"under 1,000",18,13
+iWildCam,KSWIN,2000,after,"1,000 to 10,000",21,11
+iWildCam,KSWIN,2000,after,"over 10,000",31,26
+iWildCam,KSWIN,2000,after,"under 1,000",20,9
+iWildCam,KSWIN,2000,before,"1,000 to 10,000",22,15
+iWildCam,KSWIN,2000,before,"over 10,000",32,19
+iWildCam,KSWIN,2000,before,"under 1,000",18,12
+iWildCam,RDDM,1000,after,"1,000 to 10,000",21,7
+iWildCam,RDDM,1000,after,"over 10,000",31,19
+iWildCam,RDDM,1000,after,"under 1,000",20,9
+iWildCam,RDDM,1000,before,"1,000 to 10,000",22,13
+iWildCam,RDDM,1000,before,"over 10,000",32,14
+iWildCam,RDDM,1000,before,"under 1,000",18,8
+iWildCam,RDDM,2000,after,"1,000 to 10,000",21,7
+iWildCam,RDDM,2000,after,"over 10,000",31,18
+iWildCam,RDDM,2000,after,"under 1,000",20,8
+iWildCam,RDDM,2000,before,"1,000 to 10,000",22,13
+iWildCam,RDDM,2000,before,"over 10,000",32,11
+iWildCam,RDDM,2000,before,"under 1,000",18,9
+iWildCam,RDDM,5000,after,"1,000 to 10,000",21,6
+iWildCam,RDDM,5000,after,"over 10,000",31,15
+iWildCam,RDDM,5000,after,"under 1,000",20,6
+iWildCam,RDDM,5000,before,"1,000 to 10,000",22,12
+iWildCam,RDDM,5000,before,"over 10,000",32,11
+iWildCam,RDDM,5000,before,"under 1,000",18,4
+iWildCam,memoryless,1000,after,"1,000 to 10,000",21,8
+iWildCam,memoryless,1000,after,"over 10,000",31,7
+iWildCam,memoryless,1000,after,"under 1,000",20,2
+iWildCam,memoryless,1000,before,"1,000 to 10,000",22,7
+iWildCam,memoryless,1000,before,"over 10,000",32,3
+iWildCam,memoryless,1000,before,"under 1,000",18,7
+iWildCam,memoryless,2000,after,"1,000 to 10,000",21,3
+iWildCam,memoryless,2000,after,"over 10,000",31,8
+iWildCam,memoryless,2000,after,"under 1,000",20,5
+iWildCam,memoryless,2000,before,"1,000 to 10,000",22,6
+iWildCam,memoryless,2000,before,"over 10,000",32,4
+iWildCam,memoryless,2000,before,"under 1,000",18,6
+iWildCam,memoryless,5000,after,"1,000 to 10,000",21,1
+iWildCam,memoryless,5000,after,"over 10,000",31,2
+iWildCam,memoryless,5000,after,"under 1,000",20,1
+iWildCam,memoryless,5000,before,"1,000 to 10,000",22,0
+iWildCam,memoryless,5000,before,"over 10,000",32,3
+iWildCam,memoryless,5000,before,"under 1,000",18,1
+iWildCam,periodic,1000,after,"1,000 to 10,000",21,11
+iWildCam,periodic,1000,after,"over 10,000",31,19
+iWildCam,periodic,1000,after,"under 1,000",20,3
+iWildCam,periodic,1000,before,"1,000 to 10,000",22,11
+iWildCam,periodic,1000,before,"over 10,000",32,12
+iWildCam,periodic,1000,before,"under 1,000",18,10
+iWildCam,periodic,2000,after,"1,000 to 10,000",21,0
+iWildCam,periodic,2000,after,"over 10,000",31,9
+iWildCam,periodic,2000,after,"under 1,000",20,3
+iWildCam,periodic,2000,before,"1,000 to 10,000",22,2
+iWildCam,periodic,2000,before,"over 10,000",32,6
+iWildCam,periodic,2000,before,"under 1,000",18,4
+iWildCam,periodic,5000,after,"1,000 to 10,000",21,0
+iWildCam,periodic,5000,after,"over 10,000",31,2
+iWildCam,periodic,5000,after,"under 1,000",20,2
+iWildCam,periodic,5000,before,"1,000 to 10,000",22,1
+iWildCam,periodic,5000,before,"over 10,000",32,1
+iWildCam,periodic,5000,before,"under 1,000",18,2

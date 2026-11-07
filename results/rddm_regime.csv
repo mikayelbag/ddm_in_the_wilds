@@ -1,0 +1,6 @@
+benchmark,n,alarms,mean concept length,max-recomputations,largest stored window,window cap,max cap
+camelyon17,12000,36,333.3,0,2269,7000,40000
+rxrx1,13200,13,1015.4,0,4734,7000,40000
+terra,3891,24,162.1,0,577,7000,40000
+domainnet,52764,28,1884.4,0,7000,7000,40000
+waterbirds,2897,4,724.2,0,2203,7000,40000

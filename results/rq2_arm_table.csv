@@ -1,0 +1,9 @@
+benchmark,architecture,error rate,shift error rate,gap,standardized gap,more robust (raw),more robust (standardized)
+Camelyon17,ResNet-50,0.119,0.138,0.019,0.06,yes,yes
+Camelyon17,DINOv2 ViT-S/14,0.108,0.14,0.031,0.101,,
+DomainNet,ResNet-50,0.242,0.891,0.648,1.514,,yes
+DomainNet,DINOv2 ViT-S/14,0.182,0.79,0.607,1.573,yes,
+Terra Incognita,ResNet-50,0.215,0.776,0.56,1.364,,
+Terra Incognita,DINOv2 ViT-S/14,0.234,0.728,0.494,1.166,yes,yes
+Waterbirds,ResNet-50,0.046,0.417,0.371,1.767,,yes
+Waterbirds,DINOv2 ViT-S/14,0.022,0.293,0.271,1.844,yes,

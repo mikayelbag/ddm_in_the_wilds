@@ -1,0 +1,7 @@
+detector,resets,median acq,median iid,band lo,band hi,n acq updates,n iid updates
+DDM,True,24.0,12.0,16.975,31.0,902,7248
+DDM,False,19.5,12.0,5.9625,48.07500000000002,34,4623
+RDDM,True,26.0,11.0,17.0,28.05000000000001,727,19988
+RDDM,False,26.0,11.0,16.975,28.025000000000006,740,20258
+EDDM,True,0.0,0.0,0.0,0.0,70,4315
+EDDM,False,0.0,0.0,0.0,0.0,3,411

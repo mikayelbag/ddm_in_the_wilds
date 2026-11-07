@@ -1,0 +1,10 @@
+benchmark,detector,acquisition,i.i.d.,block shuf,within-block shuf,inflation,p
+Camelyon17,DDM,1.0,0.05,1.46,0.81,22.0,0.001
+Camelyon17,EDDM,3.75,1.9,3.85,2.99,2.0,0.135
+Camelyon17,RDDM,3.0,0.44,3.85,1.77,6.9,0.001
+RxRx1,DDM,0.08,0.01,0.69,0.09,10.5,0.09
+RxRx1,EDDM,5.23,1.33,5.84,2.43,3.9,0.019
+RxRx1,RDDM,0.98,0.25,3.85,1.12,4.0,0.047
+Terra Incognita,DDM,4.37,0.13,2.16,1.28,34.0,0.001
+Terra Incognita,EDDM,5.14,2.89,4.74,4.43,1.8,0.022
+Terra Incognita,RDDM,6.17,0.85,6.3,6.84,7.3,0.002

@@ -1,0 +1,16 @@
+benchmark,domains,orders,orders exhaustive,folds,arm,tuning orders per fold,scored streams,drifts per stream,scored drift events,stream length
+Camelyon17,5,120,True,4,intact,90,120,4,480,20000
+Camelyon17,5,120,True,4,blocks-permuted,90,240,4,960,20000
+Camelyon17,5,120,True,4,shuffled,90,240,4,960,20000
+RxRx1,51,120,False,4,intact,90,120,50,6000,20400
+RxRx1,51,120,False,4,blocks-permuted,90,240,50,12000,20400
+RxRx1,51,120,False,4,shuffled,90,240,50,12000,20400
+Terra Incognita,4,24,True,4,intact,18,24,3,72,15586
+Terra Incognita,4,24,True,4,blocks-permuted,18,192,3,576,15586
+Terra Incognita,4,24,True,4,shuffled,18,192,3,576,15586
+CivilComments,4,24,True,4,intact,18,24,3,72,15597
+CivilComments,4,24,True,4,blocks-permuted,18,192,3,576,15597
+CivilComments,4,24,True,4,shuffled,18,192,3,576,15597
+iWildCam,4,24,True,4,intact,18,24,3,72,11944
+iWildCam,4,24,True,4,blocks-permuted,18,192,3,576,11944
+iWildCam,4,24,True,4,shuffled,18,192,3,576,11944

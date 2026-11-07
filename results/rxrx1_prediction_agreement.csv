@@ -1,0 +1,5 @@
+split,samples,agreement
+id_test,13200,0.998
+val,1600,0.9988
+test,5600,0.9989
+overall,20400,0.9983

@@ -1,0 +1,11 @@
+benchmark,architecture,accuracy,majority-class accuracy,lift,viable
+Camelyon17,ResNet-50,0.8815,0.519,0.3625,True
+Camelyon17,DINOv2 ViT-S/14,0.8918,0.519,0.3728,True
+RxRx1,ResNet-50,0.0065,0.0049,0.0017,False
+RxRx1,DINOv2 ViT-S/14,0.014,0.0049,0.0091,False
+DomainNet,ResNet-50,0.7579,0.0049,0.7529,True
+DomainNet,DINOv2 ViT-S/14,0.8177,0.0049,0.8128,True
+Terra Incognita,ResNet-50,0.7849,0.448,0.3369,True
+Terra Incognita,DINOv2 ViT-S/14,0.7661,0.448,0.3182,True
+Waterbirds,ResNet-50,0.9537,0.7784,0.1754,True
+Waterbirds,DINOv2 ViT-S/14,0.9779,0.7784,0.1995,True

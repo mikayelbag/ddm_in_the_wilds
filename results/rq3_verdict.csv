@@ -1,0 +1,12 @@
+claim,holds on,note
+DDM outscores EDDM over all counted cells of a benchmark,5/5,"all 20 matched de-duplicated cells, benchmark by benchmark"
+DDM detects sooner at the reference budget of 2.0 per 1000,4/5,one cell per benchmark; this is the frame the gradual comparison uses
+"...and the win is genuine: every run caught, faster than the placebo",3/5,"a win on schedule-firing, or over a detector that missed, is not detection"
+...and that genuine win holds where the stream is acquisition-ordered,2/3,the three benchmarks that record a capture order; RxRx1 fails the placebo
+every budget in the sweep (0.25 to 5 per 1000) is attainable,3/5,elsewhere the detector floor sits above the strictest budgets
+"every shifted domain is caught, at some budget, faster than the placebo",4/5,detected-share alone cannot say this: long targets make chance detection near 1
+the more robust architecture is the slower one to monitor (H2),3/4,"per benchmark, over the benchmarks the RQ2 probes can speak for"
+...and with robustness in standardized rather than raw units,1/4,the units the binomial bound is written in; see RQ2
+the larger-gap arm is the faster one within a benchmark,3/4,the only contrast in which architecture is the variable
+"the abrupt DDM-EDDM ordering survives a ramp, by delay",2/5,"ramps of [1000, 4000, 16000] samples, winners guarded by the placebo"
+...and by placebo-corrected detection share,3/5,detection share net of each detector's own placebo share

@@ -116,12 +116,11 @@ print("wrote 17_t_unreached.tex, 18_t_null.tex, 19_t_rq2_rank.tex")
 
 
 # ------------------------------------------------------------------ references outside the grid
-per = pd.read_csv(RQ1 / "periodic_reference.csv")
 ext = pd.read_csv(RQ1 / "extra_detectors.csv")
 pri = pd.read_csv(RQ1 / "primary_intact.csv")
 iso = pd.read_csv(RQ1 / "iso_recall.csv").set_index(["benchmark", "target recall"])
 BUD, REC = [1000, 5000], [0.5, 0.8]
-NAMES = ["periodic", "Page-Hinkley", "HDDM-A", "ADWIN", "KSWIN"]
+NAMES = ["Page-Hinkley", "HDDM-A", "ADWIN", "KSWIN"]
 
 
 def cell(frame, b, mode, target, column):
@@ -138,17 +137,13 @@ for b in BENCH:
     for name in NAMES:
         vals = []
         for A in BUD:
-            if name == "periodic":
-                vals.append(show(cell(per, b, "budget", A, "recall")))
-            elif name in ("Page-Hinkley", "HDDM-A"):
+            if name in ("Page-Hinkley", "HDDM-A"):
                 vals.append(show(cell(ext[ext["detector"] == name], b, "budget", A, "recall")))
             else:
                 x = pri[(pri["benchmark"] == b) & (pri["detector"] == name) & (pri["arl0 target"] == A)]
                 vals.append(show(float(x["episode recall"].iloc[0]) if len(x) else np.nan))
         for q in REC:
-            if name == "periodic":
-                vals.append(show(cell(per, b, "recall", q, "fa per 1000"), 2))
-            elif name in ("Page-Hinkley", "HDDM-A"):
+            if name in ("Page-Hinkley", "HDDM-A"):
                 vals.append(show(cell(ext[ext["detector"] == name], b, "recall", q, "fa per 1000"), 2))
             else:
                 vals.append(show(float(iso.loc[(b, q), f"{name} fa"]), 2))
@@ -157,9 +152,8 @@ for b in BENCH:
 (PAPER / "20_t_references.tex").write_text(GEN + "\n".join([
     r"\begin{table}[t]",
     r"\caption{References outside the grid on the error bit, \texttt{intact}, against the two leaders. Recall at"
-    r" one false alarm per 1\,000 and 5\,000 samples; false alarms per 1\,000 at recall 0.5 and 0.8. The periodic"
-    r" alarm carries no information; its period is the best in the band or the quietest reaching the target,"
-    r" over all orders. A dash is a target not reached on all folds.}",
+    r" one false alarm per 1\,000 and 5\,000 samples; false alarms per 1\,000 at recall 0.5 and 0.8. A dash is a"
+    r" target not reached on all folds.}",
     r"\label{tab:references}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
     r"\begin{tabular}{llrrrr}", r"\toprule",
     r"benchmark & detector & 1\,000 & 5\,000 & 0.5 & 0.8 \\", r"\midrule", *rows[:-1],
@@ -189,8 +183,8 @@ for b in BENCH:
 (PAPER / "21_t_selection.tex").write_text(GEN + "\n".join([
     r"\begin{table*}[t]",
     r"\caption{Stricter selection, held-out folds, means over detectors and targets. Shared: the study's pick,"
-    r" scored on the events touching each group of domains. Unseen: chosen without those domains, scored on the"
-    r" same events. Without positions: chosen by total alarm rate alone, recall at a fixed budget over all events.}",
+    r" scored on the changes and stretches touching each group of domains. Unseen: chosen without those domains, scored on the"
+    r" same changes and stretches. Without positions: chosen by total alarm rate alone, recall at a fixed budget over all changes.}",
     r"\label{tab:transfer-sel}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
     r"\begin{tabular}{llrrrrr}", r"\toprule",
     r" & & \multicolumn{2}{c}{recall at a budget} & \multicolumn{2}{c}{false alarms at a recall} & without \\",

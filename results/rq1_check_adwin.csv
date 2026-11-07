@@ -1,0 +1,4 @@
+benchmark,cuts,"window kept, min","window kept, median","window kept, max"
+Camelyon17,97,51,168.0,1414
+RxRx1,28,136,976.0,2504
+Terra Incognita,7,451,893.0,1436
