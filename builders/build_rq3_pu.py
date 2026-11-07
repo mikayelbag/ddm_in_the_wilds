@@ -146,6 +146,9 @@ if VARIANT:
     for d in (RESULTS, FIGURES, SIGNAL_CACHE):
         d.mkdir(parents=True, exist_ok=True)
 """)
+setup = edit(setup, '    frame.to_csv(RESULTS / f"{name}.csv", index=False)\n',
+             '    if MAIN and os.environ.get("RQ3_BENCH"):        # a subset run never replaces the main tables\n'
+             '        return frame\n    frame.to_csv(RESULTS / f"{name}.csv", index=False)\n')
 setup += ('\nCHANNEL_COLOUR.update({"c2stfg": "#d98c7a", "px": "#2a78d6", "uw": "#2e8b57", "pu": "#7b52ab",\n'
           '                       "cpu": "#2b2b2b", "ks": "#9a9a9a", "mmd": "#6f6f6f", "bbsd": "#b8a36b"})\n')
 code(setup)

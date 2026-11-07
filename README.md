@@ -114,7 +114,7 @@ activations, all on the window pairs with T = 100). The signals
 are cached under `results/rq3/signals/` (not committed); a window that recurs across domain orders
 is computed once. Robustness variants run the same notebook with `RQ3_SEED=1` or `2`, or
 `RQ3_BACKBONE=dinov2`, and write `results/rq3/<variant>/`; `RQ3_BENCH` restricts the benchmarks
-(the seed variants run on the five, fMoW is run at seed 0 on both backbones):
+(the seed variants run on the five, fMoW is run at seed 0 on both backbones) and at seed 0 writes no tables:
 
 ```
 RQ3_SEED=1 RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam \
