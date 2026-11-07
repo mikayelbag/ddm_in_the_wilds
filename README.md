@@ -12,14 +12,14 @@ KSWIN on real image streams, holds every detector to the same false-alarm budget
 comparing them, and then replaces the error bit with a per-sample classifier two-sample test on a
 frozen ResNet-50's penultimate-layer activations, leaving the rest of the protocol unchanged.
 
-| | Camelyon17 | RxRx1 | Terra Incognita | CivilComments | iWildCam |
-|---|---|---|---|---|---|
-| samples | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs | online comments | camera-trap photographs |
-| task | tumour / normal | which treatment (1,139 classes: 1,108 siRNAs, 30 positive controls, 1 negative control) | which animal (10) | toxic / not | which animal (182) |
-| domain | hospital (5) | experiment (51) | camera (4) | publication (4) | location (4) |
-| block | slide | plate | camera-day | article | camera-day |
-| order source | slide, patch coordinates | experiment, plate, well | capture time | posting time | capture time |
-| classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here | linear probe on all-MiniLM-L6-v2 | linear probe on ImageNet ResNet-50 |
+| | Camelyon17 | RxRx1 | Terra Incognita | CivilComments | iWildCam | fMoW (RQ3 only) |
+|---|---|---|---|---|---|---|
+| samples | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs | online comments | camera-trap photographs | 224x224 satellite images |
+| task | tumour / normal | which treatment (1,139 classes: 1,108 siRNAs, 30 positive controls, 1 negative control) | which animal (10) | toxic / not | which animal (182) | land use (62) |
+| domain | hospital (5) | experiment (51) | camera (4) | publication (4) | location (4) | region (4) |
+| block | slide | plate | camera-day | article | camera-day | site |
+| order source | slide, patch coordinates | experiment, plate, well | capture time | posting time | capture time | first capture, capture time |
+| classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here | linear probe on all-MiniLM-L6-v2 | linear probe on ImageNet ResNet-50 | linear probe on ImageNet ResNet-50 |
 
 Within a domain, samples keep their acquisition order. Domains are capped to a common length by
 dropping whole blocks, concatenated in permuted orders, and every boundary between two domains
@@ -39,7 +39,7 @@ make eda       # notebooks/eda.ipynb, about a minute
 make figures   # paper figures from the committed results, a few seconds
 ```
 
-`make rq1` and `make rq2` re-run the two studies end to end. Without `make`:
+`make rq1`, `make rq2` and `make rq3` re-run the three studies end to end. Without `make`:
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
@@ -93,7 +93,7 @@ against the error bit re-scored under the same grid and span. Three feeds (`held
 contrast and the rank change. Writes `results/rq2/`; the C2ST signals are cached under
 `results/rq2/signals/` (not committed) and the first run computes them, once per distinct window.
 `RQ2_SEED=1` or `2` does the same as `RQ1_SEED` and writes `results/rq2/seed<n>/` with its own
-signal cache; the paper's seed runs set `RQ2_FEEDS=held,point`, which skips the step-1 signals.
+signal cache. `RQ2_FEEDS=held,point` skips the step-1 signals; the paper's seed runs keep all three feeds.
 
 `notebooks/rq2_transfer.ipynb` — RQ2's two channels under selection that never saw the scored
 domain and selection that never saw a change position, from the signals `rq2.ipynb` cached.
@@ -135,10 +135,11 @@ python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../wr
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
 python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection rules, published settings
 python scripts/paper_rq3_tables.py         # RQ3 tables, UW first: ablation, counts, online, domain checks, queued runs
+python scripts/paper_table_order.py        # the appendix in order of first citation
 ```
 
-`paper_rq3_tables.py` writes a table from a queued run only when its output is complete (every benchmark
-present); until then it writes the label and caption around a `\todo`, so the paper compiles.
+`paper_table_order.py` runs last: it cuts those files into tables and writes `24_appendix_tables.tex`, the appendix in
+the order the text first cites them.
 
 Checks outside the notebooks. Each script's docstring gives its method and what it writes; all read the
 caches and the signals the notebooks stored.
@@ -154,8 +155,15 @@ python scripts/rq3_domain_checks.py        # leave-domain-out and domain bootstr
 python scripts/rq3_online_baselines.py     # Jang, Cobb, scan B, conformal under this protocol (results/rq3/online/)
 python scripts/rq3_online_paired.py        # UW, UA, UA+R against them, change by change (results/rq3/online/paired.csv)
 python scripts/rq3_selection_checks.py     # RQ3 selection with other bands and no positions (results/rq3/selection_checks.csv)
-python scripts/rq3_uw_sensitivity.py       # PRE pool, ridge, refresh interval (results/rq3/sensitivity/)
+python scripts/rq3_uw_sensitivity.py       # PRE pool, ridge, refresh interval (results/rq3/sensitivity/); SENS_T=200 for the T = 200 pairs
 python scripts/rq3_latency.py              # cost of one score update, on an idle machine (results/rq3/latency.csv)
+python scripts/rq3_heldout_overlap.py      # how much of a held-out fold the tuning folds saw (results/rq3/heldout_overlap.csv)
+python scripts/rq3_save_picks.py           # the picks of a finished run (<run>/chosen_configs.csv)
+python scripts/rq3_block_alarms.py         # false alarms against block boundaries (results/rq3/block_alarms.csv)
+python scripts/rq3_uw_refit.py             # leave-domain-out with PRE refitted (results/rq3/domain_checks/uw_refit.csv)
+python scripts/rq3_extra_channels.py ablation_t200    # the ablation on T = 200 pairs (results/rq3/ablation_t200/)
+python scripts/rq3_extra_channels.py c2st_ax          # C2ST's accuracy on AX's components (results/rq3/c2st_ax/)
+python scripts/rq3_extra_channels.py shift_features   # KS and MMD on UW's features (results/rq3/shift_features/)
 ```
 
 `RQ3_SEED=1` or `2` with `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam` runs `rq3_online_baselines.py` at another

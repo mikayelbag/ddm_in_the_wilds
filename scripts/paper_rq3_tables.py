@@ -402,12 +402,16 @@ if (CHECKS / "domain_inference.csv").exists():
     # 2,000 draws set the floor of the domain p-value: at the floor no draw had the other sign
     inf["same sign"] = np.where(inf["domain p"] < 1.5 * 2 / 2000, np.sign(inf["diff"]), 0)
     FEW = [b for b in FIVE if b != "RxRx1"]
+    few = inf[inf["benchmark"].isin(FEW) & (inf["channel"] == "uw") & inf["vs"].isin(["c2st", "c2stfg"] + BASELINES)
+              & inf["target"].isin(STRICT)]
+    SHARE = float((1 - (few["domain p"] * 2001 / 2 - 1) / 2000).median())
     out += [r"\begin{table*}[t]",
             r"\caption{Ahead / behind counts at the strict budgets, seed 0, detector ANY, under the resampling units of"
             r" Section~\ref{sec:metrics}, each Holm-adjusted over all budgets of one channel against one reference. Domains:"
             r" the domain bootstrap as a test, on RxRx1 alone, which has 34. Same sign: on the benchmarks with four or five"
             r" domains and on fMoW, budgets at which the difference has one sign in every resample of at least two domains, which"
-            r" describes and does not test.}",
+            r" describes and does not test. UW's median share of resamples with the sign of the mean difference over those"
+            rf" comparisons is {SHARE:.2f}.}}",
             r"\label{tab:rq3domain}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
             r"\begin{tabular}{llccccccc}", r"\toprule",
             r" & & \multicolumn{2}{c}{five benchmarks, of 15} & RxRx1, of 3 & four others, of 12 & \multicolumn{3}{c}{fMoW, of 3} \\",
@@ -474,7 +478,7 @@ edge_targets = sorted(edge["target"].unique())
 out += [r"\begin{table*}[t]",
         r"\caption{RQ3's channels under the lower-edge rule at every budget, detector ANY, held-out folds, seed 0, mean over"
         r" the six benchmarks. Each cell: recall / false alarms per 1\,000 samples. Down a column the false alarms are"
-        r" close, so channels compare there. The cap of Section~\ref{sec:nopositions} binds on RxRx1 and near the strictest budget.}",
+        r" close, so channels compare there. The cap of Section~\ref{sec:nopositions} comes close only on RxRx1; in RQ3 $L$ varies by domain.}",
         r"\label{tab:rq3loweredge}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{l" + "c" * len(edge_targets) + "}", r"\toprule",
         " & " + " & ".join(thousands(t) for t in edge_targets) + r" \\", r"\midrule"]
