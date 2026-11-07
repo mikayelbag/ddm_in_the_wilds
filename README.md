@@ -1,9 +1,11 @@
 # DDMs in the Wild
 
-Concept drift detection on deployed classifiers: UW, a label-free monitor that discounts ordinary
-block-to-block variation, against a label-free representation channel, shift tests, published online
-detectors and five error-stream detectors, under two calibrations, on benchmarks (five of images, one of
-text) whose streams change domain at known points.
+Concept drift detection on deployed classifiers: the label-free PRE pipeline, 99 features fitted once on a
+pre-deployment pool of source blocks and whitened against the variation between blocks of one domain, read by
+plain two-sample tests (KS, MMD, and UW, a cross-fitted classifier test), against a label-free representation
+channel, the same tests on standard features, published online detectors and five error-stream detectors, under
+two calibrations, on benchmarks (five of images, one of text) whose streams change domain at known points. Most of
+the gain is the feature set; whether the whitening works by discounting changes of block is not established.
 
 A deployed image classifier loses accuracy when its inputs start coming from a source it never
 trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
@@ -158,10 +160,13 @@ python scripts/rq3_online_paired.py        # UW, UA, UA+R against them, change b
 python scripts/rq3_selection_checks.py     # RQ3 selection with other bands and no positions (results/rq3/selection_checks.csv)
 python scripts/rq3_uw_sensitivity.py       # PRE pool, ridge, refresh interval (results/rq3/sensitivity/); SENS_T=200 for the T = 200 pairs
 python scripts/rq3_latency.py              # cost of one score update, on an idle machine (results/rq3/latency.csv)
+RQ3_OUT=results/rq3_v2 LATENCY_ROWS=pipeline python scripts/rq3_latency.py  # KS and MMD on the 99 features (latency_pipeline.csv)
 python scripts/rq3_heldout_overlap.py      # how much of a held-out fold the tuning folds saw (results/rq3/heldout_overlap.csv)
 python scripts/rq3_save_picks.py           # the picks of a finished run (<run>/chosen_configs.csv)
 python scripts/rq3_block_alarms.py         # false alarms against block boundaries (results/rq3/block_alarms.csv)
 python scripts/rq3_uw_refit.py             # leave-domain-out with PRE refitted (results/rq3/domain_checks/uw_refit.csv)
+RQ3_V2=1 python scripts/rq3_shift_refit.py # the same for KS on PRE's features, whitened and not (results/rq3_v2/domain_checks_shift/shift_refit.csv)
+RQ3_V2=1 python scripts/rq3_fold_map.py    # the tail-mapped tests with each fold's own map (<run>/fold_map/); RQ3_SEED, RQ3_BACKBONE
 python scripts/rq3_uncapped.py signals     # KS, MMD and BBSD without the p-value cap (results/rq3_v2/); then evaluate
 python scripts/rq3_v2_tree.py              # results/rq3_v2/ as a complete tree: RQ3_RESULTS=results/rq3_v2 for the tables and figure
 python scripts/rq3_paired_bootstrap.py     # the paired bootstrap of a run at 20,000 replicates (<run>/paired_m20000.csv)
@@ -178,7 +183,10 @@ python scripts/rq3_extra_channels.py statistic_split  # accuracy or AUC against 
 python scripts/rq3_extra_channels.py uw_scale         # UW's features at unit mean variance on PRE (results/rq3/uw_scale/)
 ```
 
-The paper's RQ3 tables read `RQ3_RESULTS=results/rq3_v2`; `results/rq3/` keeps the capped run. The picks of
+The paper's RQ3 tables read `RQ3_RESULTS=results/rq3_v2`; `results/rq3/` keeps the capped run. KS, MMD, BBSD and the
+tests on PRE's features map their statistic by its tail share over every stream of a benchmark; with `RQ3_MAP=tuning`
+the RQ3 generator and figure read instead the rows of `<run>/fold_map/`, where each fold's map pools that fold's tuning
+streams alone (`scripts/rq3_map_switch.py`). The picks of
 `results/rq3_v2/`, its seeds, backbone and `shift_features/`, and of `results/rq3/statistic_split/` and `uw_scale/` are
 committed as `chosen_configs.csv.gz`: `gunzip -k` them before a script that reads `chosen_configs.csv`.
 

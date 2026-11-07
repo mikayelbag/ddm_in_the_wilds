@@ -170,7 +170,7 @@ lod2 = pd.read_csv(RQ2 / "leave_domain_out.csv") if (RQ2 / "leave_domain_out.csv
 fr1 = pd.read_csv(RQ1 / "label_free.csv")
 fr2 = pd.read_csv(RQ2 / "label_free.csv") if (RQ2 / "label_free.csv").exists() else None
 rows = []
-for b in BENCH:
+for b in BENCH + ["all"]:
     for label, frame, free in (("RQ1, error bit", lod1, fr1),
                                ("RQ2, error bit", None if lod2 is None else lod2[lod2["channel"] == "error"],
                                 None if fr2 is None else fr2[fr2["channel"] == "error"]),
@@ -178,22 +178,27 @@ for b in BENCH:
                                 None if fr2 is None else fr2[fr2["channel"] == "c2st"])):
         if frame is None:
             continue
-        g = frame[(frame["benchmark"] == b) & (frame["mode"] == "budget")]
-        h = frame[(frame["benchmark"] == b) & (frame["mode"] == "recall")]
-        f = free[free["benchmark"] == b]
-        rows.append(f"{b if label.startswith('RQ1') else ''} & {label} & {g['recall shared'].mean():.3f} & "
-                    f"{g['recall unseen'].mean():.3f} & {h['fa per 1000 shared'].mean():.2f} & "
+        here = (lambda t: t) if b == "all" else (lambda t: t[t["benchmark"] == b])   # all: pooled over the rows
+        g = here(frame)[here(frame)["mode"] == "budget"]
+        h = here(frame)[here(frame)["mode"] == "recall"]
+        f = here(free)
+        rows.append(f"{('all benchmarks' if b == 'all' else b) if label.startswith('RQ1') else ''} & {label} & {g['recall shared'].mean():.3f} & "
+                    f"{g['recall unseen'].mean():.3f} & {g['fa per 1000 shared'].mean():.2f} & "
+                    f"{g['fa per 1000 unseen'].mean():.2f} & {h['fa per 1000 shared'].mean():.2f} & "
                     f"{h['fa per 1000 unseen'].mean():.2f} & {f['recall'].mean():.3f} \\\\")
     rows.append(r"\midrule")
 (PAPER / "21_t_selection.tex").write_text(GEN + "\n".join([
     r"\begin{table*}[t]",
     r"\caption{Stricter selection, held-out folds, means over detectors and targets. Shared: the study's pick,"
     r" scored on the changes and stretches touching each group of domains. Unseen: chosen without those domains, scored on the"
-    r" same changes and stretches. Without positions: chosen by total alarm rate alone, recall at a fixed budget over all changes.}",
+    r" same changes and stretches. False alarms per 1\,000 samples, realised at the fixed budget and spent at the fixed recall."
+    r" Without positions: chosen by total alarm rate alone, recall at a fixed budget over all changes.}",
     r"\label{tab:transfer-sel}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
-    r"\begin{tabular}{llrrrrr}", r"\toprule",
-    r" & & \multicolumn{2}{c}{recall at a budget} & \multicolumn{2}{c}{false alarms at a recall} & without \\",
-    r"benchmark & channel & shared & unseen & shared & unseen & positions \\", r"\midrule", *rows[:-1],
+    r"\begin{tabular}{llrrrrrrr}", r"\toprule",
+    r" & & \multicolumn{4}{c}{at a budget} & \multicolumn{2}{c}{at a recall} & without \\",
+    r"\cmidrule(lr){3-6}\cmidrule(lr){7-8}",
+    r" & & \multicolumn{2}{c}{recall} & \multicolumn{2}{c}{false alarms} & \multicolumn{2}{c}{false alarms} & positions \\",
+    r"benchmark & channel & shared & unseen & shared & unseen & shared & unseen & recall \\", r"\midrule", *rows[:-1],
     r"\bottomrule", r"\end{tabular}", r"\end{table*}"]) + "\n")
 print("wrote 20_t_references.tex, 21_t_selection.tex")
 

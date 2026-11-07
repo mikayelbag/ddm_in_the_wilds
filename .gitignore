@@ -32,3 +32,4 @@ results/rq3_v2/dinov2/shift_features/chosen_configs.csv
 results/rq3_v2/shift_controls/chosen_configs.csv
 results/rq3_v2/shift_groups/chosen_configs.csv
 results/rq3_v2/*/shift_features/chosen_configs.csv
+results/rq3_v2/*/shift_controls/chosen_configs.csv
