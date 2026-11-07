@@ -713,7 +713,8 @@ cols = len(HCH) + 1
 out += [r"\begin{table*}[t]",
         r"\caption{KS and MMD on PRE's features, detector ANY, held-out folds, every window pair, at each run. KS and MMD: 32"
         r" components of the activations, as in Table~\ref{tab:rq3summary}. PRE: the pipeline's features unwhitened. Whitened:"
-        r" the pipeline's features. Recall: mean over the strict budgets. Seeds 1 and 2 cover the five benchmarks of RQ1 and RQ2.}",
+        r" the pipeline's features. Recall: mean over the strict budgets. False alarms: per 1\,000 samples at the recall targets 0.8"
+        r" and 0.9, mean over the five benchmarks of RQ1 and RQ2, which every channel reaches. Seeds 1 and 2 cover those five.}",
         r"\label{tab:rq3shift}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
         r"\begin{tabular}{l" + "c" * len(HCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in HCH) + r" \\"]
 for v, name in shift_runs:
@@ -724,6 +725,7 @@ for v, name in shift_runs:
         out.append(f"{SHORT.get(b, b)} & " + " & ".join(fmt(strict_recall(b, ch, r)) for ch, _ in HCH) + r" \\")
     for label, bb in [("mean of five", FIVE)] + ([("mean of six", bench)] if len(bench) == 6 else []):
         out.append(label + " & " + " & ".join(fmt(np.mean([strict_recall(b, ch, r) for b in bb])) for ch, _ in HCH) + r" \\")
+    out.append("false alarms, five & " + " & ".join(fmt(np.mean([high_fa(b, ch, r) for b in FIVE])) for ch, _ in HCH) + r" \\")
 out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 SHIFT_COUNTS = [("ks_uw", "ks"), ("ks_uw", "ks_pre"), ("ks_uw", "uw"), ("ks_pre", "ks"),
@@ -801,6 +803,58 @@ if (RES / "shift_groups" / "results.csv").exists():
             r"\begin{tabular}{l" + "c" * len(GCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in GCH) + r" \\", r"\midrule"]
     out += against(GCH, gr, gp, "ks_pre", BENCH, [("mean of five", FIVE), ("mean of six", BENCH)])
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ the whitened tests under leave-domain-out (written when run)
+if (RES / "domain_checks_shift" / "leave_domain_out.csv").exists():
+    ls = pd.read_csv(RES / "domain_checks_shift" / "leave_domain_out.csv")
+    ls = ls[ls["target"].isin(STRICT)]
+    old = pd.read_csv(RES / "domain_checks" / "leave_domain_out.csv")
+    both = ls.merge(old, on=["benchmark", "channel", "target"], suffixes=("", " old"))
+    assert len(both) and np.allclose(both["recall unseen"], both["recall unseen old"]), "domain_checks_shift does not reproduce"
+    LCH = [c for c in ("uw", "ks_uw", "ks_pre", "ks", "mmd_uw", "mmd_pre", "mmd", "c2stfg") if c in set(ls["channel"])]
+    LNAME = {**NAME, **dict(HCH)}
+    out += [r"\begin{table*}[t]",
+            r"\caption{Leave-domain-out selection of the shift tests on PRE's features, as in Table~\ref{tab:rq3lod}, seed 0, detector"
+            r" ANY, mean over the strict budgets: recall of the main run's pick (shared) and of the pick chosen without the scored"
+            r" domains (unseen), per benchmark and over the six; false alarms per 1\,000 samples, unseen; over: cells of 18 above the"
+            r" budget, unseen. UW, KS, MMD and C2ST-G reproduce Table~\ref{tab:rq3lod}.}",
+            r"\label{tab:rq3lodshift}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+            r"\resizebox{\textwidth}{!}{%", r"\begin{tabular}{l" + "c" * len(BENCH) + "cccc}", r"\toprule",
+            " & " + " & ".join(SHORT.get(b, b) for b in BENCH) + r" & shared & unseen & false alarms & over \\", r"\midrule"]
+    for ch in LCH:
+        g = ls[ls["channel"] == ch]
+        cells = [LNAME[ch]] + [f"{g[g['benchmark'] == b]['recall shared'].mean():.3f} / {g[g['benchmark'] == b]['recall unseen'].mean():.3f}"
+                               for b in BENCH]
+        over = g["fa per 1000 unseen"] * g["target"] / 1000.0
+        cells += [f"{g['recall shared'].mean():.3f}", f"{g['recall unseen'].mean():.3f}", f"{g['fa per 1000 unseen'].mean():.3f}",
+                  str(int((over > 1).sum()))]
+        out.append(" & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ online detectors on PRE's features (written when run)
+online_uw = {m: pd.read_csv(RES / "online_uw" / f"{m}.csv") for m in ONLINE if (RES / "online_uw" / f"{m}.csv").exists()}
+if online_uw:
+    def online_strict(frame, b):
+        g = frame[(frame["benchmark"] == b) & (frame["mode"] == "budget") & frame["target"].isin(STRICT)]
+        return g["recall"].mean() if len(g) == len(STRICT) else np.nan
+    base_online = {m: pd.read_csv(RES / "online" / f"{m}.csv") for m in online_uw}
+    cols_on = [(f"{ONLINE_NAME[m]}, 32 components", base_online[m]) for m in online_uw] + \
+              [(f"{ONLINE_NAME[m]}, whitened", online_uw[m]) for m in online_uw]
+    out += [r"\begin{table}[t]",
+            r"\caption{Published online detectors on the 32 components of Table~\ref{tab:rq3online} and on the PRE pipeline's whitened"
+            r" features, seed 0, held-out folds, selected as there. UW and whitened KS: detector ANY, as in Table~\ref{tab:rq3shift}."
+            r" Recall: mean over the strict budgets; -- where a budget is not reached.}",
+            r"\label{tab:rq3onlineuw}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular}{l" + "c" * (len(cols_on) + 2) + "}", r"\toprule",
+            " & " + " & ".join(n for n, _ in cols_on) + r" & UW & KS, whitened \\", r"\midrule"]
+    for b in BENCH:
+        vals = [online_strict(f, b) for _, f in cols_on] + [strict_recall(b, "uw"), strict_recall(b, "ks_uw", hr0)]
+        out.append(f"{SHORT.get(b, b)} & " + " & ".join(fmt(v) for v in vals) + r" \\")
+    for label, bb in (("mean of five", FIVE), ("mean of six", BENCH)):
+        vals = [np.mean([online_strict(f, b) for b in bb]) for _, f in cols_on] + \
+               [np.mean([strict_recall(b, "uw") for b in bb]), np.mean([strict_recall(b, "ks_uw", hr0) for b in bb])]
+        out.append(label + " & " + " & ".join(fmt(v) for v in vals) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 # ------------------------------------------------------------------ the p-value ceiling, first run only
 UNCAPPED = (RES / "map_camelyon17.csv").exists()
