@@ -55,10 +55,11 @@ if os.environ.get("EXTRA_ONLY"):
 if os.environ.get("EXTRA_PAIRS"):
     spec["pairs"] = [tuple(int(x) for x in os.environ["EXTRA_PAIRS"].split("|"))]
 if V2:
-    RESULTS = V2_ROOT / SUITE
+    ROOT_V2 = V2_ROOT / VARIANT if VARIANT else V2_ROOT   # seed 1, seed 2, DINOv2 go in their own folders
+    RESULTS = ROOT_V2 / SUITE
     RESULTS.mkdir(parents=True, exist_ok=True)
-    SIGNAL_DIR, MAPPED = V2_ROOT / "signals_raw" / SUITE, V2_ROOT / "signals" / SUITE
-    link_signals(MAPPED, V2_ROOT / "signals", ["ks", "mmd"])
+    SIGNAL_DIR, MAPPED = ROOT_V2 / "signals_raw" / SUITE, ROOT_V2 / "signals" / SUITE
+    link_signals(MAPPED, ROOT_V2 / "signals", ["ks", "mmd"])
     link_signals(MAPPED, MAIN_SIGNALS, ["uw"])
 else:
     RESULTS = out_dir(RESULTS / SUITE)
