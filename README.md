@@ -18,7 +18,7 @@ frozen ResNet-50's penultimate-layer activations, leaving the rest of the protoc
 | task | tumour / normal | which treatment (1,139 classes: 1,108 siRNAs, 30 positive controls, 1 negative control) | which animal (10) | toxic / not | which animal (182) | land use (62) |
 | domain | hospital (5) | experiment (51) | camera (4) | publication (4) | location (4) | region (4) |
 | block | slide | plate | camera-day | article | camera-day | site |
-| order source | slide, patch coordinates | experiment, plate, well | capture time | posting time | capture time | first capture, capture time |
+| order source | slide, row (sampled) | plate, row (sampled) | capture time | article id, posting time | capture time | first capture, capture time |
 | classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here | linear probe on all-MiniLM-L6-v2 | linear probe on ImageNet ResNet-50 | linear probe on ImageNet ResNet-50 |
 
 Within a domain, samples keep their acquisition order. Domains are capped to a common length by
@@ -59,7 +59,7 @@ notebooks/eda.ipynb   what the caches contain, accuracy on seen and unseen domai
                       block structure of the errors, domain separability of the activations
 notebooks/rq1.ipynb   RQ1: five detectors on the error bit
 notebooks/rq2.ipynb   RQ2: the same detectors on a C2ST of the activations
-notebooks/rq3.ipynb   RQ3: unit-aware C2ST channels learned from labelled source units
+notebooks/rq3.ipynb   RQ3: UW and the cross-fitted channels, learned from source blocks
 scripts/              cache building, paper figures and tables, checks outside the notebooks, cache download
 results/              every table the notebooks write (rq1/, rq2/, rq3/, eda/)
 figures/              every figure the notebooks write
@@ -161,6 +161,10 @@ python scripts/rq3_heldout_overlap.py      # how much of a held-out fold the tun
 python scripts/rq3_save_picks.py           # the picks of a finished run (<run>/chosen_configs.csv)
 python scripts/rq3_block_alarms.py         # false alarms against block boundaries (results/rq3/block_alarms.csv)
 python scripts/rq3_uw_refit.py             # leave-domain-out with PRE refitted (results/rq3/domain_checks/uw_refit.csv)
+python scripts/rq3_uncapped.py signals     # KS, MMD and BBSD without the p-value cap (results/rq3_v2/); then evaluate
+python scripts/rq3_v2_tree.py              # results/rq3_v2/ as a complete tree: RQ3_RESULTS=results/rq3_v2 for the tables and figure
+python scripts/rq3_paired_bootstrap.py     # the paired bootstrap of a run at 20,000 replicates (<run>/paired_m20000.csv)
+python scripts/rq3_cap_shares.py           # share of quiet positions at the p-value ceiling (results/rq3/cap_shares.csv)
 python scripts/rq3_extra_channels.py ablation_t200    # the ablation on T = 200 pairs (results/rq3/ablation_t200/)
 python scripts/rq3_extra_channels.py c2st_ax          # C2ST's accuracy on AX's components (results/rq3/c2st_ax/)
 python scripts/rq3_extra_channels.py shift_features   # KS and MMD on UW's features (results/rq3/shift_features/)

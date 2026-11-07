@@ -96,7 +96,7 @@ T_SMALL1 = table(
 r2 = pd.read_csv(RQ2 / "results.csv")
 hb = r2[(r2.feed == "held") & (r2["mode"] == "budget")].copy()
 hb = hb.sort_values(["benchmark", "detector", "target", "channel"])
-CH = {"error": "error bit", "c2st": "activations"}
+CH = {"error": "error bit", "c2st": "representation"}
 lines = []
 for _, r in hb.iterrows():
     ci = f"{r['episode recall']:.3f} [{r['recall lo']:.2f}, {r['recall hi']:.2f}]"
@@ -131,12 +131,12 @@ for d in DET:
 T_DETPAIR = table(
     "Per-detector channel contrast, held feed. Paired: mean recall over the $n$ budgets at "
     "which the detector can be calibrated on both channels, the gain, and the decided "
-    "comparisons won by the activations. Unpaired: mean over every budget each channel "
+    "comparisons won by the representation channel. Unpaired: mean over every budget each channel "
     "reaches, with that count in parentheses.",
     "tab:rq2detpair", "lc ccc c cc",
     "& & \\multicolumn{4}{c}{paired} & \\multicolumn{2}{c}{unpaired} \\\\\n"
     "\\cmidrule(lr){3-6}\\cmidrule(lr){7-8}\n"
-    "detector & $n$ & error bit & activations & gain & wins & error bit & activations \\\\", rows,
+    "detector & $n$ & error bit & representation & gain & wins & error bit & representation \\\\", rows,
     size="scriptsize", sep="3pt")
 
 # ------------------------------------------------------------------ inline: feeds
@@ -153,14 +153,14 @@ for f in ["held", "point", "every"]:
                 f"{q['delay error'] - q['delay c2st']:+.0f} \\\\")
 T_FEEDS = table(
     "The three feeds. Paired: budgets where both channels have a number, the mean gain in "
-    "recall and the decided comparisons the activations win. Unpaired: mean recall over every "
+    "recall and the decided comparisons the representation channel wins. Unpaired: mean recall over every "
     "budget each channel reaches, with the count in parentheses. Small: ratio of activation "
     "to error-bit recall on changes below 0.02 in error rate on RxRx1 and Camelyon17, paired. Delay: samples "
-    "by which the activations lead on the paired budgets.",
+    "by which the representation channel leads on the paired budgets.",
     "tab:rq2-feeds", "lccc ccc cc",
     "& \\multicolumn{3}{c}{paired} & \\multicolumn{3}{c}{unpaired} & & \\\\\n"
     "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\n"
-    "feed & $n$ & gain & wins & error bit & activations & gain & small & delay \\\\", rows,
+    "feed & $n$ & gain & wins & error bit & representation & gain & small & delay \\\\", rows,
     size="scriptsize", sep="3pt")
 
 # ------------------------------------------------------------------ A3: provenance tables
@@ -265,7 +265,7 @@ def _cost(b):
     return out
 T_COST2 = table(
     "RQ2, fixed recall, held feed: false alarms per 1\\,000 spent to reach each target on the "
-    "error bit / on the activations, per detector and as the median over the five. A dash is "
+    "error bit / on the representation channel, per detector and as the median over the five. A dash is "
     "a target the detector cannot reach on that channel.",
     "tab:rq2cost", "ll ccccc c",
     "benchmark & recall & DDM & EDDM & RDDM & ADWIN & KSWIN & median \\\\",

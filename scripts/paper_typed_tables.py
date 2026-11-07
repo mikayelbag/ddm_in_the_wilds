@@ -106,10 +106,10 @@ held_e = rk[(rk["feed"] == "held") & (rk["channel"] == "error")]
 held_c = rk[(rk["feed"] == "held") & (rk["channel"] == "c2st")]
 key = ["benchmark", "arl0 target"]
 shared = held_e[key].merge(held_c[key])
-rows = [line("held", "error bit", held_e), line("", "activations", held_c),
-        line("", "error bit, shared", held_e.merge(shared)), line("", "activations, shared", held_c.merge(shared))]
+rows = [line("held", "error bit", held_e), line("", "representation", held_c),
+        line("", "error bit, shared", held_e.merge(shared)), line("", "representation, shared", held_c.merge(shared))]
 for feed in ("point", "every"):
-    rows.append(line(feed, "activations", rk[(rk["feed"] == feed) & (rk["channel"] == "c2st")]))
+    rows.append(line(feed, "representation", rk[(rk["feed"] == feed) & (rk["channel"] == "c2st")]))
 (PAPER / "19_t_rq2_rank.tex").write_text(GEN + "\n".join([
     r"\begin{table}[t]",
     r"\caption{Mean detector rank, 1 is best, over complete cells: those in which all five detectors can be"
@@ -174,7 +174,7 @@ for b in BENCH:
     for label, frame, free in (("RQ1, error bit", lod1, fr1),
                                ("RQ2, error bit", None if lod2 is None else lod2[lod2["channel"] == "error"],
                                 None if fr2 is None else fr2[fr2["channel"] == "error"]),
-                               ("RQ2, activations", None if lod2 is None else lod2[lod2["channel"] == "c2st"],
+                               ("RQ2, representation", None if lod2 is None else lod2[lod2["channel"] == "c2st"],
                                 None if fr2 is None else fr2[fr2["channel"] == "c2st"])):
         if frame is None:
             continue
@@ -227,7 +227,7 @@ for rule, label in RULE_ROWS:
     both.columns = [f"{a}|{c}" for a, c in both.columns]
     both = both.reset_index()
     gain = both["recall|c2st"] - both["recall|error"]
-    for channel, name in (("error", "error bit"), ("c2st", "activations")):
+    for channel, name in (("error", "error bit"), ("c2st", "representation")):
         m = both.groupby("target")[[f"recall|{channel}", f"fa per 1000|{channel}"]].mean()
         cells = [f"{m.loc[t].iloc[0]:.3f}" if t in m.index else "--" for t in BUDGETS]
         cells += [f"{m.loc[t].iloc[1]:.2f}" if t in m.index else "--" for t in BUDGETS]
@@ -240,7 +240,7 @@ for rule, label in RULE_ROWS:
     r"\caption{Selection with and without change positions, held feed, held-out folds. Rules are defined in"
     r" Section~\ref{sec:references}. Each rule's means run over the benchmark, detector and budget points where it"
     r" reaches both channels (points), so the point sets differ between rules. Gain: mean paired recall difference,"
-    r" activations minus error bit. Budgets are in samples per false alarm; the false alarms they allow per 1\,000"
+    r" representation channel minus error bit. Budgets are in samples per false alarm; the false alarms they allow per 1\,000"
     r" samples are 4, 2, 1, 0.5, 0.2 and 0.1. Comparing the two channels at similar false alarms means reading across"
     r" rows at different budgets, which is not a tested contrast.}",
     r"\label{tab:rules}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.5pt}",
