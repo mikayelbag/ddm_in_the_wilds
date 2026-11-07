@@ -83,7 +83,7 @@ for b in BENCH:
     rows.append(r"\midrule")
 rows[-1] = r"\bottomrule"
 T2 = r"""\begin{table*}[t]
-\caption{Fixed recall, \texttt{intact} arrangement. For each target recall $r$: false alarms
+\caption{Fixed recall, \texttt{intact} arrangement. For each target recall $\rho$: false alarms
 per 1\,000 spent (fa), mean delay in samples (d), and the overshoot, delivered recall minus
 target (o). A dash is a target no configuration reaches. Bold marks the cheapest detector.}
 \label{tab:iso}
@@ -94,7 +94,7 @@ target (o). A dash is a target no configuration reaches. Bold marks the cheapest
 \toprule
 & & \multicolumn{3}{c}{DDM} & \multicolumn{3}{c}{EDDM} & \multicolumn{3}{c}{RDDM} & \multicolumn{3}{c}{ADWIN} & \multicolumn{3}{c}{KSWIN} \\
 \cmidrule(lr){3-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}\cmidrule(lr){12-14}\cmidrule(lr){15-17}
-benchmark & $r$ & fa & d & o & fa & d & o & fa & d & o & fa & d & o & fa & d & o \\
+benchmark & $\rho$ & fa & d & o & fa & d & o & fa & d & o & fa & d & o & fa & d & o \\
 \midrule
 """ + "\n".join(rows) + "\n\\end{tabular}\n\\end{table*}\n"
 

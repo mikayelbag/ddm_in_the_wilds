@@ -44,6 +44,7 @@ rq2: env
 figures: env
 	$(PY) scripts/fig_rq1_paper.py
 	$(PY) scripts/fig_rq2_paper.py
+	$(PY) scripts/fig_rq3_paper.py
 
 clean-env:
 	rm -rf $(VENV)

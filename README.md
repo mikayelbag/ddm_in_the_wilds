@@ -1,8 +1,9 @@
 # DDMs in the Wild
 
-Concept drift detection on error streams: five detectors, two calibrations, a label-free
-channel and unit-aware channels, measured on five benchmarks (four of images, one of text) whose
-streams change domain at known points.
+Concept drift detection on deployed classifiers: UW, a label-free monitor that discounts ordinary
+block-to-block variation, against a label-free representation channel, shift tests, published online
+detectors and five error-stream detectors, under two calibrations, on benchmarks (five of images, one of
+text) whose streams change domain at known points.
 
 A deployed image classifier loses accuracy when its inputs start coming from a source it never
 trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
@@ -14,7 +15,7 @@ frozen ResNet-50's penultimate-layer activations, leaving the rest of the protoc
 | | Camelyon17 | RxRx1 | Terra Incognita | CivilComments | iWildCam |
 |---|---|---|---|---|---|
 | samples | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs | online comments | camera-trap photographs |
-| task | tumour / normal | which siRNA (1,139) | which animal (10) | toxic / not | which animal (182) |
+| task | tumour / normal | which treatment (1,139 classes: 1,108 siRNAs, 30 positive controls, 1 negative control) | which animal (10) | toxic / not | which animal (182) |
 | domain | hospital (5) | experiment (51) | camera (4) | publication (4) | location (4) |
 | block | slide | plate | camera-day | article | camera-day |
 | order source | slide, patch coordinates | experiment, plate, well | capture time | posting time | capture time |
@@ -59,7 +60,7 @@ notebooks/eda.ipynb   what the caches contain, accuracy on seen and unseen domai
 notebooks/rq1.ipynb   RQ1: five detectors on the error bit
 notebooks/rq2.ipynb   RQ2: the same detectors on a C2ST of the activations
 notebooks/rq3.ipynb   RQ3: unit-aware C2ST channels learned from labelled source units
-scripts/              cache building, paper figures, cache download
+scripts/              cache building, paper figures and tables, checks outside the notebooks, cache download
 results/              every table the notebooks write (rq1/, rq2/, rq3/, eda/)
 figures/              every figure the notebooks write
 archive/              notebooks from earlier designs of the study, kept for provenance
@@ -128,14 +129,37 @@ builder, not the notebook.
 
 ```
 python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
-python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf
+python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf (Figure 4: paired means)
+python scripts/fig_rq3_paper.py            # figures/rq3/paper_*.pdf (Figure 5: paired differences)
 python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../writing/paper/
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
-python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection
-python scripts/paper_rq3_tables.py         # RQ3 tables, ablations, budget adherence and robustness
-python scripts/adwin_phase_check.py        # what a fixed clock phase does (results/rq1/adwin_phase.csv)
-python scripts/published_settings.py       # alarm rates at published settings
+python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection rules, published settings
+python scripts/paper_rq3_tables.py         # RQ3 tables, UW first: ablation, counts, online, domain checks, queued runs
 ```
+
+`paper_rq3_tables.py` writes a table from a queued run only when its output is complete (every benchmark
+present); until then it writes the label and caption around a `\todo`, so the paper compiles.
+
+Checks outside the notebooks. Each script's docstring gives its method and what it writes; all read the
+caches and the signals the notebooks stored.
+
+```
+python scripts/adwin_phase_check.py        # what a fixed clock phase does (results/rq1/adwin_phase.csv)
+python scripts/published_settings.py       # alarm rates at published settings (results/rq1/published_settings.csv)
+python scripts/domain_length_check.py      # RQ1 with unequal domain lengths (results/rq1/lengths/)
+python scripts/domain_size_extremes.py     # RQ1 with domains of 200 to 200,000 samples (results/rq1/wide/)
+python scripts/rq2_null_selection.py       # selection rules lower edge, excess, null band (results/rq2/null_selection.csv)
+python scripts/rq2_splice_selection.py     # selection rule joins (results/rq2/splice_selection.csv)
+python scripts/rq3_domain_checks.py        # leave-domain-out and domain bootstrap (results/rq3/domain_checks/)
+python scripts/rq3_online_baselines.py     # Jang, Cobb, scan B, conformal under this protocol (results/rq3/online/)
+python scripts/rq3_online_paired.py        # UW, UA, UA+R against them, change by change (results/rq3/online/paired.csv)
+python scripts/rq3_selection_checks.py     # RQ3 selection with other bands and no positions (results/rq3/selection_checks.csv)
+python scripts/rq3_uw_sensitivity.py       # PRE pool, ridge, refresh interval (results/rq3/sensitivity/)
+python scripts/rq3_latency.py              # cost of one score update, on an idle machine (results/rq3/latency.csv)
+```
+
+`RQ3_SEED=1` or `2` with `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam` runs `rq3_online_baselines.py` at another
+seed (results/rq3/seed<n>/online/). `rq3_online_paired.py` needs all four `*_events.npz` from seed 0.
 
 Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `results/rq3/`. `events.csv` under
 `results/rq1/` (1.8 M rows, one per scored change) is not committed; the notebook regenerates it.
@@ -191,7 +215,7 @@ Rebuilding the caches from images needs a GPU and `pip install -r requirements-m
 - P. W. Koh et al. WILDS: a benchmark of in-the-wild distribution shifts. ICML, 2021.
 - S. Beery, G. Van Horn, P. Perona. Recognition in terra incognita. ECCV, 2018.
 - D. Borkan et al. Nuanced metrics for measuring unintended bias with real data for text classification. WWW Companion, 2019.
-- S. Beery, A. Agarwal, E. Cole, V. Birodkar. The iWildCam 2021 competition dataset. arXiv:2105.03494, 2021.
+- S. Beery, E. Cole, A. Gjoka. The iWildCam 2020 competition dataset. arXiv:2004.10340, 2020.
 - G. Christie, N. Fendley, J. Wilson, R. Mukherjee. Functional map of the world. CVPR, 2018.
 - S. Rabanser, S. Günnemann, Z. C. Lipton. Failing loudly: an empirical study of methods for detecting dataset shift. NeurIPS, 2019.
 - A. Gretton et al. A kernel two-sample test. JMLR 13, 2012.
