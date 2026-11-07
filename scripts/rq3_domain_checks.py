@@ -14,10 +14,16 @@ pairs across orders, so a bootstrap over streams overstates the sample. Paired d
 against each reference are bootstrapped over ordered domain pairs and over domains, the weight of a change
 then being the product of its two domains' weights.
 
-Writes results/rq3/domain_checks/.
+Writes results/rq3/domain_checks/: leave_domain_out.csv and domain_inference.csv; lod_picks.csv, the pick of every fold
+and group; lod_streams.csv.gz, the held-out counts of each pick stream by stream; lod_paired.csv, paired stream-bootstrap
+intervals on those counts, per benchmark and budget and as the mean over benchmarks and the strict budgets.
+
+RQ3_V2=1 reads the uncapped shift tests and writes to results/rq3_v2/domain_checks/ (see rq3_uncapped.py).
+DOMAIN_CHANNELS=uw,px and DOMAIN_PAIRS=200|100 shrink a smoke run.
 """
 import json
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -38,53 +44,91 @@ for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text
     exec(compile(source, f"rq3_cell_{i}", "exec"), globals())
 
 OUT_DIR = ROOT / "results" / "rq3" / "domain_checks"
-OUT_DIR.mkdir(exist_ok=True)
+if os.environ.get("RQ3_V2"):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from rq3_common import V2_ROOT, link_signals
+    link_signals(V2_ROOT / "signals", SIGNAL_DIR, ["px", "uw"])
+    SIGNAL_DIR, OUT_DIR = V2_ROOT / "signals", V2_ROOT / "domain_checks"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES]
 REFERENCES = ["c2st", "c2stfg", "px"] + BASELINES
 METHODS = ["cpu", "pu", "uw"]
-build_series(CHANNELS)
+PAIRED_REFERENCES = ["pu", "px", "cpu", "c2stfg", "c2st", "error"] + BASELINES
+STRICT = (2000, 5000, 10000)
+build_series(sorted(set(CHANNELS)))
+if os.environ.get("DOMAIN_CHANNELS"):
+    CHANNELS = os.environ["DOMAIN_CHANNELS"].split(",")
+    REFERENCES = [c for c in REFERENCES if c in CHANNELS]
+if os.environ.get("DOMAIN_PAIRS"):
+    wanted = [tuple(int(x) for x in p.split("|")) for p in os.environ["DOMAIN_PAIRS"].split(",")]
+    GRID = {k: [p for p in GRID[k] if p in wanted] for k in GRID}
 
 
 def groups_of(k):
     return {d: i % N_GROUPS for i, d in enumerate(DOMAINS[k])}
 
 
+def prepare(k, o, v, det, gmap):
+    """What a stream's scoring needs and no configuration changes."""
+    G = max(gmap.values()) + 1
+    n0 = WARMUP[k]
+    order = ORDERS[k][o]
+    values, scale = p_input(k, o, v, det)
+    full = SIGNALS[(k, o)]["boundaries"] - n0
+    keep = full >= 0
+    b = full[keep]
+    groups = np.array([gmap[d] for d in order])
+    inside_all = [groups == g for g in range(G)]
+    touch_all = [(x[:-1] | x[1:])[keep] for x in inside_all]
+    first = len(order) - 1 - len(b)                     # domains before the first scored change
+    lengths = np.diff(np.r_[0, b, len(values) * scale])
+    return values, scale, b, touch_all, lengths, groups[first:]
+
+
+def counts(k, o, det, config, prepared):
+    """Six counts of one configuration on one stream, and the same per group and side (0 away, 1 touching)."""
+    values, scale, b, touch_all, lengths, seg_groups = prepared
+    alarms = run_det(det, values, config, stream=o) * scale
+    r = score_alarms(alarms, b, DELTA_MAX[k], len(values) * scale)
+    caught = r["caught"]
+    finite = np.isfinite(r["delay"])
+    plain = (r["n_drifts"], r["n_caught"], r["delay"][finite].sum(), finite.sum(), r["false_alarms"], r["exposed"])
+    false_alarms = np.delete(alarms, np.searchsorted(alarms, b[caught], side="left"))
+    fa = np.bincount(np.searchsorted(b, false_alarms, side="right"), minlength=len(b) + 1)
+    delay = np.where(caught, r["delay"], 0.0)
+    grouped = np.zeros((len(touch_all), 2, 6))
+    for g in range(len(touch_all)):
+        seg = seg_groups == g
+        for side, bm, sm in ((0, ~touch_all[g], ~seg), (1, touch_all[g], seg)):
+            grouped[g, side] = (bm.sum(), caught[bm].sum(), delay[bm].sum(), (caught & bm).sum(), fa[sm].sum(), lengths[sm].sum())
+    return plain, grouped
+
+
 def sweep_job(job):
     """Per configuration: six counts per fold, and per fold, group and side (0 away, 1 touching)."""
     k, v, det = job
-    delta_max, n0 = DELTA_MAX[k], WARMUP[k]
     configs = CONFIGS[("held", k, det)]
     gmap = groups_of(k)
     G = max(gmap.values()) + 1
     plain = np.zeros((len(configs), N_FOLDS, 6))
     grouped = np.zeros((len(configs), N_FOLDS, G, 2, 6), dtype=np.float32)
     fold_of_order = {o: f for f in range(N_FOLDS) for o in FOLDS[k][f]}
-    for o, order in enumerate(ORDERS[k]):
+    for o in range(len(ORDERS[k])):
         f = fold_of_order[o]
-        values, scale = p_input(k, o, v, det)
-        full = SIGNALS[(k, o)]["boundaries"] - n0
-        keep = full >= 0
-        b = full[keep]
-        groups = np.array([gmap[d] for d in order])
-        inside_all = [groups == g for g in range(G)]
-        touch_all = [(x[:-1] | x[1:])[keep] for x in inside_all]
-        first = len(order) - 1 - len(b)                     # domains before the first scored change
-        lengths = np.diff(np.r_[0, b, len(values) * scale])
-        seg_groups = groups[first:]
+        prepared = prepare(k, o, v, det, gmap)
         for c, config in enumerate(configs):
-            alarms = run_det(det, values, config, stream=o) * scale
-            r = score_alarms(alarms, b, delta_max, len(values) * scale)
-            caught = r["caught"]
-            finite = np.isfinite(r["delay"])
-            plain[c, f] += (r["n_drifts"], r["n_caught"], r["delay"][finite].sum(), finite.sum(), r["false_alarms"], r["exposed"])
-            false_alarms = np.delete(alarms, np.searchsorted(alarms, b[caught], side="left"))
-            fa = np.bincount(np.searchsorted(b, false_alarms, side="right"), minlength=len(b) + 1)
-            delay = np.where(caught, r["delay"], 0.0)
-            for g in range(G):
-                seg = seg_groups == g
-                for side, bm, sm in ((0, ~touch_all[g], ~seg), (1, touch_all[g], seg)):
-                    grouped[c, f, g, side] += (bm.sum(), caught[bm].sum(), delay[bm].sum(), (caught & bm).sum(), fa[sm].sum(), lengths[sm].sum())
+            one, by_group = counts(k, o, det, config, prepared)
+            plain[c, f] += one
+            grouped[c, f] += by_group
     return plain, grouped
+
+
+def stream_job(job):
+    """A leave-domain-out pick on its fold's streams: per stream, the counts on the changes and stretches touching its group."""
+    k, det, v, c, f, g = job
+    gmap = groups_of(k)
+    config = CONFIGS[("held", k, det)][c]
+    return np.array([(o, *counts(k, o, det, config, prepare(k, o, v, det, gmap))[1][g, 1]) for o in FOLDS[k][f]])
 
 
 def table(aggs, index):
@@ -112,7 +156,7 @@ def event_job(job):
     return np.array(rows, dtype=np.int64).reshape(-1, 4)
 
 
-lod_rows, inference_rows = [], []
+lod_rows, inference_rows, pick_rows, stream_rows = [], [], [], []
 rng = np.random.default_rng(SEED + 7001)
 for k in BENCHMARKS:
     started = time.time()
@@ -121,14 +165,14 @@ for k in BENCHMARKS:
         sweep = dict(zip(jobs, pool.map(sweep_job, jobs, chunksize=4)))
     print(f"{PRETTY[k]}: {len(jobs)} sweeps, {time.time() - started:.0f}s", flush=True)
     G = max(groups_of(k).values()) + 1
-    picks = {}
+    picks, held_picks = {}, {}
     for ch in CHANNELS:
         members = [(det, v) for det in DETS for v in p_variants(k, ch, det)]
         index = [(det, v, c) for det, v in members for c in range(len(CONFIGS[("held", k, det)]))]
         P = np.concatenate([sweep[(k, v, det)][0] for det, v in members])
         Q = np.concatenate([sweep[(k, v, det)][1] for det, v in members]).astype(np.float64)
         for A in ARL0_TARGETS:
-            own, same, complete, fold_picks = np.zeros(6), np.zeros(6), True, []
+            own, same, complete, fold_picks, group_picks = np.zeros(6), np.zeros(6), True, [], []
             for f in range(N_FOLDS):
                 other = [j for j in range(N_FOLDS) if j != f]
                 shared = p_choose(table([P[:, other].sum(axis=1)], index), "budget", A)
@@ -144,8 +188,10 @@ for k in BENCHMARKS:
                         continue
                     own += Q[index.index(c), f, g, 1, :]
                     same += Q[s, f, g, 1, :]
+                    group_picks.append((c, f, g))
             if complete and own[0]:
                 picks[(ch, A)] = fold_picks
+                held_picks[(ch, A)] = group_picks
                 lod_rows.append({"benchmark": PRETTY[k], "channel": ch, "target": A, "recall shared": same[1] / same[0],
                                  "recall unseen": own[1] / own[0], "fa per 1000 shared": 1000 * same[4] / same[5],
                                  "fa per 1000 unseen": 1000 * own[4] / own[5]})
@@ -156,6 +202,17 @@ for k in BENCHMARKS:
     with ProcessPoolExecutor(WORKERS) as pool:
         events = dict(zip(unique, pool.map(event_job, unique, chunksize=2)))
     print(f"  {len(unique)} event runs, {time.time() - started:.0f}s", flush=True)
+    jobs = sorted({(k, *c, f, g) for chosen in held_picks.values() for c, f, g in chosen})
+    with ProcessPoolExecutor(WORKERS) as pool:
+        per_stream = dict(zip(jobs, pool.map(stream_job, jobs, chunksize=2)))
+    for (ch, A), chosen in held_picks.items():
+        for c, f, g in chosen:
+            pick_rows.append({"benchmark": PRETTY[k], "channel": ch, "target": A, "fold": f, "group": g, "pick detector": c[0],
+                              "variant": c[1], "config index": c[2],
+                              "config": json.dumps(CONFIGS[("held", k, c[0])][c[2]], sort_keys=True)})
+            for row in per_stream[(k, *c, f, g)]:
+                stream_rows.append((PRETTY[k], ch, A, f, g, int(row[0]), row[1], row[2], row[5], row[6]))
+    print(f"  {len(jobs)} stream runs, {time.time() - started:.0f}s", flush=True)
     n_dom = len(DOMAINS[k])
     for (ch, A), fp in picks.items():
         if ch not in METHODS:
@@ -185,4 +242,55 @@ for k in BENCHMARKS:
                                    "domain hi": np.percentile(by_domain, 97.5), "domain p": p(by_domain)})
     pd.DataFrame(lod_rows).to_csv(OUT_DIR / "leave_domain_out.csv", index=False)
     pd.DataFrame(inference_rows).to_csv(OUT_DIR / "domain_inference.csv", index=False)
+    pd.DataFrame(pick_rows).to_csv(OUT_DIR / "lod_picks.csv", index=False)
+
+
+def paired_intervals(streams):
+    """UW against each reference on the withheld-domain picks: a stream bootstrap inside each benchmark, the same draws
+    for both channels. Rows per benchmark and budget, and over benchmarks and strict budgets (scope "strict mean")."""
+    rng = np.random.default_rng(SEED + 7002)
+    sums = streams.groupby(["benchmark", "channel", "target", "stream"])[["changes", "caught", "false alarms", "exposed"]].sum()
+    cells = {key: g.droplevel([0, 1, 2]) for key, g in sums.groupby(level=[0, 1, 2])}
+    ids = {b: np.sort(streams.loc[streams["benchmark"] == b, "stream"].unique()) for b in streams["benchmark"].unique()}
+    draws = {b: rng.integers(0, len(s), size=(N_DRAWS, len(s))) for b, s in ids.items()}
+
+    def replicate(b, ch, A):
+        """Recall and false alarms per 1 000 samples: the point value and every draw."""
+        t = cells[(b, ch, A)].reindex(ids[b], fill_value=0).to_numpy(float)
+        pick = lambda x: (x[draws[b]].sum(1))
+        point = (t[:, 1].sum() / t[:, 0].sum(), 1000 * t[:, 2].sum() / t[:, 3].sum())
+        return point, pick(t[:, 1]) / np.maximum(pick(t[:, 0]), 1), 1000 * pick(t[:, 2]) / np.maximum(pick(t[:, 3]), 1)
+
+    def row(scope, target, ref, a, r, fa_a, fa_r, pa, pr):
+        d, dfa = a - r, fa_a - fa_r
+        two_sided = lambda x: min(1.0, 2 * (1 + min((x <= 0).sum(), (x >= 0).sum())) / (len(x) + 1))
+        return {"scope": scope, "target": target, "channel": "uw", "vs": ref, "recall": pa[0], "ref recall": pr[0],
+                "recall diff": pa[0] - pr[0], "recall lo": np.percentile(d, 2.5), "recall hi": np.percentile(d, 97.5),
+                "recall p": two_sided(d), "fa per 1000": pa[1], "ref fa per 1000": pr[1], "fa diff": pa[1] - pr[1],
+                "fa lo": np.percentile(dfa, 2.5), "fa hi": np.percentile(dfa, 97.5), "fa p": two_sided(dfa)}
+
+    rows = []
+    for ref in [c for c in PAIRED_REFERENCES if c in set(streams["channel"])]:
+        shared = [(b, A) for (b, ch, A) in cells if ch == "uw" and (b, ref, A) in cells]
+        for b, A in shared:
+            pa, a, fa = replicate(b, "uw", A)
+            pr, r, fr = replicate(b, ref, A)
+            rows.append(row(b, A, ref, a, r, fa, fr, pa, pr))
+        strict = [(b, A) for b, A in shared if A in STRICT]
+        if strict:
+            parts = [(replicate(b, "uw", A), replicate(b, ref, A)) for b, A in strict]
+            mean = lambda i, j: np.mean([p[i][j] for p in parts], axis=0)
+            rows.append(row("strict mean", len(strict), ref,
+                            np.mean([p[0][1] for p in parts], axis=0), np.mean([p[1][1] for p in parts], axis=0),
+                            np.mean([p[0][2] for p in parts], axis=0), np.mean([p[1][2] for p in parts], axis=0),
+                            (mean(0, 0)[0], mean(0, 0)[1]), (mean(1, 0)[0], mean(1, 0)[1])))
+    return pd.DataFrame(rows)
+
+
+streams = pd.DataFrame(stream_rows, columns=["benchmark", "channel", "target", "fold", "group", "stream", "changes", "caught",
+                                             "false alarms", "exposed"])
+streams.to_csv(OUT_DIR / "lod_streams.csv.gz", index=False)
+paired = paired_intervals(streams)
+paired.to_csv(OUT_DIR / "lod_paired.csv", index=False)
+print(paired[paired["scope"] == "strict mean"].round(3).to_string(index=False))
 print(pd.DataFrame(lod_rows).groupby("channel")[["recall shared", "recall unseen"]].mean().round(3).to_string())

@@ -6,6 +6,9 @@ paired. Below one false alarm per 1,000 only: at looser budgets every channel bu
 Bottom: the paired difference in recall, UW minus UA+R, C2ST-G and KS, with its 95% stream-bootstrap
 interval from paired.csv. MMD, BBSD, UA and CF are in the appendix tables.
 """
+import os
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -14,7 +17,7 @@ from paths import FIGURES, RESULTS
 
 use_serif(base=7)
 
-RQ3 = RESULTS / "rq3"
+RQ3 = Path(os.environ.get("RQ3_RESULTS", RESULTS / "rq3"))
 OUT = FIGURES / "rq3"
 
 BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam", "fMoW"]

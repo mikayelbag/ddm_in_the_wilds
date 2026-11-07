@@ -17,8 +17,11 @@ R and W come from the benchmark's window grid.
     conformal  Inductive conformal test: k-nearest-neighbour nonconformity against half the reference,
                p-values from the other half, CUSUM of the power betting function (Volkhonskiy et al. 2017)
 
-Writes results/rq3/online/<method>.csv, and <method>_events.npz with, per benchmark and budget, whether
-each held-out change was caught, for the paired comparison in rq3_online_paired.py.
+Writes results/rq3/online/<method>.csv, <method>_events.npz with, per benchmark and budget, whether
+each held-out change was caught, for the paired comparison in rq3_online_paired.py, <method>_picks.csv with the
+setting and threshold of every target and fold, and <method>_manifest.json with the threshold grids read off the probe
+streams. Jang's statistic is bounded by one half, so its grid runs to 0.50; the first run stopped at 0.48, under the
+strictest budget on two benchmarks. RQ3_V2=1 writes to results/rq3_v2/ instead (see rq3_uncapped.py).
 """
 import json
 import os
@@ -48,7 +51,11 @@ import math
 from numba import njit
 
 OUT_DIR = RESULTS / "online"
-OUT_DIR.mkdir(exist_ok=True)
+if os.environ.get("RQ3_V2"):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from rq3_common import V2_ROOT
+    OUT_DIR = (V2_ROOT / VARIANT if VARIANT else V2_ROOT) / "online"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @njit(cache=False)
@@ -294,7 +301,7 @@ def configs_for(method, key):
         for R in sorted({R for R, T in GRID[key]}):
             for w in (25, 50, 100, 200):
                 for lr in (0.01, 0.1):
-                    out.append(((R, w, lr), np.arange(0.06, 0.5, 0.02)))
+                    out.append(((R, w, lr), np.r_[np.arange(0.06, 0.5, 0.02), 0.49, 0.495, 0.5]))
     elif method == "conformal":
         for R in sorted({R for R, T in GRID[key]}):
             for eps in (0.2, 0.5, 0.8):
@@ -371,10 +378,11 @@ def choose(stats, orders, mode, target):
 
 
 for method in METHODS:
-    rows, events = [], {}
+    rows, events, pick_rows, grids = [], {}, [], {}
     for key in BENCHMARKS:
         started = time.time()
         settings = configs_for(method, key)
+        grids[key] = [{"setting": [float(x) for x in params], "thresholds": [float(t) for t in thetas]} for params, thetas in settings]
         n_orders = SMOKE or len(ORDERS[key])
         jobs = [(method, key, o, settings) for o in range(n_orders)]
         with ProcessPoolExecutor(WORKERS) as pool:
@@ -395,6 +403,8 @@ for method in METHODS:
                         complete = False
                         break
                     total += S[c, score, :].sum(axis=0)
+                    pick_rows.append({"benchmark": PRETTY[key], "method": method, "mode": mode, "target": target, "fold": f,
+                                      "setting": " ".join(f"{x:g}" for x in flat[c][0]), "theta": float(flat[c][1])})
                     if mode == "budget":
                         picks.setdefault(target, []).extend((method, key, o) + flat[c] for o in score)
                 if complete and total[0]:
@@ -411,4 +421,6 @@ for method in METHODS:
     table = pd.DataFrame(rows)
     table.to_csv(OUT_DIR / f"{method}.csv", index=False)
     np.savez_compressed(OUT_DIR / f"{method}_events.npz", **events)
+    pd.DataFrame(pick_rows).to_csv(OUT_DIR / f"{method}_picks.csv", index=False)
+    (OUT_DIR / f"{method}_manifest.json").write_text(json.dumps({"seed": SEED, "method": method, "grids": grids}))
     print(table[table["mode"] == "budget"].pivot_table(index="benchmark", columns="target", values="recall").round(3).to_string(), flush=True)

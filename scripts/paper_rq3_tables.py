@@ -16,7 +16,14 @@ Writes, next to the paper sources:
                          UW refitted without the scored domain (domain_checks/uw_refit.csv), the ablation and
                          UW's settings on T = 200 (ablation_t200/, sensitivity_t200/), C2ST's accuracy on AX's
                          components (c2st_ax/), KS and MMD on UW's features (shift_features/), false alarms
-                         against block boundaries (block_alarms.csv)
+                         against block boundaries (block_alarms.csv); THR alone against the online detectors.
+                         Written when their files exist: distinct false alarms with intervals over blocks
+                         (block_alarm_intervals.csv), paired intervals at leave-domain-out selection
+                         (domain_checks/lod_paired.csv), accuracy or AUC against one split or cross-fitting
+                         (statistic_split/) and UW's scale (uw_scale/).
+
+RQ3_RESULTS=results/rq3_v2 reads the tree with the uncapped shift tests (scripts/rq3_v2_tree.py). A run's
+paired_m20000.csv, when it exists, replaces the p-values of its paired.csv.
 """
 import os
 from pathlib import Path
@@ -58,6 +65,11 @@ def holm(p):
 def load(d):
     r, p = pd.read_csv(d / "results.csv"), pd.read_csv(d / "paired.csv")
     r, p = r[r["detector"] == "ANY"], p[p["detector"] == "ANY"].copy()
+    if (d / "paired_m20000.csv").exists():
+        keys = ["benchmark", "channel", "vs", "detector", "mode", "target"]
+        q = pd.read_csv(d / "paired_m20000.csv")[keys + ["recall p", "fa p"]]
+        p = p.drop(columns=["recall p", "fa p"]).merge(q, on=keys, how="left", validate="one_to_one")
+        assert p["recall p"].notna().all()
     if "recall p" in p:
         # family: one channel against one reference in one run and one mode, over benchmarks and targets
         p["p"] = np.where(p["mode"] == "budget", p["recall p"], p["fa p"])
@@ -716,6 +728,98 @@ out += [r"\begin{table*}[t]",
 out += block_rows("share of false alarms", "share of positions", 2)
 out += [r"\midrule"] + block_rows("boundaries at false alarms", "boundaries at positions", 2)
 out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ THR alone, the simplest form of a channel
+every_detector = pd.read_csv(RES / "results.csv")
+every_detector = every_detector[every_detector["mode"] == "budget"]
+
+
+def cell_means(ch, detector):
+    """Mean strict recall per benchmark, and how many of the strict cells of all benchmarks have a value."""
+    x = every_detector[(every_detector["channel"] == ch) & (every_detector["detector"] == detector)
+                       & every_detector["target"].isin(STRICT)]
+    return {b: x[x["benchmark"] == b]["recall"].mean() for b in BENCH}, len(x)
+
+
+THR_ROWS = [("uw", "ANY", "UW, ANY"), ("uw", "THR", "UW, THR"), ("px", "THR", "CF, THR"), ("c2stfg", "ANY", "C2ST-G, ANY"),
+            ("c2stfg", "THR", "C2ST-G, THR")]
+if (RES / "map_camelyon17.csv").exists():
+    THR_ROWS += [("ks", "THR", "KS, THR"), ("mmd", "THR", "MMD, THR")]
+thr_lines = []
+for ch, detector, name in THR_ROWS:
+    means, reached = cell_means(ch, detector)
+    thr_lines.append((name, means, reached))
+for m in ONLINE:
+    x = online[m]
+    x = x[(x["mode"] == "budget") & x["target"].isin(STRICT)]
+    thr_lines.append((ONLINE_NAME[m], {b: x[x["benchmark"] == b]["recall"].mean() for b in BENCH}, len(x)))
+out += [r"\begin{table*}[t]",
+        r"\caption{THR alone, one threshold on one window pair, beside the same channels under ANY and the published online detectors,"
+        r" held-out folds, seed 0. THR chooses among 101 thresholds on each window pair, 909 configurations on nine pairs, and"
+        r" the online detectors among the counts of Section~\ref{sec:unitaware}. Recall: mean over the strict budgets a row"
+        r" reaches. Reached: strict cells with a value, of 18.}",
+        r"\label{tab:rq3thr}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{l" + "c" * (len(BENCH) + 3) + "}", r"\toprule",
+        " & " + " & ".join(SHORT.get(b, b) for b in BENCH) + r" & mean of five & mean of six & reached \\", r"\midrule"]
+for name, means, reached in thr_lines:
+    out.append(" & ".join([name] + [fmt(means[b]) for b in BENCH] + [fmt(np.mean([means[b] for b in FIVE])),
+                                                                     fmt(np.mean([means[b] for b in BENCH])), str(reached)]) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ tables that wait for their run
+if (RES / "block_alarm_intervals.csv").exists():
+    sites = pd.read_csv(RES / "block_alarm_intervals.csv")
+    sites = sites[sites["share of positions"] < 0.9]
+    out += [r"\begin{table*}[t]",
+            r"\caption{False alarms of Table~\ref{tab:rq3blocks} with each stream copy of a position counted once, where the zone leaves"
+            r" room to differ. Ratio: the zone's share of distinct false alarms over its share of distinct quiet positions, with a 95\%"
+            r" percentile interval from 2\,000 bootstrap draws over blocks.}",
+            r"\label{tab:rq3blocksites}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+            r"\begin{tabular}{llrcrrrrc}", r"\toprule",
+            r" & & budget & zone & copies & distinct & blocks & ratio & interval \\", r"\midrule"]
+    for _, x in sites.iterrows():
+        zone = "$T + R$" if x["zone"] == "T+R" else "$T$"
+        out.append(f"{SHORT.get(x['benchmark'], x['benchmark'])} & {NAME[x['channel']]} & {thousands(x['target'])} & {zone} & {int(x['copies'])}"
+                   f" & {int(x['distinct false alarms'])} & {int(x['blocks with false alarms'])} & {x['ratio']:.2f}"
+                   f" & [{x['ratio lo']:.2f}, {x['ratio hi']:.2f}] \\\\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+if (CHECKS / "lod_paired.csv").exists():
+    lp = pd.read_csv(CHECKS / "lod_paired.csv")
+    lp = lp[lp["scope"] == "strict mean"]
+    out += [r"\begin{table}[t]",
+            r"\caption{UW against each channel with the scored domain withheld from selection, mean over the strict budgets of the"
+            r" benchmarks both reach, paired 95\% intervals from a bootstrap over streams, 2\,000 draws. Differences are UW minus the"
+            r" channel; false alarms per 1\,000 samples.}",
+            r"\label{tab:rq3lodpaired}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+            r"\begin{tabular}{lcccc}", r"\toprule", r"against & recall & interval & false alarms & interval \\", r"\midrule"]
+    for _, x in lp.iterrows():
+        out.append(f"{NAME[x['vs']]} & {x['recall diff']:+.3f} & [{x['recall lo']:+.3f}, {x['recall hi']:+.3f}] & {x['fa diff']:+.3f}"
+                   f" & [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
+if (RES / "statistic_split" / "results.csv").exists():
+    yr, yp = load(RES / "statistic_split")
+    YCH = [("axacc", "accuracy, one split"), ("axauc1", "AUC, one split"), ("axcfa", "accuracy, cross-fitted"), ("ax", "AUC, cross-fitted (AX)")]
+    out += [r"\begin{table}[t]",
+            r"\caption{Accuracy or AUC against one split or cross-fitting on AX's 64 components, detector ANY, held-out folds, seed 0,"
+            r" window pairs with $T = 100$. One split: C2ST's held-out fifth, with its thinning. Cross-fitted: three contiguous folds,"
+            r" no thinning. Recall: mean over the strict budgets. In brackets: strict budgets out of three at which the channel is"
+            r" ahead of / behind AX.}",
+            r"\label{tab:rq3split}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular}{l" + "c" * len(YCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in YCH) + r" \\", r"\midrule"]
+    out += against(YCH, yr, yp, "ax", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
+if (RES / "uw_scale" / "results.csv").exists():
+    zr, zp = load(RES / "uw_scale")
+    ZCH = [("uw", "UW"), ("uws", "UW, unit variance")]
+    out += [r"\begin{table}[t]",
+            r"\caption{UW with its features divided by one number, so that their mean variance on PRE is 1, detector ANY, held-out folds,"
+            r" seed 0, window pairs with $T = 100$ and $T = 200$. Recall: mean over the strict budgets. In brackets: strict budgets out of"
+            r" three at which the variant is ahead of / behind UW.}",
+            r"\label{tab:rq3scale}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+            r"\begin{tabular}{l" + "c" * len(ZCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in ZCH) + r" \\", r"\midrule"]
+    out += against(ZCH, zr, zp, "uw", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 (PAPER / "15_rq3_tables.tex").write_text("\n".join(out) + "\n")
 print(f"wrote 14_t_rq3_summary.tex and 15_rq3_tables.tex ({len(BENCH)} benchmarks, variants {[n for _, n in have]})")

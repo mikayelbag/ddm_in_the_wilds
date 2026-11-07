@@ -12,7 +12,7 @@ ones. On RxRx1 and iWildCam no group is in PRE, so both are left out here.
 
 Writes results/rq3/domain_checks/uw_refit.csv, per benchmark, group, budget: shared (the main pick), unseen (selection
 withheld) and refit (selection and fit withheld), recall and false alarms per 1,000; and uw_refit_manifest.json with
-the PRE rows and blocks each refit kept. Signals: results/rq3/signals/refit/ (not committed). RQ3_OUT redirects both.
+the PRE rows and blocks each refit kept; uw_refit_picks.csv, the pick of every group, budget and fold. Signals: results/rq3/signals/refit/ (not committed). RQ3_OUT redirects both.
 REFIT_PAIRS=100 keeps the pairs with T = 100; REFIT_GROUPS=0 keeps group 0, for a smoke run. REFIT_NONE=1 refits
 nothing, so its unseen column must reproduce leave_domain_out.csv.
 """
@@ -128,7 +128,7 @@ def sweep_channel(k, channel, wanted):
     return (np.concatenate([d[0] for d in done]), np.concatenate([d[1] for d in done]).astype(np.float64), index)
 
 
-def unseen_counts(Q, index, g, A):
+def unseen_counts(Q, index, g, A, log=None):
     """Pooled counts on the held-out changes and stretches touching g, each fold's pick chosen away from g."""
     own = np.zeros(6)
     for f in range(N_FOLDS):
@@ -137,6 +137,8 @@ def unseen_counts(Q, index, g, A):
         if c is None:
             return None
         own += Q[index.index(c), f, g, 1, :]
+        if log is not None:
+            log.append((f, *c))
     return own
 
 
@@ -151,7 +153,7 @@ def shared_counts(P, Q, index, g, A):
     return same
 
 
-rows, manifest, started = [], {}, time.time()
+rows, pick_rows, manifest, started = [], [], {}, time.time()
 for k in BENCHMARKS:
     load_extra(k)
     with np.load(CACHE / f"{k}_cache.npz", allow_pickle=True) as z:
@@ -194,9 +196,14 @@ for k in BENCHMARKS:
     for g in wanted:
         Qr, index_r = (swept[g][1], swept[g][2]) if g in swept else (Q0, index0)
         for A in ARL0_TARGETS:
-            same, own, refit = shared_counts(P0, Q0, index0, g, A), unseen_counts(Q0, index0, g, A), unseen_counts(Qr, index_r, g, A)
+            log_unseen, log_refit = [], []
+            same, own, refit = (shared_counts(P0, Q0, index0, g, A), unseen_counts(Q0, index0, g, A, log_unseen),
+                                unseen_counts(Qr, index_r, g, A, log_refit))
             if same is None or own is None or refit is None or not own[0]:
                 continue
+            pick_rows += [{"benchmark": PRETTY[k], "group": g, "target": A, "selection": name, "fold": f, "pick detector": det,
+                           "variant": v, "config index": c}
+                          for name, log in (("unseen", log_unseen), ("refit", log_refit)) for f, det, v, c in log]
             rows.append({"benchmark": PRETTY[k], "group": g, "domains": " ".join(d for d, x in gmap.items() if x == g),
                          "refitted": g in swept, "target": A, "changes": int(own[0]),
                          "recall shared": same[1] / same[0], "recall unseen": own[1] / own[0], "recall refit": refit[1] / refit[0],
@@ -204,6 +211,7 @@ for k in BENCHMARKS:
                          "fa per 1000 refit": 1000 * refit[4] / refit[5]})
     manifest.setdefault(k, {})["skipped"] = skipped
     pd.DataFrame(rows).to_csv(OUT / "uw_refit.csv", index=False)
+    pd.DataFrame(pick_rows).to_csv(OUT / "uw_refit_picks.csv", index=False)
     (OUT / "uw_refit_manifest.json").write_text(json.dumps({
         "seed": SEED, "grid": {b: [list(p) for p in GRID[b]] for b in BENCHMARKS}, "refits": manifest}, indent=1, default=int))
 table_out = pd.DataFrame(rows)

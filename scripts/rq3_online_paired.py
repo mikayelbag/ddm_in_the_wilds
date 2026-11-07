@@ -8,10 +8,11 @@ them change by change on the same streams: a bootstrap over streams, Holm-adjust
 and budgets of one channel against one method, and a bootstrap over domains as in rq3_domain_checks.py.
 A budget a method cannot reach on every fold has no row.
 
-Writes results/rq3/online/paired.csv.
+Writes results/rq3/online/paired.csv. RQ3_V2=1 reads and writes results/rq3_v2/online/.
 """
 import json
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -31,6 +32,10 @@ for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text
     exec(compile(source, f"rq3_cell_{i}", "exec"), globals())
 
 OUT_DIR = ROOT / "results" / "rq3" / "online"
+if os.environ.get("RQ3_V2"):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from rq3_common import V2_ROOT
+    OUT_DIR = V2_ROOT / "online"
 CHANNELS = ["uw", "pu", "cpu"]
 ONLINE = ["jang", "scanb", "mmd", "conformal"]
 build_series(["px"] + CHANNELS)      # UA and UA+R are means that read CF

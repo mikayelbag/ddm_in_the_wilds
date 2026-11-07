@@ -7,10 +7,12 @@ band 2, 5   the same with a band of [A, 2A] and [A, 5A]
 lower edge  no change positions: the configuration whose total alarm rate on the tuning folds is inside
             the band and nearest its lower edge, as in RQ1 and RQ2
 
-Writes results/rq3/selection_checks.csv. The normal rows must match results/rq3/results.csv.
+Writes results/rq3/selection_checks.csv, whose normal rows must match results/rq3/results.csv, and selection_picks.csv,
+the pick of every rule, budget and fold. RQ3_V2=1 reads the uncapped shift tests and writes both to results/rq3_v2/.
 """
 import json
 import os
+import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
@@ -28,6 +30,13 @@ for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text
         break
     exec(compile(source, f"rq3_cell_{i}", "exec"), globals())
 
+OUT_DIR = ROOT / "results" / "rq3"
+if os.environ.get("RQ3_V2"):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from rq3_common import V2_ROOT, link_signals
+    link_signals(V2_ROOT / "signals", SIGNAL_DIR, ["px", "uw"])
+    SIGNAL_DIR, OUT_DIR = V2_ROOT / "signals", V2_ROOT
+OUT_DIR.mkdir(parents=True, exist_ok=True)
 CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES]
 build_series(CHANNELS)
 
@@ -68,7 +77,7 @@ def pick(agg, rule, A):
     return int(ok[np.lexsort((np.abs(arl[ok] / A - 1.0), delay[ok], -recall[ok]))[0]])
 
 
-rows = []
+rows, pick_rows = [], []
 for k in BENCHMARKS:
     started = time.time()
     jobs = sorted({(k, v, det) for ch in CHANNELS for det in DETS for v in p_variants(k, ch, det)})
@@ -76,7 +85,9 @@ for k in BENCHMARKS:
         sweep = dict(zip(jobs, pool.map(sweep_job, jobs, chunksize=4)))
     print(f"{PRETTY[k]}: {len(jobs)} sweeps, {time.time() - started:.0f}s", flush=True)
     for ch in CHANNELS:
-        P = np.concatenate([sweep[(k, v, det)] for det in DETS for v in p_variants(k, ch, det)])
+        members = [(det, v) for det in DETS for v in p_variants(k, ch, det)]
+        P = np.concatenate([sweep[(k, v, det)] for det, v in members])
+        index = [(det, v, c) for det, v in members for c in range(len(CONFIGS[("held", k, det)]))]
         for A in ARL0_TARGETS:
             for rule in ("normal", "band 2", "band 5", "lower edge"):
                 total, complete = np.zeros(6), True
@@ -86,9 +97,12 @@ for k in BENCHMARKS:
                         complete = False
                         break
                     total += P[c, f]
+                    pick_rows.append({"benchmark": PRETTY[k], "channel": ch, "target": A, "rule": rule, "fold": f,
+                                      "pick detector": index[c][0], "variant": index[c][1], "config index": index[c][2]})
                 if complete and total[0]:
                     rows.append({"benchmark": PRETTY[k], "channel": ch, "target": A, "rule": rule,
                                  "recall": total[1] / total[0], "fa per 1000": 1000 * total[4] / total[5]})
     del sweep
-    pd.DataFrame(rows).to_csv(ROOT / "results" / "rq3" / "selection_checks.csv", index=False)
+    pd.DataFrame(rows).to_csv(OUT_DIR / "selection_checks.csv", index=False)
+    pd.DataFrame(pick_rows).to_csv(OUT_DIR / "selection_picks.csv", index=False)
 print(pd.DataFrame(rows).pivot_table(index="channel", columns="rule", values="recall").round(3).to_string())

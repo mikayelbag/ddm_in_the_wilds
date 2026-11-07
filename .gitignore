@@ -14,3 +14,7 @@ results/rq2/*/signals_step1/
 *.part
 results/rq3/signals/
 results/rq3/*/signals/
+results/rq3_v2/signals/
+results/rq3_v2/signals_raw/
+results/rq3_v2/*/signals/
+results/rq3_v2/*/signals_raw/
