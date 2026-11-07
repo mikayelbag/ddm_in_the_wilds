@@ -227,9 +227,9 @@ for k in BENCHMARKS:
             diff = (a[:, 3] - r[:, 3]).astype(float)
             pair = a[:, 1] * n_dom + a[:, 2]
             ids, cluster = np.unique(pair, return_inverse=True)
-            sums, counts = np.bincount(cluster, diff), np.bincount(cluster)
+            sums, sizes = np.bincount(cluster, diff), np.bincount(cluster)
             draw = rng.integers(0, len(ids), size=(N_DRAWS, len(ids)))
-            by_pair = sums[draw].sum(1) / counts[draw].sum(1)
+            by_pair = sums[draw].sum(1) / sizes[draw].sum(1)
             w = rng.multinomial(n_dom, np.full(n_dom, 1 / n_dom), size=N_DRAWS).astype(float)
             weight = w[:, a[:, 1]] * w[:, a[:, 2]]
             total = weight.sum(1)
