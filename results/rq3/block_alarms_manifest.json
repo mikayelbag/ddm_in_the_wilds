@@ -1,0 +1,14 @@
+{
+ "seed": 0,
+ "channels": [
+  "uw",
+  "c2stfg"
+ ],
+ "budgets": [
+  2000,
+  5000,
+  10000
+ ],
+ "picks": "chosen_configs.csv",
+ "detection windows": "left out of both shares"
+}

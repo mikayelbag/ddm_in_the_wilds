@@ -12,7 +12,11 @@ Writes, next to the paper sources:
                          leave-domain-out and domain-level inference (results/rq3/domain_checks/);
                          UW's settings, other selection rules, online detectors at other seeds and
                          latency (results/rq3/sensitivity/, selection_checks.csv, seed<n>/online/,
-                         latency.csv)
+                         latency.csv);
+                         UW refitted without the scored domain (domain_checks/uw_refit.csv), the ablation and
+                         UW's settings on T = 200 (ablation_t200/, sensitivity_t200/), C2ST's accuracy on AX's
+                         components (c2st_ax/), KS and MMD on UW's features (shift_features/), false alarms
+                         against block boundaries (block_alarms.csv)
 """
 import os
 from pathlib import Path
@@ -543,6 +547,175 @@ for name in dict.fromkeys(lat["channel"]):
         cells.append(f"{x['median ms']:.2f} / {x['p95 ms']:.2f}")
     out.append(" & ".join(cells) + r" \\")
 out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
+# ------------------------------------------------------------------ UW refitted without the scored domain
+refit = complete_csv(CHECKS / "uw_refit.csv", ["Camelyon17", "Terra Incognita", "CivilComments", "fMoW"])
+refit = refit[refit["target"].isin(STRICT)]
+full_refit = pd.read_csv(CHECKS / "uw_refit.csv")
+lod_all = pd.read_csv(CHECKS / "leave_domain_out.csv")
+lod_uw = lod_all[lod_all["channel"] == "uw"]
+
+
+def group_exposure(b):
+    """Each group's share of the exposure. uw_refit.csv keeps rates per group, and the exposure of a group is the same in
+    every column, so the rates that leave_domain_out.csv pooled fix it, up to rounding error."""
+    g, y = full_refit[full_refit["benchmark"] == b], lod_uw[lod_uw["benchmark"] == b].set_index("target")
+    rates = [g.pivot(index="target", columns="group", values=f"fa per 1000 {c}") for c in ("unseen", "shared")]
+    A = np.vstack([r.values for r in rates])
+    pooled = np.r_[y.loc[rates[0].index, "fa per 1000 unseen"].values, y.loc[rates[0].index, "fa per 1000 shared"].values]
+    w = np.linalg.lstsq(np.vstack([A, 100 * np.ones(A.shape[1])]), np.r_[pooled, 100], rcond=None)[0]
+    assert np.abs(A @ w - pooled).max() < 1e-9, f"{b}: exposures do not reproduce leave_domain_out.csv"
+    return pd.Series(w, index=rates[0].columns)
+
+
+def pooled_refit(b, t, keep=lambda g: g):
+    """Recall and false alarms per 1,000, unseen and refit, at one budget. A benchmark with no domain in PRE needs no
+    refit: its selection-only numbers stand."""
+    g = keep(refit[(refit["benchmark"] == b) & (refit["target"] == t)])
+    if g.empty:
+        y = lod_uw[(lod_uw["benchmark"] == b) & (lod_uw["target"] == t)].iloc[0]
+        return y["recall unseen"], y["recall unseen"], y["fa per 1000 unseen"], y["fa per 1000 unseen"]
+    w = group_exposure(b)[g["group"]].values
+    y = lod_uw[(lod_uw["benchmark"] == b) & (lod_uw["target"] == t)].iloc[0]
+    if len(g) == (full_refit["benchmark"] == b).sum() / full_refit["target"].nunique():
+        assert np.isclose(np.average(g["recall unseen"], weights=g["changes"]), y["recall unseen"])
+    return (np.average(g["recall unseen"], weights=g["changes"]), np.average(g["recall refit"], weights=g["changes"]),
+            np.average(g["fa per 1000 unseen"], weights=w), np.average(g["fa per 1000 refit"], weights=w))
+
+
+cells_rf = {(b, t): pooled_refit(b, t) for b in BENCH for t in STRICT}
+n_domains = pd.read_csv(RES / "inventory.csv").set_index("benchmark")["domains"]
+source_camera = lambda g: g[g["group"] != 0] if len(g) and g["benchmark"].iloc[0] == "Terra Incognita" else g
+no_camera = np.mean([[pooled_refit(b, t, source_camera)[i] for i in (0, 1)] for b in BENCH for t in STRICT], axis=0)
+over_rf = lambda i: sum(cells_rf[c][i] * c[1] / 1000 > 1 for c in cells_rf)
+lod_shared = lod_uw[lod_uw["target"].isin(STRICT)]
+out += [r"\begin{table*}[t]",
+        r"\caption{UW's leave-domain-out selection with the scored domain withheld from what UW fits as well, detector ANY,"
+        r" held-out folds, seed 0, mean over the strict budgets. Refitted: domains whose group was refitted on the PRE rows"
+        r" outside it, of the domains on the stream. Shared and unseen as in Table~\ref{tab:rq3lod}; refit: withheld from"
+        r" selection and from every fit on PRE. RxRx1, iWildCam and the domains of Camelyon17 and Terra Incognita outside PRE"
+        r" need no refit. Terra Incognita's source camera is the whole of its PRE and cannot be refitted, so it keeps its"
+        rf" unseen number; without that domain the mean recall is {no_camera[0]:.3f} unseen and {no_camera[1]:.3f} refit."
+        r" Ratio: false alarms over those each budget allows, unseen / refit. Cells of 18 above the budget:"
+        rf" {over_rf(2)} unseen, {over_rf(3)} refit.}}",
+        r"\label{tab:rq3refit}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{lccccccccc}", r"\toprule",
+        r" & & \multicolumn{3}{c}{recall} & \multicolumn{2}{c}{false alarms} & \multicolumn{3}{c}{ratio} \\",
+        r"\cmidrule(lr){3-5}\cmidrule(lr){6-7}\cmidrule(lr){8-10}",
+        r" & refitted & shared & unseen & refit & unseen & refit & 2\,000 & 5\,000 & 10\,000 \\", r"\midrule"]
+for b in BENCH:
+    v = np.array([cells_rf[(b, t)] for t in STRICT])
+    done = refit[(refit["benchmark"] == b) & refit["refitted"]]["group"].nunique()
+    shared = lod_shared[lod_shared["benchmark"] == b]["recall shared"].mean()
+    ratio = lambda t: f"{cells_rf[(b, t)][2] * t / 1000:.2f} / {cells_rf[(b, t)][3] * t / 1000:.2f}"
+    out.append(" & ".join([SHORT.get(b, b), f"{done} of {n_domains[b]}", fmt(shared), fmt(v[:, 0].mean()), fmt(v[:, 1].mean()),
+                           fmt(v[:, 2].mean()), fmt(v[:, 3].mean())] + [ratio(t) for t in STRICT]) + r" \\")
+every = np.array(list(cells_rf.values()))
+ratio_mean = lambda t, i: np.mean([cells_rf[(b, t)][i] * t / 1000 for b in BENCH])
+out += [r"\midrule", " & ".join(["mean of six", "", fmt(lod_shared["recall shared"].mean()), fmt(every[:, 0].mean()), fmt(every[:, 1].mean()),
+                                 fmt(every[:, 2].mean()), fmt(every[:, 3].mean())]
+                                + [f"{ratio_mean(t, 2):.2f} / {ratio_mean(t, 3):.2f}" for t in STRICT]) + r" \\",
+        r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ the ablation and UW's settings on T = 200
+at, atp = load(RES / "ablation_t200")
+ABL_T200 = [("uw", "UW"), ("sh", "placebo"), ("tw", "total"), ("pre", "PRE"), ("ax", "AX"), ("px", "CF"), ("c2stfg", "C2ST-G")]
+T200 = [b for b in BENCH if b in set(at["benchmark"])]
+
+
+def against(rows, r, p, ref, benchmarks, means):
+    """Table body: mean strict recall per benchmark, ahead / behind `ref` in brackets, then the mean rows."""
+    body = []
+    for b in benchmarks:
+        cells = [SHORT.get(b, b)]
+        for ch, _ in rows:
+            g = p[(p["benchmark"] == b) & (p["channel"] == ch) & (p["vs"] == ref) & (p["mode"] == "budget")
+                  & p["target"].isin(STRICT)]
+            cells.append(fmt(strict_recall(b, ch, r)) + (f" ({tally(ahead_behind(g))})" if len(g) else ""))
+        body.append(" & ".join(cells) + r" \\")
+    body.append(r"\midrule")
+    for name, bench in means:
+        body.append(name + " & " + " & ".join(fmt(np.mean([strict_recall(b, ch, r) for b in bench])) for ch, _ in rows) + r" \\")
+    return body
+
+
+t200_means = [("mean of five", T200), ("without fMoW", [b for b in T200 if b != "fMoW"])]
+out += [r"\begin{table*}[t]",
+        r"\caption{The controls of Table~\ref{tab:rq3ablation} on the window pairs $(200, 200)$, $(400, 200)$ and $(800, 200)$,"
+        r" detector ANY, held-out folds, seed 0. RxRx1 has no such pair, so the five are not the five of RQ1 and RQ2. Recall: mean"
+        r" over the strict budgets. In brackets: strict budgets out of three at which the channel is ahead of / behind UW.}",
+        r"\label{tab:rq3ablationt200}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{l" + "c" * len(ABL_T200) + "}", r"\toprule", " & " + " & ".join(n for _, n in ABL_T200) + r" \\", r"\midrule"]
+out += against(ABL_T200, at, atp, "uw", T200, t200_means) + [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+st, stp = load(RES / "sensitivity_t200")
+assert np.allclose(st[st["channel"] == "uw"].sort_values(["benchmark", "mode", "target"])["recall"].values,
+                   at[at["channel"] == "uw"].sort_values(["benchmark", "mode", "target"])["recall"].values)
+out += [r"\begin{table*}[t]",
+        r"\caption{UW's settings as in Table~\ref{tab:rq3sens}, on the window pairs of Table~\ref{tab:rq3ablationt200}, detector ANY,"
+        r" held-out folds, seed 0. Recall: mean over the strict budgets. In brackets: strict budgets out of three at which the"
+        r" variant is ahead of / behind UW.}",
+        r"\label{tab:rq3senst200}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{l" + "c" * len(SENS) + "}", r"\toprule", " & " + " & ".join(n for _, n in SENS) + r" \\", r"\midrule"]
+out += against(SENS, st, stp, "uw", T200, t200_means[:1]) + [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ C2ST's accuracy on AX's components
+xr, xp = load(RES / "c2st_ax")
+XCH = [("c2stfg", "C2ST-G"), ("axacc", "accuracy on AX"), ("ax", "AX"), ("uw", "UW")]
+out += [r"\begin{table}[t]",
+        r"\caption{The step from C2ST-G to AX, detector ANY, held-out folds, seed 0, window pairs with $T = 100$. Accuracy on AX:"
+        r" C2ST's held-out accuracy, with its thinning, on AX's 64 components, under the flag grid and THR. Recall: mean over the"
+        r" strict budgets. In brackets: strict budgets out of three at which the channel is ahead of / behind AX.}",
+        r"\label{tab:rq3c2stax}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{l" + "c" * len(XCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in XCH) + r" \\", r"\midrule"]
+out += against(XCH, xr, xp, "ax", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
+# ------------------------------------------------------------------ KS and MMD on UW's features
+hr, hp = load(RES / "shift_features")
+for ch in ("uw", "ks", "mmd"):
+    assert np.allclose([strict_recall(b, ch, hr) for b in BENCH], [strict_recall(b, ch) for b in BENCH]), ch
+HCH = [("uw", "UW"), ("ks", "KS"), ("ks_pre", "KS, PRE"), ("ks_uw", "KS, whitened"),
+       ("mmd", "MMD"), ("mmd_pre", "MMD, PRE"), ("mmd_uw", "MMD, whitened")]
+out += [r"\begin{table*}[t]",
+        r"\caption{KS and MMD on UW's features, detector ANY, held-out folds, seed 0, every window pair. KS and MMD: 32 components of"
+        r" the activations, as in Table~\ref{tab:rq3summary}. PRE: UW's features unwhitened. Whitened: UW's features. Recall: mean"
+        r" over the strict budgets. In brackets: strict budgets out of three at which the channel is ahead of / behind UW.}",
+        r"\label{tab:rq3shift}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{l" + "c" * len(HCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in HCH) + r" \\", r"\midrule"]
+out += against(HCH, hr, hp, "uw", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ false alarms against block boundaries
+blocks = complete_csv(RES / "block_alarms.csv", BENCH)
+BCH = [("c2stfg", "C2ST-G"), ("uw", "UW")]
+head = " & & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{n}}}" for _, n in BCH) + r" \\"
+
+
+def block_rows(a, c, digits):
+    rows = []
+    for b in BENCH:
+        for i, zone in enumerate(("T+R", "T")):
+            cells = [SHORT.get(b, b) if i == 0 else "", "$T + R$" if zone == "T+R" else "$T$"]
+            for ch, _ in BCH:
+                for t in STRICT:
+                    x = blocks[(blocks["benchmark"] == b) & (blocks["channel"] == ch) & (blocks["target"] == t)
+                               & (blocks["zone"] == zone)].iloc[0]
+                    cells.append(f"{x[a]:.{digits}f} / {x[c]:.{digits}f}")
+            rows.append(" & ".join(cells) + r" \\")
+    return rows
+
+
+out += [r"\begin{table*}[t]",
+        r"\caption{False alarms against block boundaries at the main run's picks, detector ANY, held-out folds, seed 0, strict"
+        r" budgets. A position is in a zone when a block boundary lies in the $T + R$ or the $T$ samples before it, with the pick's"
+        r" $T$ and $R$; domain boundaries are not block boundaries here, and detection windows are left out. Top: share of false"
+        r" alarms / share of positions in the zone. Bottom: mean number of block boundaries in the same samples, at false alarms /"
+        r" at all positions.}",
+        r"\label{tab:rq3blocks}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+        r"\begin{tabular}{ll" + "c" * 6 + "}", r"\toprule", head, r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+        " & zone & " + " & ".join([thousands(t) for t in STRICT] * 2) + r" \\", r"\midrule"]
+out += block_rows("share of false alarms", "share of positions", 2)
+out += [r"\midrule"] + block_rows("boundaries at false alarms", "boundaries at positions", 2)
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 (PAPER / "15_rq3_tables.tex").write_text("\n".join(out) + "\n")
 print(f"wrote 14_t_rq3_summary.tex and 15_rq3_tables.tex ({len(BENCH)} benchmarks, variants {[n for _, n in have]})")
