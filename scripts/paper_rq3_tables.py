@@ -684,19 +684,123 @@ out += [r"\begin{table}[t]",
         r"\begin{tabular}{l" + "c" * len(XCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in XCH) + r" \\", r"\midrule"]
 out += against(XCH, xr, xp, "ax", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
-# ------------------------------------------------------------------ KS and MMD on UW's features
-hr, hp = load(RES / "shift_features")
-for ch in ("uw", "ks", "mmd"):
-    assert np.allclose([strict_recall(b, ch, hr) for b in BENCH], [strict_recall(b, ch) for b in BENCH]), ch
+# ------------------------------------------------------------------ the shift tests on PRE's features, every run
 HCH = [("uw", "UW"), ("ks", "KS"), ("ks_pre", "KS, PRE"), ("ks_uw", "KS, whitened"),
        ("mmd", "MMD"), ("mmd_pre", "MMD, PRE"), ("mmd_uw", "MMD, whitened")]
+shift_runs = [(v, name) for v, name in VARIANTS if (RES / v / "shift_features" / "results.csv").exists()]
+
+
+def shift_pairs(d):
+    """Paired rows of a shift_features run with ahead / behind signs: from paired_m20000.csv when it carries the point
+    differences (it then also pairs each whitened test with its unwhitened twin), else from paired.csv."""
+    q = d / "paired_m20000.csv"
+    if q.exists() and "recall diff" in pd.read_csv(q, nrows=1):
+        p = pd.read_csv(q)
+        p["p"] = np.where(p["mode"] == "budget", p["recall p"], p["fa p"])
+        p["p holm"] = p.groupby(["channel", "vs", "mode"])["p"].transform(holm)
+        return p
+    return load(d)[1]
+
+
+shift = {v: (load(RES / v / "shift_features")[0], shift_pairs(RES / v / "shift_features")) for v, _ in shift_runs}
+hr0 = shift[""][0]
+for v, _ in shift_runs:
+    base = runs[v][0] if v else anyr
+    for ch in ("uw", "ks", "mmd"):
+        bench = sorted(set(shift[v][0]["benchmark"]))
+        assert np.allclose([strict_recall(b, ch, shift[v][0]) for b in bench], [strict_recall(b, ch, base) for b in bench]), (v, ch)
+cols = len(HCH) + 1
 out += [r"\begin{table*}[t]",
-        r"\caption{KS and MMD on UW's features, detector ANY, held-out folds, seed 0, every window pair. KS and MMD: 32 components of"
-        r" the activations, as in Table~\ref{tab:rq3summary}. PRE: UW's features unwhitened. Whitened: UW's features. Recall: mean"
-        r" over the strict budgets. In brackets: strict budgets out of three at which the channel is ahead of / behind UW.}",
+        r"\caption{KS and MMD on PRE's features, detector ANY, held-out folds, every window pair, at each run. KS and MMD: 32"
+        r" components of the activations, as in Table~\ref{tab:rq3summary}. PRE: the pipeline's features unwhitened. Whitened:"
+        r" the pipeline's features. Recall: mean over the strict budgets. Seeds 1 and 2 cover the five benchmarks of RQ1 and RQ2.}",
         r"\label{tab:rq3shift}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-        r"\begin{tabular}{l" + "c" * len(HCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in HCH) + r" \\", r"\midrule"]
-out += against(HCH, hr, hp, "uw", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+        r"\begin{tabular}{l" + "c" * len(HCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in HCH) + r" \\"]
+for v, name in shift_runs:
+    r = shift[v][0]
+    bench = [b for b in ORDER if b in set(r["benchmark"])]
+    out += [r"\midrule", rf"\multicolumn{{{cols}}}{{l}}{{\emph{{{name}}}}} \\"]
+    for b in bench:
+        out.append(f"{SHORT.get(b, b)} & " + " & ".join(fmt(strict_recall(b, ch, r)) for ch, _ in HCH) + r" \\")
+    for label, bb in [("mean of five", FIVE)] + ([("mean of six", bench)] if len(bench) == 6 else []):
+        out.append(label + " & " + " & ".join(fmt(np.mean([strict_recall(b, ch, r) for b in bb])) for ch, _ in HCH) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+SHIFT_COUNTS = [("ks_uw", "ks"), ("ks_uw", "ks_pre"), ("ks_uw", "uw"), ("ks_pre", "ks"),
+                ("mmd_uw", "mmd"), ("mmd_uw", "mmd_pre"), ("mmd_uw", "uw"), ("mmd_pre", "mmd")]
+SHIFT_NAME = dict(HCH)
+counted = [(c, ref) for c, ref in SHIFT_COUNTS if any(((shift[v][1]["channel"] == c) & (shift[v][1]["vs"] == ref)).any()
+                                                      for v, _ in shift_runs)]
+has_diff = lambda v: (RES / v / "shift_features" / "paired_m20000.csv").exists() and \
+    "recall diff" in pd.read_csv(RES / v / "shift_features" / "paired_m20000.csv", nrows=1)
+replicates = ", ".join(n for v, n in shift_runs if has_diff(v))
+out += [r"\begin{table*}[t]",
+        r"\caption{Ahead / behind counts of the shift tests on PRE's features, detector ANY, on the five benchmarks of RQ1 and RQ2,"
+        r" as in Table~\ref{tab:rq3counts}: the stream bootstrap, Holm-adjusted over all cells of one channel against one reference"
+        r" and one mode of a run, " + (rf"$M = 20\,000$ at {replicates} and $M = 2\,000$ elsewhere" if replicates else r"$M = 2\,000$")
+        + r". Strict: of the 15 strict budgets. Recall: of the 30 recall targets, ahead meaning fewer false alarms. -- where the"
+        r" pair was not bootstrapped.}",
+        r"\label{tab:rq3shiftcounts}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3.5pt}",
+        r"\begin{tabular}{ll" + "cc" * len(shift_runs) + "}", r"\toprule",
+        " & & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{name}}}" for _, name in shift_runs) + r" \\",
+        "".join(rf"\cmidrule(lr){{{3 + 2 * i}-{4 + 2 * i}}}" for i in range(len(shift_runs))),
+        "channel & reference & " + " & ".join(["strict & recall"] * len(shift_runs)) + r" \\", r"\midrule"]
+for c, ref in counted:
+    cells = [SHIFT_NAME[c], SHIFT_NAME[ref]]
+    for v, _ in shift_runs:
+        g = shift[v][1]
+        g = g[g["benchmark"].isin(FIVE) & (g["channel"] == c) & (g["vs"] == ref)]
+        if g.empty:
+            cells += ["--", "--"]
+            continue
+        bud, rec = g[g["mode"] == "budget"], g[g["mode"] == "recall"]
+        cells += [tally(ahead_behind(bud[bud["target"].isin(STRICT)])), tally(ahead_behind(rec))]
+    out.append(" & ".join(cells) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ is the whitening's gain block-specific (written when run)
+if (RES / "shift_controls" / "results.csv").exists():
+    cr, cp = load(RES / "shift_controls")
+    for ch in ("ks_uw", "ks_pre", "mmd_uw", "mmd_pre"):
+        assert np.allclose([strict_recall(b, ch, cr) for b in BENCH], [strict_recall(b, ch, hr0) for b in BENCH]), ch
+    CTRL = [("ks_uw", "KS, whitened", "ks_uw"), ("ks_sh", "KS, placebo", "ks_uw"), ("ks_tw", "KS, total", "ks_uw"),
+            ("ks_pre", "KS, PRE", "ks_uw"), ("mmd_uw", "MMD, whitened", "mmd_uw"), ("mmd_sh", "MMD, placebo", "mmd_uw"),
+            ("mmd_tw", "MMD, total", "mmd_uw"), ("mmd_pre", "MMD, PRE", "mmd_uw")]
+    out += [r"\begin{table*}[t]",
+            r"\caption{KS and MMD on PRE's features under the whitenings of the ablation, detector ANY, held-out folds, seed 0,"
+            r" every window pair. Whitened: by the between-block covariance, as in the pipeline. Placebo: by the between-block"
+            r" covariance with rows dealt to blocks at random. Total: by the total covariance on PRE. PRE: unwhitened. Recall: mean"
+            r" over the strict budgets. In brackets: strict budgets out of three at which the channel is ahead of / behind the same"
+            r" test on the pipeline's whitened features.}",
+            r"\label{tab:rq3shiftcontrols}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular}{l" + "c" * len(CTRL) + "}", r"\toprule", " & " + " & ".join(n for _, n, _ in CTRL) + r" \\", r"\midrule"]
+    for b in BENCH:
+        cells = [SHORT.get(b, b)]
+        for ch, _, ref in CTRL:
+            g = cp[(cp["benchmark"] == b) & (cp["channel"] == ch) & (cp["vs"] == ref) & (cp["mode"] == "budget")
+                   & cp["target"].isin(STRICT)]
+            cells.append(fmt(strict_recall(b, ch, cr)) + (f" ({tally(ahead_behind(g))})" if len(g) else ""))
+        out.append(" & ".join(cells) + r" \\")
+    out.append(r"\midrule")
+    for label, bb in (("mean of five", FIVE), ("mean of six", BENCH)):
+        out.append(label + " & " + " & ".join(fmt(np.mean([strict_recall(b, ch, cr) for b in bb])) for ch, _, _ in CTRL) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ which of PRE's features carry KS (written when run)
+if (RES / "shift_groups" / "results.csv").exists():
+    gr, gp = load(RES / "shift_groups")
+    GCH = [("ks", "KS"), ("ks_ax", "KS, AX"), ("ks_act", "KS, PRE activations"), ("ks_hand", "KS, PRE statistics"),
+           ("ks_pre", "KS, PRE"), ("ks_uw", "KS, whitened")]
+    out += [r"\begin{table*}[t]",
+            r"\caption{KS on parts of PRE's features, detector ANY, held-out folds, seed 0, every window pair, all unwhitened but"
+            r" the last. AX: the 64 principal components of the activations fitted on the warm-up prefix. PRE activations: the 64"
+            r" components fitted on PRE. PRE statistics: PRE's other features, colour or text, acquisition and early-layer"
+            r" statistics. Recall: mean over the strict budgets. In brackets: strict budgets out of three at which the channel is"
+            r" ahead of / behind KS on all of PRE's features unwhitened.}",
+            r"\label{tab:rq3shiftgroups}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular}{l" + "c" * len(GCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in GCH) + r" \\", r"\midrule"]
+    out += against(GCH, gr, gp, "ks_pre", BENCH, [("mean of five", FIVE), ("mean of six", BENCH)])
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 # ------------------------------------------------------------------ the p-value ceiling, first run only
 UNCAPPED = (RES / "map_camelyon17.csv").exists()
@@ -838,7 +942,8 @@ if (RES / "uw_scale" / "results.csv").exists():
     out += [r"\begin{table}[t]",
             r"\caption{UW with its features divided by one number, so that their mean variance on PRE is 1, detector ANY, held-out folds,"
             r" seed 0, window pairs with $T = 100$ and $T = 200$. Recall: mean over the strict budgets. In brackets: strict budgets out of"
-            r" three at which the variant is ahead of / behind UW.}",
+            r" three at which the variant is ahead of / behind UW. On the five benchmarks of RQ1 and RQ2 UW's headline picks lie on"
+            r" these pairs, so its column equals Table~\ref{tab:rq3summary}; on fMoW some use $T = 50$.}",
             r"\label{tab:rq3scale}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
             r"\begin{tabular}{l" + "c" * len(ZCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in ZCH) + r" \\", r"\midrule"]
     out += against(ZCH, zr, zp, "uw", BENCH, [("mean of five", FIVE)]) + [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]

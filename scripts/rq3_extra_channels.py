@@ -5,6 +5,8 @@
     python scripts/rq3_extra_channels.py shift_features
     python scripts/rq3_extra_channels.py statistic_split
     python scripts/rq3_extra_channels.py uw_scale
+    RQ3_V2=1 python scripts/rq3_extra_channels.py shift_controls
+    RQ3_V2=1 python scripts/rq3_extra_channels.py shift_groups
 
 ablation_t200   UW, CF and the four controls of the ablation (pre, tw, sh, ax) on the pairs (200, 200), (400, 200) and
                 (800, 200), the T that most of UW's headline picks use. RxRx1 has no such pair and is left out.
@@ -15,6 +17,12 @@ shift_features  ks_uw, ks_pre, mmd_uw, mmd_pre: the KS and MMD tests on UW's whi
 statistic_split axauc1: AUC on C2ST's held-out fifth, with its thinning; axcfa: accuracy of the three contiguous folds, no
                 thinning. With axacc and ax they fill the two-by-two of accuracy or AUC against one split or cross-fitting,
                 on AX's 64 components and the pairs with T = 100.
+shift_controls  ks_sh, ks_tw, mmd_sh, mmd_tw: KS and MMD on PRE's features whitened by the placebo and by the total
+                covariance of the ablation, every window pair, against the same tests on UW's whitening and unwhitened.
+                Asks whether the whitening's gain for a plain test needs real blocks. V2 only.
+shift_groups    ks_ax, ks_act, ks_hand: KS on AX's 64 warm-up components, on the 64 PRE-fitted activation components
+                alone and on the other PRE features alone (colour or text, acquisition and early-layer statistics), all
+                unwhitened, every window pair. Asks which part of PRE's features carries KS's gain. V2 only.
 uw_scale        uws: UW's features divided by one number, so that their mean variance on PRE is 1, as PRE's and total's are.
                 The logistic penalty is fixed, so this separates the whitening's direction from its scale. T = 100 and
                 T = 200 pairs, against uw.
@@ -25,7 +33,10 @@ RQ3_OUT redirects both; EXTRA_PAIRS=200|100 and EXTRA_ONLY=<channel> shrink a sm
 
 RQ3_V2=1 with shift_features runs the four tests without the p-value cap, as rq3_uncapped.py does for ks and mmd, whose
 tail scores it reads: raw statistics to results/rq3_v2/signals_raw/shift_features/, tail scores to
-results/rq3_v2/signals/shift_features/, tables to results/rq3_v2/shift_features/.
+results/rq3_v2/signals/shift_features/, tables to results/rq3_v2/shift_features/. shift_controls and shift_groups write
+the same way under their own names, and read the finished channels they are compared with from results/rq3_v2/ (of the
+seed or backbone run) even when RQ3_OUT sends their output elsewhere; their picks of those channels must reproduce
+shift_features/results.csv. EXTRA_READ=<channels> shrinks what a smoke run reads.
 """
 import json
 import os
@@ -36,7 +47,9 @@ from rq3_common import V2_ROOT, link_signals, load_notebook, map_signals, out_di
 
 SUITE = sys.argv[1]
 V2 = bool(os.environ.get("RQ3_V2"))
-assert not V2 or SUITE == "shift_features", SUITE
+V2_SUITES = ("shift_features", "shift_controls", "shift_groups")
+assert not V2 or SUITE in V2_SUITES, SUITE
+assert V2 or SUITE not in V2_SUITES[1:], f"{SUITE} runs with RQ3_V2=1"
 load_notebook(globals())
 if V2:
     uncap(globals())
@@ -48,13 +61,35 @@ SUITES = {
     "shift_features": dict(new=["ks_uw", "ks_pre", "mmd_uw", "mmd_pre"], read=["ks", "mmd", "uw"], pairs=None, refs=()),
     "statistic_split": dict(new=["axauc1", "axcfa"], read=["ax", "px", "uw"], pairs=ABLATION_PAIRS, refs=("ax",)),
     "uw_scale": dict(new=["uws"], read=["px", "uw"], pairs=ABLATION_PAIRS + T200_PAIRS, refs=()),
+    "shift_controls": dict(new=["ks_sh", "ks_tw", "mmd_sh", "mmd_tw"],
+                           read=["ks", "mmd", "uw", "ks_uw", "ks_pre", "mmd_uw", "mmd_pre"], pairs=None,
+                           refs=("ks_uw", "mmd_uw", "ks_pre", "mmd_pre")),
+    "shift_groups": dict(new=["ks_ax", "ks_act", "ks_hand"], read=["ks", "uw", "ks_uw", "ks_pre"], pairs=None,
+                         refs=("ks_uw", "ks_pre")),
 }
+SHIFT_READ = ("ks_uw", "ks_pre", "mmd_uw", "mmd_pre")   # finished in shift_features
 spec = SUITES[SUITE]
 if os.environ.get("EXTRA_ONLY"):
     spec["new"] = os.environ["EXTRA_ONLY"].split(",")
 if os.environ.get("EXTRA_PAIRS"):
     spec["pairs"] = [tuple(int(x) for x in os.environ["EXTRA_PAIRS"].split("|"))]
-if V2:
+if os.environ.get("EXTRA_READ"):
+    spec["read"] = os.environ["EXTRA_READ"].split(",")
+    spec["refs"] = tuple(c for c in spec["refs"] if c in spec["read"])
+if V2 and SUITE != "shift_features":
+    from rq3_common import ROOT as CODE_ROOT
+    ROOT_V2 = V2_ROOT / VARIANT if VARIANT else V2_ROOT
+    SOURCE_V2 = CODE_ROOT / "results" / "rq3_v2" / VARIANT if VARIANT else CODE_ROOT / "results" / "rq3_v2"
+    RESULTS = ROOT_V2 / SUITE
+    assert not (RESULTS / "results.csv").exists(), f"{RESULTS} holds a finished run"
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    SIGNAL_DIR, MAPPED = ROOT_V2 / "signals_raw" / SUITE, ROOT_V2 / "signals" / SUITE
+    link_signals(MAPPED, SOURCE_V2 / "signals", [c for c in ("ks", "mmd") if c in spec["read"]])
+    link_signals(MAPPED, SOURCE_V2 / "signals" / "shift_features", [c for c in SHIFT_READ if c in spec["read"]])
+    link_signals(MAPPED, MAIN_SIGNALS, [c for c in ("uw",) if c in spec["read"]])
+    NEW_CHANNELS += [c for c in spec["read"] if c in SHIFT_READ and c not in NEW_CHANNELS]
+    ALL_CHANNELS += [c for c in spec["read"] if c in SHIFT_READ and c not in ALL_CHANNELS]
+elif V2:
     ROOT_V2 = V2_ROOT / VARIANT if VARIANT else V2_ROOT   # seed 1, seed 2, DINOv2 go in their own folders
     RESULTS = ROOT_V2 / SUITE
     RESULTS.mkdir(parents=True, exist_ok=True)
@@ -73,8 +108,11 @@ BENCHMARKS = [k for k in BENCHMARKS if GRID[k]]
 new_channels = list(spec["new"])
 ALL_CHANNELS += [c for c in new_channels if c not in ALL_CHANNELS]
 NEW_CHANNELS += [c for c in new_channels if c not in NEW_CHANNELS]
-ORDER_FREE |= {"ks_uw", "ks_pre", "uws"}          # mmd_* keep the opening domain: their kernel width comes from its warm-up
-BASE = {"axacc": "ax", "axauc1": "ax", "axcfa": "ax", "ks_uw": "uw", "ks_pre": "pre", "mmd_uw": "uw", "mmd_pre": "pre", "uws": "uw"}
+ORDER_FREE |= {"ks_uw", "ks_pre", "uws", "ks_sh", "ks_tw", "ks_act", "ks_hand"}   # mmd_* keep the opening domain: their
+# kernel width comes from its warm-up; ks_ax its components
+BASE = {"axacc": "ax", "axauc1": "ax", "axcfa": "ax", "ks_uw": "uw", "ks_pre": "pre", "mmd_uw": "uw", "mmd_pre": "pre", "uws": "uw",
+        "ks_sh": "sh", "ks_tw": "tw", "mmd_sh": "sh", "mmd_tw": "tw", "ks_ax": "ax", "ks_act": "pre", "ks_hand": "pre"}
+ACT_COLUMNS = GROUPS["rn50"]                      # PRE's features begin with the 64 activation components
 notebook_features, notebook_memo_ok, notebook_window_job = features, memo_ok, window_job
 
 
@@ -86,6 +124,10 @@ def features(benchmark, order_index, channel):
     z = notebook_features(benchmark, order_index, BASE.get(channel, channel))
     if channel == "uws":
         return z / np.sqrt(PREPPED[benchmark]["uw"][PREPPED[benchmark]["pre"]].astype(np.float64).var(0).mean())
+    if channel == "ks_act":
+        return z[:, :ACT_COLUMNS]
+    if channel == "ks_hand":
+        return z[:, ACT_COLUMNS:]
     return z
 
 
@@ -170,6 +212,15 @@ if SUITE == "statistic_split":
     NEW_CHANNELS.append("axacc")
     new_channels.append("axacc")
 RES_X, PAIRED_X = evaluate(spec["read"] + new_channels)
+if V2 and SUITE != "shift_features" and not os.environ.get("EXTRA_PAIRS"):
+    # the channels read from shift_features must be chosen and scored as there
+    import pandas as pd
+    old = pd.read_csv(SOURCE_V2 / "shift_features" / "results.csv")
+    keys = ["benchmark", "channel", "detector", "mode", "target"]
+    both = RES_X.merge(old, on=keys, suffixes=("", " old"))
+    both = both[both["channel"].isin(spec["read"])]
+    assert len(both) and np.allclose(both["recall"], both["recall old"]) and np.allclose(both["fa per 1000"], both["fa per 1000 old"])
+    print(f"{len(both)} rows of the channels read rescore as in shift_features", flush=True)
 strict = RES_X[(RES_X["detector"] == "ANY") & (RES_X["mode"] == "budget") & (RES_X["target"] >= 2000)]
 print(strict.pivot_table(index="benchmark", columns="channel", values="recall").round(3).to_string())
 print(strict.groupby("channel")["recall"].mean().round(3).to_string())

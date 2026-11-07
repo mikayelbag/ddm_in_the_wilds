@@ -9,6 +9,10 @@ channels is resampled M = BOOTSTRAP_M times, 20 000 unless set. A row's generato
 
 Writes paired_m20000.csv next to chosen_configs.csv, with the keys and columns of paired.csv that the tables read; when
 the file exists paper_rq3_tables.py takes the p-values from it for that run.
+
+PAIRED_SUITE=shift_features (with RQ3_V2=1) does the same for that suite's picks, with its signals, and adds the shift
+tests on PRE's features, whitened and not, to the references, so that each whitened test meets its unwhitened twin.
+It writes <run>/shift_features/paired_m20000.csv, with the point differences, and never replaces a finished file.
 """
 import json
 import os
@@ -28,6 +32,22 @@ if V2:
 else:
     RUN = RESULTS
 OUT = RUN if V2 or not os.environ.get("RQ3_OUT") else Path(os.environ["RQ3_OUT"])
+SUITE = os.environ.get("PAIRED_SUITE", "")
+SHIFT = ("ks_uw", "ks_pre", "mmd_uw", "mmd_pre")
+if SUITE:
+    assert V2 and SUITE == "shift_features", SUITE
+    from rq3_common import ROOT as CODE_ROOT
+    SOURCE = (CODE_ROOT / "results" / "rq3_v2" / VARIANT) if VARIANT else CODE_ROOT / "results" / "rq3_v2"
+    RUN, SIGNAL_DIR = SOURCE / SUITE, SOURCE / "signals" / SUITE    # finished picks and signals, read only
+    OUT = V2_ROOT / VARIANT / SUITE if VARIANT else V2_ROOT / SUITE
+    OUT.mkdir(parents=True, exist_ok=True)
+    assert not (OUT / "paired_m20000.csv").exists(), f"{OUT} holds a finished run"
+    NEW_CHANNELS += [c for c in SHIFT if c not in NEW_CHANNELS]
+    if not (RUN / "chosen_configs.csv").exists():
+        import gzip, shutil
+        with gzip.open(RUN / "chosen_configs.csv.gz") as f, open(OUT / "chosen_configs.csv", "wb") as g:
+            shutil.copyfileobj(f, g)
+        RUN = OUT
 N_ROTATIONS = 1                   # the null is not read here
 started = time.time()
 picks = pd.read_csv(RUN / "chosen_configs.csv")
@@ -35,7 +55,7 @@ picks = picks[(picks["detector"] == "ANY") & picks["benchmark"].isin([PRETTY[k] 
 channels = sorted(picks["channel"].unique())
 build_series([c for c in channels if c != "error"])
 KEY = {PRETTY[k]: k for k in BENCHMARKS}
-REFS = ("c2st", "c2stfg", "px", "uw") + tuple(BASELINES)
+REFS = ("c2st", "c2stfg", "px", "uw") + tuple(BASELINES) + (SHIFT if SUITE else ())
 
 jobs = sorted({(KEY[r["benchmark"]], r["pick detector"], r["variant"], int(r["config index"]), int(r["fold"])) for _, r in picks.iterrows()})
 print(f"{len(jobs)} held-out fold runs ...", flush=True)
@@ -61,6 +81,8 @@ for (bench, channel, mode, target), stats in cells.items():
         dfa = 1000.0 * (stats[:, 6][idx].sum(1) - base[:, 6][idx].sum(1)) / stats[:, 7][idx].sum(1)
         two_sided = lambda d: min(1.0, 2 * (1 + min((d <= 0).sum(), (d >= 0).sum())) / (M + 1))
         rows.append({"benchmark": bench, "channel": channel, "vs": ref, "detector": "ANY", "mode": mode, "target": target,
-                     "recall p": two_sided(dr), "fa p": two_sided(dfa), "replicates": M})
+                     "recall p": two_sided(dr), "fa p": two_sided(dfa), "replicates": M,
+                     **({"recall diff": (stats[:, 2].sum() - base[:, 2].sum()) / stats[:, 1].sum(),
+                         "fa diff": 1000.0 * (stats[:, 6].sum() - base[:, 6].sum()) / stats[:, 7].sum()} if SUITE else {})})
 pd.DataFrame(rows).to_csv(OUT / "paired_m20000.csv", index=False)
 print(f"{len(rows):,} pairs, {time.time() - started:.0f}s", flush=True)

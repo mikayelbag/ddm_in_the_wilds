@@ -20,6 +20,11 @@ intervals on those counts, per benchmark and budget and as the mean over benchma
 
 RQ3_V2=1 reads the uncapped shift tests and writes to results/rq3_v2/domain_checks/ (see rq3_uncapped.py).
 DOMAIN_CHANNELS=uw,px and DOMAIN_PAIRS=200|100 shrink a smoke run.
+
+DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre (with RQ3_V2=1) adds the shift tests on PRE's features, read from
+results/rq3_v2/signals/shift_features/, and writes to <root>/domain_checks_shift/ instead, so the files above are never
+rewritten. The whitened tests then join UW in the paired intervals and the domain-level inference. Run with
+DOMAIN_CHANNELS=uw,ks,mmd,c2stfg,<the extra channels>: the rows of uw, ks, mmd and c2stfg must equal leave_domain_out.csv.
 """
 import json
 import os
@@ -49,16 +54,27 @@ if os.environ.get("RQ3_V2"):
     from rq3_common import V2_ROOT, link_signals
     link_signals(V2_ROOT / "signals", SIGNAL_DIR, ["px", "uw"])
     SIGNAL_DIR, OUT_DIR = V2_ROOT / "signals", V2_ROOT / "domain_checks"
+EXTRA = [c for c in os.environ.get("DOMAIN_EXTRA", "").split(",") if c]
+if EXTRA:
+    assert os.environ.get("RQ3_V2"), "DOMAIN_EXTRA reads the uncapped tree"
+    link_signals(SIGNAL_DIR, ROOT / "results" / "rq3_v2" / "signals" / "shift_features", EXTRA)
+    link_signals(SIGNAL_DIR, ROOT / "results" / "rq3_v2" / "signals", BASELINES)   # no-op unless RQ3_OUT moved the root
+    NEW_CHANNELS += [c for c in EXTRA if c not in NEW_CHANNELS]
+    ALL_CHANNELS += [c for c in EXTRA if c not in ALL_CHANNELS]
+    OUT_DIR = V2_ROOT / "domain_checks_shift"
+    assert not (OUT_DIR / "lod_paired.csv").exists(), f"{OUT_DIR} holds a finished run"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
-CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES]
-REFERENCES = ["c2st", "c2stfg", "px"] + BASELINES
-METHODS = ["cpu", "pu", "uw"]
-PAIRED_REFERENCES = ["pu", "px", "cpu", "c2stfg", "c2st", "error"] + BASELINES
+CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES + EXTRA]
+REFERENCES = ["c2st", "c2stfg", "px"] + BASELINES + [c for c in EXTRA if not c.endswith("_uw")]
+METHODS = ["cpu", "pu", "uw"] + [c for c in EXTRA if c.endswith("_uw")]
+PAIRED_METHODS = ["uw"] + [c for c in EXTRA if c.endswith("_uw")]
+PAIRED_REFERENCES = ["pu", "px", "cpu", "c2stfg", "c2st", "error"] + BASELINES + EXTRA
 STRICT = (2000, 5000, 10000)
-build_series(sorted(set(CHANNELS)))
 if os.environ.get("DOMAIN_CHANNELS"):
     CHANNELS = os.environ["DOMAIN_CHANNELS"].split(",")
     REFERENCES = [c for c in REFERENCES if c in CHANNELS]
+# the fusions are built from their parts, which must be loaded with them
+build_series(sorted(set(CHANNELS) | {p for c in CHANNELS if c in FUSED for p in FUSED[c][1] if p in NEW_CHANNELS}))
 if os.environ.get("DOMAIN_PAIRS"):
     wanted = [tuple(int(x) for x in p.split("|")) for p in os.environ["DOMAIN_PAIRS"].split(",")]
     GRID = {k: [p for p in GRID[k] if p in wanted] for k in GRID}
@@ -246,7 +262,7 @@ for k in BENCHMARKS:
 
 
 def paired_intervals(streams):
-    """UW against each reference on the withheld-domain picks: a stream bootstrap inside each benchmark, the same draws
+    """UW (and each whitened test of DOMAIN_EXTRA) against each reference on the withheld-domain picks: a stream bootstrap inside each benchmark, the same draws
     for both channels. Rows per benchmark and budget, and over benchmarks and strict budgets (scope "strict mean")."""
     rng = np.random.default_rng(SEED + 7002)
     sums = streams.groupby(["benchmark", "channel", "target", "stream"])[["changes", "caught", "false alarms", "exposed"]].sum()
@@ -261,29 +277,30 @@ def paired_intervals(streams):
         point = (t[:, 1].sum() / t[:, 0].sum(), 1000 * t[:, 2].sum() / t[:, 3].sum())
         return point, pick(t[:, 1]) / np.maximum(pick(t[:, 0]), 1), 1000 * pick(t[:, 2]) / np.maximum(pick(t[:, 3]), 1)
 
-    def row(scope, target, ref, a, r, fa_a, fa_r, pa, pr):
+    def row(scope, target, ref, a, r, fa_a, fa_r, pa, pr, method="uw"):
         d, dfa = a - r, fa_a - fa_r
         two_sided = lambda x: min(1.0, 2 * (1 + min((x <= 0).sum(), (x >= 0).sum())) / (len(x) + 1))
-        return {"scope": scope, "target": target, "channel": "uw", "vs": ref, "recall": pa[0], "ref recall": pr[0],
+        return {"scope": scope, "target": target, "channel": method, "vs": ref, "recall": pa[0], "ref recall": pr[0],
                 "recall diff": pa[0] - pr[0], "recall lo": np.percentile(d, 2.5), "recall hi": np.percentile(d, 97.5),
                 "recall p": two_sided(d), "fa per 1000": pa[1], "ref fa per 1000": pr[1], "fa diff": pa[1] - pr[1],
                 "fa lo": np.percentile(dfa, 2.5), "fa hi": np.percentile(dfa, 97.5), "fa p": two_sided(dfa)}
 
     rows = []
-    for ref in [c for c in PAIRED_REFERENCES if c in set(streams["channel"])]:
-        shared = [(b, A) for (b, ch, A) in cells if ch == "uw" and (b, ref, A) in cells]
-        for b, A in shared:
-            pa, a, fa = replicate(b, "uw", A)
-            pr, r, fr = replicate(b, ref, A)
-            rows.append(row(b, A, ref, a, r, fa, fr, pa, pr))
-        strict = [(b, A) for b, A in shared if A in STRICT]
-        if strict:
-            parts = [(replicate(b, "uw", A), replicate(b, ref, A)) for b, A in strict]
-            mean = lambda i, j: np.mean([p[i][j] for p in parts], axis=0)
-            rows.append(row("strict mean", len(strict), ref,
-                            np.mean([p[0][1] for p in parts], axis=0), np.mean([p[1][1] for p in parts], axis=0),
-                            np.mean([p[0][2] for p in parts], axis=0), np.mean([p[1][2] for p in parts], axis=0),
-                            (mean(0, 0)[0], mean(0, 0)[1]), (mean(1, 0)[0], mean(1, 0)[1])))
+    for method in PAIRED_METHODS:
+        for ref in [c for c in PAIRED_REFERENCES + ["uw"] if c in set(streams["channel"]) and c != method]:
+            shared = [(b, A) for (b, ch, A) in cells if ch == method and (b, ref, A) in cells]
+            for b, A in shared:
+                pa, a, fa = replicate(b, method, A)
+                pr, r, fr = replicate(b, ref, A)
+                rows.append(row(b, A, ref, a, r, fa, fr, pa, pr, method))
+            strict = [(b, A) for b, A in shared if A in STRICT]
+            if strict:
+                parts = [(replicate(b, method, A), replicate(b, ref, A)) for b, A in strict]
+                mean = lambda i, j: np.mean([p[i][j] for p in parts], axis=0)
+                rows.append(row("strict mean", len(strict), ref,
+                                np.mean([p[0][1] for p in parts], axis=0), np.mean([p[1][1] for p in parts], axis=0),
+                                np.mean([p[0][2] for p in parts], axis=0), np.mean([p[1][2] for p in parts], axis=0),
+                                (mean(0, 0)[0], mean(0, 0)[1]), (mean(1, 0)[0], mean(1, 0)[1]), method))
     return pd.DataFrame(rows)
 
 

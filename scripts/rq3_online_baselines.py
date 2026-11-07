@@ -22,6 +22,9 @@ each held-out change was caught, for the paired comparison in rq3_online_paired.
 setting and threshold of every target and fold, and <method>_manifest.json with the threshold grids read off the probe
 streams. Jang's statistic is bounded by one half, so its grid runs to 0.50; the first run stopped at 0.48, under the
 strictest budget on two benchmarks. RQ3_V2=1 writes to results/rq3_v2/ instead (see rq3_uncapped.py).
+
+ONLINE_FEATURES=uw runs the methods on the PRE pipeline's whitened features instead of the 32 components, and writes to
+online_uw/ beside online/, which it never rewrites.
 """
 import json
 import os
@@ -55,6 +58,11 @@ if os.environ.get("RQ3_V2"):
     sys.path.insert(0, str(ROOT / "scripts"))
     from rq3_common import V2_ROOT
     OUT_DIR = (V2_ROOT / VARIANT if VARIANT else V2_ROOT) / "online"
+ONLINE_FEATURES = os.environ.get("ONLINE_FEATURES", "mmd")    # "mmd": the 32 components of the KS and MMD channels
+assert ONLINE_FEATURES in ("mmd", "uw"), ONLINE_FEATURES
+if ONLINE_FEATURES == "uw":
+    OUT_DIR = OUT_DIR.parent / "online_uw"
+    assert not any((OUT_DIR / f"{m}.csv").exists() for m in METHODS), f"{OUT_DIR} holds a finished method"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -259,7 +267,7 @@ def conformal_run(z, n0, R, eps, theta, seed):
 
 
 def stream_features(key, o):
-    return np.ascontiguousarray(features(key, o, "mmd"), dtype=np.float64)
+    return np.ascontiguousarray(features(key, o, ONLINE_FEATURES), dtype=np.float64)
 
 
 def pairs_of(key):

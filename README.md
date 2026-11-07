@@ -130,16 +130,17 @@ builder, not the notebook.
 ```
 python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
 python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf (Figure 4: paired means)
-python scripts/fig_rq3_paper.py            # figures/rq3/paper_*.pdf (Figure 5: paired differences)
+RQ3_RESULTS=results/rq3_v2 python scripts/fig_rq3_paper.py     # figures/rq3/paper_*.pdf (Figure 5: paired differences)
 python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../writing/paper/
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
 python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection rules, published settings
-python scripts/paper_rq3_tables.py         # RQ3 tables, UW first: ablation, counts, online, domain checks, queued runs
+RQ3_RESULTS=results/rq3_v2 python scripts/paper_rq3_tables.py  # RQ3 tables: pipeline, ablation, counts, online, domain checks
 python scripts/paper_table_order.py        # the appendix in order of first citation
 ```
 
 `paper_table_order.py` runs last: it cuts those files into tables and writes `24_appendix_tables.tex`, the appendix in
-the order the text first cites them.
+the order the text first cites them. Without `RQ3_RESULTS` the RQ3 generator and figure read `results/rq3/`, the run
+with the capped shift tests, which the paper no longer reports.
 
 Checks outside the notebooks. Each script's docstring gives its method and what it writes; all read the
 caches and the signals the notebooks stored.
@@ -168,6 +169,11 @@ python scripts/rq3_cap_shares.py           # share of quiet positions at the p-v
 python scripts/rq3_extra_channels.py ablation_t200    # the ablation on T = 200 pairs (results/rq3/ablation_t200/)
 python scripts/rq3_extra_channels.py c2st_ax          # C2ST's accuracy on AX's components (results/rq3/c2st_ax/)
 python scripts/rq3_extra_channels.py shift_features   # KS and MMD on UW's features (results/rq3/shift_features/; RQ3_V2=1 for results/rq3_v2/)
+RQ3_V2=1 python scripts/rq3_extra_channels.py shift_controls  # KS and MMD under the placebo and total whitenings (results/rq3_v2/shift_controls/)
+RQ3_V2=1 python scripts/rq3_extra_channels.py shift_groups    # KS on parts of PRE's features (results/rq3_v2/shift_groups/)
+RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre python scripts/rq3_domain_checks.py  # leave-domain-out for them (results/rq3_v2/domain_checks_shift/)
+RQ3_V2=1 PAIRED_SUITE=shift_features python scripts/rq3_paired_bootstrap.py   # whitened against unwhitened tests at 20,000 replicates
+RQ3_V2=1 ONLINE_FEATURES=uw python scripts/rq3_online_baselines.py scanb,mmd  # online detectors on PRE's features (results/rq3_v2/online_uw/)
 python scripts/rq3_extra_channels.py statistic_split  # accuracy or AUC against one split or cross-fitting on AX (results/rq3/statistic_split/)
 python scripts/rq3_extra_channels.py uw_scale         # UW's features at unit mean variance on PRE (results/rq3/uw_scale/)
 ```
@@ -179,7 +185,8 @@ committed as `chosen_configs.csv.gz`: `gunzip -k` them before a script that read
 `RQ3_SEED=1` or `2` with `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam` runs `rq3_online_baselines.py` at another
 seed (results/rq3/seed<n>/online/). `rq3_online_paired.py` needs all four `*_events.npz` from seed 0.
 
-Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `results/rq3/`. `events.csv` under
+Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `results/rq3_v2/`, which links the files of
+`results/rq3/` that the uncapped runs did not replace. `events.csv` under
 `results/rq1/` (1.8 M rows, one per scored change) is not committed; the notebook regenerates it.
 
 ## Inputs

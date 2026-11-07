@@ -6,7 +6,9 @@ After the uncapped runs: results/rq3_v2/ holds the files those runs corrected. T
 - merges domain_checks/: rows without a shift test come from results/rq3/, rows with one from the rerun, whose counts
   for the other channels must equal the old ones;
 - checks selection_checks.csv the same way, and that its normal rows of the other channels match;
-- links every other result file of results/rq3/ into the same place under results/rq3_v2/, signals left out.
+- links every other result file of results/rq3/ into the same place under results/rq3_v2/, signals left out, and the
+  notebook's headline summaries (headline.csv, rq3_headline_rows.tex), whose shift-test columns are the capped run's
+  and which no table reads.
 
 Then the tables and the figure read the corrected tree with no other change:
 
@@ -24,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OLD = ROOT / "results" / "rq3"
 NEW = Path(os.environ.get("RQ3_OUT", ROOT / "results" / "rq3_v2"))
 TESTS = ["ks", "mmd", "bbsd"]
+STALE = {"headline.csv", "rq3_headline_rows.tex"}   # capped shift tests, not rebuilt from the uncapped run
 
 
 def uncorrected(frame):
@@ -55,7 +58,7 @@ print(f"selection_checks.csv: {len(selection):,} rows of the other channels equa
 linked = 0
 for path in OLD.rglob("*"):
     relative = path.relative_to(OLD)
-    if path.is_dir() or "signals" in relative.parts[:-1]:
+    if path.is_dir() or "signals" in relative.parts[:-1] or path.name in STALE:
         continue
     target = NEW / relative
     if target.exists() or target.is_symlink():
