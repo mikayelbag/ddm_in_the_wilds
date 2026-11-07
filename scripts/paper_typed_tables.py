@@ -6,6 +6,11 @@ Writes next to the paper sources:
   17_t_unreached.tex   targets no configuration reaches on all four folds (results/rq1/reachable.csv)
   18_t_null.tex        rejection rate between changes, smallest and selected window pairs (results/rq2/null_check.csv)
   19_t_rq2_rank.tex    mean detector rank per feed and channel (results/rq2/ranking.csv)
+  20_t_references.tex  Page-Hinkley and HDDM-A against the two leaders (results/rq1/extra_detectors.csv)
+  21_t_selection.tex   leave-domain-out and no-position selection per benchmark
+  22_t_published.tex   alarm rates at published settings (results/rq1/published_settings.csv)
+  23_t_rules.tex       the normal rule and the four rules without change positions (results/rq2/results.csv,
+                       null_selection.csv, splice_selection.csv)
 """
 import json
 from pathlib import Path
@@ -107,10 +112,10 @@ for feed in ("point", "every"):
     rows.append(line(feed, "activations", rk[(rk["feed"] == feed) & (rk["channel"] == "c2st")]))
 (PAPER / "19_t_rq2_rank.tex").write_text(GEN + "\n".join([
     r"\begin{table}[t]",
-    r"\caption{Mean detector rank, 1 is best, over complete cells: those in which all five detectors are"
-    r" calibratable on that channel and feed ($n$), and, for the held feed, the cells complete on both channels.}",
+    r"\caption{Mean detector rank, 1 is best, over complete cells: those in which all five detectors can be"
+    r" calibrated on that channel and feed, and, for the held feed, the cells complete on both channels.}",
     r"\label{tab:rq2rank}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
-    r"\begin{tabular}{llcccccc}", r"\toprule", r"feed & channel & $n$ & DDM & EDDM & RDDM & ADWIN & KSWIN \\",
+    r"\begin{tabular}{llcccccc}", r"\toprule", r"feed & channel & cells & DDM & EDDM & RDDM & ADWIN & KSWIN \\",
     r"\midrule", *rows, r"\bottomrule", r"\end{tabular}", r"\end{table}"]) + "\n")
 print("wrote 17_t_unreached.tex, 18_t_null.tex, 19_t_rq2_rank.tex")
 
@@ -191,3 +196,58 @@ for b in BENCH:
     r"benchmark & channel & shared & unseen & shared & unseen & positions \\", r"\midrule", *rows[:-1],
     r"\bottomrule", r"\end{tabular}", r"\end{table*}"]) + "\n")
 print("wrote 20_t_references.tex, 21_t_selection.tex")
+
+
+# ------------------------------------------------------------------ published settings
+pub = pd.read_csv(RQ1 / "published_settings.csv")
+wide = pub.pivot(index="benchmark", columns="detector", values="alarms per 1000")
+rows = [f"{b} & " + " & ".join(f"{wide.loc[b, d]:.2f}" for d in ORDER) + r" \\" for b in BENCH]
+(PAPER / "22_t_published.tex").write_text(GEN + "\n".join([
+    r"\begin{table}[t]",
+    r"\caption{Alarms per 1\,000 samples at each detector's published settings, \texttt{intact} streams, every domain"
+    r" order, all alarms counted.}",
+    r"\label{tab:published}", r"\centering", r"\footnotesize", r"\setlength{\tabcolsep}{4pt}",
+    r"\begin{tabular}{lrrrrr}", r"\toprule", r"benchmark & DDM & EDDM & RDDM & ADWIN & KSWIN \\", r"\midrule", *rows,
+    r"\bottomrule", r"\end{tabular}", r"\end{table}"]) + "\n")
+
+# ------------------------------------------------------------------ selection without change positions
+BUDGETS = [250, 500, 1000, 2000, 5000, 10000]
+held = pd.read_csv(RQ2 / "results.csv")
+held = held[(held["feed"] == "held") & (held["mode"] == "budget") & held["channel"].isin(["error", "c2st"])]
+held = held.assign(rule="normal").rename(columns={"episode recall": "recall", "achieved fa per 1000": "fa per 1000"})
+key = ["benchmark", "channel", "detector", "target", "rule", "recall", "fa per 1000"]
+rules = pd.concat([held[key], pd.read_csv(RQ2 / "null_selection.csv")[key], pd.read_csv(RQ2 / "splice_selection.csv")[key]])
+RULE_ROWS = [("normal", "normal"), ("lower edge", "lower edge"), ("excess", "excess"), ("joins", "joins"),
+             ("null band", "null band")]
+rows = []
+for rule, label in RULE_ROWS:
+    x = rules[rules["rule"] == rule]
+    both = x.pivot_table(index=["benchmark", "detector", "target"], columns="channel",
+                         values=["recall", "fa per 1000"]).dropna()
+    both.columns = [f"{a}|{c}" for a, c in both.columns]
+    both = both.reset_index()
+    gain = both["recall|c2st"] - both["recall|error"]
+    for channel, name in (("error", "error bit"), ("c2st", "activations")):
+        m = both.groupby("target")[[f"recall|{channel}", f"fa per 1000|{channel}"]].mean()
+        cells = [f"{m.loc[t].iloc[0]:.3f}" if t in m.index else "--" for t in BUDGETS]
+        cells += [f"{m.loc[t].iloc[1]:.2f}" if t in m.index else "--" for t in BUDGETS]
+        first = channel == "error"
+        rows.append(f"{label if first else ''} & {name} & {len(both) if first else ''} & " + " & ".join(cells)
+                    + (f" & {gain.mean():+.3f}" if not first else " & ") + r" \\")
+    rows.append(r"\midrule")
+(PAPER / "23_t_rules.tex").write_text(GEN + "\n".join([
+    r"\begin{table*}[t]",
+    r"\caption{Selection with and without change positions, held feed, held-out folds. Rules are defined in"
+    r" Section~\ref{sec:references}. Each rule's means run over the benchmark, detector and budget points where it"
+    r" reaches both channels (points), so the point sets differ between rules. Gain: mean paired recall difference,"
+    r" activations minus error bit. Budgets are in samples per false alarm; the false alarms they allow per 1\,000"
+    r" samples are 4, 2, 1, 0.5, 0.2 and 0.1. Comparing the two channels at similar false alarms means reading across"
+    r" rows at different budgets, which is not a tested contrast.}",
+    r"\label{tab:rules}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{2.5pt}",
+    r"\begin{tabular}{llr" + "r" * 12 + "r}", r"\toprule",
+    r" & & & \multicolumn{6}{c}{recall at a budget of} & \multicolumn{6}{c}{false alarms per 1\,000 at a budget of} & \\",
+    r"\cmidrule(lr){4-9}\cmidrule(lr){10-15}",
+    "rule & channel & points & " + " & ".join(thousands(t) for t in BUDGETS) + " & "
+    + " & ".join(thousands(t) for t in BUDGETS) + r" & gain \\", r"\midrule", *rows[:-1],
+    r"\bottomrule", r"\end{tabular}", r"\end{table*}"]) + "\n")
+print("wrote 22_t_published.tex, 23_t_rules.tex")

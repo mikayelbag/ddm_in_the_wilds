@@ -130,7 +130,7 @@ for d in DET:
                 f"{f3(unp.loc[(d, 'c2st'), 'mean'])} ({int(unp.loc[(d, 'c2st'), 'size'])}) \\\\")
 T_DETPAIR = table(
     "Per-detector channel contrast, held feed. Paired: mean recall over the $n$ budgets at "
-    "which the detector is calibratable on both channels, the gain, and the decided "
+    "which the detector can be calibrated on both channels, the gain, and the decided "
     "comparisons won by the activations. Unpaired: mean over every budget each channel "
     "reaches, with that count in parentheses.",
     "tab:rq2detpair", "lc ccc c cc",
@@ -179,7 +179,7 @@ def _transfer(b):
     return out
 T_TRANSFER = table(
     "The budget holds: achieved samples per false alarm on the held-out folds divided by the "
-    "target, \\texttt{intact} arrangement, every fixed-budget operating point. Above 1 is "
+    "target, \\texttt{intact} arrangement, every fixed-budget point. Above 1 is "
     "quieter than the budget. Spread is the largest ratio in the cell over the smallest. A "
     "dash is a target the detector cannot be calibrated to.",
     "tab:transfer", "llrrrrrr",
@@ -212,7 +212,7 @@ rows = [f"{d} & {int(g.size()[d])} & {g.median()[d]:+.3f} & {g.mean()[d]:+.3f} &
         f"{g.quantile(0.9)[d]:+.3f} & {g.max()[d]:+.3f} \\\\" for d in DET]
 T_OPT = table(
     "Tuning-fold recall minus held-out recall of the selected configuration, per detector, "
-    "over every fixed-budget operating point and fold on the \\texttt{intact} arrangement "
+    "over every fixed-budget point and fold on the \\texttt{intact} arrangement "
     "($n$ fold-points). A positive value is optimism the grid bought on the tuning folds.",
     "tab:optimism", "lrrrrr",
     "detector & $n$ & median & mean & 90th pct. & max \\\\", rows, size="scriptsize")

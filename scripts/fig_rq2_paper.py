@@ -7,8 +7,8 @@ Figure 2: what a fixed recall costs on each channel, per detector and benchmark,
 Figure 3 (not in the paper): mean recall per detector on the paired budgets.
 
 Both use RQ1's arrangement: higher is better, and the budget runs from lenient on the left
-to strict on the right. Every operating point a detector could be calibrated to is drawn,
-and the line is the mean over the detectors present at that budget.
+to strict on the right. Figure 1 draws the points where both channels have a number, and its
+line is the paired mean over the detectors at that budget.
 """
 import numpy as np
 import pandas as pd
@@ -55,7 +55,7 @@ def legend(fig, y, ncol=2):
 
 # ---------------------------------------------------------------- figure 1
 def recall_by_channel():
-    w = points()
+    w = points().dropna(subset=CHANNELS)      # paired: only points where both channels have a number
     fig, axes = plt.subplots(1, len(BENCHMARKS), figsize=(7.0, 2.55), sharey=True)
     for ax, bench in zip(axes, BENCHMARKS):
         sub = w[w.benchmark == bench]
