@@ -20,7 +20,10 @@ Writes, next to the paper sources:
                          Written when their files exist: distinct false alarms with intervals over blocks
                          (block_alarm_intervals.csv), paired intervals at leave-domain-out selection
                          (domain_checks/lod_paired.csv), accuracy or AUC against one split or cross-fitting
-                         (statistic_split/) and UW's scale (uw_scale/).
+                         (statistic_split/) and UW's scale (uw_scale/); KS and MMD under the placebo and total
+                         whitenings (shift_controls/), KS on parts of PRE's features (shift_groups/), the shift tests
+                         under leave-domain-out with paired intervals (domain_checks_shift/), and scan B and Cobb on
+                         PRE's whitened features (online_uw/).
 
 RQ3_RESULTS=results/rq3_v2 reads the tree with the uncapped shift tests (scripts/rq3_v2_tree.py). A run's
 paired_m20000.csv, when it exists, replaces the p-values of its paired.csv.
@@ -773,7 +776,8 @@ if (RES / "shift_controls" / "results.csv").exists():
             r" every window pair. Whitened: by the between-block covariance, as in the pipeline. Placebo: by the between-block"
             r" covariance with rows dealt to blocks at random. Total: by the total covariance on PRE. PRE: unwhitened. Recall: mean"
             r" over the strict budgets. In brackets: strict budgets out of three at which the channel is ahead of / behind the same"
-            r" test on the pipeline's whitened features.}",
+            r" test on the pipeline's whitened features, stream bootstrap, $M = 2\,000$, Holm-adjusted as in Table~\ref{tab:rq3counts}."
+            r" Counts: of the 15 strict budgets and the 30 recall targets of the five, ahead meaning more recall or fewer false alarms.}",
             r"\label{tab:rq3shiftcontrols}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
             r"\begin{tabular}{l" + "c" * len(CTRL) + "}", r"\toprule", " & " + " & ".join(n for _, n, _ in CTRL) + r" \\", r"\midrule"]
     for b in BENCH:
@@ -786,6 +790,13 @@ if (RES / "shift_controls" / "results.csv").exists():
     out.append(r"\midrule")
     for label, bb in (("mean of five", FIVE), ("mean of six", BENCH)):
         out.append(label + " & " + " & ".join(fmt(np.mean([strict_recall(b, ch, cr) for b in bb])) for ch, _, _ in CTRL) + r" \\")
+    five = cp[cp["benchmark"].isin(FIVE)]
+    for label, mode, keep in (("strict, five", "budget", lambda g: g[g["target"].isin(STRICT)]), ("recall, five", "recall", lambda g: g)):
+        cells = [label]
+        for ch, _, ref in CTRL:
+            g = keep(five[(five["channel"] == ch) & (five["vs"] == ref) & (five["mode"] == mode)])
+            cells.append(tally(ahead_behind(g)) if len(g) else "")
+        out.append(" & ".join(cells) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 # ------------------------------------------------------------------ which of PRE's features carry KS (written when run)
@@ -798,10 +809,18 @@ if (RES / "shift_groups" / "results.csv").exists():
             r" the last. AX: the 64 principal components of the activations fitted on the warm-up prefix. PRE activations: the 64"
             r" components fitted on PRE. PRE statistics: PRE's other features, colour or text, acquisition and early-layer"
             r" statistics. Recall: mean over the strict budgets. In brackets: strict budgets out of three at which the channel is"
-            r" ahead of / behind KS on all of PRE's features unwhitened.}",
+            r" ahead of / behind KS on all of PRE's features unwhitened, stream bootstrap, $M = 2\,000$, Holm-adjusted. Counts: of the 15"
+            r" strict budgets of the five, against KS on PRE and against KS.}",
             r"\label{tab:rq3shiftgroups}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
             r"\begin{tabular}{l" + "c" * len(GCH) + "}", r"\toprule", " & " + " & ".join(n for _, n in GCH) + r" \\", r"\midrule"]
     out += against(GCH, gr, gp, "ks_pre", BENCH, [("mean of five", FIVE), ("mean of six", BENCH)])
+    five = gp[gp["benchmark"].isin(FIVE) & (gp["mode"] == "budget") & gp["target"].isin(STRICT)]
+    for label, ref in (("against KS, PRE", "ks_pre"), ("against KS", "ks")):
+        cells = [label]
+        for ch, _ in GCH:
+            g = five[(five["channel"] == ch) & (five["vs"] == ref)]
+            cells.append(tally(ahead_behind(g)) if len(g) else "")
+        out.append(" & ".join(cells) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 # ------------------------------------------------------------------ the whitened tests under leave-domain-out (written when run)
@@ -830,30 +849,59 @@ if (RES / "domain_checks_shift" / "leave_domain_out.csv").exists():
                   str(int((over > 1).sum()))]
         out.append(" & ".join(cells) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}}", r"\end{table*}", ""]
+    lsp = pd.read_csv(RES / "domain_checks_shift" / "lod_paired.csv")
+    lsp = lsp[lsp["scope"] == "strict mean"]
+    LPAIRS = [("ks_uw", ref) for ref in ("uw", "ks_pre", "ks", "mmd_uw", "c2stfg")] + \
+             [("mmd_uw", ref) for ref in ("uw", "mmd_pre", "mmd")] + [("uw", "ks_pre")]
+    out += [r"\begin{table}[t]",
+            r"\caption{The shift tests on PRE's features against other channels with the scored domain withheld from selection, as in"
+            r" Table~\ref{tab:rq3lodpaired}, seed 0, mean over the strict budgets of six benchmarks, paired 95\% intervals from a"
+            r" bootstrap over streams, 2\,000 draws. Differences are the channel minus the reference; false alarms per 1\,000 samples.}",
+            r"\label{tab:rq3lodshiftpaired}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
+            r"\begin{tabular}{llcccc}", r"\toprule", r"channel & reference & recall & interval & false alarms & interval \\", r"\midrule"]
+    for ch, ref in LPAIRS:
+        x = lsp[(lsp["channel"] == ch) & (lsp["vs"] == ref)]
+        assert len(x) == 1, (ch, ref)
+        x = x.iloc[0]
+        out.append(f"{LNAME[ch]} & {LNAME[ref]} & {x['recall diff']:+.3f} & [{x['recall lo']:+.3f}, {x['recall hi']:+.3f}]"
+                   f" & {x['fa diff']:+.3f} & [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 # ------------------------------------------------------------------ online detectors on PRE's features (written when run)
 online_uw = {m: pd.read_csv(RES / "online_uw" / f"{m}.csv") for m in ONLINE if (RES / "online_uw" / f"{m}.csv").exists()}
 if online_uw:
     def online_strict(frame, b):
+        """Mean recall over the strict budgets reached; nan when none is."""
         g = frame[(frame["benchmark"] == b) & (frame["mode"] == "budget") & frame["target"].isin(STRICT)]
-        return g["recall"].mean() if len(g) == len(STRICT) else np.nan
+        return g["recall"].mean() if len(g) else np.nan
+
+    def online_cell(frame, b):
+        g = frame[(frame["benchmark"] == b) & (frame["mode"] == "budget") & frame["target"].isin(STRICT)]
+        return fmt(online_strict(frame, b)) + ("" if len(g) == len(STRICT) else f"$^{{{len(g)}}}$")
+
+    def online_mean(frame, bb):
+        full = all(len(frame[(frame["benchmark"] == b) & (frame["mode"] == "budget") & frame["target"].isin(STRICT)]) == len(STRICT)
+                   for b in bb)
+        return fmt(np.mean([online_strict(frame, b) for b in bb])) + ("" if full else "$^{*}$")
     base_online = {m: pd.read_csv(RES / "online" / f"{m}.csv") for m in online_uw}
     cols_on = [(f"{ONLINE_NAME[m]}, 32 components", base_online[m]) for m in online_uw] + \
               [(f"{ONLINE_NAME[m]}, whitened", online_uw[m]) for m in online_uw]
     out += [r"\begin{table}[t]",
             r"\caption{Published online detectors on the 32 components of Table~\ref{tab:rq3online} and on the PRE pipeline's whitened"
             r" features, seed 0, held-out folds, selected as there. UW and whitened KS: detector ANY, as in Table~\ref{tab:rq3shift}."
-            r" Recall: mean over the strict budgets; -- where a budget is not reached.}",
+            r" Recall: mean over the strict budgets reached; a superscript gives their number where fewer than three are, and $^{*}$"
+            r" marks a mean over such a cell.}",
             r"\label{tab:rq3onlineuw}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{3pt}",
             r"\begin{tabular}{l" + "c" * (len(cols_on) + 2) + "}", r"\toprule",
             " & " + " & ".join(n for n, _ in cols_on) + r" & UW & KS, whitened \\", r"\midrule"]
     for b in BENCH:
-        vals = [online_strict(f, b) for _, f in cols_on] + [strict_recall(b, "uw"), strict_recall(b, "ks_uw", hr0)]
-        out.append(f"{SHORT.get(b, b)} & " + " & ".join(fmt(v) for v in vals) + r" \\")
+        cells = [online_cell(f, b) for _, f in cols_on] + [fmt(strict_recall(b, "uw")), fmt(strict_recall(b, "ks_uw", hr0))]
+        out.append(f"{SHORT.get(b, b)} & " + " & ".join(cells) + r" \\")
+    out.append(r"\midrule")
     for label, bb in (("mean of five", FIVE), ("mean of six", BENCH)):
-        vals = [np.mean([online_strict(f, b) for b in bb]) for _, f in cols_on] + \
-               [np.mean([strict_recall(b, "uw") for b in bb]), np.mean([strict_recall(b, "ks_uw", hr0) for b in bb])]
-        out.append(label + " & " + " & ".join(fmt(v) for v in vals) + r" \\")
+        cells = [online_mean(f, bb) for _, f in cols_on] + \
+                [fmt(np.mean([strict_recall(b, "uw") for b in bb])), fmt(np.mean([strict_recall(b, "ks_uw", hr0) for b in bb]))]
+        out.append(label + " & " + " & ".join(cells) + r" \\")
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 # ------------------------------------------------------------------ the p-value ceiling, first run only
