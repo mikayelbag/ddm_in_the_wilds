@@ -33,7 +33,7 @@ for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text
 OUT_DIR = ROOT / "results" / "rq3" / "online"
 CHANNELS = ["uw", "pu", "cpu"]
 ONLINE = ["jang", "scanb", "mmd", "conformal"]
-build_series(CHANNELS)
+build_series(["px"] + CHANNELS)      # UA and UA+R are means that read CF
 
 
 def sweep_job(job):
