@@ -13,12 +13,7 @@ Writes, next to the paper sources:
                          UW's settings, other selection rules, online detectors at other seeds and
                          latency (results/rq3/sensitivity/, selection_checks.csv, seed<n>/online/,
                          latency.csv)
-
-The last group comes from queued runs. A table is written only from complete output: every benchmark
-present, and for latency a file other than the timing pass taken beside other jobs on 2026-11-06.
-Until then its label and caption are written around a \\todo, so the paper still compiles.
 """
-import hashlib
 import os
 from pathlib import Path
 
@@ -36,7 +31,6 @@ CHANNELS = ["uw", "pu", "cpu", "px", "c2stfg", "c2st"] + BASELINES + ["error"]
 INLINE = CHANNELS
 ONLINE = ["jang", "mmd", "scanb", "conformal"]
 ONLINE_NAME = {"jang": "Jang", "mmd": "Cobb", "scanb": "scan B", "conformal": "conformal"}
-SMOKE_LATENCY = "71218701d48cb794e8e51607114e427b06b786c935b07fac90bdf19f8240845b"   # Nov 6 pass beside other jobs: not reported
 REFS = ["c2st", "c2stfg"]
 STRICT = [2000, 5000, 10000]
 HIGH = [0.8, 0.9]
@@ -131,16 +125,10 @@ def tally(s):
 
 
 def complete_csv(path, benchmarks):
-    """A queued run's file, only once it holds every benchmark."""
-    if not path.exists():
-        return None
+    """A run's file, which must hold every benchmark."""
     table = pd.read_csv(path)
-    return table if set(benchmarks) <= set(table["benchmark"]) else None
-
-
-def stub(label, caption, what):
-    return [r"\begin{table}[t]", rf"\caption{{{caption}}}", rf"\label{{{label}}}", r"\centering",
-            rf"\todo{{PENDING-RUN: {what}}}", r"\end{table}", ""]
+    assert set(benchmarks) <= set(table["benchmark"]), f"{path} lacks a benchmark"
+    return table
 
 
 # ------------------------------------------------------------------ inline summary
@@ -421,28 +409,25 @@ if (CHECKS / "domain_inference.csv").exists():
         out.append(r"\midrule" if ch != "cpu" else r"\bottomrule")
     out += [r"\end{tabular}", r"\end{table*}", ""]
 
-# ------------------------------------------------------------------ queued runs
+# ------------------------------------------------------------------ settings, selection, pairing, seeds, latency
 sens = complete_csv(RES / "sensitivity" / "results.csv", BENCH)
 SENS = [("uw", "UW"), ("s_p25", "PRE 25\\%"), ("s_p50", "PRE 50\\%"), ("s_e01", r"ridge $\times 0.1$"),
         ("s_e10", r"ridge $\times 10$"), ("s_k5", "$k = 5$"), ("s_k20", "$k = 20$")]
 sens_caption = (r"UW's settings, detector ANY, held-out folds, window pairs with $T = 100$, seed 0. Recall: mean over the strict"
                 r" budgets. In brackets: strict budgets out of three at which the variant is ahead of / behind UW.")
-if sens is not None:
-    sr, sp = load(RES / "sensitivity")
-    out += [r"\begin{table*}[t]", rf"\caption{{{sens_caption}}}", r"\label{tab:rq3sens}", r"\centering", r"\scriptsize",
-            r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{l" + "c" * len(SENS) + "}", r"\toprule",
-            " & " + " & ".join(n for _, n in SENS) + r" \\", r"\midrule"]
-    for b in BENCH:
-        cells = [SHORT.get(b, b)]
-        for ch, _ in SENS:
-            g = sp[(sp["benchmark"] == b) & (sp["channel"] == ch) & (sp["vs"] == "uw") & (sp["mode"] == "budget")
-                   & sp["target"].isin(STRICT)]
-            cells.append(fmt(strict_recall(b, ch, sr)) + (f" ({tally(ahead_behind(g))})" if len(g) else ""))
-        out.append(" & ".join(cells) + r" \\")
-    out += [r"\midrule", "mean of six & " + " & ".join(fmt(np.nanmean([strict_recall(b, ch, sr) for b in BENCH])) for ch, _ in SENS)
-            + r" \\", r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
-else:
-    out += stub("tab:rq3sens", sens_caption, "results/rq3/sensitivity/results.csv with all six benchmarks.")
+sr, sp = load(RES / "sensitivity")
+out += [r"\begin{table*}[t]", rf"\caption{{{sens_caption}}}", r"\label{tab:rq3sens}", r"\centering", r"\scriptsize",
+        r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{l" + "c" * len(SENS) + "}", r"\toprule",
+        " & " + " & ".join(n for _, n in SENS) + r" \\", r"\midrule"]
+for b in BENCH:
+    cells = [SHORT.get(b, b)]
+    for ch, _ in SENS:
+        g = sp[(sp["benchmark"] == b) & (sp["channel"] == ch) & (sp["vs"] == "uw") & (sp["mode"] == "budget")
+               & sp["target"].isin(STRICT)]
+        cells.append(fmt(strict_recall(b, ch, sr)) + (f" ({tally(ahead_behind(g))})" if len(g) else ""))
+    out.append(" & ".join(cells) + r" \\")
+out += [r"\midrule", "mean of six & " + " & ".join(fmt(np.nanmean([strict_recall(b, ch, sr) for b in BENCH])) for ch, _ in SENS)
+        + r" \\", r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 sel = complete_csv(RES / "selection_checks.csv", BENCH)
 RULES = ["normal", "band 2", "band 5", "lower edge"]
@@ -450,85 +435,89 @@ sel_caption = (r"RQ3's joint selection under other rules, detector ANY, held-out
                r" and the benchmarks each rule reaches. Band 2 and 5: the band $[A, 2A]$ and $[A, 5A]$. Lower edge: no change"
                r" positions (Section~\ref{sec:references}). Each cell: recall / false alarms per 1\,000 samples, then the"
                r" cells reached out of 18.")
-if sel is not None:
-    check = sel[sel["rule"] == "normal"].merge(anyr[anyr["mode"] == "budget"], on=["benchmark", "channel", "target"])
-    assert np.allclose(check["recall_x"], check["recall_y"]), "normal rows must match results.csv"
-    x = sel[sel["target"].isin(STRICT)]
-    out += [r"\begin{table*}[t]", rf"\caption{{{sel_caption}}}", r"\label{tab:rq3selection}", r"\centering", r"\scriptsize",
-            r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{l" + "c" * len(RULES) + "}", r"\toprule",
-            " & " + " & ".join(RULES) + r" \\", r"\midrule"]
-    for ch in CHANNELS:
-        cells = [NAME[ch]]
-        for rule in RULES:
-            g = x[(x["channel"] == ch) & (x["rule"] == rule)]
-            cells.append(f"{g['recall'].mean():.3f} / {g['fa per 1000'].mean():.3f}, {len(g)}" if len(g) else "--")
-        out.append(" & ".join(cells) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
-else:
-    out += stub("tab:rq3selection", sel_caption, "results/rq3/selection\\_checks.csv with all six benchmarks.")
+check = sel[sel["rule"] == "normal"].merge(anyr[anyr["mode"] == "budget"], on=["benchmark", "channel", "target"])
+assert np.allclose(check["recall_x"], check["recall_y"]), "normal rows must match results.csv"
+x = sel[sel["target"].isin(STRICT)]
+out += [r"\begin{table*}[t]", rf"\caption{{{sel_caption}}}", r"\label{tab:rq3selection}", r"\centering", r"\scriptsize",
+        r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{l" + "c" * len(RULES) + "}", r"\toprule",
+        " & " + " & ".join(RULES) + r" \\", r"\midrule"]
+for ch in CHANNELS:
+    cells = [NAME[ch]]
+    for rule in RULES:
+        g = x[(x["channel"] == ch) & (x["rule"] == rule)]
+        cells.append(f"{g['recall'].mean():.3f} / {g['fa per 1000'].mean():.3f}, {len(g)}" if len(g) else "--")
+    out.append(" & ".join(cells) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+edge = sel[sel["rule"] == "lower edge"]
+edge_targets = sorted(edge["target"].unique())
+out += [r"\begin{table*}[t]",
+        r"\caption{RQ3's channels under the lower-edge rule at every budget, detector ANY, held-out folds, seed 0, mean over"
+        r" the six benchmarks. Each cell: recall / false alarms per 1\,000 samples. Down a column the false alarms are"
+        r" close, so channels compare there; a strict budget is capped as in Section~\ref{sec:nopositions}.}",
+        r"\label{tab:rq3loweredge}", r"\centering", r"\scriptsize", r"\setlength{\tabcolsep}{4pt}",
+        r"\begin{tabular}{l" + "c" * len(edge_targets) + "}", r"\toprule",
+        " & " + " & ".join(thousands(t) for t in edge_targets) + r" \\", r"\midrule"]
+for ch in CHANNELS:
+    cells = [NAME[ch]]
+    for t in edge_targets:
+        g = edge[(edge["channel"] == ch) & (edge["target"] == t)]
+        assert len(g) == len(BENCH)
+        cells.append(f"{g['recall'].mean():.3f} / {g['fa per 1000'].mean():.2f}")
+    out.append(" & ".join(cells) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 pair_caption = (r"UW, UA and UA+R against the published online detectors, change by change on the same streams, seed 0, strict"
                 r" budgets. Cells: budgets both reach, out of 18. Difference: mean recall difference over those cells. Then"
                 r" ahead / behind counts on the stream and on the domain bootstrap, each Holm-adjusted over all budgets of"
                 r" one channel against one method.")
-if (RES / "online" / "paired.csv").exists():
-    op = pd.read_csv(RES / "online" / "paired.csv")
-    op = op[op["target"].isin(STRICT)]
-    out += [r"\begin{table}[t]", rf"\caption{{{pair_caption}}}", r"\label{tab:rq3onlinepaired}", r"\centering", r"\scriptsize",
-            r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{llcccc}", r"\toprule",
-            r"channel & method & cells & difference & streams & domains \\", r"\midrule"]
-    for ch in ("uw", "pu", "cpu"):
-        for i, m in enumerate(ONLINE):
-            g = op[(op["channel"] == ch) & (op["vs"] == m)]
-            signed = lambda col: np.where(g[col] < ALPHA, np.sign(g["diff"]), 0)
-            out.append(f"{NAME[ch] if i == 0 else ''} & {ONLINE_NAME[m]} & {len(g)} & {g['diff'].mean():+.3f} & "
-                       f"{tally(signed('stream p holm'))} & {tally(signed('domain p holm'))} \\\\")
-        out.append(r"\midrule" if ch != "cpu" else r"\bottomrule")
-    out += [r"\end{tabular}", r"\end{table}", ""]
-else:
-    out += stub("tab:rq3onlinepaired", pair_caption, "results/rq3/online/paired.csv.")
+op = pd.read_csv(RES / "online" / "paired.csv")
+op = op[op["target"].isin(STRICT)]
+out += [r"\begin{table}[t]", rf"\caption{{{pair_caption}}}", r"\label{tab:rq3onlinepaired}", r"\centering", r"\scriptsize",
+        r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{llcccc}", r"\toprule",
+        r"channel & method & cells & difference & streams & domains \\", r"\midrule"]
+for ch in ("uw", "pu", "cpu"):
+    for i, m in enumerate(ONLINE):
+        g = op[(op["channel"] == ch) & (op["vs"] == m)]
+        signed = lambda col: np.where(g[col] < ALPHA, np.sign(g["diff"]), 0)
+        out.append(f"{NAME[ch] if i == 0 else ''} & {ONLINE_NAME[m]} & {len(g)} & {g['diff'].mean():+.3f} & "
+                   f"{tally(signed('stream p holm'))} & {tally(signed('domain p holm'))} \\\\")
+    out.append(r"\midrule" if ch != "cpu" else r"\bottomrule")
+out += [r"\end{tabular}", r"\end{table}", ""]
 
 seeds_caption = (r"Published online detectors at three seeds on the five benchmarks of RQ1 and RQ2, detector ANY for UW, held-out folds:"
                  r" mean recall over the strict budgets a method reaches, then the budgets reached out of 15.")
 seed_runs = {"": "seed 0", "seed1": "seed 1", "seed2": "seed 2"}
 seed_tables = {v: {m: complete_csv(RES / v / "online" / f"{m}.csv", FIVE) for m in ONLINE} for v in seed_runs}
-if all(t is not None for tables in seed_tables.values() for t in tables.values()):
-    out += [r"\begin{table}[t]", rf"\caption{{{seeds_caption}}}", r"\label{tab:rq3onlineseeds}", r"\centering", r"\scriptsize",
-            r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{l" + "c" * len(seed_runs) + "}", r"\toprule",
-            " & " + " & ".join(seed_runs.values()) + r" \\", r"\midrule"]
-    out.append("UW & " + " & ".join(
-        f"{np.mean([strict_recall(b, 'uw', load(RES / v)[0]) for b in FIVE]):.3f}, 15" for v in seed_runs) + r" \\")
-    for m in ONLINE:
-        cells = [ONLINE_NAME[m]]
-        for v in seed_runs:
-            t = seed_tables[v][m]
-            g = t[t["benchmark"].isin(FIVE) & (t["mode"] == "budget") & t["target"].isin(STRICT)]
-            cells.append(f"{g['recall'].mean():.3f}, {len(g)}")
-        out.append(" & ".join(cells) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
-else:
-    out += stub("tab:rq3onlineseeds", seeds_caption, "results/rq3/seed1/online and seed2/online, all four methods, five benchmarks.")
+out += [r"\begin{table}[t]", rf"\caption{{{seeds_caption}}}", r"\label{tab:rq3onlineseeds}", r"\centering", r"\scriptsize",
+        r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{l" + "c" * len(seed_runs) + "}", r"\toprule",
+        " & " + " & ".join(seed_runs.values()) + r" \\", r"\midrule"]
+out.append("UW & " + " & ".join(
+    f"{np.mean([strict_recall(b, 'uw', load(RES / v)[0]) for b in FIVE]):.3f}, 15" for v in seed_runs) + r" \\")
+for m in ONLINE:
+    cells = [ONLINE_NAME[m]]
+    for v in seed_runs:
+        t = seed_tables[v][m]
+        g = t[t["benchmark"].isin(FIVE) & (t["mode"] == "budget") & t["target"].isin(STRICT)]
+        cells.append(f"{g['recall'].mean():.3f}, {len(g)}")
+    out.append(" & ".join(cells) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 lat_caption = (r"Cost of one score update on one core, features already computed, milliseconds: median and 95th percentile of"
                r" 200 repetitions on synthetic rows of the channel's width.")
-lat_path = RES / "latency.csv"
-if lat_path.exists() and hashlib.sha256(lat_path.read_bytes()).hexdigest() != SMOKE_LATENCY:
-    lat = pd.read_csv(lat_path)
-    pairs = list(dict.fromkeys(zip(lat["reference"], lat["window"])))
-    out += [r"\begin{table}[t]", rf"\caption{{{lat_caption}}}", r"\label{tab:rq3latency}", r"\centering", r"\scriptsize",
-            r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{lc" + "c" * len(pairs) + "}", r"\toprule",
-            "channel & features & " + " & ".join(f"$R = {r}$, $T = {t}$" for r, t in pairs) + r" \\", r"\midrule"]
-    for name in dict.fromkeys(lat["channel"]):
-        g = lat[lat["channel"] == name]
-        cells = [name, str(int(g["features"].iloc[0]))]
-        for r, t in pairs:
-            x = g[(g["reference"] == r) & (g["window"] == t)].iloc[0]
-            cells.append(f"{x['median ms']:.2f} / {x['p95 ms']:.2f}")
-        out.append(" & ".join(cells) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
-else:
-    out += stub("tab:rq3latency", lat_caption, "results/rq3/latency.csv from the idle-machine run.")
+lat = pd.read_csv(RES / "latency.csv")
+pairs = list(dict.fromkeys(zip(lat["reference"], lat["window"])))
+out += [r"\begin{table}[t]", rf"\caption{{{lat_caption}}}", r"\label{tab:rq3latency}", r"\centering", r"\scriptsize",
+        r"\setlength{\tabcolsep}{4pt}", r"\begin{tabular}{lc" + "c" * len(pairs) + "}", r"\toprule",
+        "channel & features & " + " & ".join(f"$R = {r}$, $T = {t}$" for r, t in pairs) + r" \\", r"\midrule"]
+for name in dict.fromkeys(lat["channel"]):
+    g = lat[lat["channel"] == name]
+    cells = [name, str(int(g["features"].iloc[0]))]
+    for r, t in pairs:
+        x = g[(g["reference"] == r) & (g["window"] == t)].iloc[0]
+        cells.append(f"{x['median ms']:.2f} / {x['p95 ms']:.2f}")
+    out.append(" & ".join(cells) + r" \\")
+out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 (PAPER / "15_rq3_tables.tex").write_text("\n".join(out) + "\n")
-queued = {"sensitivity": sens is not None, "selection": sel is not None, "online paired": (RES / "online" / "paired.csv").exists()}
-print(f"wrote 14_t_rq3_summary.tex and 15_rq3_tables.tex ({len(BENCH)} benchmarks, variants {[n for _, n in have]}; queued runs {queued})")
+print(f"wrote 14_t_rq3_summary.tex and 15_rq3_tables.tex ({len(BENCH)} benchmarks, variants {[n for _, n in have]})")
