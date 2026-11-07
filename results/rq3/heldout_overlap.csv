@@ -1,0 +1,6 @@
+benchmark,window pair,held-out changes,pair in tuning folds,mean copies,trace identical,phase agrees with identity
+Camelyon17,"200,200",480,480,17.525,474,480
+Terra Incognita,"200,200",72,72,4.055555555555555,58,72
+CivilComments,"200,200",72,72,4.055555555555555,66,72
+iWildCam,"200,200",72,72,4.055555555555555,58,72
+fMoW,"200,200",72,72,4.055555555555555,72,72

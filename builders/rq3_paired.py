@@ -41,6 +41,7 @@ Outputs: runs/rq3paired/ (signals/<channel>/, results.csv, paired.csv, summary.t
     python rq3_paired.py signals px,uw,ssg4     # the paper's channels are computed first, on import
     python rq3_paired.py evaluate
 """
+import json
 import os
 for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(_v, "1")
@@ -505,6 +506,7 @@ def compute_signals(channels, benchmarks):
 
 # ------------------------------------------------- series, detector input, sweep, selection
 SERIES = {}
+EXTRA_REFS = ()
 
 
 def build_series(channels):
@@ -660,8 +662,9 @@ def stream_bootstrap(stats, rng):
             np.percentile(fa, [2.5, 97.5]))
 
 
-def evaluate(channels):
-    channels = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg") or c in channels]
+def select_configs(channels):
+    """Sweep every variant and configuration of `channels` and choose on the tuning folds. Returns
+    {(benchmark, channel, detector, mode, target): one (detector, variant, config index) per fold}."""
     build_series(channels)
     jobs = sorted({(k, v, det) for k in BENCHMARKS for ch in channels for det in DETS
                    for v in p_variants(k, ch, det)})
@@ -681,7 +684,21 @@ def evaluate(channels):
                         picks = [p_choose(t, mode, target) for t in tables]
                         if all(p is not None for p in picks):
                             chosen[(k, ch, det, mode, target)] = picks
-    del sweep
+    return chosen
+
+
+def chosen_table(chosen):
+    """One row per cell and fold, so a cell can be rescored without the sweep."""
+    return pd.DataFrame([{"benchmark": PRETTY[k], "channel": ch, "detector": det, "mode": mode, "target": target,
+                          "fold": f, "pick detector": p[0], "variant": p[1], "config index": p[2],
+                          "config": json.dumps(CONFIGS[("held", k, p[0])][p[2]], sort_keys=True)}
+                         for (k, ch, det, mode, target), picks in chosen.items() for f, p in enumerate(picks)])
+
+
+def evaluate(channels):
+    channels = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg") or c in channels]
+    chosen = select_configs(channels)
+    save_table(chosen_table(chosen), "chosen_configs")
     unique = sorted({(k,) + picks[f] + (f,) for (k, ch, det, mode, target), picks in chosen.items()
                      for f in range(N_FOLDS)})
     print(f"[report] {len(unique)} held-out fold runs ...", flush=True)
@@ -714,7 +731,7 @@ def evaluate(channels):
     # paired against c2st and px on the same streams and detector (ANY: each its own choice)
     prow = []
     for (k, ch, det, mode, target), stats in per_stream.items():
-        for ref in ("c2st", "c2stfg", "px", "uw") + tuple(BASELINES):
+        for ref in ("c2st", "c2stfg", "px", "uw") + tuple(BASELINES) + EXTRA_REFS:
             base = per_stream.get((k, ref, det, mode, target))
             if ch in (ref, "error") or base is None:
                 continue

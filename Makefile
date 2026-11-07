@@ -3,6 +3,7 @@
 # make figures  paper figures from the committed results (seconds)
 # make rq1      re-run RQ1 end to end (about 70 min on 16 cores)
 # make rq2      re-run RQ2 end to end (first run computes the C2ST signals)
+# make rq3      re-run RQ3 end to end (first run computes the signals; writes every pick to chosen_configs.csv)
 
 PYTHON ?= python3
 VENV   := .venv
@@ -13,7 +14,7 @@ KERNEL := ddm-in-the-wilds
 RUN_NB := $(PY) -m nbconvert --to notebook --execute --inplace \
           --ExecutePreprocessor.timeout=-1 --ExecutePreprocessor.kernel_name=$(KERNEL)
 
-.PHONY: setup env env-models data eda rq1 rq2 figures clean-env
+.PHONY: setup env env-models data eda rq1 rq2 rq3 figures clean-env
 
 setup: env data
 
@@ -40,6 +41,9 @@ rq1: env
 
 rq2: env
 	cd notebooks && ../$(RUN_NB) rq2.ipynb
+
+rq3: env
+	cd notebooks && ../$(RUN_NB) rq3.ipynb
 
 figures: env
 	$(PY) scripts/fig_rq1_paper.py

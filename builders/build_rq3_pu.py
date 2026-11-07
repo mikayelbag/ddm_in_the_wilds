@@ -434,8 +434,9 @@ sm = fn("summarise")
 sm = edit(sm, '    (OUT / "summary.txt").write_text(text + "\\n")', '    (RESULTS / "summary.txt").write_text(text + "\\n")')
 sm = edit(sm, '    lines = ["streams: PRE units removed; " + "; ".join(desc), ""]',
           '    lines = ["streams: PRE units removed; " + "; ".join(desc), ""]')
-code("SERIES = {}\n\n\n" + "\n\n\n".join([fn("build_series"), fn("bases"), fn("p_variants"), fn("p_input"), fn("p_sweep_job"),
-                    fn("tuning_table"), fn("p_choose"), fn("p_report_job"), fn("stream_bootstrap"), ev, sm]))
+code("SERIES = {}\nEXTRA_REFS = ()      # further references for the paired table, set by the checks in scripts/\n\n\n" + "\n\n\n".join([fn("build_series"), fn("bases"), fn("p_variants"), fn("p_input"), fn("p_sweep_job"),
+                    fn("tuning_table"), fn("p_choose"), fn("p_report_job"), fn("stream_bootstrap"), fn("select_configs"),
+                    fn("chosen_table"), ev, sm]))
 code(r'''
 RES, PAIRED = evaluate(["px", "uw", "pu", "cpu"] + BASELINES)
 ''')
@@ -559,7 +560,7 @@ if MAIN and not os.environ.get("RQ3_BENCH"):
     RESULTS.mkdir(exist_ok=True)
     compute_signals(["px", "uw"], BENCHMARKS)
     RES_RANDOM, PAIRED_RANDOM = evaluate(["px", "uw", "pu", "cpu"])
-    WRITTEN["tables"][-2:] = ["random/results", "random/paired"]
+    WRITTEN["tables"][-3:] = ["random/chosen_configs", "random/results", "random/paired"]
     CV_BLOCKED = True
     BENCHMARKS, RESULTS, SIGNAL_DIR = SAVED["BENCHMARKS"], SAVED["RESULTS"], SAVED["SIGNAL_DIR"]
 ''')
@@ -589,7 +590,7 @@ if MAIN:
     compute_signals(ABLATIONS, BENCHMARKS)
     print(f"  {time.time() - started:.0f}s")
     RES_ABL, PAIRED_ABL = evaluate(["px", "uw"] + ABLATIONS)
-    WRITTEN["tables"][-2:] = ["ablation/results", "ablation/paired"]
+    WRITTEN["tables"][-3:] = ["ablation/chosen_configs", "ablation/results", "ablation/paired"]
     RESULTS, GRID = SAVED["RESULTS"], SAVED["GRID"]
 ''')
 

@@ -10,11 +10,17 @@ detector ANY, seed 0), so it compares with the uw row of the same run.
     s_e01, s_e10   the ridge of Eq. (uw) times 0.1 and 10
     s_k5, s_k20    the test recomputed every 5 and every 20 samples, against 10
 
-Writes results/rq3/sensitivity/{results,paired}.csv and manifest.json (seed, settings, blocks kept).
+Writes results/rq3/sensitivity/{chosen_configs,results,paired}.csv and manifest.json (seed, settings, blocks kept).
+
+SENS_T=200 runs the same variants on the pairs (200, 200), (400, 200) and (800, 200), where most of UW's headline picks
+sit, and writes results/rq3/sensitivity_t200/; RxRx1 has no such pair and is left out. Its signals share
+results/rq3/signals/ablation_t200/. SENS_ONLY=s_e01 keeps one variant and RQ3_OUT redirects everything, for a smoke run.
 """
 import json
 import os
 from pathlib import Path
+
+from rq3_common import ExecutorPool, link_signals
 
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ.setdefault(name, "1")
@@ -62,13 +68,30 @@ RIDGES = {"s_e01": 0.1, "s_e10": 10.0}
 REFRESH = {"s_k5": 5, "s_k20": 20}
 NAMES = [*POOLS, *RIDGES, *REFRESH]
 NJ = int(os.environ.get("SENS_WORKERS", 6))
+Pool = ExecutorPool
+
+
+def save_table(frame, name):
+    frame.to_csv(RESULTS / f"{name}.csv", index=False)
+    return frame
+
+
 SAVED_STEP = STEP
 ALL_CHANNELS += NAMES
 NEW_CHANNELS += NAMES
 ORDER_FREE |= set(NAMES)
-GRID = {k: [p for p in GRID[k] if p in ABLATION_PAIRS] for k in GRID}
-RESULTS = RESULTS / "sensitivity"
-RESULTS.mkdir(exist_ok=True)
+T200 = os.environ.get("SENS_T") == "200"
+SENS_PAIRS = [(200, 200), (400, 200), (800, 200)] if T200 else ABLATION_PAIRS
+GRID = {k: [p for p in GRID[k] if p in SENS_PAIRS] for k in GRID}
+BENCHMARKS = [k for k in BENCHMARKS if GRID[k]]
+if os.environ.get("SENS_ONLY"):
+    NAMES = os.environ["SENS_ONLY"].split(",")
+RESULTS = Path(os.environ.get("RQ3_OUT", RESULTS / ("sensitivity_t200" if T200 else "sensitivity")))
+RESULTS.mkdir(parents=True, exist_ok=True)
+if T200 or os.environ.get("RQ3_OUT"):
+    MAIN_SIGNALS = SIGNAL_DIR
+    SIGNAL_DIR = RESULTS / "signals" if os.environ.get("RQ3_OUT") else MAIN_SIGNALS / "ablation_t200"
+    link_signals(SIGNAL_DIR, MAIN_SIGNALS, ["uw"])
 
 notebook_memo_ok, notebook_features = memo_ok, features
 
@@ -91,12 +114,16 @@ for k in BENCHMARKS:
 
 pool_log = {}
 for name, fraction in POOLS.items():
+    if name not in NAMES:
+        continue
     POOL_FRACTION = fraction
     for k in BENCHMARKS:
         PREPPED[k][name] = pre_features(k)["uw"]
     pool_log[name] = dict(POOL_LOG)
 POOL_FRACTION = 1.0
 for name, scale in RIDGES.items():
+    if name not in NAMES:
+        continue
     EPS_SCALE = scale
     for k in BENCHMARKS:
         PREPPED[k][name] = pre_features(k)["uw"]
@@ -111,7 +138,7 @@ for name in NAMES:
 STEP = SAVED_STEP
 
 (RESULTS / "manifest.json").write_text(json.dumps({
-    "seed": SEED, "window pairs": [list(p) for p in ABLATION_PAIRS], "pool fractions": POOLS,
+    "seed": SEED, "window pairs": [list(p) for p in SENS_PAIRS], "pool fractions": POOLS,
     "ridge scales": RIDGES, "refresh": REFRESH, "rows and blocks kept": pool_log}, indent=1, default=int))
 RES_S, PAIRED_S = evaluate(["uw"] + NAMES)
 strict = RES_S[(RES_S["detector"] == "ANY") & (RES_S["mode"] == "budget") & (RES_S["target"] >= 2000)]
