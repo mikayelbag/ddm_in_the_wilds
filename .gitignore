@@ -18,3 +18,11 @@ results/rq3_v2/signals/
 results/rq3_v2/signals_raw/
 results/rq3_v2/*/signals/
 results/rq3_v2/*/signals_raw/
+# picks of the round 2 runs are committed gzipped (chosen_configs.csv.gz); gunzip -k restores these
+results/rq3_v2/chosen_configs.csv
+results/rq3_v2/seed1/chosen_configs.csv
+results/rq3_v2/seed2/chosen_configs.csv
+results/rq3_v2/dinov2/chosen_configs.csv
+results/rq3_v2/shift_features/chosen_configs.csv
+results/rq3/statistic_split/chosen_configs.csv
+results/rq3/uw_scale/chosen_configs.csv

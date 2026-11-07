@@ -167,8 +167,14 @@ python scripts/rq3_paired_bootstrap.py     # the paired bootstrap of a run at 20
 python scripts/rq3_cap_shares.py           # share of quiet positions at the p-value ceiling (results/rq3/cap_shares.csv)
 python scripts/rq3_extra_channels.py ablation_t200    # the ablation on T = 200 pairs (results/rq3/ablation_t200/)
 python scripts/rq3_extra_channels.py c2st_ax          # C2ST's accuracy on AX's components (results/rq3/c2st_ax/)
-python scripts/rq3_extra_channels.py shift_features   # KS and MMD on UW's features (results/rq3/shift_features/)
+python scripts/rq3_extra_channels.py shift_features   # KS and MMD on UW's features (results/rq3/shift_features/; RQ3_V2=1 for results/rq3_v2/)
+python scripts/rq3_extra_channels.py statistic_split  # accuracy or AUC against one split or cross-fitting on AX (results/rq3/statistic_split/)
+python scripts/rq3_extra_channels.py uw_scale         # UW's features at unit mean variance on PRE (results/rq3/uw_scale/)
 ```
+
+The paper's RQ3 tables read `RQ3_RESULTS=results/rq3_v2`; `results/rq3/` keeps the capped run. The picks of
+`results/rq3_v2/`, its seeds, backbone and `shift_features/`, and of `results/rq3/statistic_split/` and `uw_scale/` are
+committed as `chosen_configs.csv.gz`: `gunzip -k` them before a script that reads `chosen_configs.csv`.
 
 `RQ3_SEED=1` or `2` with `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam` runs `rq3_online_baselines.py` at another
 seed (results/rq3/seed<n>/online/). `rq3_online_paired.py` needs all four `*_events.npz` from seed 0.

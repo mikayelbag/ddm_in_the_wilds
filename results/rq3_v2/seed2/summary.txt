@@ -1,0 +1,133 @@
+streams: PRE units removed; Camelyon17 5 domains, 120 orders, segment 2295; RxRx1 34 domains, 120 orders, segment 400; Terra Incognita 4 domains, 24 orders, segment 1728; CivilComments 4 domains, 24 orders, segment 3884; iWildCam 4 domains, 24 orders, segment 2803
+
+== Camelyon17: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   250          0.850          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000 
+   500          0.717          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000 
+  1000          0.544          0.892          0.952*         1.000*         1.000*         0.963*         0.929*         0.863          1.000*         1.000*
+  2000          0.454          0.700          0.769*         0.950*         1.000*         0.777*         0.735          0.738          1.000*         0.990*
+  5000          0.256          0.354          0.500*         0.625*         0.746*         0.463*         0.494*         0.425*         0.648*         0.738*
+ 10000          0.158          0.290          0.317          0.583*         0.746*         0.392*         0.340*         0.260          0.567*         0.713*
+
+== Camelyon17: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   0.5     0.818/0.50     0.302/0.60     0.201/0.52*    0.080/0.58*    0.000/0.62*    0.228/0.51*    0.227/0.50*    0.280/0.54     0.031/0.50*    0.045/0.56*
+   0.6     1.010/0.68     0.329/0.64     0.316/0.62*    0.129/0.67*    0.000/0.62*    0.367/0.62!    0.373/0.60!    0.387/0.63!    0.112/0.58*    0.067/0.66*
+   0.7     1.369/0.72     0.514/0.73     0.392/0.71*    0.218/0.71*    0.012/0.70*    0.414/0.78*    0.485/0.74     0.449/0.74*    0.230/0.74*    0.096/0.71*
+   0.8     3.153/0.80     0.720/0.83     0.548/0.80*    0.330/0.81*    0.285/0.81*    0.583/0.78*    0.697/0.77     0.645/0.82*    0.221/0.85*    0.258/0.82*
+   0.9              --    1.372/0.92     0.669/0.91*    0.377/0.91*    0.385/0.91*    0.823/0.89*    0.955/0.91*    1.159/0.88*    0.378/0.92*    0.361/0.91*
+  0.95              --    1.418/0.95     1.014/0.95*    0.468/0.95*    0.390/0.97*    0.879/0.95*    1.114/0.96*    1.340/0.97*    0.390/0.95*    0.430/0.96*
+
+== RxRx1: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   250          0.987          0.997          0.997          1.000*         1.000*         1.000*         1.000*         1.000*         1.000*         0.999 
+   500          0.722          0.953          0.981*         0.983*         0.993*         0.985*         0.981*         0.932!         0.985*         0.981*
+  1000          0.623          0.878          0.951*         0.960*         0.985*         0.924*         0.922*         0.826!         0.980*         0.974*
+  2000          0.466          0.874          0.937*         0.948*         0.984*         0.908*         0.894*         0.771!         0.956*         0.955*
+  5000          0.499          0.886          0.890          0.939*         0.981*         0.872!         0.855!         0.695!         0.941*         0.936*
+ 10000          0.371          0.880          0.880          0.939*         0.956*         0.872!         0.853!         0.619!         0.951*         0.937*
+
+== RxRx1: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   0.5     0.317/0.56     0.001/0.66     0.001/0.66     0.000/0.70     0.000/0.96     0.000/0.55     0.000/0.76     0.013/0.54!    0.000/0.91     0.001/0.89 
+   0.6     0.490/0.62     0.001/0.66     0.001/0.66     0.000/0.70     0.000/0.96     0.001/0.67     0.000/0.76     0.091/0.62!    0.000/0.91     0.001/0.89 
+   0.7     1.362/0.72     0.001/0.73     0.001/0.73     0.003/0.74     0.000/0.96     0.001/0.72     0.000/0.76     0.273/0.71!    0.000/0.91     0.001/0.89 
+   0.8     3.857/0.99     0.006/0.81     0.006/0.81     0.028/0.88!    0.000/0.96*    0.012/0.81     0.011/0.82     0.810/0.81!    0.000/0.91*    0.001/0.89*
+   0.9     3.857/0.99     1.415/0.93     0.393/0.91*    0.043/0.90*    0.000/0.96*    0.444/0.91*    0.736/0.92*    1.468/0.91     0.000/0.91*    0.001/0.91*
+  0.95     3.857/0.99     1.919/0.95     1.088/0.96*    0.696/0.95*    0.000/0.96*    1.379/0.96*    1.440/0.96*    2.236/0.96!    0.053/0.95*    0.361/0.95*
+
+== Terra Incognita: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   250          1.000          0.972          0.931          0.986          1.000          1.000          1.000          1.000          0.972          0.986 
+   500          0.944          1.000          0.958          1.000          1.000          0.972          0.986          1.000          0.972          0.986 
+  1000          0.875          0.833          1.000*         1.000*         1.000*         1.000*         0.986*         0.917          1.000*         1.000*
+  2000          0.667          0.889          0.819          0.889          1.000*         0.986*         1.000*         0.708!         1.000*         0.847 
+  5000          0.542          0.528          0.833*         0.875*         0.819*         0.847*         0.972*         0.639          1.000*         0.833*
+ 10000          0.500          0.347          0.556*         0.889*         0.722*         0.778*         0.889*         0.667*         0.972*         0.944*
+
+== Terra Incognita: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   0.5     0.007/0.54     0.121/0.42     0.054/0.49*    0.007/0.64*    0.000/0.53*    0.000/0.43*    0.007/0.51*    0.000/0.57*    0.000/0.76*    0.000/0.58*
+   0.6     0.225/0.60     0.268/0.67     0.114/0.64*    0.017/0.58*    0.060/0.74*    0.020/0.62*    0.003/0.64*    0.054/0.65*    0.000/0.90*    0.000/0.69*
+   0.7     0.624/0.75     0.238/0.75     0.184/0.74*    0.013/0.78*    0.070/0.79*    0.020/0.75*    0.040/0.65*    0.171/0.69*    0.000/0.90*    0.003/0.69*
+   0.8     0.795/0.83     0.372/0.82     0.198/0.82*    0.020/0.78*    0.057/0.82*    0.054/0.78*    0.067/0.76*    0.396/0.72     0.000/0.90*    0.017/0.75*
+   0.9     1.335/0.92     0.838/0.88     0.466/0.83*    0.131/0.86*    0.134/0.83*    0.168/0.81*    0.124/0.88*    0.651/0.92*    0.010/0.92*    0.047/0.90*
+  0.95     1.888/0.97     1.569/0.86     0.798/0.85*    0.402/0.90*    0.262/0.99*    0.225/0.93*    0.171/0.94*    0.617/0.86*    0.060/0.94*    0.164/0.86*
+
+== CivilComments: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   250          1.000          0.986          0.986          1.000          1.000          1.000          1.000          1.000          1.000          1.000 
+   500          0.806          1.000          1.000          1.000          1.000          0.986          0.972          1.000          1.000          1.000 
+  1000          0.736          0.806          0.847          0.972*         0.917*         1.000*         0.931          1.000*         1.000*         1.000*
+  2000          0.222          0.639          0.653          0.792*         0.833*         0.639          0.750          0.667          0.819*         0.833*
+  5000          0.056          0.528          0.417          0.750*         0.806*         0.583          0.569          0.514          0.750*         0.792*
+ 10000          0.014          0.528          0.542          0.708*         0.722          0.653          0.722*         0.375          0.722*         0.778*
+
+== CivilComments: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   0.5     0.858/0.67     0.091/0.51     0.040/0.44*    0.023/0.78*    0.023/0.53*    0.054/0.57*    0.037/0.62*    0.186/0.51!    0.017/0.83*    0.020/0.78*
+   0.6     0.858/0.67     0.237/0.62     0.086/0.49*    0.023/0.78*    0.026/0.72*    0.043/0.65*    0.034/0.68*    0.452/0.61!    0.017/0.83*    0.020/0.78*
+   0.7     0.963/0.74     0.655/0.64     0.443/0.61*    0.023/0.78*    0.020/0.82*    0.486/0.69*    0.046/0.71*    0.515/0.72     0.017/0.83*    0.020/0.78*
+   0.8     1.895/0.82     0.963/0.78     0.529/0.74*    0.166/0.74*    0.094/0.82*    0.557/0.78*    0.523/0.75*    0.603/0.83*    0.089/0.82*    0.226/0.78*
+   0.9     2.196/1.00     1.409/0.90     0.703/0.94*    0.738/0.97*    0.675/0.92*    0.658/0.88*    0.612/0.83*    0.680/0.92*    0.720/0.94*    0.755/1.00*
+  0.95     2.196/1.00     1.521/0.96     1.552/0.92!    0.738/0.97*    1.001/0.96*    0.703/0.94*    0.669/0.90*    0.755/1.00*    0.738/0.97*    0.755/1.00*
+
+== iWildCam: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   250          0.861          1.000          1.000          1.000          1.000          1.000          1.000          0.986          1.000          1.000 
+   500          0.833          1.000          0.986          0.986          1.000          0.986          1.000          1.000          1.000          1.000 
+  1000          0.833          0.806          0.972*         0.958*         1.000*         1.000*         0.903          1.000*         0.958*         1.000*
+  2000          0.819          0.750          0.764          1.000*         0.972*         0.847          0.694          0.931*         0.972*         0.972*
+  5000          0.750          0.458          0.722*         0.792*         0.847*         0.861*         0.708*         0.861*         0.792*         0.764*
+ 10000          0.542          0.431          0.556          0.639*         0.625*         0.833*         0.722*         0.694*         0.722*         0.708*
+
+== iWildCam: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw             ks            mmd           bbsd             pu            cpu
+   0.5     0.031/0.51     0.170/0.44     0.093/0.43*    0.031/0.53*    0.000/0.61*    0.046/0.68*    0.039/0.64*    0.031/0.56*    0.035/0.51*    0.069/0.71*
+   0.6     0.108/0.75     0.255/0.62     0.104/0.50*    0.093/0.50*    0.012/0.61*    0.035/0.74*    0.039/0.64*    0.058/0.65*    0.058/0.72*    0.069/0.71*
+   0.7     0.108/0.75     0.363/0.67     0.162/0.60*    0.097/0.74*    0.116/0.81*    0.027/0.78*    0.147/0.69*    0.093/0.68*    0.081/0.72*    0.069/0.71*
+   0.8     0.456/0.82     0.409/0.75     0.235/0.79*    0.235/0.72*    0.143/0.81*    0.039/0.83*    0.571/0.78!    0.189/0.81*    0.181/0.79*    0.097/0.76*
+   0.9              --    1.143/0.83     0.614/0.92*    0.336/0.90*    0.259/0.92*    0.413/0.74*    0.811/0.88*    0.328/0.89*    0.251/0.90*    0.263/0.88*
+  0.95              --    1.262/0.90     0.699/0.89*    0.359/0.94*    0.255/0.99*    0.656/0.90*    1.502/0.90!    0.923/1.00*    0.344/0.97*    0.293/0.97*
+
+== paired vs c2st, same streams, per detector (ANY included): cells whose 95% CI excludes 0 (budget: recall; recall mode: false alarms, lower = better)
+  Camelyon17       ks      budget cells  38 better  22 worse   2 | recall cells  42 fewer FA  31 more FA   9
+  Camelyon17       mmd     budget cells  37 better  21 worse   2 | recall cells  42 fewer FA  29 more FA  10
+  Camelyon17       bbsd    budget cells  38 better  14 worse   9 | recall cells  42 fewer FA  25 more FA  14
+  RxRx1            ks      budget cells  39 better  23 worse  13 | recall cells  38 fewer FA  24 more FA   4
+  RxRx1            mmd     budget cells  39 better  20 worse  15 | recall cells  39 fewer FA  22 more FA   8
+  RxRx1            bbsd    budget cells  39 better  12 worse  26 | recall cells  37 fewer FA  10 more FA  26
+  Terra Incognita  ks      budget cells  38 better  21 worse   0 | recall cells  42 fewer FA  36 more FA   6
+  Terra Incognita  mmd     budget cells  38 better  24 worse   0 | recall cells  42 fewer FA  36 more FA   6
+  Terra Incognita  bbsd    budget cells  38 better  13 worse   4 | recall cells  42 fewer FA  25 more FA  12
+  CivilComments    ks      budget cells  37 better   7 worse   6 | recall cells  42 fewer FA  23 more FA  13
+  CivilComments    mmd     budget cells  37 better  10 worse   5 | recall cells  42 fewer FA  27 more FA  12
+  CivilComments    bbsd    budget cells  38 better   4 worse   7 | recall cells  42 fewer FA  10 more FA  24
+  iWildCam         ks      budget cells  36 better  17 worse   4 | recall cells  42 fewer FA  31 more FA  10
+  iWildCam         mmd     budget cells  35 better  11 worse   7 | recall cells  40 fewer FA  22 more FA  16
+  iWildCam         bbsd    budget cells  36 better  17 worse   1 | recall cells  42 fewer FA  29 more FA   9
+  Camelyon17       c2stfg  budget cells  39 better  16 worse   0 | recall cells  42 fewer FA  24 more FA   0
+  Camelyon17       cpu     budget cells  38 better  25 worse   2 | recall cells  42 fewer FA  31 more FA   9
+  Camelyon17       pu      budget cells  38 better  24 worse   3 | recall cells  42 fewer FA  31 more FA   9
+  Camelyon17       px      budget cells  38 better  23 worse   3 | recall cells  42 fewer FA  32 more FA  10
+  Camelyon17       uw      budget cells  38 better  23 worse   3 | recall cells  42 fewer FA  32 more FA   9
+  CivilComments    c2stfg  budget cells  40 better   9 worse   0 | recall cells  42 fewer FA  22 more FA   2
+  CivilComments    cpu     budget cells  38 better  18 worse   1 | recall cells  42 fewer FA  34 more FA   6
+  CivilComments    pu      budget cells  38 better  19 worse   2 | recall cells  42 fewer FA  33 more FA   6
+  CivilComments    px      budget cells  38 better  17 worse   3 | recall cells  42 fewer FA  31 more FA   7
+  CivilComments    uw      budget cells  38 better  17 worse   2 | recall cells  42 fewer FA  35 more FA   6
+  RxRx1            c2stfg  budget cells  40 better  18 worse   0 | recall cells  40 fewer FA  17 more FA   0
+  RxRx1            cpu     budget cells  40 better  34 worse   4 | recall cells  40 fewer FA  30 more FA   3
+  RxRx1            pu      budget cells  40 better  35 worse   5 | recall cells  40 fewer FA  30 more FA   2
+  RxRx1            px      budget cells  39 better  30 worse   6 | recall cells  40 fewer FA  21 more FA  10
+  RxRx1            uw      budget cells  39 better  34 worse   4 | recall cells  40 fewer FA  29 more FA   2
+  Terra Incognita  c2stfg  budget cells  40 better  13 worse   0 | recall cells  42 fewer FA  24 more FA   0
+  Terra Incognita  cpu     budget cells  38 better  22 worse   1 | recall cells  42 fewer FA  36 more FA   3
+  Terra Incognita  pu      budget cells  38 better  22 worse   3 | recall cells  42 fewer FA  37 more FA   4
+  Terra Incognita  px      budget cells  38 better  20 worse   2 | recall cells  42 fewer FA  33 more FA   4
+  Terra Incognita  uw      budget cells  37 better  21 worse   0 | recall cells  42 fewer FA  35 more FA   4
+  iWildCam         c2stfg  budget cells  38 better  12 worse   0 | recall cells  42 fewer FA  24 more FA   0
+  iWildCam         cpu     budget cells  36 better  18 worse   1 | recall cells  42 fewer FA  30 more FA  10
+  iWildCam         pu      budget cells  36 better  19 worse   3 | recall cells  42 fewer FA  31 more FA  11
+  iWildCam         px      budget cells  36 better  20 worse   3 | recall cells  42 fewer FA  30 more FA  11
+  iWildCam         uw      budget cells  37 better  18 worse   3 | recall cells  42 fewer FA  32 more FA  10

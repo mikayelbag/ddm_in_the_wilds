@@ -1,0 +1,241 @@
+benchmark,method,mode,target,fold,setting,theta
+Camelyon17,jang,budget,250.0,0,50 25 0.01,0.2
+Camelyon17,jang,budget,250.0,1,100 25 0.01,0.22000000000000003
+Camelyon17,jang,budget,250.0,2,100 25 0.01,0.22000000000000003
+Camelyon17,jang,budget,250.0,3,50 25 0.1,0.24000000000000005
+Camelyon17,jang,budget,500.0,0,50 50 0.1,0.32000000000000006
+Camelyon17,jang,budget,500.0,1,100 25 0.01,0.32000000000000006
+Camelyon17,jang,budget,500.0,2,50 25 0.1,0.38000000000000006
+Camelyon17,jang,budget,500.0,3,100 25 0.01,0.34
+Camelyon17,jang,budget,1000.0,0,400 50 0.01,0.36000000000000004
+Camelyon17,jang,budget,1000.0,1,400 50 0.01,0.36000000000000004
+Camelyon17,jang,budget,1000.0,2,50 200 0.1,0.38000000000000006
+Camelyon17,jang,budget,1000.0,3,100 200 0.01,0.36000000000000004
+Camelyon17,jang,budget,2000.0,0,800 50 0.01,0.38000000000000006
+Camelyon17,jang,budget,2000.0,1,800 100 0.01,0.34
+Camelyon17,jang,budget,2000.0,2,800 100 0.01,0.34
+Camelyon17,jang,budget,2000.0,3,400 200 0.01,0.36000000000000004
+Camelyon17,jang,budget,5000.0,0,800 50 0.1,0.44000000000000006
+Camelyon17,jang,budget,5000.0,1,800 50 0.1,0.44000000000000006
+Camelyon17,jang,budget,5000.0,2,800 50 0.1,0.44000000000000006
+Camelyon17,jang,budget,5000.0,3,800 50 0.1,0.44000000000000006
+Camelyon17,jang,budget,10000.0,0,200 100 0.01,0.4800000000000001
+Camelyon17,jang,budget,10000.0,1,200 100 0.01,0.4800000000000001
+Camelyon17,jang,budget,10000.0,2,200 200 0.1,0.4600000000000001
+Camelyon17,jang,budget,10000.0,3,200 200 0.1,0.4600000000000001
+Camelyon17,jang,recall,0.5,0,800 50 0.01,0.4200000000000001
+Camelyon17,jang,recall,0.5,1,800 200 0.01,0.36000000000000004
+Camelyon17,jang,recall,0.5,2,800 100 0.1,0.38000000000000006
+Camelyon17,jang,recall,0.5,3,800 100 0.1,0.38000000000000006
+Camelyon17,jang,recall,0.6,0,800 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.6,1,800 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.6,2,800 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.6,3,800 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.7,0,800 50 0.01,0.38000000000000006
+Camelyon17,jang,recall,0.7,1,800 100 0.01,0.34
+Camelyon17,jang,recall,0.7,2,800 100 0.01,0.34
+Camelyon17,jang,recall,0.7,3,400 200 0.01,0.36000000000000004
+Camelyon17,jang,recall,0.8,0,400 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.8,1,400 25 0.01,0.44000000000000006
+Camelyon17,jang,recall,0.8,2,400 100 0.1,0.36000000000000004
+Camelyon17,jang,recall,0.8,3,400 100 0.1,0.36000000000000004
+Camelyon17,jang,recall,0.9,0,400 100 0.01,0.34
+Camelyon17,jang,recall,0.9,1,400 50 0.01,0.38000000000000006
+Camelyon17,jang,recall,0.9,2,400 100 0.01,0.34
+Camelyon17,jang,recall,0.9,3,400 100 0.1,0.32000000000000006
+Camelyon17,jang,recall,0.95,0,100 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.95,1,100 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.95,2,100 50 0.01,0.4000000000000001
+Camelyon17,jang,recall,0.95,3,100 50 0.01,0.4000000000000001
+RxRx1,jang,budget,250.0,0,100 50 0.01,0.06
+RxRx1,jang,budget,250.0,1,100 50 0.01,0.06
+RxRx1,jang,budget,250.0,2,100 50 0.01,0.06
+RxRx1,jang,budget,250.0,3,100 50 0.01,0.06
+RxRx1,jang,budget,500.0,0,50 25 0.01,0.24000000000000005
+RxRx1,jang,budget,500.0,1,50 25 0.01,0.24000000000000005
+RxRx1,jang,budget,500.0,2,50 25 0.01,0.24000000000000005
+RxRx1,jang,budget,500.0,3,50 25 0.01,0.24000000000000005
+RxRx1,jang,budget,1000.0,0,50 100 0.1,0.18000000000000002
+RxRx1,jang,budget,1000.0,1,50 100 0.1,0.18000000000000002
+RxRx1,jang,budget,1000.0,2,50 50 0.1,0.22000000000000003
+RxRx1,jang,budget,1000.0,3,50 50 0.1,0.22000000000000003
+RxRx1,jang,budget,2000.0,0,200 200 0.01,0.06
+RxRx1,jang,budget,2000.0,1,200 200 0.1,0.06
+RxRx1,jang,budget,2000.0,2,200 200 0.1,0.06
+RxRx1,jang,budget,2000.0,3,200 200 0.1,0.06
+RxRx1,jang,budget,5000.0,0,200 200 0.1,0.06
+RxRx1,jang,budget,5000.0,1,200 200 0.01,0.06
+RxRx1,jang,budget,5000.0,2,200 200 0.1,0.06
+RxRx1,jang,budget,5000.0,3,200 200 0.1,0.06
+RxRx1,jang,budget,10000.0,0,100 50 0.01,0.495
+RxRx1,jang,budget,10000.0,1,100 100 0.01,0.4800000000000001
+RxRx1,jang,budget,10000.0,2,200 100 0.01,0.4600000000000001
+RxRx1,jang,budget,10000.0,3,100 50 0.01,0.495
+RxRx1,jang,recall,0.5,0,200 100 0.01,0.2
+RxRx1,jang,recall,0.5,1,200 200 0.01,0.06
+RxRx1,jang,recall,0.5,2,200 100 0.01,0.2
+RxRx1,jang,recall,0.5,3,200 100 0.01,0.2
+RxRx1,jang,recall,0.6,0,200 100 0.01,0.2
+RxRx1,jang,recall,0.6,1,200 200 0.01,0.06
+RxRx1,jang,recall,0.6,2,200 100 0.01,0.2
+RxRx1,jang,recall,0.6,3,200 100 0.01,0.2
+RxRx1,jang,recall,0.7,0,200 100 0.01,0.2
+RxRx1,jang,recall,0.7,1,200 200 0.01,0.06
+RxRx1,jang,recall,0.7,2,200 100 0.01,0.2
+RxRx1,jang,recall,0.7,3,200 100 0.01,0.2
+RxRx1,jang,recall,0.8,0,200 100 0.01,0.2
+RxRx1,jang,recall,0.8,1,200 200 0.01,0.06
+RxRx1,jang,recall,0.8,2,200 100 0.01,0.2
+RxRx1,jang,recall,0.8,3,200 100 0.01,0.2
+RxRx1,jang,recall,0.9,0,200 200 0.1,0.06
+RxRx1,jang,recall,0.9,1,200 200 0.01,0.06
+RxRx1,jang,recall,0.9,2,200 100 0.1,0.16000000000000003
+RxRx1,jang,recall,0.9,3,200 100 0.1,0.16000000000000003
+RxRx1,jang,recall,0.95,0,50 25 0.01,0.22000000000000003
+RxRx1,jang,recall,0.95,1,50 100 0.1,0.08
+RxRx1,jang,recall,0.95,2,50 25 0.1,0.2
+RxRx1,jang,recall,0.95,3,50 25 0.1,0.2
+Terra Incognita,jang,budget,250.0,0,50 50 0.01,0.4200000000000001
+Terra Incognita,jang,budget,250.0,1,200 50 0.1,0.32000000000000006
+Terra Incognita,jang,budget,250.0,2,50 50 0.01,0.4200000000000001
+Terra Incognita,jang,budget,250.0,3,100 50 0.1,0.36000000000000004
+Terra Incognita,jang,budget,500.0,0,200 50 0.01,0.4000000000000001
+Terra Incognita,jang,budget,500.0,1,100 50 0.01,0.44000000000000006
+Terra Incognita,jang,budget,500.0,2,200 50 0.01,0.4000000000000001
+Terra Incognita,jang,budget,500.0,3,200 50 0.01,0.4000000000000001
+Terra Incognita,jang,budget,1000.0,0,50 100 0.01,0.4800000000000001
+Terra Incognita,jang,budget,1000.0,1,50 100 0.01,0.4800000000000001
+Terra Incognita,jang,budget,1000.0,2,50 100 0.01,0.4800000000000001
+Terra Incognita,jang,budget,1000.0,3,100 50 0.01,0.4800000000000001
+Terra Incognita,jang,budget,2000.0,0,50 200 0.1,0.4800000000000001
+Terra Incognita,jang,budget,2000.0,1,50 200 0.1,0.4800000000000001
+Terra Incognita,jang,budget,2000.0,2,200 100 0.01,0.4800000000000001
+Terra Incognita,jang,budget,2000.0,3,50 100 0.01,0.5
+Terra Incognita,jang,budget,5000.0,0,400 100 0.1,0.4800000000000001
+Terra Incognita,jang,budget,5000.0,1,400 200 0.1,0.4600000000000001
+Terra Incognita,jang,budget,5000.0,2,400 50 0.1,0.495
+Terra Incognita,jang,budget,5000.0,3,800 100 0.1,0.4600000000000001
+Terra Incognita,jang,budget,10000.0,0,800 100 0.1,0.495
+Terra Incognita,jang,budget,10000.0,1,800 200 0.01,0.49
+Terra Incognita,jang,budget,10000.0,2,800 200 0.01,0.4800000000000001
+Terra Incognita,jang,budget,10000.0,3,800 200 0.1,0.4800000000000001
+Terra Incognita,jang,recall,0.5,0,400 100 0.1,0.49
+Terra Incognita,jang,recall,0.5,1,400 100 0.01,0.49
+Terra Incognita,jang,recall,0.5,2,800 200 0.01,0.4600000000000001
+Terra Incognita,jang,recall,0.5,3,400 100 0.01,0.49
+Terra Incognita,jang,recall,0.6,0,400 100 0.1,0.4800000000000001
+Terra Incognita,jang,recall,0.6,1,800 100 0.1,0.4600000000000001
+Terra Incognita,jang,recall,0.6,2,800 100 0.1,0.4600000000000001
+Terra Incognita,jang,recall,0.6,3,800 100 0.1,0.4600000000000001
+Terra Incognita,jang,recall,0.7,0,400 200 0.1,0.4600000000000001
+Terra Incognita,jang,recall,0.7,1,400 200 0.1,0.4600000000000001
+Terra Incognita,jang,recall,0.7,2,400 50 0.1,0.495
+Terra Incognita,jang,recall,0.7,3,400 200 0.1,0.4600000000000001
+Terra Incognita,jang,recall,0.8,0,50 200 0.01,0.4800000000000001
+Terra Incognita,jang,recall,0.8,1,50 200 0.01,0.4800000000000001
+Terra Incognita,jang,recall,0.8,2,200 100 0.01,0.4800000000000001
+Terra Incognita,jang,recall,0.8,3,50 200 0.01,0.4800000000000001
+Terra Incognita,jang,recall,0.9,0,100 200 0.1,0.44000000000000006
+Terra Incognita,jang,recall,0.9,1,50 100 0.1,0.4800000000000001
+Terra Incognita,jang,recall,0.9,2,200 100 0.01,0.4600000000000001
+Terra Incognita,jang,recall,0.9,3,50 100 0.01,0.49
+Terra Incognita,jang,recall,0.95,0,50 50 0.01,0.495
+Terra Incognita,jang,recall,0.95,1,50 100 0.01,0.4800000000000001
+Terra Incognita,jang,recall,0.95,2,50 100 0.01,0.4800000000000001
+Terra Incognita,jang,recall,0.95,3,50 100 0.1,0.4600000000000001
+CivilComments,jang,budget,250.0,0,400 25 0.01,0.1
+CivilComments,jang,budget,250.0,1,50 200 0.1,0.14
+CivilComments,jang,budget,250.0,2,50 200 0.1,0.12000000000000001
+CivilComments,jang,budget,250.0,3,100 200 0.1,0.12000000000000001
+CivilComments,jang,budget,500.0,0,400 50 0.01,0.2
+CivilComments,jang,budget,500.0,1,400 100 0.01,0.2
+CivilComments,jang,budget,500.0,2,400 100 0.01,0.2
+CivilComments,jang,budget,500.0,3,400 100 0.01,0.2
+CivilComments,jang,budget,1000.0,0,200 50 0.1,0.34
+CivilComments,jang,budget,1000.0,1,200 50 0.1,0.34
+CivilComments,jang,budget,1000.0,2,200 25 0.1,0.38000000000000006
+CivilComments,jang,budget,1000.0,3,200 25 0.1,0.38000000000000006
+CivilComments,jang,budget,2000.0,0,800 100 0.1,0.28
+CivilComments,jang,budget,2000.0,1,400 100 0.1,0.30000000000000004
+CivilComments,jang,budget,2000.0,2,800 100 0.1,0.28
+CivilComments,jang,budget,2000.0,3,400 100 0.1,0.30000000000000004
+CivilComments,jang,budget,5000.0,0,800 100 0.01,0.34
+CivilComments,jang,budget,5000.0,1,800 100 0.01,0.34
+CivilComments,jang,budget,5000.0,2,800 200 0.1,0.28
+CivilComments,jang,budget,5000.0,3,800 100 0.01,0.34
+CivilComments,jang,budget,10000.0,0,800 100 0.1,0.34
+CivilComments,jang,budget,10000.0,1,400 200 0.1,0.32000000000000006
+CivilComments,jang,budget,10000.0,2,800 100 0.1,0.34
+CivilComments,jang,budget,10000.0,3,800 100 0.1,0.34
+CivilComments,jang,recall,0.5,0,800 200 0.1,0.28
+CivilComments,jang,recall,0.5,1,800 200 0.01,0.32000000000000006
+CivilComments,jang,recall,0.5,2,800 200 0.1,0.28
+CivilComments,jang,recall,0.5,3,800 100 0.1,0.34
+CivilComments,jang,recall,0.6,0,800 100 0.01,0.34
+CivilComments,jang,recall,0.6,1,800 100 0.01,0.34
+CivilComments,jang,recall,0.6,2,800 100 0.01,0.32000000000000006
+CivilComments,jang,recall,0.6,3,800 100 0.01,0.32000000000000006
+CivilComments,jang,recall,0.7,0,400 50 0.1,0.36000000000000004
+CivilComments,jang,recall,0.7,1,800 100 0.01,0.32000000000000006
+CivilComments,jang,recall,0.7,2,800 100 0.1,0.30000000000000004
+CivilComments,jang,recall,0.7,3,800 100 0.1,0.30000000000000004
+CivilComments,jang,recall,0.8,0,400 200 0.1,0.24000000000000005
+CivilComments,jang,recall,0.8,1,200 25 0.1,0.4000000000000001
+CivilComments,jang,recall,0.8,2,800 100 0.1,0.2
+CivilComments,jang,recall,0.8,3,200 25 0.1,0.38000000000000006
+CivilComments,jang,recall,0.9,0,200 200 0.1,0.22000000000000003
+CivilComments,jang,recall,0.9,1,100 50 0.1,0.36000000000000004
+CivilComments,jang,recall,0.9,2,400 50 0.01,0.28
+CivilComments,jang,recall,0.9,3,400 200 0.1,0.16000000000000003
+CivilComments,jang,recall,0.95,0,400 200 0.01,0.14
+CivilComments,jang,recall,0.95,1,400 200 0.01,0.14
+CivilComments,jang,recall,0.95,2,400 200 0.1,0.16000000000000003
+CivilComments,jang,recall,0.95,3,400 200 0.01,0.14
+iWildCam,jang,budget,250.0,0,100 25 0.01,0.4200000000000001
+iWildCam,jang,budget,250.0,1,50 25 0.01,0.4600000000000001
+iWildCam,jang,budget,250.0,2,100 25 0.01,0.4200000000000001
+iWildCam,jang,budget,250.0,3,50 50 0.1,0.4200000000000001
+iWildCam,jang,budget,500.0,0,200 100 0.1,0.34
+iWildCam,jang,budget,500.0,1,200 200 0.1,0.34
+iWildCam,jang,budget,500.0,2,400 50 0.01,0.28
+iWildCam,jang,budget,500.0,3,50 100 0.1,0.44000000000000006
+iWildCam,jang,budget,1000.0,0,800 200 0.01,0.06
+iWildCam,jang,budget,1000.0,1,800 200 0.01,0.06
+iWildCam,jang,budget,1000.0,2,800 200 0.01,0.06
+iWildCam,jang,budget,1000.0,3,800 200 0.01,0.06
+iWildCam,jang,budget,2000.0,0,50 200 0.1,0.4800000000000001
+iWildCam,jang,budget,2000.0,1,200 50 0.1,0.495
+iWildCam,jang,budget,2000.0,2,200 100 0.1,0.4600000000000001
+iWildCam,jang,budget,2000.0,3,200 100 0.1,0.4800000000000001
+iWildCam,jang,budget,5000.0,0,400 200 0.1,0.4600000000000001
+iWildCam,jang,budget,5000.0,1,400 200 0.1,0.4600000000000001
+iWildCam,jang,budget,5000.0,2,400 100 0.01,0.495
+iWildCam,jang,budget,5000.0,3,400 200 0.01,0.4800000000000001
+iWildCam,jang,budget,10000.0,0,800 200 0.1,0.495
+iWildCam,jang,budget,10000.0,1,800 200 0.1,0.495
+iWildCam,jang,budget,10000.0,2,800 200 0.1,0.495
+iWildCam,jang,budget,10000.0,3,800 100 0.1,0.5
+iWildCam,jang,recall,0.5,0,400 200 0.1,0.495
+iWildCam,jang,recall,0.5,1,400 200 0.1,0.495
+iWildCam,jang,recall,0.5,2,800 200 0.01,0.4800000000000001
+iWildCam,jang,recall,0.5,3,800 100 0.01,0.4800000000000001
+iWildCam,jang,recall,0.6,0,800 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.6,1,800 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.6,2,800 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.6,3,800 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.7,0,400 200 0.01,0.4800000000000001
+iWildCam,jang,recall,0.7,1,400 200 0.01,0.4800000000000001
+iWildCam,jang,recall,0.7,2,400 200 0.01,0.4800000000000001
+iWildCam,jang,recall,0.7,3,400 200 0.01,0.4800000000000001
+iWildCam,jang,recall,0.8,0,400 200 0.01,0.4800000000000001
+iWildCam,jang,recall,0.8,1,400 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.8,2,400 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.8,3,400 200 0.1,0.4600000000000001
+iWildCam,jang,recall,0.9,0,100 100 0.01,0.49
+iWildCam,jang,recall,0.9,1,200 50 0.1,0.495
+iWildCam,jang,recall,0.9,2,100 100 0.01,0.49
+iWildCam,jang,recall,0.9,3,200 100 0.1,0.49
+iWildCam,jang,recall,0.95,0,800 200 0.01,0.06
+iWildCam,jang,recall,0.95,1,800 200 0.01,0.06
+iWildCam,jang,recall,0.95,2,800 200 0.01,0.06
+iWildCam,jang,recall,0.95,3,800 200 0.01,0.06

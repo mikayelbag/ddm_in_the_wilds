@@ -335,12 +335,13 @@ if online:
     means = {ch: np.nanmean([strict_recall(b, ch) for b in BENCH]) for ch in ["c2st", "c2stfg"] + BASELINES}
     strongest = sorted(means, key=means.get, reverse=True)[:2]
     rows_on = [("uw", NAME["uw"]), ("cpu", NAME["cpu"])] + [(c, NAME[c]) for c in strongest] \
-        + [(m, ONLINE_NAME[m]) for m in ONLINE if m in online]
+        + [("online:" + m, ONLINE_NAME[m]) for m in ONLINE if m in online]
     cells_on = [(b, t) for b in BENCH for t in STRICT]
 
     def on_value(row, b, mode, t, col):
-        if row in online:
-            x = online[row]
+        # online rows carry a prefix: Cobb's id "mmd" is also the MMD channel's
+        if row.startswith("online:"):
+            x = online[row[len("online:"):]]
             x = x[(x["benchmark"] == b) & (x["mode"] == mode) & (x["target"] == t)]
             return float(x[col].iloc[0]) if len(x) else np.nan
         return value(b, row, mode, t, col)
