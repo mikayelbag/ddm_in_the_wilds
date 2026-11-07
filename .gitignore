@@ -26,3 +26,6 @@ results/rq3_v2/dinov2/chosen_configs.csv
 results/rq3_v2/shift_features/chosen_configs.csv
 results/rq3/statistic_split/chosen_configs.csv
 results/rq3/uw_scale/chosen_configs.csv
+results/rq3_v2/seed1/shift_features/chosen_configs.csv
+results/rq3_v2/seed2/shift_features/chosen_configs.csv
+results/rq3_v2/dinov2/shift_features/chosen_configs.csv
