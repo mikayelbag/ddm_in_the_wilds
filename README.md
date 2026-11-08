@@ -183,10 +183,11 @@ python scripts/rq3_extra_channels.py statistic_split  # accuracy or AUC against 
 python scripts/rq3_extra_channels.py uw_scale         # UW's features at unit mean variance on PRE (results/rq3/uw_scale/)
 ```
 
-The paper's RQ3 tables read `RQ3_RESULTS=results/rq3_v2`; `results/rq3/` keeps the capped run. KS, MMD, BBSD and the
-tests on PRE's features map their statistic by its tail share over every stream of a benchmark; with `RQ3_MAP=tuning`
-the RQ3 generator and figure read instead the rows of `<run>/fold_map/`, where each fold's map pools that fold's tuning
-streams alone (`scripts/rq3_map_switch.py`). The picks of
+The paper's RQ3 tables read `RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning`; `results/rq3/` keeps the capped run. KS, MMD,
+BBSD and the tests on PRE's features map their statistic by its tail share; the runs pool every stream of a benchmark, and
+with `RQ3_MAP=tuning`, which the paper uses, the RQ3 generator and figure read instead the rows of `<run>/fold_map/`, where
+each fold's map pools that fold's tuning streams alone (`scripts/rq3_fold_map.py`, `scripts/rq3_map_switch.py`).
+Leave-domain-out, the refits and the selection rules keep the pooled map. The picks of
 `results/rq3_v2/`, its seeds, backbone and `shift_features/`, and of `results/rq3/statistic_split/` and `uw_scale/` are
 committed as `chosen_configs.csv.gz`: `gunzip -k` them before a script that reads `chosen_configs.csv`.
 

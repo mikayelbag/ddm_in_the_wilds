@@ -1084,8 +1084,10 @@ if FOLD_RUNS:
     FCH = [("ks_uw", "KS, whitened"), ("ks_pre", "KS, PRE"), ("ks", "KS"), ("mmd_uw", "MMD, whitened"), ("mmd_pre", "MMD, PRE"),
            ("mmd", "MMD"), ("bbsd", "BBSD")]
     out += [r"\begin{table*}[t]",
-            r"\caption{The tail map of KS, MMD and BBSD fitted on all streams of a benchmark (pooled, as in every other table unless"
-            r" stated) or on each fold's tuning streams alone (tuning), detector ANY, held-out folds. Recall and false alarms per"
+            r"\caption{The tail map of KS, MMD and BBSD fitted on all streams of a benchmark (pooled" + ("" if MAP_MODE == "tuning" else
+            ", as in every other table unless stated") + r") or on each fold's tuning streams alone (tuning" + (", as in every table"
+            " but those of leave-domain-out, the refit and the selection rules" if MAP_MODE == "tuning" else "") + r"), detector ANY,"
+            r" held-out folds. Recall and false alarms per"
             r" 1\,000 samples: means over the strict budgets of the five benchmarks of RQ1 and RQ2, and recall over six where the run"
             r" has fMoW. Ahead / behind: tuning against pooled, stream bootstrap, $M = 20\,000$, Holm-adjusted over all cells of one"
             r" channel and mode, counted on the five: of 15 strict budgets and of 30 recall targets, ahead meaning more recall or"
@@ -1194,6 +1196,17 @@ def note_ceiling(text):
     return re.sub(r"\}\n\\label\{tab:(" + CEILING_TABLES + r")\}", lambda m: CEILING_NOTE.replace("\\", "\\\\") + m.group(0), text)
 
 
+POOLED_NOTE = r" Here KS, MMD, BBSD and the tests on PRE's features keep the pooled tail map (Section~\ref{sec:unitaware})."
+POOLED_TABLES = "rq3lod|rq3lodshift|rq3lodshiftpaired|rq3lodpaired|rq3shiftrefit|rq3selection|rq3loweredge"
+
+
+def note_pooled(text):
+    """With RQ3_MAP=tuning, the tables that make their own selection say that they keep the pooled map."""
+    if MAP_MODE != "tuning":
+        return text
+    return re.sub(r"\}\n\\label\{tab:(" + POOLED_TABLES + r")\}", lambda m: POOLED_NOTE + m.group(0), text)
+
+
 (PAPER / "14_t_rq3_summary.tex").write_text(note_ceiling((PAPER / "14_t_rq3_summary.tex").read_text()))
-(PAPER / "15_rq3_tables.tex").write_text(note_ceiling("\n".join(out) + "\n"))
+(PAPER / "15_rq3_tables.tex").write_text(note_pooled(note_ceiling("\n".join(out) + "\n")))
 print(f"wrote 14_t_rq3_summary.tex and 15_rq3_tables.tex ({len(BENCH)} benchmarks, variants {[n for _, n in have]})")

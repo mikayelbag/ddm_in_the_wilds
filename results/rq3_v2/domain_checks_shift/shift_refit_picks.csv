@@ -1,0 +1,1633 @@
+benchmark,channel,group,target,selection,fold,pick detector,variant,config index
+Camelyon17,ks_uw,0,250,unseen,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,0,250,unseen,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,0,250,unseen,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,0,250,unseen,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,0,250,refit,0,EDDM,ks_uw_r0|100|50#f55,0
+Camelyon17,ks_uw,0,250,refit,1,EDDM,ks_uw_r0|100|50#f55,0
+Camelyon17,ks_uw,0,250,refit,2,EDDM,ks_uw_r0|100|50#f55,0
+Camelyon17,ks_uw,0,250,refit,3,EDDM,ks_uw_r0|100|50#f55,0
+Camelyon17,ks_uw,1,250,unseen,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,unseen,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,unseen,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,unseen,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,refit,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,refit,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,refit,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,1,250,refit,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,unseen,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,unseen,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,unseen,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,unseen,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,refit,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,refit,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,refit,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,2,250,refit,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,3,250,unseen,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,3,250,unseen,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,3,250,unseen,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,3,250,unseen,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,3,250,refit,0,RDDM,ks_uw_r3|100|50#f55,0
+Camelyon17,ks_uw,3,250,refit,1,RDDM,ks_uw_r3|100|50#f55,0
+Camelyon17,ks_uw,3,250,refit,2,RDDM,ks_uw_r3|100|50#f55,0
+Camelyon17,ks_uw,3,250,refit,3,RDDM,ks_uw_r3|100|50#f55,0
+Camelyon17,ks_uw,4,250,unseen,0,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,4,250,unseen,1,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,4,250,unseen,2,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,4,250,unseen,3,EDDM,ks_uw|100|50#f55,0
+Camelyon17,ks_uw,4,250,refit,0,EDDM,ks_uw_r4|100|50#f55,0
+Camelyon17,ks_uw,4,250,refit,1,EDDM,ks_uw_r4|100|50#f55,0
+Camelyon17,ks_uw,4,250,refit,2,EDDM,ks_uw_r4|100|50#f55,0
+Camelyon17,ks_uw,4,250,refit,3,EDDM,ks_uw_r4|100|50#f55,0
+Camelyon17,ks_uw,0,500,unseen,0,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,0,500,unseen,1,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,0,500,unseen,2,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,0,500,unseen,3,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,0,500,refit,0,RDDM,ks_uw_r0|100|50#f60,0
+Camelyon17,ks_uw,0,500,refit,1,RDDM,ks_uw_r0|100|50#f60,0
+Camelyon17,ks_uw,0,500,refit,2,RDDM,ks_uw_r0|100|50#f60,0
+Camelyon17,ks_uw,0,500,refit,3,RDDM,ks_uw_r0|100|50#f60,0
+Camelyon17,ks_uw,1,500,unseen,0,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,unseen,1,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,unseen,2,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,unseen,3,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,refit,0,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,refit,1,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,refit,2,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,1,500,refit,3,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,2,500,unseen,0,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,unseen,1,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,unseen,2,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,unseen,3,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,refit,0,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,refit,1,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,refit,2,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,2,500,refit,3,RDDM,ks_uw|50|50#f60,0
+Camelyon17,ks_uw,3,500,unseen,0,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,3,500,unseen,1,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,3,500,unseen,2,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,3,500,unseen,3,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,3,500,refit,0,RDDM,ks_uw_r3|200|50#f60,0
+Camelyon17,ks_uw,3,500,refit,1,RDDM,ks_uw_r3|200|50#f60,0
+Camelyon17,ks_uw,3,500,refit,2,RDDM,ks_uw_r3|200|50#f60,0
+Camelyon17,ks_uw,3,500,refit,3,DDM,ks_uw_r3|200|50#f60,1
+Camelyon17,ks_uw,4,500,unseen,0,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,4,500,unseen,1,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,4,500,unseen,2,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,4,500,unseen,3,EDDM,ks_uw|100|50#f60,0
+Camelyon17,ks_uw,4,500,refit,0,RDDM,ks_uw_r4|50|50#f60,0
+Camelyon17,ks_uw,4,500,refit,1,RDDM,ks_uw_r4|50|50#f60,0
+Camelyon17,ks_uw,4,500,refit,2,RDDM,ks_uw_r4|50|50#f60,0
+Camelyon17,ks_uw,4,500,refit,3,RDDM,ks_uw_r4|50|50#f60,0
+Camelyon17,ks_uw,0,1000,unseen,0,RDDM,ks_uw|100|50#f65,0
+Camelyon17,ks_uw,0,1000,unseen,1,RDDM,ks_uw|100|50#f65,0
+Camelyon17,ks_uw,0,1000,unseen,2,RDDM,ks_uw|100|50#f65,0
+Camelyon17,ks_uw,0,1000,unseen,3,RDDM,ks_uw|100|50#f65,0
+Camelyon17,ks_uw,0,1000,refit,0,THR,ks_uw_r0|200|50,24
+Camelyon17,ks_uw,0,1000,refit,1,THR,ks_uw_r0|200|50,24
+Camelyon17,ks_uw,0,1000,refit,2,THR,ks_uw_r0|200|50,24
+Camelyon17,ks_uw,0,1000,refit,3,THR,ks_uw_r0|200|50,24
+Camelyon17,ks_uw,1,1000,unseen,0,EDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,1,1000,unseen,1,EDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,1,1000,unseen,2,EDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,1,1000,unseen,3,DDM,ks_uw|200|50#f60,21
+Camelyon17,ks_uw,1,1000,refit,0,EDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,1,1000,refit,1,EDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,1,1000,refit,2,EDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,1,1000,refit,3,DDM,ks_uw|200|50#f60,21
+Camelyon17,ks_uw,2,1000,unseen,0,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,unseen,1,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,unseen,2,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,unseen,3,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,refit,0,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,refit,1,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,refit,2,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,2,1000,refit,3,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,3,1000,unseen,0,RDDM,ks_uw|50|50#f65,0
+Camelyon17,ks_uw,3,1000,unseen,1,RDDM,ks_uw|50|50#f65,0
+Camelyon17,ks_uw,3,1000,unseen,2,RDDM,ks_uw|50|50#f65,0
+Camelyon17,ks_uw,3,1000,unseen,3,RDDM,ks_uw|50|50#f65,0
+Camelyon17,ks_uw,3,1000,refit,0,DDM,ks_uw_r3|100|50#f65,2
+Camelyon17,ks_uw,3,1000,refit,1,DDM,ks_uw_r3|100|50#f65,2
+Camelyon17,ks_uw,3,1000,refit,2,DDM,ks_uw_r3|100|50#f65,2
+Camelyon17,ks_uw,3,1000,refit,3,DDM,ks_uw_r3|100|50#f65,2
+Camelyon17,ks_uw,4,1000,unseen,0,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,4,1000,unseen,1,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,4,1000,unseen,2,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,4,1000,unseen,3,RDDM,ks_uw|400|100#f60,0
+Camelyon17,ks_uw,4,1000,refit,0,RDDM,ks_uw_r4|400|100#f60,0
+Camelyon17,ks_uw,4,1000,refit,1,RDDM,ks_uw_r4|400|100#f60,0
+Camelyon17,ks_uw,4,1000,refit,2,RDDM,ks_uw_r4|400|100#f60,0
+Camelyon17,ks_uw,4,1000,refit,3,RDDM,ks_uw_r4|400|100#f60,0
+Camelyon17,ks_uw,0,2000,unseen,0,RDDM,ks_uw|200|200#f60,20
+Camelyon17,ks_uw,0,2000,unseen,1,RDDM,ks_uw|400|200#f60,15
+Camelyon17,ks_uw,0,2000,unseen,2,RDDM,ks_uw|400|200#f60,15
+Camelyon17,ks_uw,0,2000,unseen,3,RDDM,ks_uw|200|200#f60,20
+Camelyon17,ks_uw,0,2000,refit,0,THR,ks_uw_r0|200|50,27
+Camelyon17,ks_uw,0,2000,refit,1,THR,ks_uw_r0|200|50,27
+Camelyon17,ks_uw,0,2000,refit,2,THR,ks_uw_r0|200|50,27
+Camelyon17,ks_uw,0,2000,refit,3,THR,ks_uw_r0|200|50,27
+Camelyon17,ks_uw,1,2000,unseen,0,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,unseen,1,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,unseen,2,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,unseen,3,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,refit,0,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,refit,1,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,refit,2,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,1,2000,refit,3,THR,ks_uw|200|100,28
+Camelyon17,ks_uw,2,2000,unseen,0,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,unseen,1,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,unseen,2,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,unseen,3,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,refit,0,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,refit,1,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,refit,2,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,2,2000,refit,3,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,3,2000,unseen,0,RDDM,ks_uw|200|50#f65,15
+Camelyon17,ks_uw,3,2000,unseen,1,RDDM,ks_uw|200|50#f65,15
+Camelyon17,ks_uw,3,2000,unseen,2,RDDM,ks_uw|200|50#f65,15
+Camelyon17,ks_uw,3,2000,unseen,3,RDDM,ks_uw|200|50#f65,15
+Camelyon17,ks_uw,3,2000,refit,0,RDDM,ks_uw_r3|400|100#f65,1
+Camelyon17,ks_uw,3,2000,refit,1,RDDM,ks_uw_r3|400|100#f65,1
+Camelyon17,ks_uw,3,2000,refit,2,RDDM,ks_uw_r3|400|100#f65,1
+Camelyon17,ks_uw,3,2000,refit,3,RDDM,ks_uw_r3|400|100#f65,1
+Camelyon17,ks_uw,4,2000,unseen,0,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,4,2000,unseen,1,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,4,2000,unseen,2,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,4,2000,unseen,3,THR,ks_uw|800|200,16
+Camelyon17,ks_uw,4,2000,refit,0,RDDM,ks_uw_r4|400|200#f60,76
+Camelyon17,ks_uw,4,2000,refit,1,RDDM,ks_uw_r4|400|200#f60,76
+Camelyon17,ks_uw,4,2000,refit,2,THR,ks_uw_r4|800|200,15
+Camelyon17,ks_uw,4,2000,refit,3,THR,ks_uw_r4|200|200,26
+Camelyon17,ks_uw,0,5000,unseen,0,THR,ks_uw|800|200,21
+Camelyon17,ks_uw,0,5000,unseen,1,THR,ks_uw|800|200,21
+Camelyon17,ks_uw,0,5000,unseen,2,THR,ks_uw|800|200,21
+Camelyon17,ks_uw,0,5000,unseen,3,THR,ks_uw|800|200,21
+Camelyon17,ks_uw,0,5000,refit,0,THR,ks_uw_r0|400|100,29
+Camelyon17,ks_uw,0,5000,refit,1,THR,ks_uw_r0|400|100,29
+Camelyon17,ks_uw,0,5000,refit,2,THR,ks_uw_r0|400|100,29
+Camelyon17,ks_uw,0,5000,refit,3,THR,ks_uw_r0|400|100,29
+Camelyon17,ks_uw,1,5000,unseen,0,THR,ks_uw|200|200,30
+Camelyon17,ks_uw,1,5000,unseen,1,THR,ks_uw|200|200,30
+Camelyon17,ks_uw,1,5000,unseen,2,THR,ks_uw|200|200,29
+Camelyon17,ks_uw,1,5000,unseen,3,THR,ks_uw|200|200,30
+Camelyon17,ks_uw,1,5000,refit,0,THR,ks_uw|200|200,30
+Camelyon17,ks_uw,1,5000,refit,1,THR,ks_uw|200|200,30
+Camelyon17,ks_uw,1,5000,refit,2,THR,ks_uw|200|200,29
+Camelyon17,ks_uw,1,5000,refit,3,THR,ks_uw|200|200,30
+Camelyon17,ks_uw,2,5000,unseen,0,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,unseen,1,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,unseen,2,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,unseen,3,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,refit,0,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,refit,1,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,refit,2,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,2,5000,refit,3,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,3,5000,unseen,0,THR,ks_uw|400|100,30
+Camelyon17,ks_uw,3,5000,unseen,1,THR,ks_uw|400|100,30
+Camelyon17,ks_uw,3,5000,unseen,2,THR,ks_uw|400|100,30
+Camelyon17,ks_uw,3,5000,unseen,3,THR,ks_uw|400|100,30
+Camelyon17,ks_uw,3,5000,refit,0,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,3,5000,refit,1,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,3,5000,refit,2,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,3,5000,refit,3,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,4,5000,unseen,0,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,4,5000,unseen,1,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,4,5000,unseen,2,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,4,5000,unseen,3,RDDM,ks_uw|800|200#f60,71
+Camelyon17,ks_uw,4,5000,refit,0,THR,ks_uw_r4|800|200,18
+Camelyon17,ks_uw,4,5000,refit,1,THR,ks_uw_r4|800|200,18
+Camelyon17,ks_uw,4,5000,refit,2,THR,ks_uw_r4|800|200,18
+Camelyon17,ks_uw,4,5000,refit,3,THR,ks_uw_r4|800|200,18
+Camelyon17,ks_uw,0,10000,unseen,0,THR,ks_uw|400|100,33
+Camelyon17,ks_uw,0,10000,unseen,1,THR,ks_uw|400|100,33
+Camelyon17,ks_uw,0,10000,unseen,2,THR,ks_uw|400|100,33
+Camelyon17,ks_uw,0,10000,unseen,3,THR,ks_uw|400|100,33
+Camelyon17,ks_uw,0,10000,refit,0,THR,ks_uw_r0|400|200,28
+Camelyon17,ks_uw,0,10000,refit,1,THR,ks_uw_r0|400|200,28
+Camelyon17,ks_uw,0,10000,refit,2,THR,ks_uw_r0|400|200,28
+Camelyon17,ks_uw,0,10000,refit,3,RDDM,ks_uw_r0|200|200#f65,42
+Camelyon17,ks_uw,1,10000,unseen,0,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,unseen,1,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,unseen,2,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,unseen,3,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,refit,0,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,refit,1,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,refit,2,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,1,10000,refit,3,THR,ks_uw|200|200,31
+Camelyon17,ks_uw,2,10000,unseen,0,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,unseen,1,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,unseen,2,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,unseen,3,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,refit,0,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,refit,1,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,refit,2,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,2,10000,refit,3,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,3,10000,unseen,0,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,3,10000,unseen,1,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,3,10000,unseen,2,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,3,10000,unseen,3,THR,ks_uw|400|100,32
+Camelyon17,ks_uw,3,10000,refit,0,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,3,10000,refit,1,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,3,10000,refit,2,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,3,10000,refit,3,THR,ks_uw_r3|400|100,29
+Camelyon17,ks_uw,4,10000,unseen,0,RDDM,ks_uw|400|100#f65,71
+Camelyon17,ks_uw,4,10000,unseen,1,RDDM,ks_uw|400|100#f65,71
+Camelyon17,ks_uw,4,10000,unseen,2,RDDM,ks_uw|400|100#f65,71
+Camelyon17,ks_uw,4,10000,unseen,3,DDM,ks_uw|800|200#f60,13
+Camelyon17,ks_uw,4,10000,refit,0,THR,ks_uw_r4|800|200,19
+Camelyon17,ks_uw,4,10000,refit,1,THR,ks_uw_r4|800|200,19
+Camelyon17,ks_uw,4,10000,refit,2,THR,ks_uw_r4|800|200,19
+Camelyon17,ks_uw,4,10000,refit,3,THR,ks_uw_r4|800|200,19
+Camelyon17,ks_pre,0,250,unseen,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,0,250,unseen,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,0,250,unseen,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,0,250,unseen,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,0,250,refit,0,EDDM,ks_pre_r0|100|50#f55,0
+Camelyon17,ks_pre,0,250,refit,1,EDDM,ks_pre_r0|100|50#f55,0
+Camelyon17,ks_pre,0,250,refit,2,EDDM,ks_pre_r0|100|50#f55,0
+Camelyon17,ks_pre,0,250,refit,3,EDDM,ks_pre_r0|100|50#f55,0
+Camelyon17,ks_pre,1,250,unseen,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,unseen,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,unseen,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,unseen,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,refit,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,refit,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,refit,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,1,250,refit,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,unseen,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,unseen,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,unseen,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,unseen,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,refit,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,refit,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,refit,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,2,250,refit,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,3,250,unseen,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,3,250,unseen,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,3,250,unseen,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,3,250,unseen,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,3,250,refit,0,EDDM,ks_pre_r3|100|50#f55,0
+Camelyon17,ks_pre,3,250,refit,1,EDDM,ks_pre_r3|100|50#f55,0
+Camelyon17,ks_pre,3,250,refit,2,EDDM,ks_pre_r3|100|50#f55,0
+Camelyon17,ks_pre,3,250,refit,3,EDDM,ks_pre_r3|100|50#f55,0
+Camelyon17,ks_pre,4,250,unseen,0,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,4,250,unseen,1,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,4,250,unseen,2,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,4,250,unseen,3,EDDM,ks_pre|100|50#f55,0
+Camelyon17,ks_pre,4,250,refit,0,EDDM,ks_pre_r4|100|50#f55,0
+Camelyon17,ks_pre,4,250,refit,1,EDDM,ks_pre_r4|100|50#f55,0
+Camelyon17,ks_pre,4,250,refit,2,EDDM,ks_pre_r4|100|50#f55,0
+Camelyon17,ks_pre,4,250,refit,3,EDDM,ks_pre_r4|100|50#f55,0
+Camelyon17,ks_pre,0,500,unseen,0,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,0,500,unseen,1,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,0,500,unseen,2,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,0,500,unseen,3,EDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,0,500,refit,0,EDDM,ks_pre_r0|100|50#f60,0
+Camelyon17,ks_pre,0,500,refit,1,EDDM,ks_pre_r0|100|50#f60,0
+Camelyon17,ks_pre,0,500,refit,2,EDDM,ks_pre_r0|100|50#f60,0
+Camelyon17,ks_pre,0,500,refit,3,EDDM,ks_pre_r0|100|50#f60,0
+Camelyon17,ks_pre,1,500,unseen,0,EDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,1,500,unseen,1,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,1,500,unseen,2,EDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,1,500,unseen,3,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,1,500,refit,0,EDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,1,500,refit,1,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,1,500,refit,2,EDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,1,500,refit,3,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,unseen,0,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,unseen,1,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,unseen,2,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,unseen,3,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,refit,0,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,refit,1,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,refit,2,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,2,500,refit,3,RDDM,ks_pre|50|50#f60,0
+Camelyon17,ks_pre,3,500,unseen,0,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,3,500,unseen,1,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,3,500,unseen,2,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,3,500,unseen,3,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,3,500,refit,0,RDDM,ks_pre_r3|50|50#f60,5
+Camelyon17,ks_pre,3,500,refit,1,RDDM,ks_pre_r3|50|50#f60,5
+Camelyon17,ks_pre,3,500,refit,2,RDDM,ks_pre_r3|50|50#f60,5
+Camelyon17,ks_pre,3,500,refit,3,RDDM,ks_pre_r3|50|50#f60,5
+Camelyon17,ks_pre,4,500,unseen,0,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,4,500,unseen,1,RDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,4,500,unseen,2,RDDM,ks_pre|50|50#f60,5
+Camelyon17,ks_pre,4,500,unseen,3,RDDM,ks_pre|100|50#f60,0
+Camelyon17,ks_pre,4,500,refit,0,RDDM,ks_pre_r4|100|50#f60,0
+Camelyon17,ks_pre,4,500,refit,1,RDDM,ks_pre_r4|50|50#f60,0
+Camelyon17,ks_pre,4,500,refit,2,RDDM,ks_pre_r4|100|50#f60,0
+Camelyon17,ks_pre,4,500,refit,3,RDDM,ks_pre_r4|50|50#f60,0
+Camelyon17,ks_pre,0,1000,unseen,0,RDDM,ks_pre|200|200#f60,0
+Camelyon17,ks_pre,0,1000,unseen,1,RDDM,ks_pre|200|200#f60,0
+Camelyon17,ks_pre,0,1000,unseen,2,RDDM,ks_pre|200|200#f60,0
+Camelyon17,ks_pre,0,1000,unseen,3,RDDM,ks_pre|200|200#f60,0
+Camelyon17,ks_pre,0,1000,refit,0,RDDM,ks_pre_r0|200|200#f60,0
+Camelyon17,ks_pre,0,1000,refit,1,RDDM,ks_pre_r0|200|200#f60,0
+Camelyon17,ks_pre,0,1000,refit,2,RDDM,ks_pre_r0|200|200#f60,0
+Camelyon17,ks_pre,0,1000,refit,3,RDDM,ks_pre_r0|200|200#f60,0
+Camelyon17,ks_pre,1,1000,unseen,0,RDDM,ks_pre|100|50#f65,0
+Camelyon17,ks_pre,1,1000,unseen,1,RDDM,ks_pre|100|50#f65,5
+Camelyon17,ks_pre,1,1000,unseen,2,RDDM,ks_pre|100|50#f65,0
+Camelyon17,ks_pre,1,1000,unseen,3,RDDM,ks_pre|100|50#f65,5
+Camelyon17,ks_pre,1,1000,refit,0,RDDM,ks_pre|100|50#f65,0
+Camelyon17,ks_pre,1,1000,refit,1,RDDM,ks_pre|100|50#f65,5
+Camelyon17,ks_pre,1,1000,refit,2,RDDM,ks_pre|100|50#f65,0
+Camelyon17,ks_pre,1,1000,refit,3,RDDM,ks_pre|100|50#f65,5
+Camelyon17,ks_pre,2,1000,unseen,0,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,unseen,1,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,unseen,2,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,unseen,3,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,refit,0,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,refit,1,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,refit,2,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,2,1000,refit,3,RDDM,ks_pre|400|100#f60,5
+Camelyon17,ks_pre,3,1000,unseen,0,RDDM,ks_pre|50|50#f65,0
+Camelyon17,ks_pre,3,1000,unseen,1,RDDM,ks_pre|50|50#f65,0
+Camelyon17,ks_pre,3,1000,unseen,2,RDDM,ks_pre|50|50#f65,0
+Camelyon17,ks_pre,3,1000,unseen,3,RDDM,ks_pre|50|50#f65,0
+Camelyon17,ks_pre,3,1000,refit,0,RDDM,ks_pre_r3|400|100#f60,0
+Camelyon17,ks_pre,3,1000,refit,1,RDDM,ks_pre_r3|400|100#f60,0
+Camelyon17,ks_pre,3,1000,refit,2,RDDM,ks_pre_r3|400|100#f60,0
+Camelyon17,ks_pre,3,1000,refit,3,RDDM,ks_pre_r3|400|100#f60,0
+Camelyon17,ks_pre,4,1000,unseen,0,RDDM,ks_pre|400|100#f60,0
+Camelyon17,ks_pre,4,1000,unseen,1,RDDM,ks_pre|400|100#f60,0
+Camelyon17,ks_pre,4,1000,unseen,2,RDDM,ks_pre|400|100#f60,0
+Camelyon17,ks_pre,4,1000,unseen,3,RDDM,ks_pre|400|100#f60,0
+Camelyon17,ks_pre,4,1000,refit,0,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,4,1000,refit,1,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,4,1000,refit,2,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,4,1000,refit,3,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,0,2000,unseen,0,THR,ks_pre|400|100,27
+Camelyon17,ks_pre,0,2000,unseen,1,THR,ks_pre|400|100,27
+Camelyon17,ks_pre,0,2000,unseen,2,THR,ks_pre|400|100,27
+Camelyon17,ks_pre,0,2000,unseen,3,THR,ks_pre|400|100,27
+Camelyon17,ks_pre,0,2000,refit,0,RDDM,ks_pre_r0|400|200#f60,5
+Camelyon17,ks_pre,0,2000,refit,1,RDDM,ks_pre_r0|400|200#f60,5
+Camelyon17,ks_pre,0,2000,refit,2,RDDM,ks_pre_r0|400|200#f60,5
+Camelyon17,ks_pre,0,2000,refit,3,RDDM,ks_pre_r0|400|200#f60,5
+Camelyon17,ks_pre,1,2000,unseen,0,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,unseen,1,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,unseen,2,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,unseen,3,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,refit,0,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,refit,1,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,refit,2,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,1,2000,refit,3,THR,ks_pre|800|200,17
+Camelyon17,ks_pre,2,2000,unseen,0,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,unseen,1,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,unseen,2,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,unseen,3,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,refit,0,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,refit,1,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,refit,2,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,2,2000,refit,3,THR,ks_pre|800|200,19
+Camelyon17,ks_pre,3,2000,unseen,0,RDDM,ks_pre|800|200#f60,0
+Camelyon17,ks_pre,3,2000,unseen,1,RDDM,ks_pre|800|200#f60,0
+Camelyon17,ks_pre,3,2000,unseen,2,RDDM,ks_pre|800|200#f60,0
+Camelyon17,ks_pre,3,2000,unseen,3,RDDM,ks_pre|800|200#f60,0
+Camelyon17,ks_pre,3,2000,refit,0,THR,ks_pre_r3|800|200,18
+Camelyon17,ks_pre,3,2000,refit,1,THR,ks_pre_r3|800|200,18
+Camelyon17,ks_pre,3,2000,refit,2,THR,ks_pre_r3|800|200,18
+Camelyon17,ks_pre,3,2000,refit,3,THR,ks_pre_r3|800|200,18
+Camelyon17,ks_pre,4,2000,unseen,0,THR,ks_pre|800|200,18
+Camelyon17,ks_pre,4,2000,unseen,1,THR,ks_pre|800|200,18
+Camelyon17,ks_pre,4,2000,unseen,2,THR,ks_pre|800|200,18
+Camelyon17,ks_pre,4,2000,unseen,3,THR,ks_pre|800|200,18
+Camelyon17,ks_pre,4,2000,refit,0,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,4,2000,refit,1,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,4,2000,refit,2,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,4,2000,refit,3,THR,ks_pre_r4|100|50,29
+Camelyon17,ks_pre,0,5000,unseen,0,THR,ks_pre|800|200,25
+Camelyon17,ks_pre,0,5000,unseen,1,THR,ks_pre|800|200,25
+Camelyon17,ks_pre,0,5000,unseen,2,THR,ks_pre|800|200,25
+Camelyon17,ks_pre,0,5000,unseen,3,THR,ks_pre|800|200,25
+Camelyon17,ks_pre,0,5000,refit,0,RDDM,ks_pre_r0|800|200#f60,26
+Camelyon17,ks_pre,0,5000,refit,1,RDDM,ks_pre_r0|800|200#f60,26
+Camelyon17,ks_pre,0,5000,refit,2,RDDM,ks_pre_r0|800|200#f60,26
+Camelyon17,ks_pre,0,5000,refit,3,RDDM,ks_pre_r0|800|200#f60,26
+Camelyon17,ks_pre,1,5000,unseen,0,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,unseen,1,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,unseen,2,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,unseen,3,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,refit,0,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,refit,1,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,refit,2,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,1,5000,refit,3,THR,ks_pre|800|200,20
+Camelyon17,ks_pre,2,5000,unseen,0,EDDM,ks_pre|200|50#f60,26
+Camelyon17,ks_pre,2,5000,unseen,1,THR,ks_pre|100|50,41
+Camelyon17,ks_pre,2,5000,unseen,2,RDDM,ks_pre|100|50#f70,10
+Camelyon17,ks_pre,2,5000,unseen,3,THR,ks_pre|100|50,41
+Camelyon17,ks_pre,2,5000,refit,0,EDDM,ks_pre|200|50#f60,26
+Camelyon17,ks_pre,2,5000,refit,1,THR,ks_pre|100|50,41
+Camelyon17,ks_pre,2,5000,refit,2,RDDM,ks_pre|100|50#f70,10
+Camelyon17,ks_pre,2,5000,refit,3,THR,ks_pre|100|50,41
+Camelyon17,ks_pre,3,5000,unseen,0,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,3,5000,unseen,1,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,3,5000,unseen,2,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,3,5000,unseen,3,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,3,5000,refit,0,RDDM,ks_pre_r3|200|200#f70,12
+Camelyon17,ks_pre,3,5000,refit,1,RDDM,ks_pre_r3|200|200#f70,12
+Camelyon17,ks_pre,3,5000,refit,2,RDDM,ks_pre_r3|200|200#f70,12
+Camelyon17,ks_pre,3,5000,refit,3,RDDM,ks_pre_r3|200|200#f70,12
+Camelyon17,ks_pre,4,5000,unseen,0,RDDM,ks_pre|800|200#f60,61
+Camelyon17,ks_pre,4,5000,unseen,1,RDDM,ks_pre|800|200#f60,66
+Camelyon17,ks_pre,4,5000,unseen,2,RDDM,ks_pre|800|200#f60,66
+Camelyon17,ks_pre,4,5000,unseen,3,RDDM,ks_pre|800|200#f60,61
+Camelyon17,ks_pre,4,5000,refit,0,RDDM,ks_pre_r4|800|200#f60,51
+Camelyon17,ks_pre,4,5000,refit,1,RDDM,ks_pre_r4|800|200#f60,51
+Camelyon17,ks_pre,4,5000,refit,2,RDDM,ks_pre_r4|800|200#f60,51
+Camelyon17,ks_pre,4,5000,refit,3,RDDM,ks_pre_r4|800|200#f60,46
+Camelyon17,ks_pre,0,10000,unseen,0,RDDM,ks_pre|400|100#f70,12
+Camelyon17,ks_pre,0,10000,unseen,1,RDDM,ks_pre|400|100#f70,12
+Camelyon17,ks_pre,0,10000,unseen,2,RDDM,ks_pre|400|100#f70,12
+Camelyon17,ks_pre,0,10000,unseen,3,THR,ks_pre|200|100,42
+Camelyon17,ks_pre,0,10000,refit,0,THR,ks_pre_r0|800|200,25
+Camelyon17,ks_pre,0,10000,refit,1,THR,ks_pre_r0|800|200,25
+Camelyon17,ks_pre,0,10000,refit,2,THR,ks_pre_r0|800|200,25
+Camelyon17,ks_pre,0,10000,refit,3,THR,ks_pre_r0|800|200,25
+Camelyon17,ks_pre,1,10000,unseen,0,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,unseen,1,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,unseen,2,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,unseen,3,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,refit,0,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,refit,1,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,refit,2,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,1,10000,refit,3,THR,ks_pre|200|50,42
+Camelyon17,ks_pre,2,10000,unseen,0,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,unseen,1,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,unseen,2,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,unseen,3,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,refit,0,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,refit,1,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,refit,2,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,2,10000,refit,3,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,3,10000,unseen,0,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,3,10000,unseen,1,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,3,10000,unseen,2,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,3,10000,unseen,3,RDDM,ks_pre|100|100#f70,32
+Camelyon17,ks_pre,3,10000,refit,0,RDDM,ks_pre_r3|200|200#f70,27
+Camelyon17,ks_pre,3,10000,refit,1,RDDM,ks_pre_r3|200|200#f70,27
+Camelyon17,ks_pre,3,10000,refit,2,RDDM,ks_pre_r3|200|200#f70,17
+Camelyon17,ks_pre,3,10000,refit,3,RDDM,ks_pre_r3|200|200#f70,17
+Camelyon17,ks_pre,4,10000,unseen,0,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,4,10000,unseen,1,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,4,10000,unseen,2,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,4,10000,unseen,3,THR,ks_pre|800|200,26
+Camelyon17,ks_pre,4,10000,refit,0,THR,ks_pre_r4|800|200,26
+Camelyon17,ks_pre,4,10000,refit,1,THR,ks_pre_r4|800|200,26
+Camelyon17,ks_pre,4,10000,refit,2,RDDM,ks_pre_r4|800|200#f60,77
+Camelyon17,ks_pre,4,10000,refit,3,THR,ks_pre_r4|800|200,26
+Terra Incognita,ks_uw,0,250,unseen,0,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,unseen,1,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,unseen,2,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,unseen,3,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,refit,0,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,refit,1,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,refit,2,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,0,250,refit,3,DDM,ks_uw|200|50#f55,2
+Terra Incognita,ks_uw,1,250,unseen,0,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,unseen,1,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,unseen,2,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,unseen,3,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,refit,0,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,refit,1,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,refit,2,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,1,250,refit,3,DDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,2,250,unseen,0,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,2,250,unseen,1,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,2,250,unseen,2,DDM,ks_uw|100|50#f65,0
+Terra Incognita,ks_uw,2,250,unseen,3,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,2,250,refit,0,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,2,250,refit,1,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,2,250,refit,2,DDM,ks_uw|100|50#f65,0
+Terra Incognita,ks_uw,2,250,refit,3,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,3,250,unseen,0,KSWIN,ks_uw|50|50,30
+Terra Incognita,ks_uw,3,250,unseen,1,KSWIN,ks_uw|50|50,30
+Terra Incognita,ks_uw,3,250,unseen,2,KSWIN,ks_uw|50|50,30
+Terra Incognita,ks_uw,3,250,unseen,3,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,3,250,refit,0,KSWIN,ks_uw|50|50,30
+Terra Incognita,ks_uw,3,250,refit,1,KSWIN,ks_uw|50|50,30
+Terra Incognita,ks_uw,3,250,refit,2,KSWIN,ks_uw|50|50,30
+Terra Incognita,ks_uw,3,250,refit,3,DDM,ks_uw|100|50#f55,6
+Terra Incognita,ks_uw,0,500,unseen,0,RDDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,0,500,unseen,1,RDDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,0,500,unseen,2,RDDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,0,500,unseen,3,DDM,ks_uw|100|50#f65,1
+Terra Incognita,ks_uw,0,500,refit,0,RDDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,0,500,refit,1,RDDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,0,500,refit,2,RDDM,ks_uw|50|50#f65,0
+Terra Incognita,ks_uw,0,500,refit,3,DDM,ks_uw|100|50#f65,1
+Terra Incognita,ks_uw,1,500,unseen,0,RDDM,ks_uw|200|50#f60,10
+Terra Incognita,ks_uw,1,500,unseen,1,RDDM,ks_uw|100|50#f60,5
+Terra Incognita,ks_uw,1,500,unseen,2,DDM,ks_uw|200|50#f65,1
+Terra Incognita,ks_uw,1,500,unseen,3,RDDM,ks_uw|100|50#f60,5
+Terra Incognita,ks_uw,1,500,refit,0,RDDM,ks_uw|200|50#f60,10
+Terra Incognita,ks_uw,1,500,refit,1,RDDM,ks_uw|100|50#f60,5
+Terra Incognita,ks_uw,1,500,refit,2,DDM,ks_uw|200|50#f65,1
+Terra Incognita,ks_uw,1,500,refit,3,RDDM,ks_uw|100|50#f60,5
+Terra Incognita,ks_uw,2,500,unseen,0,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,unseen,1,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,unseen,2,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,unseen,3,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,refit,0,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,refit,1,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,refit,2,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,500,refit,3,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,3,500,unseen,0,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,unseen,1,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,unseen,2,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,unseen,3,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,refit,0,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,refit,1,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,refit,2,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,3,500,refit,3,THR,ks_uw|200|50,16
+Terra Incognita,ks_uw,0,1000,unseen,0,DDM,ks_uw|200|50#f65,2
+Terra Incognita,ks_uw,0,1000,unseen,1,RDDM,ks_uw|100|50#f65,15
+Terra Incognita,ks_uw,0,1000,unseen,2,DDM,ks_uw|200|50#f65,2
+Terra Incognita,ks_uw,0,1000,unseen,3,DDM,ks_uw|200|50#f65,2
+Terra Incognita,ks_uw,0,1000,refit,0,DDM,ks_uw|200|50#f65,2
+Terra Incognita,ks_uw,0,1000,refit,1,RDDM,ks_uw|100|50#f65,15
+Terra Incognita,ks_uw,0,1000,refit,2,DDM,ks_uw|200|50#f65,2
+Terra Incognita,ks_uw,0,1000,refit,3,DDM,ks_uw|200|50#f65,2
+Terra Incognita,ks_uw,1,1000,unseen,0,RDDM,ks_uw|100|50#f65,0
+Terra Incognita,ks_uw,1,1000,unseen,1,RDDM,ks_uw|200|50#f60,15
+Terra Incognita,ks_uw,1,1000,unseen,2,RDDM,ks_uw|200|50#f60,15
+Terra Incognita,ks_uw,1,1000,unseen,3,RDDM,ks_uw|200|50#f60,15
+Terra Incognita,ks_uw,1,1000,refit,0,RDDM,ks_uw|100|50#f65,0
+Terra Incognita,ks_uw,1,1000,refit,1,RDDM,ks_uw|200|50#f60,15
+Terra Incognita,ks_uw,1,1000,refit,2,RDDM,ks_uw|200|50#f60,15
+Terra Incognita,ks_uw,1,1000,refit,3,RDDM,ks_uw|200|50#f60,15
+Terra Incognita,ks_uw,2,1000,unseen,0,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,unseen,1,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,unseen,2,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,unseen,3,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,refit,0,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,refit,1,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,refit,2,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,2,1000,refit,3,THR,ks_uw|200|50,27
+Terra Incognita,ks_uw,3,1000,unseen,0,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,unseen,1,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,unseen,2,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,unseen,3,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,refit,0,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,refit,1,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,refit,2,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,3,1000,refit,3,THR,ks_uw|200|50,20
+Terra Incognita,ks_uw,0,2000,unseen,0,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,unseen,1,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,unseen,2,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,unseen,3,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,refit,0,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,refit,1,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,refit,2,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,0,2000,refit,3,THR,ks_uw|100|100,33
+Terra Incognita,ks_uw,1,2000,unseen,0,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,unseen,1,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,unseen,2,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,unseen,3,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,refit,0,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,refit,1,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,refit,2,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,1,2000,refit,3,THR,ks_uw|100|100,32
+Terra Incognita,ks_uw,2,2000,unseen,0,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,unseen,1,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,unseen,2,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,unseen,3,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,refit,0,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,refit,1,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,refit,2,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,2,2000,refit,3,THR,ks_uw|200|50,41
+Terra Incognita,ks_uw,3,2000,unseen,0,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,unseen,1,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,unseen,2,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,unseen,3,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,refit,0,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,refit,1,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,refit,2,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,3,2000,refit,3,RDDM,ks_uw|50|50#f65,76
+Terra Incognita,ks_uw,0,5000,unseen,0,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,unseen,1,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,unseen,2,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,unseen,3,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,refit,0,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,refit,1,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,refit,2,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,0,5000,refit,3,RDDM,ks_uw|400|200#f65,31
+Terra Incognita,ks_uw,1,5000,unseen,0,THR,ks_uw|400|200,28
+Terra Incognita,ks_uw,1,5000,unseen,1,THR,ks_uw|400|200,28
+Terra Incognita,ks_uw,1,5000,unseen,2,THR,ks_uw|100|100,38
+Terra Incognita,ks_uw,1,5000,unseen,3,THR,ks_uw|400|200,28
+Terra Incognita,ks_uw,1,5000,refit,0,THR,ks_uw|400|200,28
+Terra Incognita,ks_uw,1,5000,refit,1,THR,ks_uw|400|200,28
+Terra Incognita,ks_uw,1,5000,refit,2,THR,ks_uw|100|100,38
+Terra Incognita,ks_uw,1,5000,refit,3,THR,ks_uw|400|200,28
+Terra Incognita,ks_uw,2,5000,unseen,0,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,unseen,1,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,unseen,2,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,unseen,3,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,refit,0,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,refit,1,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,refit,2,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,2,5000,refit,3,THR,ks_uw|400|100,36
+Terra Incognita,ks_uw,3,5000,unseen,0,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,unseen,1,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,unseen,2,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,unseen,3,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,refit,0,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,refit,1,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,refit,2,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,3,5000,refit,3,THR,ks_uw|400|100,27
+Terra Incognita,ks_uw,0,10000,unseen,0,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,unseen,1,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,unseen,2,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,unseen,3,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,refit,0,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,refit,1,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,refit,2,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,0,10000,refit,3,THR,ks_uw|400|200,30
+Terra Incognita,ks_uw,1,10000,unseen,0,THR,ks_uw|800|200,35
+Terra Incognita,ks_uw,1,10000,unseen,1,RDDM,ks_uw|800|200#f70,4
+Terra Incognita,ks_uw,1,10000,unseen,2,EDDM,ks_uw|800|200#f65,6
+Terra Incognita,ks_uw,1,10000,unseen,3,EDDM,ks_uw|800|200#f65,6
+Terra Incognita,ks_uw,1,10000,refit,0,THR,ks_uw|800|200,35
+Terra Incognita,ks_uw,1,10000,refit,1,RDDM,ks_uw|800|200#f70,4
+Terra Incognita,ks_uw,1,10000,refit,2,EDDM,ks_uw|800|200#f65,6
+Terra Incognita,ks_uw,1,10000,refit,3,EDDM,ks_uw|800|200#f65,6
+Terra Incognita,ks_uw,2,10000,unseen,0,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,unseen,1,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,unseen,2,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,unseen,3,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,refit,0,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,refit,1,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,refit,2,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,2,10000,refit,3,RDDM,ks_uw|800|200#f70,1
+Terra Incognita,ks_uw,3,10000,unseen,0,RDDM,ks_uw|400|100#f65,11
+Terra Incognita,ks_uw,3,10000,unseen,1,RDDM,ks_uw|400|100#f65,31
+Terra Incognita,ks_uw,3,10000,unseen,2,RDDM,ks_uw|400|100#f65,31
+Terra Incognita,ks_uw,3,10000,unseen,3,RDDM,ks_uw|400|100#f65,21
+Terra Incognita,ks_uw,3,10000,refit,0,RDDM,ks_uw|400|100#f65,11
+Terra Incognita,ks_uw,3,10000,refit,1,RDDM,ks_uw|400|100#f65,31
+Terra Incognita,ks_uw,3,10000,refit,2,RDDM,ks_uw|400|100#f65,31
+Terra Incognita,ks_uw,3,10000,refit,3,RDDM,ks_uw|400|100#f65,21
+Terra Incognita,ks_pre,0,250,unseen,0,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,250,unseen,1,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,250,unseen,2,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,250,unseen,3,DDM,ks_pre|50|50#f55,6
+Terra Incognita,ks_pre,0,250,refit,0,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,250,refit,1,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,250,refit,2,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,250,refit,3,DDM,ks_pre|50|50#f55,6
+Terra Incognita,ks_pre,1,250,unseen,0,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,1,250,unseen,1,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,1,250,unseen,2,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,1,250,unseen,3,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,1,250,refit,0,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,1,250,refit,1,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,1,250,refit,2,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,1,250,refit,3,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,unseen,0,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,unseen,1,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,unseen,2,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,unseen,3,RDDM,ks_pre|100|50#f60,0
+Terra Incognita,ks_pre,2,250,refit,0,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,refit,1,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,refit,2,DDM,ks_pre|100|50#f60,1
+Terra Incognita,ks_pre,2,250,refit,3,RDDM,ks_pre|100|50#f60,0
+Terra Incognita,ks_pre,3,250,unseen,0,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,unseen,1,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,unseen,2,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,unseen,3,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,refit,0,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,refit,1,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,refit,2,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,3,250,refit,3,DDM,ks_pre|100|50#f60,6
+Terra Incognita,ks_pre,0,500,unseen,0,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,unseen,1,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,unseen,2,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,unseen,3,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,refit,0,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,refit,1,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,refit,2,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,0,500,refit,3,THR,ks_pre|50|50,11
+Terra Incognita,ks_pre,1,500,unseen,0,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,500,unseen,1,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,500,unseen,2,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,500,unseen,3,THR,ks_pre|100|50,27
+Terra Incognita,ks_pre,1,500,refit,0,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,500,refit,1,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,500,refit,2,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,500,refit,3,THR,ks_pre|100|50,27
+Terra Incognita,ks_pre,2,500,unseen,0,DDM,ks_pre|200|50#f65,1
+Terra Incognita,ks_pre,2,500,unseen,1,RDDM,ks_pre|100|50#f65,0
+Terra Incognita,ks_pre,2,500,unseen,2,DDM,ks_pre|200|50#f65,1
+Terra Incognita,ks_pre,2,500,unseen,3,RDDM,ks_pre|100|50#f65,0
+Terra Incognita,ks_pre,2,500,refit,0,DDM,ks_pre|200|50#f65,1
+Terra Incognita,ks_pre,2,500,refit,1,RDDM,ks_pre|100|50#f65,0
+Terra Incognita,ks_pre,2,500,refit,2,DDM,ks_pre|200|50#f65,1
+Terra Incognita,ks_pre,2,500,refit,3,RDDM,ks_pre|100|50#f65,0
+Terra Incognita,ks_pre,3,500,unseen,0,THR,ks_pre|200|50,16
+Terra Incognita,ks_pre,3,500,unseen,1,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,500,unseen,2,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,500,unseen,3,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,500,refit,0,THR,ks_pre|200|50,16
+Terra Incognita,ks_pre,3,500,refit,1,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,500,refit,2,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,500,refit,3,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,0,1000,unseen,0,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,unseen,1,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,unseen,2,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,unseen,3,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,refit,0,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,refit,1,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,refit,2,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,0,1000,refit,3,RDDM,ks_pre|50|50#f65,10
+Terra Incognita,ks_pre,1,1000,unseen,0,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,1000,unseen,1,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,1000,unseen,2,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,1000,unseen,3,THR,ks_pre|100|50,27
+Terra Incognita,ks_pre,1,1000,refit,0,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,1000,refit,1,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,1000,refit,2,THR,ks_pre|100|50,29
+Terra Incognita,ks_pre,1,1000,refit,3,THR,ks_pre|100|50,27
+Terra Incognita,ks_pre,2,1000,unseen,0,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,unseen,1,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,unseen,2,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,unseen,3,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,refit,0,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,refit,1,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,refit,2,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,2,1000,refit,3,RDDM,ks_pre|200|50#f65,10
+Terra Incognita,ks_pre,3,1000,unseen,0,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,1000,unseen,1,DDM,ks_pre|200|50#f65,2
+Terra Incognita,ks_pre,3,1000,unseen,2,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,1000,unseen,3,THR,ks_pre|200|50,20
+Terra Incognita,ks_pre,3,1000,refit,0,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,1000,refit,1,DDM,ks_pre|200|50#f65,2
+Terra Incognita,ks_pre,3,1000,refit,2,THR,ks_pre|200|50,19
+Terra Incognita,ks_pre,3,1000,refit,3,THR,ks_pre|200|50,20
+Terra Incognita,ks_pre,0,2000,unseen,0,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,unseen,1,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,unseen,2,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,unseen,3,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,refit,0,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,refit,1,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,refit,2,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,0,2000,refit,3,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,unseen,0,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,unseen,1,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,unseen,2,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,unseen,3,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,refit,0,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,refit,1,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,refit,2,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,1,2000,refit,3,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,unseen,0,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,unseen,1,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,unseen,2,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,unseen,3,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,refit,0,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,refit,1,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,refit,2,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,2,2000,refit,3,THR,ks_pre|200|100,35
+Terra Incognita,ks_pre,3,2000,unseen,0,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,unseen,1,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,unseen,2,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,unseen,3,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,refit,0,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,refit,1,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,refit,2,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,3,2000,refit,3,RDDM,ks_pre|200|50#f65,20
+Terra Incognita,ks_pre,0,5000,unseen,0,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,unseen,1,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,unseen,2,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,unseen,3,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,refit,0,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,refit,1,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,refit,2,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,0,5000,refit,3,THR,ks_pre|800|200,30
+Terra Incognita,ks_pre,1,5000,unseen,0,EDDM,ks_pre|800|200#f60,17
+Terra Incognita,ks_pre,1,5000,unseen,1,EDDM,ks_pre|800|200#f60,17
+Terra Incognita,ks_pre,1,5000,unseen,2,EDDM,ks_pre|800|200#f65,20
+Terra Incognita,ks_pre,1,5000,unseen,3,THR,ks_pre|200|100,51
+Terra Incognita,ks_pre,1,5000,refit,0,EDDM,ks_pre|800|200#f60,17
+Terra Incognita,ks_pre,1,5000,refit,1,EDDM,ks_pre|800|200#f60,17
+Terra Incognita,ks_pre,1,5000,refit,2,EDDM,ks_pre|800|200#f65,20
+Terra Incognita,ks_pre,1,5000,refit,3,THR,ks_pre|200|100,51
+Terra Incognita,ks_pre,2,5000,unseen,0,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,unseen,1,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,unseen,2,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,unseen,3,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,refit,0,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,refit,1,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,refit,2,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,2,5000,refit,3,THR,ks_pre|400|100,41
+Terra Incognita,ks_pre,3,5000,unseen,0,THR,ks_pre|200|100,42
+Terra Incognita,ks_pre,3,5000,unseen,1,THR,ks_pre|400|100,36
+Terra Incognita,ks_pre,3,5000,unseen,2,THR,ks_pre|400|100,36
+Terra Incognita,ks_pre,3,5000,unseen,3,THR,ks_pre|400|100,36
+Terra Incognita,ks_pre,3,5000,refit,0,THR,ks_pre|200|100,42
+Terra Incognita,ks_pre,3,5000,refit,1,THR,ks_pre|400|100,36
+Terra Incognita,ks_pre,3,5000,refit,2,THR,ks_pre|400|100,36
+Terra Incognita,ks_pre,3,5000,refit,3,THR,ks_pre|400|100,36
+Terra Incognita,ks_pre,0,10000,unseen,0,DDM,ks_pre|400|200#f65,4
+Terra Incognita,ks_pre,0,10000,unseen,1,DDM,ks_pre|400|200#f55,24
+Terra Incognita,ks_pre,0,10000,unseen,2,DDM,ks_pre|400|200#f65,4
+Terra Incognita,ks_pre,0,10000,unseen,3,DDM,ks_pre|400|200#f65,4
+Terra Incognita,ks_pre,0,10000,refit,0,DDM,ks_pre|400|200#f65,4
+Terra Incognita,ks_pre,0,10000,refit,1,DDM,ks_pre|400|200#f55,24
+Terra Incognita,ks_pre,0,10000,refit,2,DDM,ks_pre|400|200#f65,4
+Terra Incognita,ks_pre,0,10000,refit,3,DDM,ks_pre|400|200#f65,4
+Terra Incognita,ks_pre,1,10000,unseen,0,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,unseen,1,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,unseen,2,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,unseen,3,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,refit,0,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,refit,1,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,refit,2,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,1,10000,refit,3,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,unseen,0,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,unseen,1,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,unseen,2,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,unseen,3,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,refit,0,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,refit,1,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,refit,2,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,2,10000,refit,3,THR,ks_pre|800|200,52
+Terra Incognita,ks_pre,3,10000,unseen,0,EDDM,ks_pre|200|50#f65,16
+Terra Incognita,ks_pre,3,10000,unseen,1,EDDM,ks_pre|200|200#f65,15
+Terra Incognita,ks_pre,3,10000,unseen,2,EDDM,ks_pre|200|200#f70,0
+Terra Incognita,ks_pre,3,10000,unseen,3,RDDM,ks_pre|800|200#f65,5
+Terra Incognita,ks_pre,3,10000,refit,0,EDDM,ks_pre|200|50#f65,16
+Terra Incognita,ks_pre,3,10000,refit,1,EDDM,ks_pre|200|200#f65,15
+Terra Incognita,ks_pre,3,10000,refit,2,EDDM,ks_pre|200|200#f70,0
+Terra Incognita,ks_pre,3,10000,refit,3,RDDM,ks_pre|800|200#f65,5
+CivilComments,ks_uw,0,250,unseen,0,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,0,250,unseen,1,EDDM,ks_uw|400|200#f55,0
+CivilComments,ks_uw,0,250,unseen,2,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,0,250,unseen,3,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,0,250,refit,0,DDM,ks_uw_r0|100|50#f60,1
+CivilComments,ks_uw,0,250,refit,1,DDM,ks_uw_r0|200|50#f55,2
+CivilComments,ks_uw,0,250,refit,2,DDM,ks_uw_r0|200|50#f55,2
+CivilComments,ks_uw,0,250,refit,3,DDM,ks_uw_r0|100|50#f60,1
+CivilComments,ks_uw,1,250,unseen,0,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,1,250,unseen,1,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,1,250,unseen,2,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,1,250,unseen,3,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,1,250,refit,0,DDM,ks_uw_r1|200|100#f55,2
+CivilComments,ks_uw,1,250,refit,1,DDM,ks_uw_r1|200|100#f55,2
+CivilComments,ks_uw,1,250,refit,2,DDM,ks_uw_r1|200|100#f55,2
+CivilComments,ks_uw,1,250,refit,3,DDM,ks_uw_r1|200|100#f55,2
+CivilComments,ks_uw,2,250,unseen,0,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,2,250,unseen,1,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,2,250,unseen,2,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,2,250,unseen,3,DDM,ks_uw|50|50#f55,6
+CivilComments,ks_uw,2,250,refit,0,ADWIN,ks_uw_r2|200|200,20
+CivilComments,ks_uw,2,250,refit,1,ADWIN,ks_uw_r2|400|100,12
+CivilComments,ks_uw,2,250,refit,2,ADWIN,ks_uw_r2|200|200,20
+CivilComments,ks_uw,2,250,refit,3,ADWIN,ks_uw_r2|400|100,12
+CivilComments,ks_uw,3,250,unseen,0,DDM,ks_uw|100|50#f60,1
+CivilComments,ks_uw,3,250,unseen,1,DDM,ks_uw|100|50#f60,1
+CivilComments,ks_uw,3,250,unseen,2,DDM,ks_uw|100|50#f60,1
+CivilComments,ks_uw,3,250,unseen,3,DDM,ks_uw|100|50#f60,1
+CivilComments,ks_uw,3,250,refit,0,DDM,ks_uw_r3|200|50#f60,1
+CivilComments,ks_uw,3,250,refit,1,DDM,ks_uw_r3|50|50#f55,6
+CivilComments,ks_uw,3,250,refit,2,DDM,ks_uw_r3|50|50#f60,1
+CivilComments,ks_uw,3,250,refit,3,ADWIN,ks_uw_r3|200|50,12
+CivilComments,ks_uw,0,500,unseen,0,THR,ks_uw|800|200,6
+CivilComments,ks_uw,0,500,unseen,1,THR,ks_uw|800|200,6
+CivilComments,ks_uw,0,500,unseen,2,THR,ks_uw|200|50,9
+CivilComments,ks_uw,0,500,unseen,3,THR,ks_uw|800|200,6
+CivilComments,ks_uw,0,500,refit,0,THR,ks_uw_r0|200|100,13
+CivilComments,ks_uw,0,500,refit,1,THR,ks_uw_r0|800|200,9
+CivilComments,ks_uw,0,500,refit,2,THR,ks_uw_r0|200|100,13
+CivilComments,ks_uw,0,500,refit,3,THR,ks_uw_r0|200|100,9
+CivilComments,ks_uw,1,500,unseen,0,THR,ks_uw|200|100,14
+CivilComments,ks_uw,1,500,unseen,1,THR,ks_uw|200|100,14
+CivilComments,ks_uw,1,500,unseen,2,THR,ks_uw|200|100,14
+CivilComments,ks_uw,1,500,unseen,3,THR,ks_uw|200|100,14
+CivilComments,ks_uw,1,500,refit,0,THR,ks_uw_r1|200|50,16
+CivilComments,ks_uw,1,500,refit,1,THR,ks_uw_r1|200|100,13
+CivilComments,ks_uw,1,500,refit,2,EDDM,ks_uw_r1|800|200#f55,10
+CivilComments,ks_uw,1,500,refit,3,THR,ks_uw_r1|200|100,13
+CivilComments,ks_uw,2,500,unseen,0,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,500,unseen,1,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,500,unseen,2,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,500,unseen,3,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,500,refit,0,THR,ks_uw_r2|800|200,4
+CivilComments,ks_uw,2,500,refit,1,THR,ks_uw_r2|200|100,16
+CivilComments,ks_uw,2,500,refit,2,THR,ks_uw_r2|800|200,4
+CivilComments,ks_uw,2,500,refit,3,THR,ks_uw_r2|800|200,4
+CivilComments,ks_uw,3,500,unseen,0,DDM,ks_uw|200|50#f60,2
+CivilComments,ks_uw,3,500,unseen,1,DDM,ks_uw|200|50#f60,2
+CivilComments,ks_uw,3,500,unseen,2,DDM,ks_uw|200|50#f60,2
+CivilComments,ks_uw,3,500,unseen,3,DDM,ks_uw|200|50#f60,2
+CivilComments,ks_uw,3,500,refit,0,THR,ks_uw_r3|800|200,13
+CivilComments,ks_uw,3,500,refit,1,THR,ks_uw_r3|800|200,13
+CivilComments,ks_uw,3,500,refit,2,THR,ks_uw_r3|800|200,13
+CivilComments,ks_uw,3,500,refit,3,THR,ks_uw_r3|200|50,16
+CivilComments,ks_uw,0,1000,unseen,0,DDM,ks_uw|100|100#f95,3
+CivilComments,ks_uw,0,1000,unseen,1,DDM,ks_uw|100|100#f95,3
+CivilComments,ks_uw,0,1000,unseen,2,DDM,ks_uw|100|100#f95,3
+CivilComments,ks_uw,0,1000,unseen,3,DDM,ks_uw|100|100#f95,3
+CivilComments,ks_uw,0,1000,refit,0,DDM,ks_uw_r0|200|100#f65,2
+CivilComments,ks_uw,0,1000,refit,1,DDM,ks_uw_r0|200|100#f65,7
+CivilComments,ks_uw,0,1000,refit,2,DDM,ks_uw_r0|100|100#f95,3
+CivilComments,ks_uw,0,1000,refit,3,DDM,ks_uw_r0|100|100#f95,3
+CivilComments,ks_uw,1,1000,unseen,0,THR,ks_uw|800|200,18
+CivilComments,ks_uw,1,1000,unseen,1,THR,ks_uw|800|200,18
+CivilComments,ks_uw,1,1000,unseen,2,THR,ks_uw|800|200,18
+CivilComments,ks_uw,1,1000,unseen,3,THR,ks_uw|800|200,18
+CivilComments,ks_uw,1,1000,refit,0,THR,ks_uw_r1|800|200,19
+CivilComments,ks_uw,1,1000,refit,1,THR,ks_uw_r1|800|200,19
+CivilComments,ks_uw,1,1000,refit,2,THR,ks_uw_r1|800|200,19
+CivilComments,ks_uw,1,1000,refit,3,THR,ks_uw_r1|800|200,18
+CivilComments,ks_uw,2,1000,unseen,0,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,1000,unseen,1,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,1000,unseen,2,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,1000,unseen,3,THR,ks_uw|400|100,22
+CivilComments,ks_uw,2,1000,refit,0,DDM,ks_uw_r2|100|100#f85,3
+CivilComments,ks_uw,2,1000,refit,1,THR,ks_uw_r2|200|100,19
+CivilComments,ks_uw,2,1000,refit,2,DDM,ks_uw_r2|100|100#f85,3
+CivilComments,ks_uw,2,1000,refit,3,DDM,ks_uw_r2|100|100#f85,3
+CivilComments,ks_uw,3,1000,unseen,0,THR,ks_uw|800|200,16
+CivilComments,ks_uw,3,1000,unseen,1,THR,ks_uw|800|200,16
+CivilComments,ks_uw,3,1000,unseen,2,THR,ks_uw|800|200,16
+CivilComments,ks_uw,3,1000,unseen,3,THR,ks_uw|800|200,16
+CivilComments,ks_uw,3,1000,refit,0,THR,ks_uw_r3|800|200,16
+CivilComments,ks_uw,3,1000,refit,1,THR,ks_uw_r3|800|200,16
+CivilComments,ks_uw,3,1000,refit,2,THR,ks_uw_r3|800|200,16
+CivilComments,ks_uw,3,1000,refit,3,THR,ks_uw_r3|800|200,15
+CivilComments,ks_uw,0,2000,unseen,0,DDM,ks_uw|800|200#f70,3
+CivilComments,ks_uw,0,2000,unseen,1,DDM,ks_uw|800|200#f70,3
+CivilComments,ks_uw,0,2000,unseen,2,DDM,ks_uw|800|200#f70,3
+CivilComments,ks_uw,0,2000,unseen,3,DDM,ks_uw|800|200#f70,3
+CivilComments,ks_uw,0,2000,refit,0,THR,ks_uw_r0|200|100,33
+CivilComments,ks_uw,0,2000,refit,1,THR,ks_uw_r0|200|100,33
+CivilComments,ks_uw,0,2000,refit,2,THR,ks_uw_r0|200|100,33
+CivilComments,ks_uw,0,2000,refit,3,THR,ks_uw_r0|200|100,33
+CivilComments,ks_uw,1,2000,unseen,0,RDDM,ks_uw|800|200#f60,55
+CivilComments,ks_uw,1,2000,unseen,1,RDDM,ks_uw|800|200#f60,55
+CivilComments,ks_uw,1,2000,unseen,2,RDDM,ks_uw|800|200#f60,55
+CivilComments,ks_uw,1,2000,unseen,3,THR,ks_uw|400|200,29
+CivilComments,ks_uw,1,2000,refit,0,DDM,ks_uw_r1|800|200#f60,3
+CivilComments,ks_uw,1,2000,refit,1,RDDM,ks_uw_r1|800|200#f60,70
+CivilComments,ks_uw,1,2000,refit,2,RDDM,ks_uw_r1|800|200#f60,70
+CivilComments,ks_uw,1,2000,refit,3,DDM,ks_uw_r1|800|200#f60,3
+CivilComments,ks_uw,2,2000,unseen,0,THR,ks_uw|200|100,29
+CivilComments,ks_uw,2,2000,unseen,1,THR,ks_uw|400|100,29
+CivilComments,ks_uw,2,2000,unseen,2,THR,ks_uw|200|100,29
+CivilComments,ks_uw,2,2000,unseen,3,THR,ks_uw|200|100,29
+CivilComments,ks_uw,2,2000,refit,0,RDDM,ks_uw_r2|800|200#f60,27
+CivilComments,ks_uw,2,2000,refit,1,DDM,ks_uw_r2|200|200#f80,3
+CivilComments,ks_uw,2,2000,refit,2,DDM,ks_uw_r2|800|200#f75,3
+CivilComments,ks_uw,2,2000,refit,3,DDM,ks_uw_r2|400|100#f75,8
+CivilComments,ks_uw,3,2000,unseen,0,RDDM,ks_uw|800|200#f60,35
+CivilComments,ks_uw,3,2000,unseen,1,RDDM,ks_uw|800|200#f60,35
+CivilComments,ks_uw,3,2000,unseen,2,RDDM,ks_uw|800|200#f60,40
+CivilComments,ks_uw,3,2000,unseen,3,RDDM,ks_uw|800|200#f60,40
+CivilComments,ks_uw,3,2000,refit,0,RDDM,ks_uw_r3|400|200#f65,17
+CivilComments,ks_uw,3,2000,refit,1,RDDM,ks_uw_r3|400|200#f65,17
+CivilComments,ks_uw,3,2000,refit,2,RDDM,ks_uw_r3|400|200#f65,12
+CivilComments,ks_uw,3,2000,refit,3,RDDM,ks_uw_r3|400|200#f65,17
+CivilComments,ks_uw,0,5000,unseen,0,DDM,ks_uw|800|200#f65,8
+CivilComments,ks_uw,0,5000,unseen,1,DDM,ks_uw|800|200#f65,8
+CivilComments,ks_uw,0,5000,unseen,2,DDM,ks_uw|800|200#f60,13
+CivilComments,ks_uw,0,5000,unseen,3,DDM,ks_uw|800|200#f65,8
+CivilComments,ks_uw,0,5000,refit,0,THR,ks_uw_r0|200|100,39
+CivilComments,ks_uw,0,5000,refit,1,THR,ks_uw_r0|200|100,39
+CivilComments,ks_uw,0,5000,refit,2,THR,ks_uw_r0|200|100,39
+CivilComments,ks_uw,0,5000,refit,3,DDM,ks_uw_r0|800|200#f65,23
+CivilComments,ks_uw,1,5000,unseen,0,DDM,ks_uw|400|200#f65,8
+CivilComments,ks_uw,1,5000,unseen,1,DDM,ks_uw|400|200#f65,8
+CivilComments,ks_uw,1,5000,unseen,2,DDM,ks_uw|400|200#f65,8
+CivilComments,ks_uw,1,5000,unseen,3,DDM,ks_uw|400|200#f65,8
+CivilComments,ks_uw,1,5000,refit,0,RDDM,ks_uw_r1|800|200#f65,32
+CivilComments,ks_uw,1,5000,refit,1,RDDM,ks_uw_r1|400|200#f65,42
+CivilComments,ks_uw,1,5000,refit,2,DDM,ks_uw_r1|800|200#f65,13
+CivilComments,ks_uw,1,5000,refit,3,RDDM,ks_uw_r1|800|200#f60,57
+CivilComments,ks_uw,2,5000,unseen,0,DDM,ks_uw|400|200#f65,3
+CivilComments,ks_uw,2,5000,unseen,1,DDM,ks_uw|400|200#f65,3
+CivilComments,ks_uw,2,5000,unseen,2,DDM,ks_uw|400|200#f65,3
+CivilComments,ks_uw,2,5000,unseen,3,DDM,ks_uw|400|200#f65,3
+CivilComments,ks_uw,2,5000,refit,0,RDDM,ks_uw_r2|400|100#f65,32
+CivilComments,ks_uw,2,5000,refit,1,RDDM,ks_uw_r2|400|100#f65,32
+CivilComments,ks_uw,2,5000,refit,2,DDM,ks_uw_r2|800|200#f70,3
+CivilComments,ks_uw,2,5000,refit,3,DDM,ks_uw_r2|800|200#f70,3
+CivilComments,ks_uw,3,5000,unseen,0,DDM,ks_uw|800|200#f65,3
+CivilComments,ks_uw,3,5000,unseen,1,DDM,ks_uw|800|200#f65,3
+CivilComments,ks_uw,3,5000,unseen,2,DDM,ks_uw|800|200#f65,3
+CivilComments,ks_uw,3,5000,unseen,3,RDDM,ks_uw|400|200#f65,50
+CivilComments,ks_uw,3,5000,refit,0,RDDM,ks_uw_r3|200|100#f70,22
+CivilComments,ks_uw,3,5000,refit,1,RDDM,ks_uw_r3|200|100#f70,27
+CivilComments,ks_uw,3,5000,refit,2,RDDM,ks_uw_r3|200|100#f70,22
+CivilComments,ks_uw,3,5000,refit,3,RDDM,ks_uw_r3|200|100#f70,27
+CivilComments,ks_uw,0,10000,unseen,0,DDM,ks_uw|800|200#f65,23
+CivilComments,ks_uw,0,10000,unseen,1,DDM,ks_uw|800|200#f65,23
+CivilComments,ks_uw,0,10000,unseen,2,DDM,ks_uw|800|200#f65,23
+CivilComments,ks_uw,0,10000,unseen,3,DDM,ks_uw|800|200#f65,23
+CivilComments,ks_uw,0,10000,refit,0,RDDM,ks_uw_r0|400|100#f70,17
+CivilComments,ks_uw,0,10000,refit,1,RDDM,ks_uw_r0|400|100#f70,36
+CivilComments,ks_uw,0,10000,refit,2,RDDM,ks_uw_r0|400|100#f70,36
+CivilComments,ks_uw,0,10000,refit,3,RDDM,ks_uw_r0|400|100#f70,17
+CivilComments,ks_uw,1,10000,unseen,0,DDM,ks_uw|800|200#f60,28
+CivilComments,ks_uw,1,10000,unseen,1,DDM,ks_uw|800|200#f60,28
+CivilComments,ks_uw,1,10000,unseen,2,DDM,ks_uw|800|200#f60,28
+CivilComments,ks_uw,1,10000,unseen,3,DDM,ks_uw|800|200#f60,28
+CivilComments,ks_uw,1,10000,refit,0,DDM,ks_uw_r1|800|200#f55,19
+CivilComments,ks_uw,1,10000,refit,1,DDM,ks_uw_r1|400|200#f60,14
+CivilComments,ks_uw,1,10000,refit,2,DDM,ks_uw_r1|800|200#f55,19
+CivilComments,ks_uw,1,10000,refit,3,RDDM,ks_uw_r1|400|200#f65,47
+CivilComments,ks_uw,2,10000,unseen,0,DDM,ks_uw|800|200#f60,9
+CivilComments,ks_uw,2,10000,unseen,1,RDDM,ks_uw|400|200#f65,76
+CivilComments,ks_uw,2,10000,unseen,2,DDM,ks_uw|800|200#f60,28
+CivilComments,ks_uw,2,10000,unseen,3,DDM,ks_uw|800|200#f60,9
+CivilComments,ks_uw,2,10000,refit,0,DDM,ks_uw_r2|800|200#f60,29
+CivilComments,ks_uw,2,10000,refit,1,DDM,ks_uw_r2|400|100#f65,4
+CivilComments,ks_uw,2,10000,refit,2,DDM,ks_uw_r2|400|100#f70,4
+CivilComments,ks_uw,2,10000,refit,3,DDM,ks_uw_r2|400|100#f70,4
+CivilComments,ks_uw,3,10000,unseen,0,RDDM,ks_uw|800|200#f65,65
+CivilComments,ks_uw,3,10000,unseen,1,RDDM,ks_uw|800|200#f65,65
+CivilComments,ks_uw,3,10000,unseen,2,RDDM,ks_uw|800|200#f65,65
+CivilComments,ks_uw,3,10000,unseen,3,RDDM,ks_uw|800|200#f65,65
+CivilComments,ks_uw,3,10000,refit,0,RDDM,ks_uw_r3|200|100#f70,27
+CivilComments,ks_uw,3,10000,refit,1,RDDM,ks_uw_r3|200|100#f70,27
+CivilComments,ks_uw,3,10000,refit,2,RDDM,ks_uw_r3|200|100#f70,27
+CivilComments,ks_uw,3,10000,refit,3,RDDM,ks_uw_r3|200|100#f70,27
+CivilComments,ks_pre,0,250,unseen,0,DDM,ks_pre|50|50#f60,1
+CivilComments,ks_pre,0,250,unseen,1,DDM,ks_pre|50|50#f60,1
+CivilComments,ks_pre,0,250,unseen,2,DDM,ks_pre|50|50#f60,1
+CivilComments,ks_pre,0,250,unseen,3,DDM,ks_pre|50|50#f60,1
+CivilComments,ks_pre,0,250,refit,0,DDM,ks_pre_r0|50|50#f60,1
+CivilComments,ks_pre,0,250,refit,1,DDM,ks_pre_r0|50|50#f60,1
+CivilComments,ks_pre,0,250,refit,2,DDM,ks_pre_r0|50|50#f60,1
+CivilComments,ks_pre,0,250,refit,3,DDM,ks_pre_r0|50|50#f60,1
+CivilComments,ks_pre,1,250,unseen,0,DDM,ks_pre|50|50#f60,1
+CivilComments,ks_pre,1,250,unseen,1,DDM,ks_pre|50|50#f55,6
+CivilComments,ks_pre,1,250,unseen,2,DDM,ks_pre|200|50#f55,2
+CivilComments,ks_pre,1,250,unseen,3,DDM,ks_pre|200|50#f55,2
+CivilComments,ks_pre,1,250,refit,0,DDM,ks_pre_r1|200|50#f55,2
+CivilComments,ks_pre,1,250,refit,1,DDM,ks_pre_r1|200|50#f55,2
+CivilComments,ks_pre,1,250,refit,2,KSWIN,ks_pre_r1|800|200,39
+CivilComments,ks_pre,1,250,refit,3,DDM,ks_pre_r1|200|50#f55,2
+CivilComments,ks_pre,2,250,unseen,0,DDM,ks_pre|200|50#f55,2
+CivilComments,ks_pre,2,250,unseen,1,DDM,ks_pre|200|50#f55,2
+CivilComments,ks_pre,2,250,unseen,2,DDM,ks_pre|200|50#f55,2
+CivilComments,ks_pre,2,250,unseen,3,DDM,ks_pre|200|50#f55,2
+CivilComments,ks_pre,2,250,refit,0,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,2,250,refit,1,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,2,250,refit,2,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,2,250,refit,3,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,3,250,unseen,0,DDM,ks_pre|200|50#f60,1
+CivilComments,ks_pre,3,250,unseen,1,DDM,ks_pre|200|50#f60,1
+CivilComments,ks_pre,3,250,unseen,2,DDM,ks_pre|200|50#f60,1
+CivilComments,ks_pre,3,250,unseen,3,DDM,ks_pre|200|50#f60,1
+CivilComments,ks_pre,3,250,refit,0,DDM,ks_pre_r3|200|50#f60,1
+CivilComments,ks_pre,3,250,refit,1,DDM,ks_pre_r3|200|50#f60,1
+CivilComments,ks_pre,3,250,refit,2,DDM,ks_pre_r3|200|50#f60,1
+CivilComments,ks_pre,3,250,refit,3,DDM,ks_pre_r3|200|50#f60,1
+CivilComments,ks_pre,0,500,unseen,0,THR,ks_pre|800|200,6
+CivilComments,ks_pre,0,500,unseen,1,THR,ks_pre|800|200,6
+CivilComments,ks_pre,0,500,unseen,2,THR,ks_pre|800|200,6
+CivilComments,ks_pre,0,500,unseen,3,THR,ks_pre|800|200,6
+CivilComments,ks_pre,0,500,refit,0,THR,ks_pre_r0|200|200,13
+CivilComments,ks_pre,0,500,refit,1,THR,ks_pre_r0|100|100,11
+CivilComments,ks_pre,0,500,refit,2,THR,ks_pre_r0|100|100,11
+CivilComments,ks_pre,0,500,refit,3,THR,ks_pre_r0|100|100,11
+CivilComments,ks_pre,1,500,unseen,0,THR,ks_pre|800|200,10
+CivilComments,ks_pre,1,500,unseen,1,THR,ks_pre|50|50,24
+CivilComments,ks_pre,1,500,unseen,2,THR,ks_pre|800|200,10
+CivilComments,ks_pre,1,500,unseen,3,THR,ks_pre|800|200,10
+CivilComments,ks_pre,1,500,refit,0,THR,ks_pre_r1|800|200,12
+CivilComments,ks_pre,1,500,refit,1,THR,ks_pre_r1|200|50,11
+CivilComments,ks_pre,1,500,refit,2,THR,ks_pre_r1|200|50,11
+CivilComments,ks_pre,1,500,refit,3,THR,ks_pre_r1|200|50,12
+CivilComments,ks_pre,2,500,unseen,0,THR,ks_pre|400|100,13
+CivilComments,ks_pre,2,500,unseen,1,THR,ks_pre|400|100,13
+CivilComments,ks_pre,2,500,unseen,2,THR,ks_pre|400|100,13
+CivilComments,ks_pre,2,500,unseen,3,THR,ks_pre|400|100,13
+CivilComments,ks_pre,2,500,refit,0,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,2,500,refit,1,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,2,500,refit,2,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,2,500,refit,3,KSWIN,ks_pre_r2|100|100,39
+CivilComments,ks_pre,3,500,unseen,0,THR,ks_pre|800|200,10
+CivilComments,ks_pre,3,500,unseen,1,THR,ks_pre|800|200,10
+CivilComments,ks_pre,3,500,unseen,2,THR,ks_pre|800|200,10
+CivilComments,ks_pre,3,500,unseen,3,THR,ks_pre|800|200,10
+CivilComments,ks_pre,3,500,refit,0,DDM,ks_pre_r3|800|200#f55,2
+CivilComments,ks_pre,3,500,refit,1,DDM,ks_pre_r3|800|200#f55,2
+CivilComments,ks_pre,3,500,refit,2,DDM,ks_pre_r3|800|200#f55,2
+CivilComments,ks_pre,3,500,refit,3,THR,ks_pre_r3|400|100,11
+CivilComments,ks_pre,0,1000,unseen,0,DDM,ks_pre|100|100#f95,3
+CivilComments,ks_pre,0,1000,unseen,1,DDM,ks_pre|100|100#f95,3
+CivilComments,ks_pre,0,1000,unseen,2,DDM,ks_pre|100|100#f95,3
+CivilComments,ks_pre,0,1000,unseen,3,DDM,ks_pre|100|100#f95,3
+CivilComments,ks_pre,0,1000,refit,0,THR,ks_pre_r0|200|200,13
+CivilComments,ks_pre,0,1000,refit,1,THR,ks_pre_r0|200|200,13
+CivilComments,ks_pre,0,1000,refit,2,THR,ks_pre_r0|200|200,13
+CivilComments,ks_pre,0,1000,refit,3,THR,ks_pre_r0|200|200,13
+CivilComments,ks_pre,1,1000,unseen,0,THR,ks_pre|400|200,21
+CivilComments,ks_pre,1,1000,unseen,1,THR,ks_pre|400|200,21
+CivilComments,ks_pre,1,1000,unseen,2,THR,ks_pre|400|200,21
+CivilComments,ks_pre,1,1000,unseen,3,EDDM,ks_pre|400|100#f60,15
+CivilComments,ks_pre,1,1000,refit,0,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,1,1000,refit,1,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,1,1000,refit,2,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,1,1000,refit,3,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,2,1000,unseen,0,THR,ks_pre|200|200,14
+CivilComments,ks_pre,2,1000,unseen,1,THR,ks_pre|200|100,20
+CivilComments,ks_pre,2,1000,unseen,2,THR,ks_pre|200|100,19
+CivilComments,ks_pre,2,1000,unseen,3,THR,ks_pre|200|100,20
+CivilComments,ks_pre,2,1000,refit,0,THR,ks_pre_r2|100|100,23
+CivilComments,ks_pre,2,1000,refit,1,THR,ks_pre_r2|100|100,23
+CivilComments,ks_pre,2,1000,refit,2,DDM,ks_pre_r2|100|100#f95,3
+CivilComments,ks_pre,2,1000,refit,3,DDM,ks_pre_r2|100|100#f95,3
+CivilComments,ks_pre,3,1000,unseen,0,THR,ks_pre|800|200,15
+CivilComments,ks_pre,3,1000,unseen,1,THR,ks_pre|800|200,15
+CivilComments,ks_pre,3,1000,unseen,2,THR,ks_pre|800|200,15
+CivilComments,ks_pre,3,1000,unseen,3,THR,ks_pre|800|200,15
+CivilComments,ks_pre,3,1000,refit,0,THR,ks_pre_r3|400|200,17
+CivilComments,ks_pre,3,1000,refit,1,THR,ks_pre_r3|400|200,17
+CivilComments,ks_pre,3,1000,refit,2,THR,ks_pre_r3|400|200,17
+CivilComments,ks_pre,3,1000,refit,3,THR,ks_pre_r3|800|200,15
+CivilComments,ks_pre,0,2000,unseen,0,THR,ks_pre|200|50,34
+CivilComments,ks_pre,0,2000,unseen,1,THR,ks_pre|200|50,34
+CivilComments,ks_pre,0,2000,unseen,2,THR,ks_pre|200|50,34
+CivilComments,ks_pre,0,2000,unseen,3,THR,ks_pre|200|50,34
+CivilComments,ks_pre,0,2000,refit,0,THR,ks_pre_r0|200|50,33
+CivilComments,ks_pre,0,2000,refit,1,THR,ks_pre_r0|200|50,32
+CivilComments,ks_pre,0,2000,refit,2,THR,ks_pre_r0|200|50,33
+CivilComments,ks_pre,0,2000,refit,3,THR,ks_pre_r0|200|50,32
+CivilComments,ks_pre,1,2000,unseen,0,RDDM,ks_pre|400|100#f65,40
+CivilComments,ks_pre,1,2000,unseen,1,RDDM,ks_pre|400|100#f65,40
+CivilComments,ks_pre,1,2000,unseen,2,RDDM,ks_pre|400|100#f65,40
+CivilComments,ks_pre,1,2000,unseen,3,RDDM,ks_pre|400|100#f65,40
+CivilComments,ks_pre,1,2000,refit,0,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,1,2000,refit,1,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,1,2000,refit,2,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,1,2000,refit,3,DDM,ks_pre_r1|400|100#f60,8
+CivilComments,ks_pre,2,2000,unseen,0,RDDM,ks_pre|400|100#f65,25
+CivilComments,ks_pre,2,2000,unseen,1,RDDM,ks_pre|400|100#f65,20
+CivilComments,ks_pre,2,2000,unseen,2,RDDM,ks_pre|400|100#f65,25
+CivilComments,ks_pre,2,2000,unseen,3,RDDM,ks_pre|400|100#f65,20
+CivilComments,ks_pre,2,2000,refit,0,DDM,ks_pre_r2|100|100#f85,3
+CivilComments,ks_pre,2,2000,refit,1,DDM,ks_pre_r2|100|100#f85,3
+CivilComments,ks_pre,2,2000,refit,2,DDM,ks_pre_r2|100|50#f85,3
+CivilComments,ks_pre,2,2000,refit,3,DDM,ks_pre_r2|800|200#f80,3
+CivilComments,ks_pre,3,2000,unseen,0,THR,ks_pre|800|200,22
+CivilComments,ks_pre,3,2000,unseen,1,THR,ks_pre|800|200,22
+CivilComments,ks_pre,3,2000,unseen,2,THR,ks_pre|800|200,22
+CivilComments,ks_pre,3,2000,unseen,3,THR,ks_pre|800|200,22
+CivilComments,ks_pre,3,2000,refit,0,RDDM,ks_pre_r3|800|200#f60,22
+CivilComments,ks_pre,3,2000,refit,1,RDDM,ks_pre_r3|800|200#f60,41
+CivilComments,ks_pre,3,2000,refit,2,RDDM,ks_pre_r3|800|200#f60,41
+CivilComments,ks_pre,3,2000,refit,3,RDDM,ks_pre_r3|800|200#f60,46
+CivilComments,ks_pre,0,5000,unseen,0,THR,ks_pre|400|100,34
+CivilComments,ks_pre,0,5000,unseen,1,DDM,ks_pre|400|100#f70,8
+CivilComments,ks_pre,0,5000,unseen,2,DDM,ks_pre|400|100#f70,8
+CivilComments,ks_pre,0,5000,unseen,3,DDM,ks_pre|400|100#f70,8
+CivilComments,ks_pre,0,5000,refit,0,DDM,ks_pre_r0|400|100#f65,18
+CivilComments,ks_pre,0,5000,refit,1,DDM,ks_pre_r0|400|100#f70,3
+CivilComments,ks_pre,0,5000,refit,2,DDM,ks_pre_r0|400|100#f70,3
+CivilComments,ks_pre,0,5000,refit,3,DDM,ks_pre_r0|400|100#f70,3
+CivilComments,ks_pre,1,5000,unseen,0,DDM,ks_pre|200|100#f70,3
+CivilComments,ks_pre,1,5000,unseen,1,DDM,ks_pre|200|100#f70,3
+CivilComments,ks_pre,1,5000,unseen,2,DDM,ks_pre|200|100#f70,3
+CivilComments,ks_pre,1,5000,unseen,3,DDM,ks_pre|200|100#f70,3
+CivilComments,ks_pre,1,5000,refit,0,RDDM,ks_pre_r1|400|100#f70,11
+CivilComments,ks_pre,1,5000,refit,1,DDM,ks_pre_r1|800|200#f60,18
+CivilComments,ks_pre,1,5000,refit,2,DDM,ks_pre_r1|800|200#f60,18
+CivilComments,ks_pre,1,5000,refit,3,DDM,ks_pre_r1|800|200#f60,18
+CivilComments,ks_pre,2,5000,unseen,0,DDM,ks_pre|400|200#f60,14
+CivilComments,ks_pre,2,5000,unseen,1,DDM,ks_pre|400|100#f65,4
+CivilComments,ks_pre,2,5000,unseen,2,DDM,ks_pre|800|200#f60,18
+CivilComments,ks_pre,2,5000,unseen,3,DDM,ks_pre|400|100#f65,4
+CivilComments,ks_pre,2,5000,refit,0,DDM,ks_pre_r2|800|200#f65,8
+CivilComments,ks_pre,2,5000,refit,1,DDM,ks_pre_r2|800|200#f65,4
+CivilComments,ks_pre,2,5000,refit,2,DDM,ks_pre_r2|800|200#f65,8
+CivilComments,ks_pre,2,5000,refit,3,DDM,ks_pre_r2|800|200#f65,4
+CivilComments,ks_pre,3,5000,unseen,0,DDM,ks_pre|200|200#f65,3
+CivilComments,ks_pre,3,5000,unseen,1,DDM,ks_pre|200|200#f65,3
+CivilComments,ks_pre,3,5000,unseen,2,RDDM,ks_pre|200|200#f65,40
+CivilComments,ks_pre,3,5000,unseen,3,RDDM,ks_pre|200|200#f65,35
+CivilComments,ks_pre,3,5000,refit,0,RDDM,ks_pre_r3|800|200#f60,32
+CivilComments,ks_pre,3,5000,refit,1,RDDM,ks_pre_r3|800|200#f60,47
+CivilComments,ks_pre,3,5000,refit,2,DDM,ks_pre_r3|800|200#f60,18
+CivilComments,ks_pre,3,5000,refit,3,RDDM,ks_pre_r3|800|200#f60,37
+CivilComments,ks_pre,0,10000,unseen,0,DDM,ks_pre|400|100#f65,13
+CivilComments,ks_pre,0,10000,unseen,1,DDM,ks_pre|400|100#f65,13
+CivilComments,ks_pre,0,10000,unseen,2,DDM,ks_pre|400|100#f65,13
+CivilComments,ks_pre,0,10000,unseen,3,DDM,ks_pre|400|100#f65,13
+CivilComments,ks_pre,0,10000,refit,0,RDDM,ks_pre_r0|400|100#f70,1
+CivilComments,ks_pre,0,10000,refit,1,RDDM,ks_pre_r0|400|100#f70,1
+CivilComments,ks_pre,0,10000,refit,2,RDDM,ks_pre_r0|400|100#f70,1
+CivilComments,ks_pre,0,10000,refit,3,RDDM,ks_pre_r0|400|100#f70,1
+CivilComments,ks_pre,1,10000,unseen,0,RDDM,ks_pre|200|100#f70,41
+CivilComments,ks_pre,1,10000,unseen,1,DDM,ks_pre|400|200#f65,4
+CivilComments,ks_pre,1,10000,unseen,2,DDM,ks_pre|200|200#f65,4
+CivilComments,ks_pre,1,10000,unseen,3,RDDM,ks_pre|200|100#f70,41
+CivilComments,ks_pre,1,10000,refit,0,DDM,ks_pre_r1|800|200#f60,4
+CivilComments,ks_pre,1,10000,refit,1,DDM,ks_pre_r1|800|200#f60,4
+CivilComments,ks_pre,1,10000,refit,2,DDM,ks_pre_r1|800|200#f60,4
+CivilComments,ks_pre,1,10000,refit,3,DDM,ks_pre_r1|800|200#f60,4
+CivilComments,ks_pre,2,10000,unseen,0,DDM,ks_pre|400|200#f60,14
+CivilComments,ks_pre,2,10000,unseen,1,DDM,ks_pre|400|100#f65,4
+CivilComments,ks_pre,2,10000,unseen,2,DDM,ks_pre|200|200#f60,14
+CivilComments,ks_pre,2,10000,unseen,3,DDM,ks_pre|800|200#f60,19
+CivilComments,ks_pre,2,10000,refit,0,DDM,ks_pre_r2|800|200#f65,4
+CivilComments,ks_pre,2,10000,refit,1,DDM,ks_pre_r2|800|200#f65,4
+CivilComments,ks_pre,2,10000,refit,2,DDM,ks_pre_r2|800|200#f65,4
+CivilComments,ks_pre,2,10000,refit,3,DDM,ks_pre_r2|800|200#f65,4
+CivilComments,ks_pre,3,10000,unseen,0,RDDM,ks_pre|200|200#f65,76
+CivilComments,ks_pre,3,10000,unseen,1,RDDM,ks_pre|200|200#f65,76
+CivilComments,ks_pre,3,10000,unseen,2,RDDM,ks_pre|200|200#f65,71
+CivilComments,ks_pre,3,10000,unseen,3,RDDM,ks_pre|800|200#f65,31
+CivilComments,ks_pre,3,10000,refit,0,RDDM,ks_pre_r3|400|200#f65,56
+CivilComments,ks_pre,3,10000,refit,1,RDDM,ks_pre_r3|400|200#f65,56
+CivilComments,ks_pre,3,10000,refit,2,RDDM,ks_pre_r3|400|200#f65,56
+CivilComments,ks_pre,3,10000,refit,3,RDDM,ks_pre_r3|800|200#f60,57
+fMoW,ks_uw,0,250,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,250,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,250,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,250,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,250,refit,0,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,0,250,refit,1,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,0,250,refit,2,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,0,250,refit,3,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,1,250,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,250,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,250,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,250,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,250,refit,0,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,1,250,refit,1,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,1,250,refit,2,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,1,250,refit,3,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,2,250,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,250,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,250,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,250,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,250,refit,0,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,2,250,refit,1,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,2,250,refit,2,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,2,250,refit,3,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,3,250,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,250,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,250,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,250,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,250,refit,0,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,3,250,refit,1,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,3,250,refit,2,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,3,250,refit,3,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,0,500,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,500,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,500,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,500,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,0,500,refit,0,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,0,500,refit,1,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,0,500,refit,2,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,0,500,refit,3,THR,ks_uw_r0|100|100,0
+fMoW,ks_uw,1,500,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,500,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,500,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,500,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,1,500,refit,0,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,1,500,refit,1,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,1,500,refit,2,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,1,500,refit,3,THR,ks_uw_r1|100|100,0
+fMoW,ks_uw,2,500,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,500,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,500,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,500,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,2,500,refit,0,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,2,500,refit,1,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,2,500,refit,2,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,2,500,refit,3,THR,ks_uw_r2|100|100,0
+fMoW,ks_uw,3,500,unseen,0,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,500,unseen,1,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,500,unseen,2,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,500,unseen,3,THR,ks_uw|100|100,0
+fMoW,ks_uw,3,500,refit,0,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,3,500,refit,1,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,3,500,refit,2,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,3,500,refit,3,THR,ks_uw_r3|100|100,0
+fMoW,ks_uw,0,1000,unseen,0,THR,ks_uw|200|50,18
+fMoW,ks_uw,0,1000,unseen,1,THR,ks_uw|200|50,18
+fMoW,ks_uw,0,1000,unseen,2,THR,ks_uw|200|50,18
+fMoW,ks_uw,0,1000,unseen,3,THR,ks_uw|200|50,18
+fMoW,ks_uw,0,1000,refit,0,THR,ks_uw_r0|100|50,18
+fMoW,ks_uw,0,1000,refit,1,THR,ks_uw_r0|100|50,18
+fMoW,ks_uw,0,1000,refit,2,THR,ks_uw_r0|100|50,18
+fMoW,ks_uw,0,1000,refit,3,THR,ks_uw_r0|100|50,18
+fMoW,ks_uw,1,1000,unseen,0,THR,ks_uw|100|50,19
+fMoW,ks_uw,1,1000,unseen,1,THR,ks_uw|100|50,19
+fMoW,ks_uw,1,1000,unseen,2,THR,ks_uw|100|50,19
+fMoW,ks_uw,1,1000,unseen,3,THR,ks_uw|100|50,19
+fMoW,ks_uw,1,1000,refit,0,RDDM,ks_uw_r1|400|100#f55,20
+fMoW,ks_uw,1,1000,refit,1,THR,ks_uw_r1|100|50,21
+fMoW,ks_uw,1,1000,refit,2,RDDM,ks_uw_r1|400|100#f55,20
+fMoW,ks_uw,1,1000,refit,3,RDDM,ks_uw_r1|400|100#f55,20
+fMoW,ks_uw,2,1000,unseen,0,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,2,1000,unseen,1,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,2,1000,unseen,2,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,2,1000,unseen,3,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,2,1000,refit,0,THR,ks_uw_r2|100|50,18
+fMoW,ks_uw,2,1000,refit,1,THR,ks_uw_r2|100|50,21
+fMoW,ks_uw,2,1000,refit,2,THR,ks_uw_r2|100|50,18
+fMoW,ks_uw,2,1000,refit,3,THR,ks_uw_r2|100|50,18
+fMoW,ks_uw,3,1000,unseen,0,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,3,1000,unseen,1,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,3,1000,unseen,2,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,3,1000,unseen,3,RDDM,ks_uw|400|100#f60,36
+fMoW,ks_uw,3,1000,refit,0,THR,ks_uw_r3|200|50,22
+fMoW,ks_uw,3,1000,refit,1,THR,ks_uw_r3|200|50,22
+fMoW,ks_uw,3,1000,refit,2,THR,ks_uw_r3|200|50,22
+fMoW,ks_uw,3,1000,refit,3,THR,ks_uw_r3|200|50,22
+fMoW,ks_uw,0,2000,unseen,0,THR,ks_uw|800|200,17
+fMoW,ks_uw,0,2000,unseen,1,THR,ks_uw|800|200,17
+fMoW,ks_uw,0,2000,unseen,2,THR,ks_uw|800|200,17
+fMoW,ks_uw,0,2000,unseen,3,THR,ks_uw|800|200,17
+fMoW,ks_uw,0,2000,refit,0,RDDM,ks_uw_r0|800|200#f55,50
+fMoW,ks_uw,0,2000,refit,1,RDDM,ks_uw_r0|800|200#f55,50
+fMoW,ks_uw,0,2000,refit,2,RDDM,ks_uw_r0|800|200#f55,50
+fMoW,ks_uw,0,2000,refit,3,RDDM,ks_uw_r0|800|200#f55,50
+fMoW,ks_uw,1,2000,unseen,0,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,1,2000,unseen,1,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,1,2000,unseen,2,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,1,2000,unseen,3,RDDM,ks_uw|200|50#f60,20
+fMoW,ks_uw,1,2000,refit,0,RDDM,ks_uw_r1|800|200#f60,50
+fMoW,ks_uw,1,2000,refit,1,RDDM,ks_uw_r1|800|200#f60,50
+fMoW,ks_uw,1,2000,refit,2,RDDM,ks_uw_r1|800|200#f60,50
+fMoW,ks_uw,1,2000,refit,3,RDDM,ks_uw_r1|800|200#f60,50
+fMoW,ks_uw,2,2000,unseen,0,RDDM,ks_uw|800|200#f60,51
+fMoW,ks_uw,2,2000,unseen,1,RDDM,ks_uw|400|200#f60,50
+fMoW,ks_uw,2,2000,unseen,2,RDDM,ks_uw|200|200#f55,35
+fMoW,ks_uw,2,2000,unseen,3,RDDM,ks_uw|400|200#f60,50
+fMoW,ks_uw,2,2000,refit,0,RDDM,ks_uw_r2|200|100#f60,40
+fMoW,ks_uw,2,2000,refit,1,RDDM,ks_uw_r2|200|100#f60,40
+fMoW,ks_uw,2,2000,refit,2,RDDM,ks_uw_r2|200|100#f60,40
+fMoW,ks_uw,2,2000,refit,3,RDDM,ks_uw_r2|200|100#f60,40
+fMoW,ks_uw,3,2000,unseen,0,RDDM,ks_uw|400|100#f60,46
+fMoW,ks_uw,3,2000,unseen,1,RDDM,ks_uw|400|100#f60,41
+fMoW,ks_uw,3,2000,unseen,2,RDDM,ks_uw|400|100#f60,41
+fMoW,ks_uw,3,2000,unseen,3,RDDM,ks_uw|400|100#f60,41
+fMoW,ks_uw,3,2000,refit,0,DDM,ks_uw_r3|200|50#f60,3
+fMoW,ks_uw,3,2000,refit,1,DDM,ks_uw_r3|200|50#f60,3
+fMoW,ks_uw,3,2000,refit,2,DDM,ks_uw_r3|200|50#f60,3
+fMoW,ks_uw,3,2000,refit,3,DDM,ks_uw_r3|200|50#f60,3
+fMoW,ks_uw,0,5000,unseen,0,RDDM,ks_uw|400|200#f60,60
+fMoW,ks_uw,0,5000,unseen,1,RDDM,ks_uw|400|200#f60,76
+fMoW,ks_uw,0,5000,unseen,2,RDDM,ks_uw|400|200#f60,75
+fMoW,ks_uw,0,5000,unseen,3,DDM,ks_uw|200|200#f55,8
+fMoW,ks_uw,0,5000,refit,0,RDDM,ks_uw_r0|800|200#f60,56
+fMoW,ks_uw,0,5000,refit,1,DDM,ks_uw_r0|800|200#f55,13
+fMoW,ks_uw,0,5000,refit,2,RDDM,ks_uw_r0|800|200#f60,56
+fMoW,ks_uw,0,5000,refit,3,RDDM,ks_uw_r0|800|200#f60,56
+fMoW,ks_uw,1,5000,unseen,0,RDDM,ks_uw|100|50#f65,25
+fMoW,ks_uw,1,5000,unseen,1,RDDM,ks_uw|100|50#f65,25
+fMoW,ks_uw,1,5000,unseen,2,RDDM,ks_uw|100|50#f65,25
+fMoW,ks_uw,1,5000,unseen,3,RDDM,ks_uw|100|50#f65,25
+fMoW,ks_uw,1,5000,refit,0,RDDM,ks_uw_r1|800|200#f60,76
+fMoW,ks_uw,1,5000,refit,1,RDDM,ks_uw_r1|800|200#f60,76
+fMoW,ks_uw,1,5000,refit,2,RDDM,ks_uw_r1|800|200#f60,76
+fMoW,ks_uw,1,5000,refit,3,RDDM,ks_uw_r1|800|200#f60,76
+fMoW,ks_uw,2,5000,unseen,0,RDDM,ks_uw|800|200#f60,66
+fMoW,ks_uw,2,5000,unseen,1,RDDM,ks_uw|200|200#f60,76
+fMoW,ks_uw,2,5000,unseen,2,RDDM,ks_uw|800|200#f60,76
+fMoW,ks_uw,2,5000,unseen,3,RDDM,ks_uw|400|200#f60,71
+fMoW,ks_uw,2,5000,refit,0,RDDM,ks_uw_r2|100|50#f65,61
+fMoW,ks_uw,2,5000,refit,1,DDM,ks_uw_r2|200|100#f60,8
+fMoW,ks_uw,2,5000,refit,2,RDDM,ks_uw_r2|100|50#f65,61
+fMoW,ks_uw,2,5000,refit,3,RDDM,ks_uw_r2|100|50#f65,61
+fMoW,ks_uw,3,5000,unseen,0,RDDM,ks_uw|200|50#f60,65
+fMoW,ks_uw,3,5000,unseen,1,RDDM,ks_uw|400|100#f60,71
+fMoW,ks_uw,3,5000,unseen,2,RDDM,ks_uw|800|200#f60,76
+fMoW,ks_uw,3,5000,unseen,3,RDDM,ks_uw|200|100#f65,51
+fMoW,ks_uw,3,5000,refit,0,DDM,ks_uw_r3|200|100#f55,8
+fMoW,ks_uw,3,5000,refit,1,DDM,ks_uw_r3|400|100#f60,8
+fMoW,ks_uw,3,5000,refit,2,DDM,ks_uw_r3|200|100#f55,8
+fMoW,ks_uw,3,5000,refit,3,DDM,ks_uw_r3|200|100#f55,8
+fMoW,ks_uw,0,10000,unseen,0,RDDM,ks_uw|800|200#f60,71
+fMoW,ks_uw,0,10000,unseen,1,RDDM,ks_uw|800|200#f60,71
+fMoW,ks_uw,0,10000,unseen,2,RDDM,ks_uw|800|200#f60,71
+fMoW,ks_uw,0,10000,unseen,3,DDM,ks_uw|800|200#f55,18
+fMoW,ks_uw,0,10000,refit,0,RDDM,ks_uw_r0|400|100#f65,66
+fMoW,ks_uw,0,10000,refit,1,RDDM,ks_uw_r0|400|100#f65,66
+fMoW,ks_uw,0,10000,refit,2,RDDM,ks_uw_r0|400|100#f65,66
+fMoW,ks_uw,0,10000,refit,3,DDM,ks_uw_r0|200|100#f60,13
+fMoW,ks_uw,1,10000,unseen,0,RDDM,ks_uw|100|50#f65,46
+fMoW,ks_uw,1,10000,unseen,1,RDDM,ks_uw|200|100#f65,70
+fMoW,ks_uw,1,10000,unseen,2,RDDM,ks_uw|100|100#f60,45
+fMoW,ks_uw,1,10000,unseen,3,RDDM,ks_uw|100|100#f60,66
+fMoW,ks_uw,1,10000,refit,0,RDDM,ks_uw_r1|100|100#f65,70
+fMoW,ks_uw,1,10000,refit,1,RDDM,ks_uw_r1|100|100#f65,70
+fMoW,ks_uw,1,10000,refit,2,RDDM,ks_uw_r1|100|100#f65,70
+fMoW,ks_uw,1,10000,refit,3,RDDM,ks_uw_r1|100|100#f65,70
+fMoW,ks_uw,2,10000,unseen,0,DDM,ks_uw|800|200#f55,18
+fMoW,ks_uw,2,10000,unseen,1,DDM,ks_uw|800|200#f55,18
+fMoW,ks_uw,2,10000,unseen,2,DDM,ks_uw|800|200#f55,18
+fMoW,ks_uw,2,10000,unseen,3,DDM,ks_uw|800|200#f55,18
+fMoW,ks_uw,2,10000,refit,0,DDM,ks_uw_r2|200|200#f55,13
+fMoW,ks_uw,2,10000,refit,1,DDM,ks_uw_r2|200|200#f55,13
+fMoW,ks_uw,2,10000,refit,2,DDM,ks_uw_r2|200|200#f55,13
+fMoW,ks_uw,2,10000,refit,3,DDM,ks_uw_r2|200|200#f55,13
+fMoW,ks_uw,3,10000,unseen,0,DDM,ks_uw|400|100#f55,23
+fMoW,ks_uw,3,10000,unseen,1,DDM,ks_uw|400|200#f55,18
+fMoW,ks_uw,3,10000,unseen,2,DDM,ks_uw|800|200#f55,18
+fMoW,ks_uw,3,10000,unseen,3,DDM,ks_uw|400|200#f55,18
+fMoW,ks_uw,3,10000,refit,0,RDDM,ks_uw_r3|400|100#f65,70
+fMoW,ks_uw,3,10000,refit,1,RDDM,ks_uw_r3|400|100#f65,70
+fMoW,ks_uw,3,10000,refit,2,RDDM,ks_uw_r3|400|100#f65,70
+fMoW,ks_uw,3,10000,refit,3,RDDM,ks_uw_r3|200|100#f65,61
+fMoW,ks_pre,0,250,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,250,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,250,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,250,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,250,refit,0,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,0,250,refit,1,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,0,250,refit,2,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,0,250,refit,3,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,1,250,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,250,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,250,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,250,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,250,refit,0,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,1,250,refit,1,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,1,250,refit,2,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,1,250,refit,3,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,2,250,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,250,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,250,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,250,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,250,refit,0,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,2,250,refit,1,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,2,250,refit,2,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,2,250,refit,3,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,3,250,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,250,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,250,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,250,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,250,refit,0,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,3,250,refit,1,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,3,250,refit,2,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,3,250,refit,3,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,0,500,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,500,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,500,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,500,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,0,500,refit,0,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,0,500,refit,1,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,0,500,refit,2,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,0,500,refit,3,THR,ks_pre_r0|100|100,0
+fMoW,ks_pre,1,500,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,500,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,500,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,500,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,1,500,refit,0,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,1,500,refit,1,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,1,500,refit,2,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,1,500,refit,3,THR,ks_pre_r1|100|100,0
+fMoW,ks_pre,2,500,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,500,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,500,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,500,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,2,500,refit,0,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,2,500,refit,1,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,2,500,refit,2,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,2,500,refit,3,THR,ks_pre_r2|100|100,0
+fMoW,ks_pre,3,500,unseen,0,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,500,unseen,1,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,500,unseen,2,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,500,unseen,3,THR,ks_pre|100|100,0
+fMoW,ks_pre,3,500,refit,0,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,3,500,refit,1,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,3,500,refit,2,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,3,500,refit,3,THR,ks_pre_r3|100|100,0
+fMoW,ks_pre,0,1000,unseen,0,RDDM,ks_pre|200|50#f60,15
+fMoW,ks_pre,0,1000,unseen,1,RDDM,ks_pre|200|50#f60,15
+fMoW,ks_pre,0,1000,unseen,2,RDDM,ks_pre|200|50#f60,15
+fMoW,ks_pre,0,1000,unseen,3,THR,ks_pre|400|100,13
+fMoW,ks_pre,0,1000,refit,0,THR,ks_pre_r0|100|50,21
+fMoW,ks_pre,0,1000,refit,1,THR,ks_pre_r0|100|50,21
+fMoW,ks_pre,0,1000,refit,2,THR,ks_pre_r0|100|50,21
+fMoW,ks_pre,0,1000,refit,3,THR,ks_pre_r0|100|50,21
+fMoW,ks_pre,1,1000,unseen,0,THR,ks_pre|400|100,14
+fMoW,ks_pre,1,1000,unseen,1,THR,ks_pre|400|100,14
+fMoW,ks_pre,1,1000,unseen,2,THR,ks_pre|400|100,14
+fMoW,ks_pre,1,1000,unseen,3,THR,ks_pre|400|100,14
+fMoW,ks_pre,1,1000,refit,0,THR,ks_pre_r1|400|100,17
+fMoW,ks_pre,1,1000,refit,1,THR,ks_pre_r1|400|100,17
+fMoW,ks_pre,1,1000,refit,2,THR,ks_pre_r1|400|100,17
+fMoW,ks_pre,1,1000,refit,3,THR,ks_pre_r1|400|100,17
+fMoW,ks_pre,2,1000,unseen,0,THR,ks_pre|400|100,17
+fMoW,ks_pre,2,1000,unseen,1,THR,ks_pre|400|100,17
+fMoW,ks_pre,2,1000,unseen,2,THR,ks_pre|400|100,17
+fMoW,ks_pre,2,1000,unseen,3,THR,ks_pre|400|100,17
+fMoW,ks_pre,2,1000,refit,0,RDDM,ks_pre_r2|200|50#f60,30
+fMoW,ks_pre,2,1000,refit,1,RDDM,ks_pre_r2|200|50#f60,30
+fMoW,ks_pre,2,1000,refit,2,RDDM,ks_pre_r2|200|50#f60,30
+fMoW,ks_pre,2,1000,refit,3,RDDM,ks_pre_r2|200|50#f60,25
+fMoW,ks_pre,3,1000,unseen,0,THR,ks_pre|200|100,17
+fMoW,ks_pre,3,1000,unseen,1,THR,ks_pre|200|100,17
+fMoW,ks_pre,3,1000,unseen,2,THR,ks_pre|200|100,17
+fMoW,ks_pre,3,1000,unseen,3,THR,ks_pre|200|100,17
+fMoW,ks_pre,3,1000,refit,0,THR,ks_pre_r3|200|50,24
+fMoW,ks_pre,3,1000,refit,1,THR,ks_pre_r3|200|50,24
+fMoW,ks_pre,3,1000,refit,2,THR,ks_pre_r3|200|50,24
+fMoW,ks_pre,3,1000,refit,3,THR,ks_pre_r3|200|50,24
+fMoW,ks_pre,0,2000,unseen,0,RDDM,ks_pre|100|100#f55,45
+fMoW,ks_pre,0,2000,unseen,1,RDDM,ks_pre|100|100#f55,45
+fMoW,ks_pre,0,2000,unseen,2,RDDM,ks_pre|100|100#f55,45
+fMoW,ks_pre,0,2000,unseen,3,RDDM,ks_pre|100|100#f55,45
+fMoW,ks_pre,0,2000,refit,0,RDDM,ks_pre_r0|800|200#f55,55
+fMoW,ks_pre,0,2000,refit,1,RDDM,ks_pre_r0|800|200#f55,55
+fMoW,ks_pre,0,2000,refit,2,RDDM,ks_pre_r0|800|200#f55,55
+fMoW,ks_pre,0,2000,refit,3,RDDM,ks_pre_r0|800|200#f55,55
+fMoW,ks_pre,1,2000,unseen,0,RDDM,ks_pre|400|100#f60,40
+fMoW,ks_pre,1,2000,unseen,1,RDDM,ks_pre|400|100#f60,50
+fMoW,ks_pre,1,2000,unseen,2,RDDM,ks_pre|400|100#f60,50
+fMoW,ks_pre,1,2000,unseen,3,RDDM,ks_pre|400|100#f60,40
+fMoW,ks_pre,1,2000,refit,0,RDDM,ks_pre_r1|400|100#f60,50
+fMoW,ks_pre,1,2000,refit,1,RDDM,ks_pre_r1|400|100#f60,60
+fMoW,ks_pre,1,2000,refit,2,RDDM,ks_pre_r1|400|100#f60,60
+fMoW,ks_pre,1,2000,refit,3,RDDM,ks_pre_r1|400|100#f60,50
+fMoW,ks_pre,2,2000,unseen,0,RDDM,ks_pre|200|100#f60,45
+fMoW,ks_pre,2,2000,unseen,1,RDDM,ks_pre|200|100#f60,45
+fMoW,ks_pre,2,2000,unseen,2,RDDM,ks_pre|200|100#f60,45
+fMoW,ks_pre,2,2000,unseen,3,RDDM,ks_pre|200|100#f60,45
+fMoW,ks_pre,2,2000,refit,0,RDDM,ks_pre_r2|200|100#f60,20
+fMoW,ks_pre,2,2000,refit,1,RDDM,ks_pre_r2|400|100#f60,31
+fMoW,ks_pre,2,2000,refit,2,RDDM,ks_pre_r2|400|100#f60,35
+fMoW,ks_pre,2,2000,refit,3,RDDM,ks_pre_r2|400|100#f60,31
+fMoW,ks_pre,3,2000,unseen,0,DDM,ks_pre|200|50#f60,8
+fMoW,ks_pre,3,2000,unseen,1,RDDM,ks_pre|200|50#f65,25
+fMoW,ks_pre,3,2000,unseen,2,DDM,ks_pre|200|50#f60,8
+fMoW,ks_pre,3,2000,unseen,3,RDDM,ks_pre|200|100#f60,40
+fMoW,ks_pre,3,2000,refit,0,RDDM,ks_pre_r3|200|100#f60,35
+fMoW,ks_pre,3,2000,refit,1,RDDM,ks_pre_r3|200|100#f60,35
+fMoW,ks_pre,3,2000,refit,2,RDDM,ks_pre_r3|200|100#f60,35
+fMoW,ks_pre,3,2000,refit,3,RDDM,ks_pre_r3|200|100#f60,35
+fMoW,ks_pre,0,5000,unseen,0,DDM,ks_pre|400|100#f55,8
+fMoW,ks_pre,0,5000,unseen,1,DDM,ks_pre|400|100#f55,8
+fMoW,ks_pre,0,5000,unseen,2,DDM,ks_pre|400|100#f55,8
+fMoW,ks_pre,0,5000,unseen,3,DDM,ks_pre|400|100#f55,8
+fMoW,ks_pre,0,5000,refit,0,RDDM,ks_pre_r0|100|100#f55,65
+fMoW,ks_pre,0,5000,refit,1,RDDM,ks_pre_r0|50|50#f60,76
+fMoW,ks_pre,0,5000,refit,2,DDM,ks_pre_r0|400|100#f55,13
+fMoW,ks_pre,0,5000,refit,3,RDDM,ks_pre_r0|100|100#f55,65
+fMoW,ks_pre,1,5000,unseen,0,RDDM,ks_pre|200|100#f60,65
+fMoW,ks_pre,1,5000,unseen,1,RDDM,ks_pre|200|100#f60,61
+fMoW,ks_pre,1,5000,unseen,2,DDM,ks_pre|400|100#f55,8
+fMoW,ks_pre,1,5000,unseen,3,DDM,ks_pre|400|100#f55,8
+fMoW,ks_pre,1,5000,refit,0,DDM,ks_pre_r1|400|100#f55,8
+fMoW,ks_pre,1,5000,refit,1,DDM,ks_pre_r1|400|100#f55,8
+fMoW,ks_pre,1,5000,refit,2,DDM,ks_pre_r1|400|100#f55,8
+fMoW,ks_pre,1,5000,refit,3,DDM,ks_pre_r1|400|100#f55,8
+fMoW,ks_pre,2,5000,unseen,0,RDDM,ks_pre|400|200#f60,66
+fMoW,ks_pre,2,5000,unseen,1,RDDM,ks_pre|400|200#f60,66
+fMoW,ks_pre,2,5000,unseen,2,RDDM,ks_pre|400|200#f60,66
+fMoW,ks_pre,2,5000,unseen,3,RDDM,ks_pre|400|200#f60,66
+fMoW,ks_pre,2,5000,refit,0,RDDM,ks_pre_r2|200|100#f60,76
+fMoW,ks_pre,2,5000,refit,1,RDDM,ks_pre_r2|400|100#f60,51
+fMoW,ks_pre,2,5000,refit,2,RDDM,ks_pre_r2|200|100#f60,61
+fMoW,ks_pre,2,5000,refit,3,RDDM,ks_pre_r2|400|100#f60,60
+fMoW,ks_pre,3,5000,unseen,0,RDDM,ks_pre|200|50#f65,76
+fMoW,ks_pre,3,5000,unseen,1,RDDM,ks_pre|200|50#f65,76
+fMoW,ks_pre,3,5000,unseen,2,DDM,ks_pre|200|50#f55,8
+fMoW,ks_pre,3,5000,unseen,3,RDDM,ks_pre|200|50#f65,76
+fMoW,ks_pre,3,5000,refit,0,DDM,ks_pre_r3|400|100#f55,8
+fMoW,ks_pre,3,5000,refit,1,RDDM,ks_pre_r3|200|100#f60,61
+fMoW,ks_pre,3,5000,refit,2,RDDM,ks_pre_r3|200|100#f60,66
+fMoW,ks_pre,3,5000,refit,3,RDDM,ks_pre_r3|200|100#f60,66
+fMoW,ks_pre,0,10000,unseen,0,DDM,ks_pre|800|200#f55,13
+fMoW,ks_pre,0,10000,unseen,1,DDM,ks_pre|800|200#f55,13
+fMoW,ks_pre,0,10000,unseen,2,DDM,ks_pre|800|200#f55,13
+fMoW,ks_pre,0,10000,unseen,3,DDM,ks_pre|400|100#f55,13
+fMoW,ks_pre,0,10000,refit,0,RDDM,ks_pre_r0|200|200#f60,55
+fMoW,ks_pre,0,10000,refit,1,DDM,ks_pre_r0|400|100#f55,13
+fMoW,ks_pre,0,10000,refit,2,RDDM,ks_pre_r0|200|200#f60,55
+fMoW,ks_pre,0,10000,refit,3,DDM,ks_pre_r0|800|200#f55,18
+fMoW,ks_pre,1,10000,unseen,0,RDDM,ks_pre|200|100#f60,71
+fMoW,ks_pre,1,10000,unseen,1,RDDM,ks_pre|200|100#f60,76
+fMoW,ks_pre,1,10000,unseen,2,DDM,ks_pre|800|200#f55,18
+fMoW,ks_pre,1,10000,unseen,3,RDDM,ks_pre|200|100#f60,76
+fMoW,ks_pre,1,10000,refit,0,DDM,ks_pre_r1|800|200#f55,18
+fMoW,ks_pre,1,10000,refit,1,RDDM,ks_pre_r1|200|100#f65,61
+fMoW,ks_pre,1,10000,refit,2,RDDM,ks_pre_r1|200|100#f65,61
+fMoW,ks_pre,1,10000,refit,3,DDM,ks_pre_r1|800|200#f55,18
+fMoW,ks_pre,2,10000,unseen,0,DDM,ks_pre|800|200#f55,18
+fMoW,ks_pre,2,10000,unseen,1,DDM,ks_pre|800|200#f55,18
+fMoW,ks_pre,2,10000,unseen,2,DDM,ks_pre|800|200#f55,18
+fMoW,ks_pre,2,10000,unseen,3,DDM,ks_pre|800|200#f55,18
+fMoW,ks_pre,2,10000,refit,0,RDDM,ks_pre_r2|400|100#f60,65
+fMoW,ks_pre,2,10000,refit,1,RDDM,ks_pre_r2|400|100#f60,65
+fMoW,ks_pre,2,10000,refit,2,RDDM,ks_pre_r2|400|100#f60,65
+fMoW,ks_pre,2,10000,refit,3,RDDM,ks_pre_r2|400|100#f60,65
+fMoW,ks_pre,3,10000,unseen,0,RDDM,ks_pre|100|100#f55,50
+fMoW,ks_pre,3,10000,unseen,1,DDM,ks_pre|400|100#f55,18
+fMoW,ks_pre,3,10000,unseen,2,RDDM,ks_pre|100|100#f55,50
+fMoW,ks_pre,3,10000,unseen,3,RDDM,ks_pre|200|50#f70,61
+fMoW,ks_pre,3,10000,refit,0,DDM,ks_pre_r3|800|200#f55,18
+fMoW,ks_pre,3,10000,refit,1,DDM,ks_pre_r3|800|200#f55,18
+fMoW,ks_pre,3,10000,refit,2,RDDM,ks_pre_r3|100|50#f60,71
+fMoW,ks_pre,3,10000,refit,3,DDM,ks_pre_r3|800|200#f55,18

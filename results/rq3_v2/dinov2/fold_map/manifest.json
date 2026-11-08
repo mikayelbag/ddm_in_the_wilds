@@ -1,0 +1,275 @@
+{
+ "seed": 0,
+ "backbone": "dinov2",
+ "benchmarks": [
+  "camelyon17",
+  "rxrx1",
+  "terra",
+  "civil",
+  "iwildcam",
+  "fmow"
+ ],
+ "remapped": [
+  "ks",
+  "mmd",
+  "bbsd",
+  "ks_uw",
+  "ks_pre",
+  "mmd_uw",
+  "mmd_pre",
+  "ks_sh",
+  "ks_tw",
+  "mmd_sh",
+  "mmd_tw"
+ ],
+ "suites": {
+  "ks": "main",
+  "mmd": "main",
+  "bbsd": "main",
+  "ks_uw": "shift_features",
+  "ks_pre": "shift_features",
+  "mmd_uw": "shift_features",
+  "mmd_pre": "shift_features",
+  "ks_sh": "shift_controls",
+  "ks_tw": "shift_controls",
+  "mmd_sh": "shift_controls",
+  "mmd_tw": "shift_controls"
+ },
+ "map": "rq3_common.tail_score; pool of fold f: every tenth scored position of fold f's tuning streams, for fold f's selection and held-out scoring",
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "thresholds": [
+  0.5,
+  1.0,
+  101
+ ],
+ "grid": {
+  "camelyon17": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "rxrx1": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ]
+  ],
+  "terra": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "civil": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "iwildcam": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "fmow": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ]
+ },
+ "sweeps": 66000,
+ "replicates": [
+  2000,
+  20000
+ ],
+ "seconds": 3619
+}
