@@ -1,11 +1,12 @@
 # DDMs in the Wild
 
-Concept drift detection on deployed classifiers: the label-free PRE pipeline, 99 features fitted once on a
-pre-deployment pool of source blocks and whitened against the variation between blocks of one domain, read by
-plain two-sample tests (KS, MMD, and UW, a cross-fitted classifier test), against a label-free representation
-channel, the same tests on standard features, published online detectors and five error-stream detectors, under
-two calibrations, on benchmarks (five of images, one of text) whose streams change domain at known points. Most of
-the gain is the feature set; whether the whitening works by discounting changes of block is not established.
+Concept drift detection on deployed classifiers: UW, a label-free monitor that fits 99 features once on a
+pre-deployment pool of source blocks, whitens them against the variation between blocks of one domain and compares two
+sliding windows by a cross-fitted classifier test, against a label-free representation channel, plain two-sample tests
+(KS, MMD) on standard features and on UW's own, published online detectors and five error-stream detectors, under two
+calibrations, on benchmarks (five of images, one of text) whose streams change domain at known points. The cross-fitted
+statistic and the feature set carry most of the gain; whether the whitening works by discounting changes of block is not
+established.
 
 A deployed image classifier loses accuracy when its inputs start coming from a source it never
 trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
@@ -132,11 +133,11 @@ builder, not the notebook.
 ```
 python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
 python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf (Figure 4: paired means)
-RQ3_RESULTS=results/rq3_v2 python scripts/fig_rq3_paper.py     # figures/rq3/paper_*.pdf (Figure 5: paired differences)
+RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning python scripts/fig_rq3_paper.py     # figures/rq3/paper_*.pdf (Figure 5: paired differences)
 python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../writing/paper/
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
 python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection rules, published settings
-RQ3_RESULTS=results/rq3_v2 python scripts/paper_rq3_tables.py  # RQ3 tables: pipeline, ablation, counts, online, domain checks
+RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning python scripts/paper_rq3_tables.py  # RQ3 tables: UW, ablation, counts, online, domain checks
 python scripts/paper_table_order.py        # the appendix in order of first citation
 ```
 

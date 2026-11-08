@@ -1,7 +1,7 @@
 """The RQ3 figure for the paper, read from results/rq3/.
 
 Top: share of domain changes caught against the false-alarm budget, detector ANY, held-out folds, for
-whitened KS (from shift_features/), UW, UA+R, C2ST-G, C2ST, KS and the error bit. All channels run on the same streams, so every point is
+UW, whitened KS (from shift_features/), UA+R, C2ST-G, C2ST, KS and the error bit. All channels run on the same streams, so every point is
 paired. Below one false alarm per 1,000 only: at looser budgets every channel but the error bit saturates.
 Bottom: the paired difference in recall, UW minus UA+R, C2ST-G and KS, with its 95% stream-bootstrap
 interval from paired.csv. MMD, BBSD, UA and CF are in the appendix tables. RQ3_MAP=tuning reads the tail-mapped
@@ -23,7 +23,7 @@ RQ3 = Path(os.environ.get("RQ3_RESULTS", RESULTS / "rq3"))
 OUT = FIGURES / "rq3"
 
 BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam", "fMoW"]
-CHANNELS = ["ks_uw", "uw", "cpu", "c2stfg", "c2st", "ks", "error"]
+CHANNELS = ["uw", "ks_uw", "cpu", "c2stfg", "c2st", "ks", "error"]
 LABEL = {"error": "error bit", "c2st": "C2ST", "c2stfg": "C2ST-G", "ks": "KS", "uw": "UW", "cpu": "UA+R",
          "ks_uw": "whitened KS"}
 # error bit and c2st keep their RQ2 colours; every adjacent pair passes the palette check
