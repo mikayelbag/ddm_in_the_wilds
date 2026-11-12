@@ -199,6 +199,83 @@ Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `result
 `results/rq3/` that the uncapped runs did not replace. `events.csv` under
 `results/rq1/` (1.8 M rows, one per scored change) is not committed; the notebook regenerates it.
 
+## Settings
+
+Constants, grids and lists that the paper states in words or leaves to this file. Symbols are the paper's.
+
+**Classifiers.** Camelyon17 and RxRx1: the ERM checkpoints published with WILDS. Terra Incognita: an ImageNet-pretrained
+ResNet-50 fine-tuned by plain ERM on the largest camera's training split, 30 epochs of SGD, learning rate 3e-3, Nesterov
+momentum 0.9, weight decay 1e-4, cosine schedule, batch size 48, selected on that camera's validation split (0.902 there).
+CivilComments: a logistic-regression probe on the mean-pooled all-MiniLM-L6-v2 embedding (384 dimensions), fitted on 40,000
+training-split comments, classes balanced. iWildCam: a probe on the frozen ImageNet ResNet-50 activations of 30,000 images
+from training locations outside PRE. fMoW: the same on 30,000 training images from sites outside PRE. Inference and
+embedding ran on one NVIDIA RTX 3060 Laptop GPU with 6 GB.
+
+**In-control traffic.** 300,000 samples per benchmark per arrangement, built one domain at a time by resampling that domain's
+blocks with replacement: from every domain on Camelyon17, Terra Incognita, CivilComments and iWildCam, and on RxRx1 from the
+eight experiments at evenly spaced positions in the error-rate ranking. The detector restarts between domains.
+
+**Detector grids, RQ1.** Every parameter that moves the alarm rate is swept.
+
+| detector | published | swept | size |
+|---|---|---|---|
+| DDM | λ_d = 3, λ_w = 2, n_min = 30 | 20 values of λ_d from 1.5 to 20 against n_min ∈ {30, 100, 300, 1000, 3000}; λ_w/λ_d at its published value | 100 |
+| EDDM | β = 0.90, warning 0.95, m_min = 30 errors | 20 values of β from 0.99 to 0.10 against the same five warm-ups; warning 0.05 above β | 100 |
+| RDDM | n_concept = 40,000 | 20 values of λ_d from 1.5 to 20 against n_concept ∈ {0.25, 0.5, 1, 4, 16} domain segments; n_stable and n_warn at their published proportion to n_concept | 100 |
+| ADWIN | | 10 values of δ_c, logarithmic from 0.9 to 1e-12, against n_win ∈ {10, 32, 100, 300, 1000} and c ∈ {8, 32, 128, 512, 2048} | 250 |
+| KSWIN | | 12 values of α_K, logarithmic from 0.5 to 1e-12, against (w, r) ∈ {(100, 30), (100, 50), (200, 60), (400, 100), (800, 200)} | 60 |
+
+ADWIN drops the prefix W_0 of its window W and alarms when |mean(W_0) − mean(W_1)| > sqrt((2/m) σ²_W ln(2 ln|W| / δ_c)) +
+(2/(3m)) ln(2 ln|W| / δ_c), with m = (1/n_0 + 1/n_1)^(-1) and σ²_W the variance of W; each stream starts the test interval
+c at its own random phase. KSWIN draws its r reference values with replacement from the older w − r, and an alarm also needs
+D > 0.1; RQ1 reads the tail probability from the exact two-sample Kolmogorov-Smirnov distribution for equal sample sizes,
+tabulated once per r, and RQ2 and RQ3 use the asymptotic series.
+
+**Detector grids, RQ2.** Coarser and laid out afresh over the same ranges: 16 thresholds instead of 20, 4 confidences
+instead of 10, and for KSWIN 10 levels against 4 window sizes, (800, 200) dropped, which gives 80, 80, 80, 100 and 40
+configurations. Under the point feed every parameter counted in samples is divided by 10.
+
+**Detector code.** All five detectors are reimplemented in compiled Python (Numba) and validated against a direct
+transcription of each published algorithm, on synthetic streams and on real streams at randomly drawn configurations, where
+alarm indices must match exactly; KSWIN's tabulated exact p-values are checked against SciPy's two-sample test. On the
+representation channel KSWIN reads the score quantised to 64 levels because the compiled implementation computes the
+Kolmogorov-Smirnov statistic from bin counts.
+
+**Two-sample classifier.** Logistic regression with L2 penalty at C = 1, a free intercept and balanced class weights, the
+objective of scikit-learn's default, solved to convergence by damped Newton steps, on features standardised and projected
+onto a PCA basis that keeps 95% of the variance. Scaler and basis are fitted on the stream's first n_w samples (1,000; 300
+on RxRx1), the prefix excluded from scoring.
+
+**PRE.** Camelyon17: the slides of the three `id_val` hospitals beyond the largest ones that keep 2,200 rows for the stream
+(4,882 patches, 22 slides). RxRx1: every other `id_test` experiment (6,800 images, 68 plates). Terra Incognita: every other
+camera-day of the source camera (5,186 images, 181 camera-days). CivilComments: training-split articles of the four stream
+publications that never reach a stream (8,077 comments, 466 articles). iWildCam: every other camera-day of the eight largest
+training locations (7,288 images, 150 camera-days). fMoW: every other training-split site of the four regions, up to 1,500
+images each (5,993 images, 1,408 sites).
+
+**UW's features.** Standardised and reduced on PRE, 99 in all (97 on CivilComments).
+- 64 principal components of the frozen activations.
+- 7 colour statistics: the mean and standard deviation of each colour channel and the colourfulness. On CivilComments, 7
+  surface statistics of the text: its length, word count, word length and the shares of capitals, punctuation, digits and
+  exclamation or question marks.
+- 12 components of acquisition statistics: the noise level and its correlation across colour channels, wavelet energy
+  ratios and kurtosis, radial power-spectrum bands and slope, locally normalised contrast, blockiness and clipping. On
+  CivilComments, 10 further text statistics: the shares of non-ASCII characters, URLs, newlines, quotes, repeated characters
+  and apostrophes, the sentence count, words per sentence, type-token ratio and longest word.
+- 16 components of the channel means and standard deviations of the backbone's first two stages (the encoder's first two
+  layers on CivilComments). With the second backbone these are left out: 83 features, 81 on CivilComments.
+
+**Published online detectors.** Each method's thresholds enter as configurations, 24 to 48 per parameter setting, and are
+chosen on the tuning folds for the same band. Jang et al.'s discriminator is logistic, updated online, and its accuracy is
+taken over the last 2m predictions, m from 25 to 200. Reference and window sizes come from the benchmark's window-pair grid.
+
+**Seeds.** In RQ1 and RQ2 one seed drives RxRx1's sampled orders, the blocks dropped in capping, the block bootstrap of the
+in-control corpus, KSWIN's internal draw, the rotation offsets and the bootstrap replicates. The reported run uses seed 0;
+seeds 1 and 2 redraw all of these.
+
+**Software.** PyTorch 2.9 with torchvision 0.24 for inference and embedding, NumPy 2.2 and Numba for the detectors and
+streams, SciPy 1.15, and scikit-learn 1.7 for the PCA.
+
 ## Inputs
 
 `cache/`, `data/` and `models/` are not in the repository. The notebooks read two archives per
