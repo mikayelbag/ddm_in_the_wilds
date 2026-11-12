@@ -203,6 +203,11 @@ Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `result
 
 Constants, grids and lists that the paper states in words or leaves to this file. Symbols are the paper's.
 
+**Splits.** The streams draw on held-out splits only: `id_val`, `val` and `test` on Camelyon17; `id_test`, `val` and `test`
+on RxRx1; the source camera's `id_test` split and the other three cameras entire on Terra Incognita; `val` and `test` on
+CivilComments and iWildCam; the validation split on fMoW, whose images are cropped to the labelled area and resized to
+224 x 224.
+
 **Classifiers.** Camelyon17 and RxRx1: the ERM checkpoints published with WILDS. Terra Incognita: an ImageNet-pretrained
 ResNet-50 fine-tuned by plain ERM on the largest camera's training split, 30 epochs of SGD, learning rate 3e-3, Nesterov
 momentum 0.9, weight decay 1e-4, cosine schedule, batch size 48, selected on that camera's validation split (0.902 there).
