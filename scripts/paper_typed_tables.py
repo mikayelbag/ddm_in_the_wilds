@@ -2,7 +2,8 @@
 
     python scripts/paper_typed_tables.py
 
-Writes next to the paper sources:
+Each table is a caption ("title || notes"), a label and a tabular; paper_table_style.py sets the look and
+paper_table_order.py puts the tables in the paper's appendix or in the supplement. Writes next to the paper sources:
   17_t_unreached.tex   targets no configuration reaches on all four folds (results/rq1/reachable.csv)
   18_t_null.tex        rejection rate between changes, smallest and selected window pairs (results/rq2/null_check.csv)
   19_t_rq2_rank.tex    mean detector rank per feed and channel (results/rq2/ranking.csv)
@@ -178,23 +179,24 @@ for b in BENCH + ["all"]:
         g = here(frame)[here(frame)["mode"] == "budget"]
         h = here(frame)[here(frame)["mode"] == "recall"]
         f = here(free)
-        rows.append(f"{('all' if b == 'all' else short(b)) if label.startswith('RQ1') else ''} & {label} & {g['recall shared'].mean():.3f} & "
+        if label.startswith("RQ1"):
+            rows.append(rf"\multicolumn{{8}}{{l}}{{\emph{{{'all five' if b == 'all' else short(b)}}}}} \\")
+        rows.append(f"{label} & {g['recall shared'].mean():.3f} & "
                     f"{g['recall unseen'].mean():.3f} & {g['fa per 1000 shared'].mean():.3f} & "
                     f"{g['fa per 1000 unseen'].mean():.3f} & {h['fa per 1000 shared'].mean():.3f} & "
                     f"{h['fa per 1000 unseen'].mean():.3f} & {f['recall'].mean():.3f} \\\\")
-    rows.append(r"\midrule")
+    rows.append(r"\addlinespace[2pt]")   # the group rows already separate the benchmarks
 (PAPER / "21_t_selection.tex").write_text(GEN + "\n".join([
     r"\begin{table*}[t]",
-    r"\caption{Stricter selection in RQ1 and RQ2: means over detectors and targets || Shared: the study's pick, scored on"
-    r" the changes and stretches touching each group of domains. Unseen: chosen without those domains, scored on the same"
-    r" changes and stretches. False alarms: realised at the fixed budget, spent at the fixed recall. Without positions:"
-    r" chosen by total alarm rate alone, recall at a fixed budget over all changes.}",
+    r"\caption{Stricter selection in RQ1 and RQ2 || Means over detectors and targets. Shared: the study's pick. Unseen:"
+    r" chosen without a group of domains; both scored on the changes and stretches touching it. False alarms: realised"
+    r" at a budget, spent at a recall. Without positions: chosen by total alarm rate alone, all changes.}",
     r"\label{tab:transfer-sel}",
-    r"\begin{tabular}{llrrrrrrr}", r"\toprule",
-    r" & & \multicolumn{4}{c}{at a budget} & \multicolumn{2}{c}{at a recall} & without \\",
-    r"\cmidrule(lr){3-6}\cmidrule(lr){7-8}",
-    r" & & \multicolumn{2}{c}{recall} & \multicolumn{2}{c}{false alarms} & \multicolumn{2}{c}{false alarms} & positions \\",
-    r"benchmark & channel & shared & unseen & shared & unseen & shared & unseen & recall \\", r"\midrule", *rows[:-1],
+    r"\begin{tabular}{lrrrrrrr}", r"\toprule",
+    r" & \multicolumn{4}{c}{at a budget} & \multicolumn{2}{c}{at a recall} & without \\",
+    r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}",
+    r" & \multicolumn{2}{c}{recall} & \multicolumn{2}{c}{false alarms} & \multicolumn{2}{c}{false alarms} & positions \\",
+    r" & shared & unseen & shared & unseen & shared & unseen & recall \\", r"\midrule", *rows[:-1],
     r"\bottomrule", r"\end{tabular}", r"\end{table*}"]) + "\n")
 print("wrote 20_t_references.tex, 21_t_selection.tex")
 

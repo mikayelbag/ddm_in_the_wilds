@@ -138,12 +138,19 @@ python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../wr
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
 python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection rules, published settings
 RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning python scripts/paper_rq3_tables.py  # RQ3 tables: UW, ablation, counts, online, domain checks
-python scripts/paper_table_order.py        # the appendix in order of first citation
+python scripts/paper_table_order.py        # the paper's appendix and the supplement, from the tables above
+python scripts/check_paper_tables.py OLD.tex   # optional: no number of an earlier 24_appendix_tables.tex is missing
 ```
 
-`paper_table_order.py` runs last: it cuts those files into tables and writes `24_appendix_tables.tex`, the appendix in
-the order the text first cites them. Without `RQ3_RESULTS` the RQ3 generator and figure read `results/rq3/`, the run
-with the capped shift tests, which the paper no longer reports.
+`paper_table_order.py` runs last. It cuts those files into tables and writes `24_appendix_tables.tex`, the tables the
+paper keeps after its references, `supplement_tables.tex`, every other table, numbered S1, S2 and so on, and
+`25_supplement_numbers.tex`, the S-numbers the text cites. The two lists at its top say which table goes where and how
+the tables sit on the page; `paper_table_style.py` holds the one style both files use (sizes, spacing, titles and notes,
+the benchmark abbreviations, the paragraph on how to read the tables). [`supplement.pdf`](supplement.pdf) is the built
+supplement: `pdflatex supplement.tex` twice in `../writing/paper/`, after `main.tex`, whose numbers it reads. Where a
+supplement table is drawn from one data frame, `results/paper_tables/` holds that frame as a CSV file. Without
+`RQ3_RESULTS` the RQ3 generator and figure read `results/rq3/`, the run with the capped shift tests, which the paper no
+longer reports.
 
 Checks outside the notebooks. Each script's docstring gives its method and what it writes; all read the
 caches and the signals the notebooks stored.

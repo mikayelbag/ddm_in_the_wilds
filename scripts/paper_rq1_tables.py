@@ -1,6 +1,9 @@
 """RQ1 appendix tables for the paper, from results/rq1/ (written by notebooks/rq1.ipynb).
 
-    python scripts/paper_rq1_tables.py      -> ../writing/paper/08_rq1_tables.tex
+    python scripts/paper_rq1_tables.py      -> ../writing/paper/08_rq1_tables.tex, 16_t_rq1_pairwise.tex
+
+Each table is a caption ("title || notes"), a label and a tabular; paper_table_style.py sets the look and
+paper_table_order.py puts the tables in the paper's appendix or in the supplement.
 """
 from pathlib import Path
 

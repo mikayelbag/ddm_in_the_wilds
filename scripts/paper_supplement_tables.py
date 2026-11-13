@@ -2,7 +2,8 @@
 
 Writes paper/11_t_rq1_small.tex, paper/13_t_rq2_detector_paired.tex, paper/12_t_rq2_feeds.tex,
 paper/09_rq2_tables.tex and paper/10_extra_tables.tex, all from results/rq1 and results/rq2. Summary numbers quoted in
-the prose are printed at the end.
+the prose are printed at the end. Each table is a caption ("title || notes"), a label and a tabular;
+paper_table_style.py sets the look and paper_table_order.py puts the tables in the paper's appendix or in the supplement.
 """
 from pathlib import Path
 

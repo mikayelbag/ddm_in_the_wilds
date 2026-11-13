@@ -13,10 +13,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CSV_DIR = ROOT / "results" / "paper_tables"
 
 BODY_SIZE = r"\scriptsize"      # table bodies and notes
-TABCOLSEP = "3pt"
-ARRAYSTRETCH = "0.9"
-COLUMN = r"0.485\textwidth"     # one column of two; the other width is \textwidth
-GAP = "9pt"                     # between tables
+TABCOLSEP = "2.8pt"
+ARRAYSTRETCH = "0.86"
+COLUMN = r"0.49\textwidth"     # one column of two; the other width is \textwidth
+GAP = "11pt"                     # between tables
 SPLIT = " || "                  # title || notes
 DASH = "--"                     # no value
 # one name per benchmark in every table, in this order
@@ -41,9 +41,11 @@ def save_csv(label, frame, index=False):
 # LaTeX side of the style; paper_table_order.py writes it at the top of both table files.
 MACROS = r"""\makeatletter
 \newsavebox{\ptablebox}
+\newsavebox{\ptableblock}
 \newlength{\ptablewidth}
-% \ptable{title}{label}{tabular}{notes}: one table, as wide as the column it stands in
-\newcommand{\ptable}[4]{\par\addvspace{@GAP@}\noindent\begin{minipage}[t]{\linewidth}\centering
+% \ptable{title}{label}{tabular}{notes}: one table, as wide as the column it stands in; sizes go to the log
+\newif\ifptablefirst
+\newcommand{\ptable}[4]{\par\ifptablefirst\global\ptablefirstfalse\else\addvspace{@GAP@}\fi\sbox{\ptableblock}{\begin{minipage}[t]{\linewidth}\centering
   \def\@captype{table}\caption{#1}\label{#2}%
   @SIZE@\setlength{\tabcolsep}{@SEP@}\renewcommand{\arraystretch}{@STRETCH@}%
   \sbox{\ptablebox}{#3}\ifdim\wd\ptablebox>\linewidth\@latex@warning@no@line{Table #2 is wider than its column}\fi
@@ -51,10 +53,12 @@ MACROS = r"""\makeatletter
   \setlength{\ptablewidth}{\wd\ptablebox}\ifdim\ptablewidth<0.7\linewidth\setlength{\ptablewidth}{0.7\linewidth}\fi
   \ifdim\ptablewidth>\linewidth\setlength{\ptablewidth}{\linewidth}\fi
   \if\relax\detokenize{#4}\relax\else\vspace{2pt}\parbox{\ptablewidth}{\raggedright\hspace{0pt}#4}\par\fi
-\end{minipage}\par}
+  \wlog{ptable #2: \the\wd\ptablebox\space wide in \the\linewidth}%
+\end{minipage}}\wlog{ptable #2: \the\dimexpr\ht\ptableblock+\dp\ptableblock\relax\space high, placed at \the\pagetotal\space of \the\pagegoal}\nointerlineskip\noindent\usebox{\ptableblock}\par}
 % two columns of tables side by side
-\newcommand{\ptablepair}[2]{\par\addvspace{@GAP@}\noindent
-  \begin{minipage}[t]{@COLUMN@}\vspace{0pt}#1\end{minipage}\hfill\begin{minipage}[t]{@COLUMN@}\vspace{0pt}#2\end{minipage}\par}
+\newcommand{\ptablepair}[2]{\par\addvspace{@GAP@}\nointerlineskip\noindent
+  \begin{minipage}[t]{@COLUMN@}\vspace{0pt}\global\ptablefirsttrue #1\end{minipage}\hfill
+  \begin{minipage}[t]{@COLUMN@}\vspace{0pt}\global\ptablefirsttrue #2\end{minipage}\par}
 \newcommand{\tablegroup}[1]{\par\addvspace{12pt}\noindent\textit{#1}\par\nobreak\vspace{-4pt}}
 \makeatother
 """
@@ -62,20 +66,19 @@ for _key, _value in (("GAP", GAP), ("SIZE", BODY_SIZE), ("SEP", TABCOLSEP), ("ST
     MACROS = MACROS.replace(f"@{_key}@", _value)
 
 READING = (
-    r"\noindent\textit{Reading the tables.} Numbers are on the held-out folds and, in RQ1 and RQ2, on the \texttt{intact}"
+    r"\noindent\footnotesize\textit{Reading the tables.} Numbers are on the held-out folds and, in RQ1 and RQ2, on the \texttt{intact}"
     r" arrangement, unless a table says otherwise. Recall is the share of domain changes caught, and skill is recall minus"
     r" the mean recall of the same alarm train under random rotations. A budget is written as the samples per false alarm"
     r" it allows, from 250 to 10\,000; the strict budgets are 2\,000, 5\,000 and 10\,000, and strict recall is the mean of"
     r" recall over those three. False alarms are per 1\,000 samples; at high recall they are the mean over the recall"
     r" targets 0.8 and 0.9. Square brackets hold 95\% cluster-bootstrap intervals over streams. A pair $a/b$ counts the"
     r" budgets or targets at which a channel is ahead of / behind its reference on the paired stream bootstrap, at 5\% after"
-    r" Holm's correction over all cells of one channel against one reference and one mode of a run, with 2\,000 replicates"
-    r" unless stated; at a recall target, ahead means fewer false alarms. A dash (--) is a target a detector or channel does"
-    r" not reach on every fold, or a cell that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the"
-    r" five benchmarks are those of RQ1 and RQ2, and fMoW, the sixth, enters RQ3 only. The error bit and the representation"
-    r" channel are the channels of RQ1 and RQ2. RQ3's tables use detector ANY, seed 0 and every window pair unless stated;"
-    r" there KS, MMD and BBSD read the activations or the softmax, and `PRE' and `whitened' after a test's name put it on"
-    r" UW's features without and with the whitening."
+    r" Holm's correction over all cells of one channel against one reference and one mode of a run;"
+    r" at a recall target, ahead means fewer false alarms. A dash (--) is a target not reached on every fold,"
+    r" or a cell that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the five benchmarks are"
+    r" those of RQ1 and RQ2, and fMoW, the sixth, enters RQ3 only. RQ3's tables use detector ANY, seed 0 and every window"
+    r" pair unless stated; there KS, MMD and BBSD read the activations or the softmax, and `PRE' and `whitened' after a"
+    r" test's name put it on UW's features without and with the whitening."
 )
 
 _ENV = re.compile(r"\\begin\{(table\*?|longtable)\}.*?\\end\{\1\}", re.S)
@@ -107,6 +110,7 @@ def parse(block):
     else:
         head = None
     spec = spec.replace("|", r"@{\hskip 1.5em}")           # no vertical rules: a wider gap
+    spec = ("" if spec.startswith("@{}") else "@{}") + spec + ("" if spec.endswith("@{}") else "@{}")   # rules end with the text
     return dict(label=label, title=" ".join(title.split()), notes=" ".join(notes.split()), spec=spec, body=body.strip("\n"),
                 long=long, head=head)
 
