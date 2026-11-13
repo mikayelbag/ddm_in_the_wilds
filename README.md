@@ -143,8 +143,8 @@ python scripts/check_paper_tables.py OLD.tex   # optional: no number of an earli
 ```
 
 `paper_table_order.py` runs last. It cuts those files into tables and writes `24_appendix_tables.tex`, the tables the
-paper keeps after its references, `supplement_tables.tex`, every other table, numbered S1, S2 and so on, and
-`25_supplement_numbers.tex`, the S-numbers the text cites. The two lists at its top say which table goes where and how
+paper keeps after its references (every table a claim of its text rests on), `supplement_tables.tex`, every other table, numbered S1, S2 and so on, and
+`25_supplement_numbers.tex`, the S-numbers the text may cite for further detail. The two lists at its top say which table goes where and how
 the tables sit on the page; `paper_table_style.py` holds the one style both files use (sizes, spacing, titles and notes,
 the benchmark abbreviations, the paragraph on how to read the tables). [`supplement.pdf`](supplement.pdf) is the built
 supplement: `pdflatex supplement.tex` twice in `../writing/paper/`, after `main.tex`, whose numbers it reads. Where a
