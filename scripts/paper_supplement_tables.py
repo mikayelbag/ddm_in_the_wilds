@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from paper_table_style import DASH, save_csv, short
+
 ROOT = Path(__file__).resolve().parents[1]
 RQ1, RQ2 = ROOT / "results" / "rq1", ROOT / "results" / "rq2"
 PAPER = ROOT.parent / "writing" / "paper"
@@ -19,24 +21,23 @@ ARMS = ["intact", "blocks-permuted", "shuffled"]
 
 
 def f3(v):
-    return "---" if pd.isna(v) else f"{v:.3f}"
+    return DASH if pd.isna(v) else f"{v:.3f}"
 
 
 def f2(v):
-    return "---" if pd.isna(v) else f"{v:.2f}"
+    return DASH if pd.isna(v) else f"{v:.2f}"
 
 
 def budget(t):
     return f"{int(t):,}".replace(",", "\\,")
 
 
-def table(caption, label, colspec, header, rows, size="footnotesize", sep="4pt", star=False):
-    env = "table*" if star else "table"
-    out = [f"\\begin{{{env}}}[htbp]", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
-           "\\centering", f"\\{size}", f"\\setlength{{\\tabcolsep}}{{{sep}}}",
+def table(caption, label, colspec, header, rows):
+    """A caption ("title || notes"), a label and a tabular; paper_table_style.py sets size, spacing and width."""
+    out = ["\\begin{table}", f"\\caption{{{caption}}}", f"\\label{{{label}}}",
            f"\\begin{{tabular}}{{{colspec}}}", "\\toprule", header, "\\midrule"]
     out += rows
-    out += ["\\bottomrule", "\\end{tabular}", f"\\end{{{env}}}", ""]
+    out += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
     return "\n".join(out)
 
 
@@ -46,7 +47,8 @@ def by_benchmark(rows_for):
     for i, b in enumerate(BENCH):
         if i:
             rows.append("\\midrule")
-        rows += rows_for(b)
+        rows += [r.replace(f"{b} & ", f"{short(b) if j == 0 else ''} & ", 1) if r.startswith(f"{b} & ") else r
+                 for j, r in enumerate(rows_for(b))]
     return rows
 
 
@@ -72,47 +74,65 @@ nsmall = ev[ev.small].groupby("benchmark").apply(
 ss = pd.read_csv(RQ1 / "small_subset.csv").set_index(["benchmark", "arl0 target", "detector"])
 
 rows = []
-for t in ARL0:
-    cells = []
-    for d in DET:
+for d in DET:
+    for t in ARL0:
         k = ("RxRx1", t, d)
         if k not in ss.index:
-            cells.append("---")
+            cells = [DASH] * 4
         else:
             r = ss.loc[k]
-            cells.append(f"{r['recall']:.3f} [{r['recall lo']:.2f},{r['recall hi']:.2f}] "
-                         f"({r['skill']:+.2f}) / {r['all recall']:.3f}")
-    rows.append(f"{budget(t)} & " + " & ".join(cells) + " \\\\")
+            cells = [f"{r['recall']:.3f}", f"[{r['recall lo']:.3f}, {r['recall hi']:.3f}]", f"{r['skill']:+.3f}",
+                     f"{r['all recall']:.3f}"]
+        rows.append(f"{d if t == ARL0[0] else ''} & {budget(t)} & " + " & ".join(cells) + " \\\\")
+    if d != DET[-1]:
+        rows.append("\\midrule")
 T_SMALL1 = table(
-    f"RxRx1, error bit, fixed budget: recall on the {int(nsmall['RxRx1'])} changes whose "
-    "realised error-rate difference is below 0.02, with its 95\\% cluster bootstrap interval "
-    "over streams and its skill over the rotation null in parentheses, against recall on all "
-    "6\\,000 changes (small [interval] (skill) / all), \\texttt{intact} arrangement, held-out "
-    "folds. A dash is a budget the detector cannot be calibrated to.",
-    "tab:small-rq1", "lccccc",
-    "budget & DDM & EDDM & RDDM & ADWIN & KSWIN \\\\", rows, size="scriptsize", sep="1.5pt", star=True)
+    f"Recall on small changes, RxRx1, error bit, fixed budget || Small: recall on the {int(nsmall['RxRx1'])} changes whose "
+    "realised error-rate difference is below 0.02, with its interval and its skill. All: recall on all 6\\,000 changes.",
+    "tab:small-rq1", "llcccc",
+    "detector & budget & small & interval & skill & all \\\\", rows)
+save_csv("tab:small-rq1", ss.reset_index())
 
 # ------------------------------------------------------------------ RQ2 appendix dump
 r2 = pd.read_csv(RQ2 / "results.csv")
 hb = r2[(r2.feed == "held") & (r2["mode"] == "budget")].copy()
 hb = hb.sort_values(["benchmark", "detector", "target", "channel"])
-CH = {"error": "error bit", "c2st": "representation"}
-lines = []
-for _, r in hb.iterrows():
-    ci = f"{r['episode recall']:.3f} [{r['recall lo']:.2f}, {r['recall hi']:.2f}]"
-    delay = "--" if pd.isna(r["mean delay"]) else f"{r['mean delay']:,.0f}"
-    sm = f"{r['recall on small drifts']:.3f}" if r["small drift events"] >= 30 else "--"
-    lines.append(f"{r['benchmark']} & {CH[r['channel']]} & {r['detector']} & "
-                 f"{budget(r['target'])} & {ci} & {delay} & {r['achieved fa per 1000']:.2f} & "
-                 f"{r['skill']:.3f} & {sm} \\\\")
-head = ("benchmark & channel & detector & budget & recall [95\\% CI] & delay & FA / 1\\,000 "
+save_csv("tab:rq2-modeA", hb)
+
+
+def _side(r):
+    """One channel's cells at one benchmark, detector and budget; dashes where the detector cannot be calibrated."""
+    if r is None:
+        return [DASH] * 5
+    delay = DASH if pd.isna(r["mean delay"]) else budget(round(r["mean delay"]))
+    sm = f"{r['recall on small drifts']:.3f}" if r["small drift events"] >= 30 else DASH
+    return [f"{r['episode recall']:.3f} [{r['recall lo']:.3f}, {r['recall hi']:.3f}]", delay,
+            f"{r['achieved fa per 1000']:.3f}", f"{r['skill']:+.3f}", sm]
+
+
+lines, seen = [], set()
+for b in BENCH:
+    for d in DET:
+        both = {c: hb[(hb.benchmark == b) & (hb.detector == d) & (hb.channel == c)].set_index("target") for c in ("error", "c2st")}
+        first = True
+        for t in ARL0:
+            sides = [both[c].loc[t] if t in both[c].index else None for c in ("error", "c2st")]
+            if sides[0] is None and sides[1] is None:
+                continue
+            seen |= {(b, d, t, c) for c, x in zip(("error", "c2st"), sides) if x is not None}
+            lines.append(f"{short(b) if first and d == DET[0] else ''} & {d if first else ''} & {budget(t)} & "
+                         + " & ".join(_side(sides[0]) + _side(sides[1])) + " \\\\")
+            first = False
+assert len(seen) == len(hb), "a row of the held feed is missing from the table"
+head = ("& & & \\multicolumn{5}{c}{error bit} & \\multicolumn{5}{c}{representation} \\\\\n"
+        "\\cmidrule(lr){4-8}\\cmidrule(lr){9-13}\n"
+        "benchmark & detector & budget & recall & delay & false alarms & skill & small & recall & delay & false alarms "
         "& skill & small \\\\")
 A2 = ("% RQ2 result table, generated by ddm_in_the_wilds/scripts/paper_supplement_tables.py "
       "from results/rq2/results.csv.\n\n"
-      "\\begin{longtable}{lllrlrrrr}\n"
-      "\\caption{RQ2, fixed budget, held feed: every benchmark, channel, detector and budget. "
-      "Recall with its 95\\% cluster bootstrap interval, mean delay in samples, false alarms per "
-      "1\\,000, skill over the rotation null, and on RxRx1 and Camelyon17 the recall on the changes whose "
+      "\\begin{longtable}{lllcrrrrcrrrr}\n"
+      "\\caption{RQ2 at a fixed budget, held feed: every benchmark, detector and budget on both channels || "
+      "Recall with its interval. Delay: mean, in samples. Small: on RxRx1 and Camelyon17, recall on the changes whose "
       "error-rate difference is below 0.02.}\\label{tab:rq2-modeA}\\\\\n"
       "\\toprule\n" + head + "\n\\midrule\n\\endfirsthead\n\\toprule\n" + head
       + "\n\\midrule\n\\endhead\n" + "\n".join(lines) + "\n\\bottomrule\n\\end{longtable}\n")
@@ -129,15 +149,14 @@ for d in DET:
                 f"{f3(unp.loc[(d, 'error'), 'mean'])} ({int(unp.loc[(d, 'error'), 'size'])}) & "
                 f"{f3(unp.loc[(d, 'c2st'), 'mean'])} ({int(unp.loc[(d, 'c2st'), 'size'])}) \\\\")
 T_DETPAIR = table(
-    "Per-detector channel contrast, held feed. Paired: mean recall over the $n$ budgets at "
+    "Channel contrast per detector, held feed, fixed budget || Paired: mean recall over the $n$ budgets at "
     "which the detector can be calibrated on both channels, the gain, and the decided "
     "comparisons won by the representation channel. Unpaired: mean over every budget each channel "
     "reaches, with that count in parentheses.",
     "tab:rq2detpair", "lc ccc c cc",
     "& & \\multicolumn{4}{c}{paired} & \\multicolumn{2}{c}{unpaired} \\\\\n"
     "\\cmidrule(lr){3-6}\\cmidrule(lr){7-8}\n"
-    "detector & $n$ & error bit & representation & gain & wins & error bit & representation \\\\", rows,
-    size="scriptsize", sep="3pt")
+    "detector & $n$ & error bit & representation & gain & wins & error bit & representation \\\\", rows)
 
 # ------------------------------------------------------------------ inline: feeds
 fc = pd.read_csv(RQ2 / "feed_comparison.csv").set_index("feed")
@@ -152,16 +171,15 @@ for f in ["held", "point", "every"]:
                 f"{c['mean'] - e['mean']:+.3f} & {q['small ratio']:.2f} & "
                 f"{q['delay error'] - q['delay c2st']:+.0f} \\\\")
 T_FEEDS = table(
-    "The three feeds. Paired: budgets where both channels have a number, the mean gain in "
-    "recall and the decided comparisons the representation channel wins. Unpaired: mean recall over every "
-    "budget each channel reaches, with the count in parentheses. Small: ratio of activation "
-    "to error-bit recall on changes below 0.02 in error rate on RxRx1 and Camelyon17, paired. Delay: samples "
-    "by which the representation channel leads on the paired budgets.",
+    "The three feeds of the representation channel, fixed budget || Paired: the $n$ budgets where both channels have a "
+    "number, the mean gain in recall and the decided comparisons the representation channel wins. Unpaired: mean recall "
+    "over every budget each channel reaches, the count in parentheses, and their difference. Small: ratio of "
+    "representation to error-bit recall on changes below 0.02 in error rate on RxRx1 and Camelyon17, paired. Delay: "
+    "samples by which the representation channel leads on the paired budgets.",
     "tab:rq2-feeds", "lccc ccc cc",
     "& \\multicolumn{3}{c}{paired} & \\multicolumn{3}{c}{unpaired} & & \\\\\n"
     "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}\n"
-    "feed & $n$ & gain & wins & error bit & representation & gain & small & delay \\\\", rows,
-    size="scriptsize", sep="3pt")
+    "feed & $n$ & gain & wins & error bit & representation & gain & small & delay \\\\", rows)
 
 # ------------------------------------------------------------------ A3: provenance tables
 # budget holds: achieved / target samples per false alarm, intact, held-out
@@ -173,18 +191,17 @@ def _transfer(b):
             continue
         r = rat.loc[(b, t)]
         vals = r.dropna()
-        spread = f"{vals.max() / vals.min():.2f}" if len(vals) > 1 else "---"
+        spread = f"{vals.max() / vals.min():.2f}" if len(vals) > 1 else DASH
         out.append(f"{b} & {budget(t)} & " + " & ".join(f2(r.get(d)) for d in DET)
                    + f" & {spread} \\\\")
     return out
 T_TRANSFER = table(
-    "The budget holds: achieved samples per false alarm on the held-out folds divided by the "
-    "target, \\texttt{intact} arrangement, every fixed-budget point. Above 1 is "
-    "quieter than the budget. Spread is the largest ratio in the cell over the smallest. A "
-    "dash is a target the detector cannot be calibrated to.",
+    "Calibration transfer, error bit: achieved over target samples per false alarm || Every fixed-budget point. "
+    "Above 1 is quieter than the budget. Spread: the largest ratio in the cell over the smallest.",
     "tab:transfer", "llrrrrrr",
     "benchmark & budget & DDM & EDDM & RDDM & ADWIN & KSWIN & spread \\\\",
-    by_benchmark(_transfer), size="scriptsize", sep="4pt")
+    by_benchmark(_transfer))
+save_csv("tab:transfer", rat.reset_index())
 
 # skill per complete cell, RQ1
 pi = pd.read_csv(RQ1 / "primary_intact.csv")
@@ -196,26 +213,26 @@ def _skill(b):
         if (b, t) not in sk.index:
             continue
         out.append(f"{b} & {budget(t)} & " + " & ".join(
-            f"{sk.loc[(b, t), d]:+.3f} ({nl.loc[(b, t), d]:.2f})" for d in DET) + " \\\\")
+            f"{sk.loc[(b, t), d]:+.3f} ({nl.loc[(b, t), d]:.3f})" for d in DET) + " \\\\")
     return out
 T_SKILL = table(
-    "Skill over the rotation null at a fixed budget, complete cells, \\texttt{intact} "
-    "arrangement, held-out folds: recall minus the mean recall of the same alarm train at 100 "
-    "random rotations, with that null recall in parentheses.",
+    "Skill at a fixed budget, error bit, complete cells || In parentheses: the rotated recall that skill subtracts, "
+    "the mean over 100 random rotations.",
     "tab:skill-rq1", "llccccc",
     "benchmark & budget & DDM & EDDM & RDDM & ADWIN & KSWIN \\\\",
-    by_benchmark(_skill), size="scriptsize", sep="3pt")
+    by_benchmark(_skill))
+save_csv("tab:skill-rq1", pi)
 
 # tuning-to-held-out gap per detector
 g = so.groupby("detector").optimism
 rows = [f"{d} & {int(g.size()[d])} & {g.median()[d]:+.3f} & {g.mean()[d]:+.3f} & "
         f"{g.quantile(0.9)[d]:+.3f} & {g.max()[d]:+.3f} \\\\" for d in DET]
 T_OPT = table(
-    "Tuning-fold recall minus held-out recall of the selected configuration, per detector, "
-    "over every fixed-budget point and fold on the \\texttt{intact} arrangement "
-    "($n$ fold-points). A positive value is optimism the grid bought on the tuning folds.",
+    "Tuning-fold minus held-out recall of the selected configuration, error bit || Per detector, over the $n$ "
+    "fixed-budget points and folds. A positive value is optimism the grid bought on the tuning folds.",
     "tab:optimism", "lrrrrr",
-    "detector & $n$ & median & mean & 90th pct. & max \\\\", rows, size="scriptsize")
+    "detector & $n$ & median & mean & 90th pct. & max \\\\", rows)
+save_csv("tab:optimism", so)
 
 # arrangement contrast, all budgets
 def _texture(b):
@@ -225,25 +242,25 @@ def _texture(b):
         for d in DET:
             k = (b, float(t), d)
             if k not in arr.index or pd.isna(arr.loc[k, "intact"]):
-                cells.append("--- & ---")
+                cells.append(f"{DASH} & {DASH}")
                 continue
             row = arr.loc[k]
             diff = [row["intact"] - row[arm] for arm in ("blocks-permuted", "shuffled")]
-            cells.append(" & ".join("---" if np.isnan(v) else f"{v:+.2f}" for v in diff))
+            cells.append(" & ".join(DASH if np.isnan(v) else f"{v:+.3f}" for v in diff))
         out.append(f"{b} & {budget(t)} & " + " & ".join(cells) + " \\\\")
     return out
 T_TEXTURE = table(
-    "The texture control at every budget: held-out recall on \\texttt{intact} minus recall on "
-    "\\texttt{blocks-permuted} (b) and minus recall on \\texttt{shuffled} (s), each arrangement "
-    "calibrated to its own budget. A dash is a cell the detector cannot be calibrated to on "
-    "one of the arrangements.",
+    "The texture control, error bit: recall on \\texttt{intact} minus recall on the other arrangements || b: minus "
+    "\\texttt{blocks-permuted}; s: minus \\texttt{shuffled}; each arrangement calibrated to its own budget. A dash "
+    "also where the detector cannot be calibrated on one of the arrangements.",
     "tab:texture", "ll rr rr rr rr rr",
     "& & \\multicolumn{2}{c}{DDM} & \\multicolumn{2}{c}{EDDM} & \\multicolumn{2}{c}{RDDM} & "
     "\\multicolumn{2}{c}{ADWIN} & \\multicolumn{2}{c}{KSWIN} \\\\\n"
     "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}\\cmidrule(lr){9-10}"
     "\\cmidrule(lr){11-12}\n"
     "benchmark & budget & b & s & b & s & b & s & b & s & b & s \\\\",
-    by_benchmark(_texture), size="scriptsize", sep="3pt")
+    by_benchmark(_texture))
+save_csv("tab:texture", arr.reset_index())
 
 # RQ2 fixed-recall cost per detector
 rr = r2[(r2.feed == "held") & (r2["mode"] == "recall")]
@@ -258,18 +275,18 @@ def _cost(b):
             k = (b, t, d)
             e = cost.loc[k, "error"] if k in cost.index else np.nan
             c = cost.loc[k, "c2st"] if k in cost.index else np.nan
-            cells.append(f"{f2(e)} / {f2(c)}")
+            cells.append(f"{f3(e)} / {f3(c)}")
         m = med.loc[(b, t)]
         out.append(f"{b} & {t:.1f} & " + " & ".join(cells)
-                   + f" & {m['error']:.2f} / {m['c2st']:.2f} \\\\")
+                   + f" & {m['error']:.3f} / {m['c2st']:.3f} \\\\")
     return out
 T_COST2 = table(
-    "RQ2, fixed recall, held feed: false alarms per 1\\,000 spent to reach each target on the "
-    "error bit / on the representation channel, per detector and as the median over the five. A dash is "
-    "a target the detector cannot reach on that channel.",
+    "Cost of a fixed recall on the two channels, held feed || False alarms per 1\\,000 samples spent to reach each "
+    "target, on the error bit / on the representation channel, per detector and as the median over the five.",
     "tab:rq2cost", "ll ccccc c",
     "benchmark & recall & DDM & EDDM & RDDM & ADWIN & KSWIN & median \\\\",
-    by_benchmark(_cost), size="scriptsize", sep="3pt")
+    by_benchmark(_cost))
+save_csv("tab:rq2cost", cost.reset_index())
 
 # every window pair of the null check
 nc = pd.read_csv(RQ2 / "null_check.csv")
@@ -281,12 +298,13 @@ def _null(b):
             f"{row['shuffled']:.3f} \\\\" for (bb, R, T), row in ncp.iterrows() if bb == b]
 sh = nc[nc.arrangement == "shuffled"]
 T_NULL = table(
-    "Share of in-domain positions at which the score clears $\\tau(T)$, every window pair in "
-    "the grid, against a nominal 0.05. Coverage is $(R + T)$ as a fraction of one domain. "
+    "Rejection rate between changes, every window pair || Share of in-domain positions at which the score clears "
+    "$\\tau(T)$, against a nominal 0.05. Coverage: $(R + T)$ as a fraction of one domain. "
     "Intact uses every stream, shuffled twelve, or all of them where there are fewer.",
     "tab:null-full", "lrrrrr",
     "benchmark & $R$ & $T$ & coverage & intact & shuffled \\\\",
-    by_benchmark(_null), size="scriptsize")
+    by_benchmark(_null))
+save_csv("tab:null-full", nc)
 
 A3 = ("% Provenance tables, generated by ddm_in_the_wilds/scripts/paper_supplement_tables.py "
       "from results/rq1 and results/rq2.\n\n"
