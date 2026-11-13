@@ -241,6 +241,22 @@ if (RES / "random" / "results.csv").exists():
         out.append(r"\midrule" if b != bench_r[-1] else r"\bottomrule")
     out += [r"\end{tabular}", r"\end{table}", ""]
 
+    # the same runs, strict recall only: the means the text quotes, small enough for the paper
+    folded = ["uw", "px", "pu", "cpu"]
+    out += [r"\begin{table}[t]",
+            r"\caption{Strict recall with random and with contiguous cross-fitting folds || Mean over the three strict budgets"
+            r" of the rows of Table~\ref{tab:rq3blocked}; contiguous folds are the main run's.}",
+            r"\label{tab:rq3folds}",
+            r"\begin{tabular}{l" + "c" * len(folded) + "|" + "c" * len(folded) + "}", r"\toprule",
+            r" & \multicolumn{%d}{c}{random} & \multicolumn{%d}{c}{contiguous} \\" % (len(folded), len(folded)),
+            r"\cmidrule(lr){2-%d}\cmidrule(lr){%d-%d}" % (1 + len(folded), 2 + len(folded), 1 + 2 * len(folded)),
+            " & " + " & ".join(NAME[c] for c in folded * 2) + r" \\", r"\midrule"]
+    for b in bench_r:
+        cells = [SHORT.get(b, b)] + [fmt(strict_recall(b, ch, rr)) for ch in folded] + [fmt(strict_recall(b, ch))
+                                                                                      for ch in folded]
+        out.append(" & ".join(cells) + r" \\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
 # ------------------------------------------------------------------ appendix: robustness
 have = [(v, name) for v, name in VARIANTS if (RES / v / "results.csv").exists()]
 if len(have) > 1:
