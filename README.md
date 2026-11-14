@@ -174,6 +174,9 @@ python scripts/rq3_save_picks.py           # the picks of a finished run (<run>/
 python scripts/rq3_block_alarms.py         # false alarms against block boundaries (results/rq3/block_alarms.csv)
 python scripts/rq3_uw_refit.py             # leave-domain-out with PRE refitted (results/rq3/domain_checks/uw_refit.csv)
 RQ3_V2=1 python scripts/rq3_shift_refit.py # the same for KS on PRE's features, whitened and not (results/rq3_v2/domain_checks_shift/shift_refit.csv)
+REFIT_STREAMS=1 python scripts/rq3_uw_refit.py             # both refits again, stream by stream, from the committed picks
+REFIT_STREAMS=1 RQ3_V2=1 python scripts/rq3_shift_refit.py   # (results/rq3_v2/domain_checks_refit/*_streams.csv.gz)
+python scripts/rq3_refit_paired.py         # UW against the KS tests after the refit, paired (results/rq3_v2/domain_checks_refit/refit_paired.csv)
 RQ3_V2=1 python scripts/rq3_fold_map.py    # the tail-mapped tests with each fold's own map (<run>/fold_map/); RQ3_SEED, RQ3_BACKBONE
 python scripts/rq3_uncapped.py signals     # KS, MMD and BBSD without the p-value cap (results/rq3_v2/); then evaluate
 python scripts/rq3_v2_tree.py              # results/rq3_v2/ as a complete tree: RQ3_RESULTS=results/rq3_v2 for the tables and figure
@@ -215,7 +218,8 @@ robustness run with `RQ3_SEED=1` or `2` and `RQ3_BENCH=camelyon17,rxrx1,terra,ci
 3. `RQ3_V2=1 python scripts/rq3_extra_channels.py shift_features`, then `shift_controls` and (seed 0) `shift_groups`.
 4. Seed 0 only: `python scripts/rq3_extra_channels.py ablation_t200`, `c2st_ax`, `statistic_split` and `uw_scale`;
    `RQ3_V2=1 python scripts/rq3_domain_checks.py`, and again with `DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre`;
-   `python scripts/rq3_uw_refit.py` and `RQ3_V2=1 python scripts/rq3_shift_refit.py`; `RQ3_V2=1 python
+   `python scripts/rq3_uw_refit.py` and `RQ3_V2=1 python scripts/rq3_shift_refit.py`, both again with `REFIT_STREAMS=1`,
+   then `python scripts/rq3_refit_paired.py`; `RQ3_V2=1 python
    scripts/rq3_online_baselines.py` (also at seeds 1 and 2) and `rq3_online_paired.py`; `rq3_selection_checks.py`,
    `rq3_uw_sensitivity.py`, `rq3_block_alarms.py`, `rq3_heldout_overlap.py` and `rq3_latency.py`.
 5. `RQ3_V2=1 python scripts/rq3_paired_bootstrap.py`, and with `PAIRED_SUITE=shift_features`: the 20,000-replicate

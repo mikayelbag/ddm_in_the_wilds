@@ -1145,6 +1145,23 @@ if (CHECKS / "lod_paired.csv").exists():
                    f" & [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
+if (RES / "domain_checks_refit" / "refit_paired.csv").exists():
+    rp = pd.read_csv(RES / "domain_checks_refit" / "refit_paired.csv")
+    rp = rp[(rp["scope"] == "strict mean") & (rp["selection"] == "refit")]
+    assert list(rp["vs"]) == ["ks_uw", "ks_pre"], list(rp["vs"])
+    save_csv("tab:rq3refitpaired", rp)
+    out += [r"\begin{table}[t]",
+            r"\caption{UW against the KS tests on PRE's features with the scored domain withheld from selection and from"
+            r" every fit on PRE || Mean over the strict budgets of six benchmarks, as in Tables~\ref{tab:rq3refit}"
+            r" and~\ref{tab:rq3shiftrefit}, with paired 95\% intervals from a bootstrap over streams, 2\,000 draws per"
+            r" benchmark. Differences: UW minus the channel; false alarms per 1\,000.}",
+            r"\label{tab:rq3refitpaired}",
+            r"\begin{tabular}{lcccc}", r"\toprule", r"against & recall & interval & false alarms & interval \\", r"\midrule"]
+    for _, x in rp.iterrows():
+        out.append(f"{NAME[x['vs']]} & {x['recall diff']:+.3f} & [{x['recall lo']:+.3f}, {x['recall hi']:+.3f}] & {x['fa diff']:+.3f}"
+                   f" & [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+
 if (RES / "statistic_split" / "results.csv").exists():
     yr, yp = load(RES / "statistic_split")
     YCH = [("axacc", "accuracy, one split"), ("axauc1", "AUC, one split"), ("axcfa", "accuracy, cross-fitted"), ("ax", "AUC, cross-fitted (AX)")]
@@ -1180,7 +1197,7 @@ def note_ceiling(text):
 
 
 POOLED_NOTE = r" KS, MMD, BBSD and the tests on PRE's features keep the pooled tail map here (Section~\ref{sec:unitaware})."
-POOLED_TABLES = "rq3lod|rq3lodshiftpaired|rq3lodpaired|rq3shiftrefit|rq3selection|rq3loweredge"
+POOLED_TABLES = "rq3lod|rq3lodshiftpaired|rq3lodpaired|rq3shiftrefit|rq3refitpaired|rq3selection|rq3loweredge"
 
 
 def note_pooled(text):

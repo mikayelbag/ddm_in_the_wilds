@@ -33,7 +33,7 @@ PAPER = [
      (["tab:rq2-feeds"], ["tab:rq2rank"]),
      (["tab:null"], ["tab:rq2detpair"])],
     ["tab:rq3adherence", "tab:rq3summary", "tab:rq3counts", "tab:rq3online",
-     (["tab:rq3onlineseeds", "tab:rq3lodpaired"], ["tab:rq3c2stax", "tab:rq3folds"]),
+     (["tab:rq3onlineseeds", "tab:rq3lodpaired", "tab:rq3refitpaired"], ["tab:rq3c2stax", "tab:rq3folds"]),
      "tab:rq3ablation", "tab:rq3split",
      (["tab:rq3shift"], ["tab:rq3shiftcounts", "tab:rq3selection"]),
      "tab:rq3shiftcontrolsruns", "tab:rq3lod", "tab:rq3refit", "tab:rq3shiftrefit", "tab:rq3domain", "tab:rq3robust"],
