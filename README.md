@@ -177,6 +177,10 @@ RQ3_V2=1 python scripts/rq3_shift_refit.py # the same for KS on PRE's features, 
 REFIT_STREAMS=1 python scripts/rq3_uw_refit.py             # both refits again, stream by stream, from the committed picks
 REFIT_STREAMS=1 RQ3_V2=1 python scripts/rq3_shift_refit.py   # (results/rq3_v2/domain_checks_refit/*_streams.csv.gz)
 python scripts/rq3_refit_paired.py         # UW against the KS tests after the refit, paired (results/rq3_v2/domain_checks_refit/refit_paired.csv)
+# LOD_MODE=recall on rq3_domain_checks.py (with DOMAIN_EXTRA=ks_uw,ks_pre), both refits and rq3_refit_paired.py: the same
+#   checks at the fixed recall targets, into *_recall files and folders beside the budget ones
+ONLINE_LOW=1 RQ3_V2=1 python scripts/rq3_online_baselines.py mmd,jang   # Cobb's and Jang's grids extended downwards (online_low/)
+RQ3_V2=1 python scripts/rq3_random_paired.py   # UW against CF with random folds, paired (results/rq3_v2/random/paired_uw_main.csv)
 RQ3_V2=1 python scripts/rq3_fold_map.py    # the tail-mapped tests with each fold's own map (<run>/fold_map/); RQ3_SEED, RQ3_BACKBONE
 python scripts/rq3_uncapped.py signals     # KS, MMD and BBSD without the p-value cap (results/rq3_v2/); then evaluate
 python scripts/rq3_v2_tree.py              # results/rq3_v2/ as a complete tree: RQ3_RESULTS=results/rq3_v2 for the tables and figure
