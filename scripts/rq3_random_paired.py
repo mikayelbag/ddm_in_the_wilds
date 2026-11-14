@@ -18,17 +18,18 @@ target). Before writing it checks that the point recall of both channels equals 
 import os
 import zlib
 
-from rq3_common import V2_ROOT, link_signals, load_notebook
+from rq3_common import ROOT as CODE_ROOT, V2_ROOT, load_notebook
 
 M = int(os.environ.get("BOOTSTRAP_M", 20000))
 load_notebook(globals())
 assert os.environ.get("RQ3_V2"), "reads the main picks of results/rq3_v2/"
 assert not VARIANT, "seed 0 only: the random-fold run exists at seed 0"
-OUT = V2_ROOT / "random" / "paired_uw_main.csv"
+SOURCE = CODE_ROOT / "results" / "rq3_v2"                 # finished picks and results, read only
+OUT = V2_ROOT / "random" / "paired_uw_main.csv"           # RQ3_OUT moves it, for a smoke run
 assert not OUT.exists(), f"{OUT} holds a finished run"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 N_ROTATIONS = 1                                   # the null is not read here
-MAIN_SIGNALS = SIGNAL_DIR
-BENCHMARKS = ["camelyon17", "rxrx1", "terra", "civil", "iwildcam"]
+BENCHMARKS = [k for k in ("camelyon17", "rxrx1", "terra", "civil", "iwildcam") if k in BENCHMARKS]   # RQ3_BENCH narrows
 KEY = {PRETTY[k]: k for k in BENCHMARKS}
 STRICT = (2000.0, 5000.0, 10000.0)
 started = time.time()
@@ -66,15 +67,15 @@ def check(cells, path, channel):
 # UW, main run
 SERIES.clear()
 build_series(["uw"])
-uw = rescore(picks_of(V2_ROOT / "chosen_configs.csv", "uw"))
-check(uw, V2_ROOT / "results.csv", "uw")
+uw = rescore(picks_of(SOURCE / "chosen_configs.csv", "uw"))
+check(uw, SOURCE / "results.csv", "uw")
 # CF, random folds: the notebook's own switch for its random-fold section
 SERIES.clear()
 SIGNAL_DIR = RESULTS / "signals" / "random"
 CV_BLOCKED = False
 build_series(["px"])
-cf = rescore(picks_of(V2_ROOT / "random" / "chosen_configs.csv", "px"))
-check(cf, V2_ROOT / "random" / "results.csv", "px")
+cf = rescore(picks_of(SOURCE / "random" / "chosen_configs.csv", "px"))
+check(cf, SOURCE / "random" / "results.csv", "px")
 print(f"rescored, {time.time() - started:.0f}s", flush=True)
 
 
