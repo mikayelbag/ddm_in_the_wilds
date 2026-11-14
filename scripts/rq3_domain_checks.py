@@ -25,6 +25,11 @@ DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre (with RQ3_V2=1) adds the shift tests on
 results/rq3_v2/signals/shift_features/, and writes to <root>/domain_checks_shift/ instead, so the files above are never
 rewritten. The whitened tests then join UW in the paired intervals and the domain-level inference. Run with
 DOMAIN_CHANNELS=uw,ks,mmd,c2stfg,<the extra channels>: the rows of uw, ks, mmd and c2stfg must equal leave_domain_out.csv.
+
+LOD_MODE=recall selects at the fixed recall targets (0.5 to 0.95: the quietest configuration whose tuning recall reaches
+the target) instead of the budgets, and writes the same files to <folder>_recall/ beside the budget folder, never into it.
+lod_paired.csv then pairs false alarms at matched targets; its summary rows are the mean over every recall target
+(scope "recall mean") in place of the strict budgets.
 """
 import json
 import os
@@ -37,6 +42,8 @@ for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 ROOT = Path(__file__).resolve().parent.parent
 os.chdir(ROOT / "notebooks")
 WORKERS = int(os.environ.get("CHECK_WORKERS", 8))
+MODE = os.environ.get("LOD_MODE", "budget")
+assert MODE in ("budget", "recall"), MODE
 N_GROUPS = 6
 N_DRAWS = 2000
 
@@ -62,14 +69,19 @@ if EXTRA:
     NEW_CHANNELS += [c for c in EXTRA if c not in NEW_CHANNELS]
     ALL_CHANNELS += [c for c in EXTRA if c not in ALL_CHANNELS]
     OUT_DIR = V2_ROOT / "domain_checks_shift"
+    assert MODE == "recall" or not (OUT_DIR / "lod_paired.csv").exists(), f"{OUT_DIR} holds a finished run"
+if MODE == "recall":
+    OUT_DIR = OUT_DIR.with_name(OUT_DIR.name + "_recall")
     assert not (OUT_DIR / "lod_paired.csv").exists(), f"{OUT_DIR} holds a finished run"
+TARGETS = ARL0_TARGETS if MODE == "budget" else RECALL_TARGETS
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES + EXTRA]
 REFERENCES = ["c2st", "c2stfg", "px"] + BASELINES + [c for c in EXTRA if not c.endswith("_uw")]
 METHODS = ["cpu", "pu", "uw"] + [c for c in EXTRA if c.endswith("_uw")]
 PAIRED_METHODS = ["uw"] + [c for c in EXTRA if c.endswith("_uw")]
 PAIRED_REFERENCES = ["pu", "px", "cpu", "c2stfg", "c2st", "error"] + BASELINES + EXTRA
-STRICT = (2000, 5000, 10000)
+STRICT = (2000, 5000, 10000) if MODE == "budget" else tuple(RECALL_TARGETS)
+SUMMARY = "strict mean" if MODE == "budget" else "recall mean"
 if os.environ.get("DOMAIN_CHANNELS"):
     CHANNELS = os.environ["DOMAIN_CHANNELS"].split(",")
     REFERENCES = [c for c in REFERENCES if c in CHANNELS]
@@ -187,18 +199,18 @@ for k in BENCHMARKS:
         index = [(det, v, c) for det, v in members for c in range(len(CONFIGS[("held", k, det)]))]
         P = np.concatenate([sweep[(k, v, det)][0] for det, v in members])
         Q = np.concatenate([sweep[(k, v, det)][1] for det, v in members]).astype(np.float64)
-        for A in ARL0_TARGETS:
+        for A in TARGETS:
             own, same, complete, fold_picks, group_picks = np.zeros(6), np.zeros(6), True, [], []
             for f in range(N_FOLDS):
                 other = [j for j in range(N_FOLDS) if j != f]
-                shared = p_choose(table([P[:, other].sum(axis=1)], index), "budget", A)
+                shared = p_choose(table([P[:, other].sum(axis=1)], index), MODE, A)
                 if shared is None:
                     complete = False
                     break
                 fold_picks.append(shared)
                 s = index.index(shared)
                 for g in range(G):
-                    c = p_choose(table([Q[:, other, g, 0, :].sum(axis=1)], index), "budget", A)
+                    c = p_choose(table([Q[:, other, g, 0, :].sum(axis=1)], index), MODE, A)
                     if c is None:
                         complete = False
                         continue
@@ -297,7 +309,7 @@ def paired_intervals(streams):
             if strict:
                 parts = [(replicate(b, method, A), replicate(b, ref, A)) for b, A in strict]
                 mean = lambda i, j: np.mean([p[i][j] for p in parts], axis=0)
-                rows.append(row("strict mean", len(strict), ref,
+                rows.append(row(SUMMARY, len(strict), ref,
                                 np.mean([p[0][1] for p in parts], axis=0), np.mean([p[1][1] for p in parts], axis=0),
                                 np.mean([p[0][2] for p in parts], axis=0), np.mean([p[1][2] for p in parts], axis=0),
                                 (mean(0, 0)[0], mean(0, 0)[1]), (mean(1, 0)[0], mean(1, 0)[1]), method))
@@ -309,5 +321,5 @@ streams = pd.DataFrame(stream_rows, columns=["benchmark", "channel", "target", "
 streams.to_csv(OUT_DIR / "lod_streams.csv.gz", index=False)
 paired = paired_intervals(streams)
 paired.to_csv(OUT_DIR / "lod_paired.csv", index=False)
-print(paired[paired["scope"] == "strict mean"].round(3).to_string(index=False))
+print(paired[paired["scope"] == SUMMARY].round(3).to_string(index=False))
 print(pd.DataFrame(lod_rows).groupby("channel")[["recall shared", "recall unseen"]].mean().round(3).to_string())

@@ -19,6 +19,10 @@ alarms, and writes uw_refit_streams.csv.gz to results/rq3_v2/domain_checks_refit
 of rq3_refit_paired.py. The refitted signals must exist; they are read, not recomputed.
 REFIT_PAIRS=100 keeps the pairs with T = 100; REFIT_GROUPS=0 keeps group 0, for a smoke run. REFIT_NONE=1 refits
 nothing, so its unseen column must reproduce leave_domain_out.csv.
+LOD_MODE=recall selects at the fixed recall targets (0.5 to 0.95) instead of the budgets, as rq3_domain_checks.py does
+with the same setting, and names every file above with _recall after uw_refit (uw_refit_recall.csv, ..._picks.csv,
+..._manifest.json, and with REFIT_STREAMS=1 uw_refit_recall_streams.csv.gz), so the budget files are never rewritten.
+The refitted signals are the budget run's: they are read, not recomputed.
 """
 import json
 import os
@@ -27,6 +31,9 @@ from pathlib import Path
 from rq3_common import ROOT as CODE_ROOT, link_signals, load_notebook, out_dir
 
 WITHHELD, POOL_LOG = set(), {}
+MODE = os.environ.get("LOD_MODE", "budget")
+assert MODE in ("budget", "recall"), MODE
+TAG = "uw_refit" if MODE == "budget" else "uw_refit_recall"
 
 
 def fit_rows(unit, domain, pre):
@@ -65,9 +72,12 @@ STREAMS = bool(os.environ.get("REFIT_STREAMS"))
 if STREAMS:
     STREAMS_OUT = Path(os.environ.get("RQ3_STREAMS_OUT", CODE_ROOT / "results" / "rq3_v2" / "domain_checks_refit"))
     STREAMS_OUT.mkdir(parents=True, exist_ok=True)
-    assert not (STREAMS_OUT / "uw_refit_streams.csv.gz").exists(), f"{STREAMS_OUT} holds a finished run"
-    COMMITTED_PICKS = pd.read_csv(OUT / "uw_refit_picks.csv")
-    COMMITTED_ROWS = pd.read_csv(OUT / "uw_refit.csv")
+    assert not (STREAMS_OUT / f"{TAG}_streams.csv.gz").exists(), f"{STREAMS_OUT} holds a finished run"
+    COMMITTED_PICKS = pd.read_csv(OUT / f"{TAG}_picks.csv")
+    COMMITTED_ROWS = pd.read_csv(OUT / f"{TAG}.csv")
+elif MODE == "recall":
+    assert not (OUT / f"{TAG}.csv").exists(), f"{OUT} holds a finished recall run"
+TARGETS = ARL0_TARGETS if MODE == "budget" else RECALL_TARGETS
 notebook_features, notebook_memo_ok = features, memo_ok
 
 
@@ -160,7 +170,8 @@ def streams_of_picks(k, picks, channel_of):
         done = pool.map(stream_job, jobs, chunksize=4)
     rows = []
     for (_, r), counts in zip(picks.iterrows(), done):
-        rows += [{"benchmark": r["benchmark"], "channel": channel_of(r), "selection": r["selection"], "target": int(r["target"]),
+        rows += [{"benchmark": r["benchmark"], "channel": channel_of(r), "selection": r["selection"],
+                  "target": int(r["target"]) if MODE == "budget" else float(r["target"]),
                   "fold": int(r["fold"]), "group": int(r["group"]), "stream": o, "changes": n, "caught": hit,
                   "false alarms": fa, "exposed": ex} for o, n, hit, fa, ex in counts]
     return rows
@@ -190,7 +201,7 @@ def unseen_counts(Q, index, g, A, log=None):
     own = np.zeros(6)
     for f in range(N_FOLDS):
         other = [j for j in range(N_FOLDS) if j != f]
-        c = p_choose(table([Q[:, other, g, 0, :].sum(axis=1)], index), "budget", A)
+        c = p_choose(table([Q[:, other, g, 0, :].sum(axis=1)], index), MODE, A)
         if c is None:
             return None
         own += Q[index.index(c), f, g, 1, :]
@@ -203,7 +214,7 @@ def shared_counts(P, Q, index, g, A):
     same = np.zeros(6)
     for f in range(N_FOLDS):
         other = [j for j in range(N_FOLDS) if j != f]
-        c = p_choose(table([P[:, other].sum(axis=1)], index), "budget", A)
+        c = p_choose(table([P[:, other].sum(axis=1)], index), MODE, A)
         if c is None:
             return None
         same += Q[index.index(c), f, g, 1, :]
@@ -257,7 +268,7 @@ for k in BENCHMARKS:
     print(f"  swept, {time.time() - started:.0f}s", flush=True)
     for g in wanted:
         Qr, index_r = (swept[g][1], swept[g][2]) if g in swept else (Q0, index0)
-        for A in ARL0_TARGETS:
+        for A in TARGETS:
             log_unseen, log_refit = [], []
             same, own, refit = (shared_counts(P0, Q0, index0, g, A), unseen_counts(Q0, index0, g, A, log_unseen),
                                 unseen_counts(Qr, index_r, g, A, log_refit))
@@ -272,9 +283,9 @@ for k in BENCHMARKS:
                          "fa per 1000 shared": 1000 * same[4] / same[5], "fa per 1000 unseen": 1000 * own[4] / own[5],
                          "fa per 1000 refit": 1000 * refit[4] / refit[5]})
     manifest.setdefault(k, {})["skipped"] = skipped
-    pd.DataFrame(rows).to_csv(OUT / "uw_refit.csv", index=False)
-    pd.DataFrame(pick_rows).to_csv(OUT / "uw_refit_picks.csv", index=False)
-    (OUT / "uw_refit_manifest.json").write_text(json.dumps({
+    pd.DataFrame(rows).to_csv(OUT / f"{TAG}.csv", index=False)
+    pd.DataFrame(pick_rows).to_csv(OUT / f"{TAG}_picks.csv", index=False)
+    (OUT / f"{TAG}_manifest.json").write_text(json.dumps({**({"mode": MODE} if MODE != "budget" else {}),
         "seed": SEED, "grid": {b: [list(p) for p in GRID[b]] for b in BENCHMARKS}, "refits": manifest}, indent=1, default=int))
 if STREAMS:
     st = pd.DataFrame(STREAM_ROWS)
@@ -287,9 +298,9 @@ if STREAMS:
             assert np.isclose(x["caught"] / x["changes"], row[f"recall {sel}"]), (row["benchmark"], row["group"], row["target"], sel)
             assert np.isclose(1000 * x["false alarms"] / x["exposed"], row[f"fa per 1000 {sel}"]), (row["benchmark"], row["group"], sel)
             checked += 1
-    st.to_csv(STREAMS_OUT / "uw_refit_streams.csv.gz", index=False)
+    st.to_csv(STREAMS_OUT / f"{TAG}_streams.csv.gz", index=False)
     print(f"VALIDATION uw_refit streams: {checked} group rows of uw_refit.csv reproduced; wrote {len(st)} stream rows", flush=True)
     raise SystemExit(0)
 table_out = pd.DataFrame(rows)
-strict = table_out[table_out["target"] >= 2000]
+strict = table_out[table_out["target"] >= 2000] if MODE == "budget" else table_out
 print(strict.groupby("benchmark")[["recall shared", "recall unseen", "recall refit", "fa per 1000 unseen", "fa per 1000 refit"]].mean().round(3).to_string())

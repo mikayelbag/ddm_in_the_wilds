@@ -27,6 +27,10 @@ by stream, checks the sums against shift_refit_groups.csv, and writes shift_refi
 results/rq3_v2/domain_checks_refit/ (RQ3_STREAMS_OUT moves it), the input of rq3_refit_paired.py. The refitted signals
 must exist; they are read, not recomputed.
 REFIT_GROUPS=0, REFIT_PAIRS=200 (the pairs with T = 200) and RQ3_BENCH shrink a smoke run.
+LOD_MODE=recall selects at the fixed recall targets (0.5 to 0.95) instead of the budgets, reads the unseen rows to
+reproduce from domain_checks_shift_recall/leave_domain_out.csv (rq3_domain_checks.py with the same setting), and names
+every file above with _recall after shift_refit (shift_refit_recall.csv, ..._groups.csv, ..._picks.csv, ..._map.csv,
+..._manifest.json, and with REFIT_STREAMS=1 shift_refit_recall_streams.csv.gz). The refitted signals are the budget run's.
 """
 import json
 import os
@@ -36,6 +40,9 @@ from rq3_common import ROOT as CODE_ROOT, V2_ROOT, link_signals, load_notebook, 
 
 WITHHELD, POOL_LOG = set(), {}
 assert os.environ.get("RQ3_V2"), "reads the uncapped tree"
+MODE = os.environ.get("LOD_MODE", "budget")
+assert MODE in ("budget", "recall"), MODE
+TAG = "shift_refit" if MODE == "budget" else "shift_refit_recall"
 
 
 def fit_rows(unit, domain, pre):
@@ -67,13 +74,14 @@ STREAMS = bool(os.environ.get("REFIT_STREAMS"))
 if STREAMS:
     STREAMS_OUT = Path(os.environ.get("RQ3_STREAMS_OUT", CODE_ROOT / "results" / "rq3_v2" / "domain_checks_refit"))
     STREAMS_OUT.mkdir(parents=True, exist_ok=True)
-    assert not (STREAMS_OUT / "shift_refit_streams.csv.gz").exists(), f"{STREAMS_OUT} holds a finished run"
-    COMMITTED_PICKS = pd.read_csv(SOURCE / "domain_checks_shift" / "shift_refit_picks.csv")
-    COMMITTED_ROWS = pd.read_csv(SOURCE / "domain_checks_shift" / "shift_refit_groups.csv")
+    assert not (STREAMS_OUT / f"{TAG}_streams.csv.gz").exists(), f"{STREAMS_OUT} holds a finished run"
+    COMMITTED_PICKS = pd.read_csv(SOURCE / "domain_checks_shift" / f"{TAG}_picks.csv")
+    COMMITTED_ROWS = pd.read_csv(SOURCE / "domain_checks_shift" / f"{TAG}_groups.csv")
 else:
-    assert not (OUT / "shift_refit.csv").exists(), f"{OUT} holds a finished run"
+    assert not (OUT / f"{TAG}.csv").exists(), f"{OUT} holds a finished run"
 OUT.mkdir(parents=True, exist_ok=True)
-LOD = pd.read_csv(SOURCE / "domain_checks_shift" / "leave_domain_out.csv")
+LOD = pd.read_csv(SOURCE / ("domain_checks_shift" if MODE == "budget" else "domain_checks_shift_recall") / "leave_domain_out.csv")
+TARGETS = ARL0_TARGETS if MODE == "budget" else RECALL_TARGETS
 RAW, MAPPED = V2_ROOT / "signals_raw" / "refit", V2_ROOT / "signals" / "refit"
 BASES = ["ks_uw", "ks_pre"]
 link_signals(MAPPED, SOURCE / "signals" / "shift_features", BASES)
@@ -188,7 +196,8 @@ def streams_of_picks(k, picks, channel_of):
         done = pool.map(stream_job, jobs, chunksize=4)
     rows = []
     for (_, r), counts in zip(picks.iterrows(), done):
-        rows += [{"benchmark": r["benchmark"], "channel": channel_of(r), "selection": r["selection"], "target": int(r["target"]),
+        rows += [{"benchmark": r["benchmark"], "channel": channel_of(r), "selection": r["selection"],
+                  "target": int(r["target"]) if MODE == "budget" else float(r["target"]),
                   "fold": int(r["fold"]), "group": int(r["group"]), "stream": o, "changes": n, "caught": hit,
                   "false alarms": fa, "exposed": ex} for o, n, hit, fa, ex in counts]
     return rows
@@ -218,7 +227,7 @@ def unseen_counts(Q, index, g, A, log=None):
     own = np.zeros(6)
     for f in range(N_FOLDS):
         other = [j for j in range(N_FOLDS) if j != f]
-        c = p_choose(table([Q[:, other, g, 0, :].sum(axis=1)], index), "budget", A)
+        c = p_choose(table([Q[:, other, g, 0, :].sum(axis=1)], index), MODE, A)
         if c is None:
             return None
         own += Q[index.index(c), f, g, 1, :]
@@ -231,7 +240,7 @@ def shared_counts(P, Q, index, g, A):
     same = np.zeros(6)
     for f in range(N_FOLDS):
         other = [j for j in range(N_FOLDS) if j != f]
-        c = p_choose(table([P[:, other].sum(axis=1)], index), "budget", A)
+        c = p_choose(table([P[:, other].sum(axis=1)], index), MODE, A)
         if c is None:
             return None
         same += Q[index.index(c), f, g, 1, :]
@@ -294,7 +303,7 @@ for k in BENCHMARKS:
     print(f"  swept, {time.time() - started:.0f}s", flush=True)
     for base in BASES:
         P0, Q0, index0 = base_sweeps[base]
-        for A in ARL0_TARGETS:
+        for A in TARGETS:
             pooled, complete = np.zeros((3, 6)), True
             for g in wanted:
                 Qr, index_r = (refit_sweeps[(g, base)][1], refit_sweeps[(g, base)][2]) if g in refits else (Q0, index0)
@@ -325,10 +334,10 @@ for k in BENCHMARKS:
                 assert len(old) == 1 and np.isclose(old["recall unseen"].iloc[0], row["recall unseen"]) and \
                     np.isclose(old["fa per 1000 unseen"].iloc[0], row["fa per 1000 unseen"]), (k, base, A)
     print(f"  done, {time.time() - started:.0f}s", flush=True)
-    for name, frame in (("shift_refit", pooled_rows), ("shift_refit_groups", group_rows), ("shift_refit_picks", pick_rows),
-                        ("shift_refit_map", map_rows)):
+    for name, frame in ((TAG, pooled_rows), (f"{TAG}_groups", group_rows), (f"{TAG}_picks", pick_rows),
+                        (f"{TAG}_map", map_rows)):
         pd.DataFrame(frame).to_csv(OUT / f"{name}.csv", index=False)
-    (OUT / "shift_refit_manifest.json").write_text(json.dumps({
+    (OUT / f"{TAG}_manifest.json").write_text(json.dumps({**({"mode": MODE} if MODE != "budget" else {}),
         "seed": SEED, "grid": {b: [list(p) for p in GRID[b]] for b in BENCHMARKS}, "refits": manifest,
         "map": "rq3_common.tail_score over every stream of the benchmark, as shift_features"}, indent=1, default=int))
 if STREAMS:
@@ -343,12 +352,12 @@ if STREAMS:
             assert np.isclose(x["caught"] / x["changes"], row[f"recall {sel}"]), key
             assert np.isclose(1000 * x["false alarms"] / x["exposed"], row[f"fa per 1000 {sel}"]), key
             checked += 1
-    st.to_csv(STREAMS_OUT / "shift_refit_streams.csv.gz", index=False)
+    st.to_csv(STREAMS_OUT / f"{TAG}_streams.csv.gz", index=False)
     print(f"VALIDATION shift_refit streams: {checked} group rows of shift_refit_groups.csv reproduced; wrote {len(st)} stream rows",
           flush=True)
     raise SystemExit(0)
 table_out = pd.DataFrame(pooled_rows)
 if len(table_out):
-    strict = table_out[table_out["target"] >= 2000]
+    strict = table_out[table_out["target"] >= 2000] if MODE == "budget" else table_out
     print(strict.groupby(["channel", "benchmark"])[["recall shared", "recall unseen", "recall refit", "fa per 1000 unseen",
                                                     "fa per 1000 refit"]].mean().round(3).to_string())

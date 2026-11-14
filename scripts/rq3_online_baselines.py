@@ -25,6 +25,11 @@ strictest budget on two benchmarks. RQ3_V2=1 writes to results/rq3_v2/ instead (
 
 ONLINE_FEATURES=uw runs the methods on the PRE pipeline's whitened features instead of the 32 components, and writes to
 online_uw/ beside online/, which it never rewrites.
+
+ONLINE_LOW=1 extends the threshold grids of mmd (Cobb) and jang downwards, where the first run's picks sat at the lowest
+threshold (RxRx1 at the budgets of 2 000 and 5 000): mmd gets N_LOW more thresholds on the same geometric step below its
+lowest one, jang the distances 0.02 and 0.04 below 0.06. Every threshold of the first grid is kept, so the first run's
+picks remain candidates. Writes to online_low/ beside online/, which it never rewrites.
 """
 import json
 import os
@@ -40,6 +45,8 @@ METHODS = (sys.argv[1] if len(sys.argv) > 1 else "scanb,jang,conformal,mmd").spl
 WORKERS = int(os.environ.get("ONLINE_WORKERS", 6))
 SMOKE = int(os.environ.get("ONLINE_SMOKE", 0))
 N_THETAS = 24
+LOW = bool(os.environ.get("ONLINE_LOW"))
+N_LOW = 8
 
 for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text())["cells"]):
     source = "".join(cell["source"])
@@ -62,6 +69,10 @@ ONLINE_FEATURES = os.environ.get("ONLINE_FEATURES", "mmd")    # "mmd": the 32 co
 assert ONLINE_FEATURES in ("mmd", "uw"), ONLINE_FEATURES
 if ONLINE_FEATURES == "uw":
     OUT_DIR = OUT_DIR.parent / "online_uw"
+    assert not any((OUT_DIR / f"{m}.csv").exists() for m in METHODS), f"{OUT_DIR} holds a finished method"
+if LOW:
+    assert ONLINE_FEATURES == "mmd" and set(METHODS) <= {"mmd", "jang"}, "ONLINE_LOW extends Cobb's and Jang's grids only"
+    OUT_DIR = OUT_DIR.parent / "online_low"
     assert not any((OUT_DIR / f"{m}.csv").exists() for m in METHODS), f"{OUT_DIR} holds a finished method"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -284,7 +295,11 @@ def theta_grid(values):
     v = np.asarray(values, float)
     lo, hi = np.quantile(v, 0.2), v.max()
     lo = max(lo, hi * 1e-3, 1e-6)
-    return np.geomspace(lo, hi, N_THETAS)
+    grid = np.geomspace(lo, hi, N_THETAS)
+    if LOW:                                    # the same geometric step, continued below the first grid
+        step = grid[1] / grid[0]
+        grid = np.r_[grid[0] * step ** -np.arange(N_LOW, 0, -1), grid]
+    return grid
 
 
 def configs_for(method, key):
@@ -309,7 +324,8 @@ def configs_for(method, key):
         for R in sorted({R for R, T in GRID[key]}):
             for w in (25, 50, 100, 200):
                 for lr in (0.01, 0.1):
-                    out.append(((R, w, lr), np.r_[np.arange(0.06, 0.5, 0.02), 0.49, 0.495, 0.5]))
+                    low = [0.02, 0.04] if LOW else []
+                    out.append(((R, w, lr), np.r_[low, np.arange(0.06, 0.5, 0.02), 0.49, 0.495, 0.5]))
     elif method == "conformal":
         for R in sorted({R for R, T in GRID[key]}):
             for eps in (0.2, 0.5, 0.8):

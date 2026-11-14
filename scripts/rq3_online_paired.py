@@ -9,6 +9,8 @@ and budgets of one channel against one method, and a bootstrap over domains as i
 A budget a method cannot reach on every fold has no row.
 
 Writes results/rq3/online/paired.csv. RQ3_V2=1 reads and writes results/rq3_v2/online/.
+ONLINE_LOW=1 reads Cobb's and Jang's events from online_low/ (rq3_online_baselines.py with ONLINE_LOW=1), the other two
+methods from online/, and writes online_low/paired.csv.
 """
 import json
 import os
@@ -98,7 +100,10 @@ def holm(p):
     return out
 
 
-stored = {m: np.load(OUT_DIR / f"{m}_events.npz") for m in ONLINE}
+LOW_DIR = OUT_DIR.parent / "online_low"
+assert not (os.environ.get("ONLINE_LOW") and (LOW_DIR / "paired.csv").exists()), f"{LOW_DIR} holds a finished run"
+EVENTS = {m: (LOW_DIR if os.environ.get("ONLINE_LOW") and m in ("mmd", "jang") else OUT_DIR) for m in ONLINE}
+stored = {m: np.load(EVENTS[m] / f"{m}_events.npz") for m in ONLINE}
 rng = np.random.default_rng(SEED + 7002)
 rows = []
 for k in BENCHMARKS:
@@ -153,7 +158,7 @@ out["domain p holm"] = 1.0
 for _, group in out.groupby(["channel", "vs"]):
     out.loc[group.index, "stream p holm"] = holm(group["stream p"])
     out.loc[group.index, "domain p holm"] = holm(group["domain p"])
-out.to_csv(OUT_DIR / "paired.csv", index=False)
+out.to_csv((LOW_DIR if os.environ.get("ONLINE_LOW") else OUT_DIR) / "paired.csv", index=False)
 strict = out[out["target"] >= 2000]
 print(strict.groupby(["channel", "vs"]).agg(cells=("diff", "size"), diff=("diff", "mean"),
                                             ahead=("stream p holm", lambda s: int((s < 0.05).sum()))).round(3).to_string())
