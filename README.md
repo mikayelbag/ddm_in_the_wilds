@@ -71,7 +71,7 @@ archive/              notebooks from earlier designs of the study, kept for prov
 
 ## The notebooks
 
-`notebooks/eda.ipynb` — exploratory analysis before any detector runs. Inventory of the three
+`notebooks/eda.ipynb` — exploratory analysis before any detector runs. Inventory of the
 caches, accuracy and confidence on seen and unseen domains, the per-domain error streams RQ1
 builds, how much errors cluster inside a slide, plate or camera-day (ICC and design effect), one
 full stream with its change points, and a cross-validated C2ST between domains on the frozen
@@ -83,7 +83,7 @@ and fixed recall (what does each spend in false alarms and delay?). Three within
 arrangements (`intact`, `blocks-permuted`, `shuffled`), each calibrated separately, a rotation
 null for every number, and a cluster bootstrap over whole streams. The detectors run compiled, and
 the notebook asserts that they raise the same alarms as the readable classes. ADWIN's clock starts
-at a random phase on each stream. Section 12a adds a periodic alarm as a reference, selection that
+at a random phase on each stream. Section 12a adds selection that
 never saw the scored domain, selection that never saw a change position, and Page-Hinkley and HDDM-A.
 Writes `results/rq1/` and `figures/rq1/`; ~10 min on 16 cores. `RQ1_SEED=1` or `2` redraws every
 random choice (domain orders, the blocks kept in capping, folds, clock phases, rotation offsets,
@@ -202,6 +202,31 @@ committed as `chosen_configs.csv.gz`: `gunzip -k` them before a script that read
 `RQ3_SEED=1` or `2` with `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam` runs `rq3_online_baselines.py` at another
 seed (results/rq3/seed<n>/online/). `rq3_online_paired.py` needs all four `*_events.npz` from seed 0.
 
+### Rebuilding `results/rq3_v2/`, the tree the paper reads
+
+`make rq3` (the notebook alone) writes `results/rq3/`, the run with the capped shift tests. The paper's RQ3 numbers come
+from `results/rq3_v2/`, which these steps build on top of it, in this order. Steps 1 to 3 and 5 are repeated for each
+robustness run with `RQ3_SEED=1` or `2` and `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam`, and with
+`RQ3_BACKBONE=dinov2`; the run's root is then `results/rq3_v2/<variant>/`.
+
+1. `make rq3`, or the notebook with the run's variables: signals, selection and `results/rq3/`.
+2. `python scripts/rq3_uncapped.py signals`, then `python scripts/rq3_uncapped.py evaluate`: KS, MMD and BBSD without the
+   p-value cap, into `results/rq3_v2/`.
+3. `RQ3_V2=1 python scripts/rq3_extra_channels.py shift_features`, then `shift_controls` and (seed 0) `shift_groups`.
+4. Seed 0 only: `python scripts/rq3_extra_channels.py ablation_t200`, `c2st_ax`, `statistic_split` and `uw_scale`;
+   `RQ3_V2=1 python scripts/rq3_domain_checks.py`, and again with `DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre`;
+   `python scripts/rq3_uw_refit.py` and `RQ3_V2=1 python scripts/rq3_shift_refit.py`; `RQ3_V2=1 python
+   scripts/rq3_online_baselines.py` (also at seeds 1 and 2) and `rq3_online_paired.py`; `rq3_selection_checks.py`,
+   `rq3_uw_sensitivity.py`, `rq3_block_alarms.py`, `rq3_heldout_overlap.py` and `rq3_latency.py`.
+5. `RQ3_V2=1 python scripts/rq3_paired_bootstrap.py`, and with `PAIRED_SUITE=shift_features`: the 20,000-replicate
+   p-values.
+6. `RQ3_V2=1 python scripts/rq3_fold_map.py`: the tuning-only tail map, which `RQ3_MAP=tuning` makes the main result.
+7. `python scripts/rq3_v2_tree.py`: merges and links the rest of `results/rq3/` so that `results/rq3_v2/` is complete.
+8. The tables and the RQ3 figure, as above, with `RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning`.
+
+Seeds, grids and every pick are saved with each run (`manifest.json`, `chosen_configs.csv.gz`), and each step checks the
+counts it shares with an earlier one, so a step can be rerun alone.
+
 Every number quoted in the paper is in `results/rq1/`, `results/rq2/` or `results/rq3_v2/`, which links the files of
 `results/rq3/` that the uncapped runs did not replace. `events.csv` under
 `results/rq1/` (1.8 M rows, one per scored change) is not committed; the notebook regenerates it.
@@ -234,8 +259,8 @@ eight experiments at evenly spaced positions in the error-rate ranking. The dete
 | DDM | λ_d = 3, λ_w = 2, n_min = 30 | 20 values of λ_d from 1.5 to 20 against n_min ∈ {30, 100, 300, 1000, 3000}; λ_w/λ_d at its published value | 100 |
 | EDDM | β = 0.90, warning 0.95, m_min = 30 errors | 20 values of β from 0.99 to 0.10 against the same five warm-ups; warning 0.05 above β | 100 |
 | RDDM | n_concept = 40,000 | 20 values of λ_d from 1.5 to 20 against n_concept ∈ {0.25, 0.5, 1, 4, 16} domain segments; n_stable and n_warn at their published proportion to n_concept | 100 |
-| ADWIN | | 10 values of δ_c, logarithmic from 0.9 to 1e-12, against n_win ∈ {10, 32, 100, 300, 1000} and c ∈ {8, 32, 128, 512, 2048} | 250 |
-| KSWIN | | 12 values of α_K, logarithmic from 0.5 to 1e-12, against (w, r) ∈ {(100, 30), (100, 50), (200, 60), (400, 100), (800, 200)} | 60 |
+| ADWIN | δ_c = 0.002, n_win = 10, c = 32 | 10 values of δ_c, logarithmic from 0.9 to 1e-12, against n_win ∈ {10, 32, 100, 300, 1000} and c ∈ {8, 32, 128, 512, 2048} | 250 |
+| KSWIN | α_K = 0.005, w = 100, r = 30 | 12 values of α_K, logarithmic from 0.5 to 1e-12, against (w, r) ∈ {(100, 30), (100, 50), (200, 60), (400, 100), (800, 200)} | 60 |
 
 ADWIN drops the prefix W_0 of its window W and alarms when |mean(W_0) − mean(W_1)| > sqrt((2/m) σ²_W ln(2 ln|W| / δ_c)) +
 (2/(3m)) ln(2 ln|W| / δ_c), with m = (1/n_0 + 1/n_1)^(-1) and σ²_W the variance of W; each stream starts the test interval

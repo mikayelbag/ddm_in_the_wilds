@@ -3,7 +3,8 @@
 # make figures  paper figures from the committed results (seconds)
 # make rq1      re-run RQ1 end to end (about 70 min on 16 cores)
 # make rq2      re-run RQ2 end to end (first run computes the C2ST signals)
-# make rq3      re-run RQ3 end to end (first run computes the signals; writes every pick to chosen_configs.csv)
+# make rq3      run the RQ3 notebook (first run computes the signals; writes results/rq3/, every pick in
+#               chosen_configs.csv); the paper reads results/rq3_v2/, built from it as the README's recipe says
 
 PYTHON ?= python3
 VENV   := .venv

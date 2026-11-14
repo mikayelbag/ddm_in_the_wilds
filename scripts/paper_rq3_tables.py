@@ -353,15 +353,17 @@ if online:
     recall_on = {r: np.array([on_value(r, b, "budget", t, "recall") for b, t in cells_on]) for r, _ in rows_on}
     fa_on = {r: np.array([on_value(r, b, "budget", t, "fa per 1000") for b, t in cells_on]) for r, _ in rows_on}
     shared = np.all([np.isfinite(v) for v in recall_on.values()], axis=0)
+    every_reached = bool(shared.all())     # then "reached" and "shared" would repeat "mean"
     show = lambda v: DASH if not np.isfinite(v) else f"{v:.3f}"
     names_on = " & ".join(name for _, name in rows_on)
     k = len(rows_on)
     out += [r"\begin{table*}[t]",
             r"\caption{Published online detectors against UW, UA+R and the two strongest references, strict budgets || Jang:"
             r" sequential classifier test; Cobb: kernel statistic of Cobb et al.; scan B: scan B-statistic; conformal:"
-            r" inductive conformal test, each selected under this protocol. Reached: cells with a value. Mean: over the cells"
-            r" a column reaches, so columns with different counts are not comparable. Shared: over the cells every column"
-            r" reaches, which is the comparable row.}",
+            r" inductive conformal test, each selected under this protocol. "
+            + (rf"Every column reaches all {len(cells_on)} cells; mean: over them.}}" if every_reached else
+               r"Reached: cells with a value. Mean: over the cells a column reaches, so columns with different counts are not"
+               r" comparable. Shared: over the cells every column reaches, which is the comparable row.}"),
             r"\label{tab:rq3online}", r"\begin{tabular}{ll" + "c" * k + "@{\\hskip 1.5em}" + "c" * k + "}", r"\toprule",
             rf" & & \multicolumn{{{k}}}{{c}}{{recall}} & \multicolumn{{{k}}}{{c}}{{false alarms per 1\,000}} \\",
             rf"\cmidrule(lr){{3-{2 + k}}}\cmidrule(lr){{{3 + k}-{2 + 2 * k}}}",
@@ -370,11 +372,13 @@ if online:
         out.append(" & ".join([SHORT.get(b, b) if t == STRICT[0] else "", thousands(t)] + [show(recall_on[r][i]) for r, _ in rows_on]
                               + [show(fa_on[r][i]) for r, _ in rows_on]) + r" \\")
     blank = [""] * k
-    out += [r"\midrule",
-            " & ".join([r"\multicolumn{2}{l}{reached}"] + [f"{int(np.isfinite(recall_on[r]).sum())}/{len(cells_on)}" for r, _ in rows_on] + blank) + r" \\",
-            " & ".join([r"\multicolumn{2}{l}{mean}"] + [f"{np.nanmean(recall_on[r]):.3f}" for r, _ in rows_on] + blank) + r" \\",
-            " & ".join([rf"\multicolumn{{2}}{{l}}{{{int(shared.sum())} shared}}"] + [f"{recall_on[r][shared].mean():.3f}" for r, _ in rows_on] + blank) + r" \\",
-            r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+    reached_row = " & ".join([r"\multicolumn{2}{l}{reached}"] + [f"{int(np.isfinite(recall_on[r]).sum())}/{len(cells_on)}"
+                                                               for r, _ in rows_on] + blank) + r" \\"
+    mean_row = " & ".join([r"\multicolumn{2}{l}{mean}"] + [f"{np.nanmean(recall_on[r]):.3f}" for r, _ in rows_on] + blank) + r" \\"
+    shared_row = " & ".join([rf"\multicolumn{{2}}{{l}}{{{int(shared.sum())} shared}}"]
+                            + [f"{recall_on[r][shared].mean():.3f}" for r, _ in rows_on] + blank) + r" \\"
+    out += [r"\midrule"] + ([mean_row] if every_reached else [reached_row, mean_row, shared_row]) \
+        + [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
     out += [r"\begin{table*}[t]",
             r"\caption{Published online detectors at a fixed recall || False alarms per 1\,000 samples at recall 0.8 and"
             r" 0.9, rows as in Table~\ref{tab:rq3online}.}",
@@ -760,8 +764,12 @@ has_diff = lambda v: (RES / v / "shift_features" / "paired_m20000.csv").exists()
 replicates = ", ".join(n for v, n in shift_runs if has_diff(v))
 out += [r"\begin{table*}[t]",
         r"\caption{Ahead / behind counts of the shift tests on PRE's features, five benchmarks, every run || "
-        + (rf"$M = 20\,000$ replicates at {replicates} and $2\,000$ elsewhere. " if replicates else "")
-        + r"Strict: of the 15 strict budgets. Recall: of the 30 recall targets. -- where the pair was not bootstrapped.}",
+        + (("$M = 20\\,000$ replicates in every run. " if len(replicates.split(", ")) == len(shift_runs) else
+            rf"$M = 20\,000$ replicates at {replicates} and $2\,000$ elsewhere. ") if replicates else "")
+        + r"Strict: of the 15 strict budgets. Recall: of the 30 recall targets."
+        + (r" -- where the pair was not bootstrapped." if any(
+            not ((shift[v][1]["benchmark"].isin(FIVE)) & (shift[v][1]["channel"] == c) & (shift[v][1]["vs"] == ref)).any()
+            for c, ref in counted for v, _ in shift_runs) else "") + "}",
         r"\label{tab:rq3shiftcounts}",
         r"\begin{tabular}{ll" + "cc" * len(shift_runs) + "}", r"\toprule",
         " & & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{name}}}" for _, name in shift_runs) + r" \\",

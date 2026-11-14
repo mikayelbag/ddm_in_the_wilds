@@ -22,10 +22,15 @@ Writes results/rq3_v2/domain_checks_shift/:
   shift_refit_manifest.json the PRE rows and blocks each refit kept
 The unseen columns must reproduce leave_domain_out.csv of the same folder (asserted). Raw statistics and tail scores
 of the refits: results/rq3_v2/signals_raw/refit/ and signals/refit/, not committed. RQ3_OUT redirects all of it;
+REFIT_STREAMS=1 sweeps nothing and writes nothing above: it rescores the committed picks of shift_refit_picks.csv stream
+by stream, checks the sums against shift_refit_groups.csv, and writes shift_refit_streams.csv.gz to
+results/rq3_v2/domain_checks_refit/ (RQ3_STREAMS_OUT moves it), the input of rq3_refit_paired.py. The refitted signals
+must exist; they are read, not recomputed.
 REFIT_GROUPS=0, REFIT_PAIRS=200 (the pairs with T = 200) and RQ3_BENCH shrink a smoke run.
 """
 import json
 import os
+from pathlib import Path
 
 from rq3_common import ROOT as CODE_ROOT, V2_ROOT, link_signals, load_notebook, map_signals, uncap
 
@@ -58,7 +63,15 @@ uncap(globals())
 assert not VARIANT, "seed 0 only"
 SOURCE = CODE_ROOT / "results" / "rq3_v2"
 OUT = V2_ROOT / "domain_checks_shift"
-assert not (OUT / "shift_refit.csv").exists(), f"{OUT} holds a finished run"
+STREAMS = bool(os.environ.get("REFIT_STREAMS"))
+if STREAMS:
+    STREAMS_OUT = Path(os.environ.get("RQ3_STREAMS_OUT", CODE_ROOT / "results" / "rq3_v2" / "domain_checks_refit"))
+    STREAMS_OUT.mkdir(parents=True, exist_ok=True)
+    assert not (STREAMS_OUT / "shift_refit_streams.csv.gz").exists(), f"{STREAMS_OUT} holds a finished run"
+    COMMITTED_PICKS = pd.read_csv(SOURCE / "domain_checks_shift" / "shift_refit_picks.csv")
+    COMMITTED_ROWS = pd.read_csv(SOURCE / "domain_checks_shift" / "shift_refit_groups.csv")
+else:
+    assert not (OUT / "shift_refit.csv").exists(), f"{OUT} holds a finished run"
 OUT.mkdir(parents=True, exist_ok=True)
 LOD = pd.read_csv(SOURCE / "domain_checks_shift" / "leave_domain_out.csv")
 RAW, MAPPED = V2_ROOT / "signals_raw" / "refit", V2_ROOT / "signals" / "refit"
@@ -137,6 +150,51 @@ def sweep_job(job):
                 for side, bm, sm in ((0, ~touch_all[g], ~seg), (1, touch_all[g], seg)):
                     grouped[c, f, g, side] += (bm.sum(), caught[bm].sum(), delay[bm].sum(), (caught & bm).sum(), fa[sm].sum(), lengths[sm].sum())
     return plain, grouped
+
+
+def stream_job(job):
+    """One pick on its fold's streams: per stream, the four counts on the changes and stretches touching group g, as
+    sweep_job adds them up (changes, caught, false alarms, exposed samples)."""
+    k, det, v, c, f, g = job
+    delta_max, n0 = DELTA_MAX[k], WARMUP[k]
+    config = CONFIGS[("held", k, det)][c]
+    gmap = groups_of(k)
+    out = []
+    for o in FOLDS[k][f]:
+        order = ORDERS[k][o]
+        values, scale = p_input(k, o, v, det)
+        full = SIGNALS[(k, o)]["boundaries"] - n0
+        keep = full >= 0
+        b = full[keep]
+        inside = np.array([gmap[d] for d in order]) == g
+        touch = (inside[:-1] | inside[1:])[keep]
+        first = len(order) - 1 - len(b)
+        lengths = np.diff(np.r_[0, b, len(values) * scale])
+        seg = inside[first:]
+        alarms = run_det(det, values, config, stream=o) * scale
+        r = score_alarms(alarms, b, delta_max, len(values) * scale)
+        caught = r["caught"]
+        false_alarms = np.delete(alarms, np.searchsorted(alarms, b[caught], side="left"))
+        fa = np.bincount(np.searchsorted(b, false_alarms, side="right"), minlength=len(b) + 1)
+        out.append((o, int(touch.sum()), int(caught[touch].sum()), int(fa[seg].sum()), float(lengths[seg].sum())))
+    return out
+
+
+def streams_of_picks(k, picks, channel_of):
+    """Stream rows of every committed pick of benchmark k; channel_of(row) names the output channel."""
+    jobs = [(k, r["pick detector"], r["variant"], int(r["config index"]), int(r["fold"]), int(r["group"]))
+            for _, r in picks.iterrows()]
+    with Pool(NJ) as pool:
+        done = pool.map(stream_job, jobs, chunksize=4)
+    rows = []
+    for (_, r), counts in zip(picks.iterrows(), done):
+        rows += [{"benchmark": r["benchmark"], "channel": channel_of(r), "selection": r["selection"], "target": int(r["target"]),
+                  "fold": int(r["fold"]), "group": int(r["group"]), "stream": o, "changes": n, "caught": hit,
+                  "false alarms": fa, "exposed": ex} for o, n, hit, fa, ex in counts]
+    return rows
+
+
+STREAM_ROWS = []
 
 
 def table(aggs, index):
@@ -226,6 +284,11 @@ for k in BENCHMARKS:
     SERIES.clear()
     build_series(BASES + [n for g in refits for n in refits[g].values()])
     BENCHMARKS = every_bench
+    if STREAMS:
+        mine = COMMITTED_PICKS[COMMITTED_PICKS["benchmark"] == PRETTY[k]]
+        STREAM_ROWS += streams_of_picks(k, mine, lambda r: r["channel"])
+        print(f"  {len(mine)} picks rescored by stream, {time.time() - started:.0f}s", flush=True)
+        continue
     base_sweeps = {base: sweep_channel(k, base, wanted) for base in BASES}
     refit_sweeps = {(g, base): sweep_channel(k, name, [g]) for g in refits for base, name in refits[g].items()}
     print(f"  swept, {time.time() - started:.0f}s", flush=True)
@@ -268,6 +331,22 @@ for k in BENCHMARKS:
     (OUT / "shift_refit_manifest.json").write_text(json.dumps({
         "seed": SEED, "grid": {b: [list(p) for p in GRID[b]] for b in BENCHMARKS}, "refits": manifest,
         "map": "rq3_common.tail_score over every stream of the benchmark, as shift_features"}, indent=1, default=int))
+if STREAMS:
+    st = pd.DataFrame(STREAM_ROWS)
+    sums = st.groupby(["benchmark", "channel", "group", "target", "selection"])[["changes", "caught", "false alarms", "exposed"]].sum()
+    checked = 0
+    for _, row in COMMITTED_ROWS[COMMITTED_ROWS["benchmark"].isin(set(st["benchmark"]))].iterrows():
+        for sel in ("unseen", "refit"):
+            x = sums.loc[(row["benchmark"], row["channel"], row["group"], row["target"], sel)]
+            key = (row["benchmark"], row["channel"], row["group"], row["target"], sel)
+            assert x["changes"] == row["changes"], key
+            assert np.isclose(x["caught"] / x["changes"], row[f"recall {sel}"]), key
+            assert np.isclose(1000 * x["false alarms"] / x["exposed"], row[f"fa per 1000 {sel}"]), key
+            checked += 1
+    st.to_csv(STREAMS_OUT / "shift_refit_streams.csv.gz", index=False)
+    print(f"VALIDATION shift_refit streams: {checked} group rows of shift_refit_groups.csv reproduced; wrote {len(st)} stream rows",
+          flush=True)
+    raise SystemExit(0)
 table_out = pd.DataFrame(pooled_rows)
 if len(table_out):
     strict = table_out[table_out["target"] >= 2000]

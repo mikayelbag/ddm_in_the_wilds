@@ -1,7 +1,7 @@
 """The two RQ2 figures for the paper, read from results/rq2/.
 
 Figure 1: share of domain changes caught against the false-alarm budget, the error bit
-          against the activation signal, three benchmarks.
+          against the representation channel, every benchmark.
 Figure 2: what a fixed recall costs on each channel, per detector and benchmark, as samples
           per false alarm (up = quieter).
 Figure 3 (not in the paper): mean recall per detector on the paired budgets.
@@ -24,7 +24,7 @@ OUT = FIGURES / "rq2"
 BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam"]
 DETECTORS = ["DDM", "EDDM", "RDDM", "ADWIN", "KSWIN"]
 CHANNELS = ["error", "c2st"]
-LABEL = {"error": "error bit", "c2st": "activations"}
+LABEL = {"error": "error bit", "c2st": "representation channel"}
 
 # Two series, so two hues that read as opposite: pairwise OKLab distance 33.6 normal
 # vision, 24.7 under simulated protanopia.
