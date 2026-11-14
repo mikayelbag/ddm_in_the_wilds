@@ -124,6 +124,12 @@ pri = pd.read_csv(RQ1 / "primary_intact.csv")
 iso = pd.read_csv(RQ1 / "iso_recall.csv").set_index(["benchmark", "target recall"])
 BUD, REC = [1000, 5000], [0.5, 0.8]
 NAMES = ["Page-Hinkley", "HDDM-A", "ADWIN", "KSWIN"]
+# cells of the 30 at a fixed budget, intact arrangement, where either detector catches more than the best of the five
+_five = pd.read_csv(RQ1 / "results.csv").query("arm == 'intact' and mode == 'budget'")
+_best = _five.groupby(["benchmark", "target"])["episode recall"].max()
+_extra = ext[ext["mode"] == "budget"].set_index(["benchmark", "target"])["recall"]
+EXTRA_CELLS = len(_best)
+EXTRA_LEADS = int(sum(_extra.loc[k].max() > v + 1e-12 for k, v in _best.items() if k in _extra.index))
 
 
 def cell(frame, b, mode, target, column):
@@ -155,7 +161,9 @@ for b in BENCH:
 (PAPER / "20_t_references.tex").write_text(GEN + "\n".join([
     r"\begin{table}[t]",
     r"\caption{Page--Hinkley and HDDM-A against the two leaders, error bit || Left: recall at budgets of 1\,000 and"
-    r" 5\,000 samples per false alarm. Right: false alarms per 1\,000 samples at recall 0.5 and 0.8.}",
+    r" 5\,000 samples per false alarm. Right: false alarms per 1\,000 samples at recall 0.5 and 0.8. Of the"
+    rf" {EXTRA_CELLS} benchmark-by-budget cells, Page--Hinkley or HDDM-A catches more than the best of the five detectors"
+    rf" in {EXTRA_LEADS or 'none'}.}}",
     r"\label{tab:references}",
     r"\begin{tabular}{llrr|rr}", r"\toprule",
     r"benchmark & detector & 1\,000 & 5\,000 & 0.5 & 0.8 \\", r"\midrule", *rows[:-1],

@@ -76,7 +76,7 @@ READING = (
     r" Holm's correction over all cells of one channel against one reference and one mode of a run;"
     r" at a recall target, ahead means fewer false alarms. A dash (--) is a target not reached on every fold,"
     r" or a cell that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the five benchmarks are"
-    r" those of RQ1 and RQ2, and fMoW, the sixth, enters RQ3 only. RQ3's tables use detector ANY, seed 0 and every window"
+    r" those of RQ1 and RQ2, and fMoW is the sixth. RQ3's tables use detector ANY, seed 0 and every window"
     r" pair unless stated; there KS, MMD and BBSD read the activations or the softmax, and `PRE' and `whitened' after a"
     r" test's name put it on UW's features without and with the whitening."
 )

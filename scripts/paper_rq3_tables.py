@@ -671,12 +671,12 @@ def against(rows, r, p, ref, benchmarks, means):
     return body
 
 
-t200_means = [("mean of five", T200), ("without fMoW", [b for b in T200 if b != "fMoW"])]
+t200_means = [("mean, five with $T = 200$", T200), ("without fMoW", [b for b in T200 if b != "fMoW"])]
 abl_cols = len(ABL_T200) + 1
 out += [r"\begin{table*}[t]",
         r"\caption{What the whitening adds: UW against its controls, by window length || Top: the window pairs with $T = 100$"
         r" only, so these numbers are not those of Table~\ref{tab:rq3summary}. Bottom: the pairs $(200, 200)$, $(400, 200)$"
-        r" and $(800, 200)$; RxRx1 has no such pair, so the five there are not the five of RQ1 and RQ2. UW: whitened by the"
+        r" and $(800, 200)$; RxRx1 has no such pair, so its five benchmarks are not the five of RQ1 and RQ2. UW: whitened by the"
         r" between-block covariance. Placebo: the same with rows dealt to blocks at random. Total: whitened by the total"
         r" covariance on PRE. PRE: UW's features unwhitened. AX: 64 principal components of the activations. CF: as in"
         r" Section~\ref{sec:unitaware}. In parentheses: strict budgets of three at which the channel is ahead of / behind UW.}",

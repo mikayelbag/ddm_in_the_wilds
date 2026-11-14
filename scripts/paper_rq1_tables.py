@@ -34,11 +34,13 @@ for b in BENCH:
     for t in complete:
         sub = budget[(budget["benchmark"] == b) & (budget["target"] == t)].set_index("detector")
         best = sub["episode recall"].max()
+        tied = sub[np.isclose(sub["episode recall"], best)]
+        leader = tied["mean delay"].idxmin()          # a tie in recall goes to the shorter mean delay, as in the ranking
         parts = []
         for d in DETS:
             r = sub.loc[d]
             v = f"{r['episode recall']:.3f}"
-            v = rf"\textbf{{{v}}}" if np.isclose(r["episode recall"], best) else v
+            v = rf"\textbf{{{v}}}" if d == leader else v
             parts.append(f"{v} [{r['recall lo']:.3f}, {r['recall hi']:.3f}]")
         rows.append(f"{short(b) if first else ''} & {thousands(t)} & " + " & ".join(parts) + r" \\")
         first = False
@@ -47,7 +49,8 @@ rows[-1] = r"\bottomrule"
 per_cell = ", ".join(f"{short(b)} {thousands(events[b])}" for b in BENCH)
 T1 = rf"""\begin{{table*}}[t]
 \caption{{Recall at a fixed budget, error bit, complete cells || Recall with its interval. Changes scored per cell:
-{per_cell}. Bold: the highest of the cell.}}
+{per_cell}. Bold: the highest of the cell; a tie in recall goes to the
+shorter mean delay.}}
 \label{{tab:recall}}
 \begin{{tabular}}{{llccccc}}
 \toprule
