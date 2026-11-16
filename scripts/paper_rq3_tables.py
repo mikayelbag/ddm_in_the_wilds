@@ -9,7 +9,8 @@ paper_table_order.py puts the tables in the paper's appendix or in the supplemen
                          random against contiguous cross-fitting folds (results/rq3/random/);
                          robustness over seeds and backbones (results/rq3/<variant>/);
                          ahead and behind counts per run; budget adherence; the whitening ablation;
-                         published online detectors (results/rq3/online/);
+                         published online detectors (results/rq3/online/; Cobb and Jang from online_low/,
+                         their grids extended, where it exists);
                          leave-domain-out and domain-level inference (results/rq3/domain_checks/);
                          UW's settings, other selection rules, online detectors at other seeds and
                          latency (results/rq3/sensitivity/, selection_checks.csv, seed<n>/online/,
@@ -23,8 +24,10 @@ paper_table_order.py puts the tables in the paper's appendix or in the supplemen
                          (domain_checks/lod_paired.csv), accuracy or AUC against one split or cross-fitting
                          (statistic_split/) and UW's scale (uw_scale/); KS and MMD under the placebo and total
                          whitenings (shift_controls/), KS on parts of PRE's features (shift_groups/), the shift tests
-                         under leave-domain-out with paired intervals (domain_checks_shift/), and scan B and Cobb on
-                         PRE's whitened features (online_uw/).
+                         under leave-domain-out with paired intervals (domain_checks_shift/), scan B and Cobb on
+                         PRE's whitened features (online_uw/), the fixed-recall contrasts out of sample
+                         (domain_checks_shift_recall/lod_paired.csv, domain_checks_refit/refit_paired_recall.csv) and UW
+                         against CF with random folds paired over streams (random/paired_uw_main.csv).
 
 RQ3_RESULTS=results/rq3_v2 reads the tree with the uncapped shift tests (scripts/rq3_v2_tree.py). A run's
 paired_m20000.csv, when it exists, replaces the p-values of its paired.csv. RQ3_MAP=tuning reads the tail-mapped tests
@@ -243,19 +246,42 @@ if (RES / "random" / "results.csv").exists():
 
     # the same runs, strict recall only: the means the text quotes, small enough for the paper
     folded = ["uw", "px", "pu", "cpu"]
+    # UW of the main run against CF with random folds, paired over streams (rq3_random_paired.py), when run
+    rpu = RES / "random" / "paired_uw_main.csv"
+    ru = pd.read_csv(rpu) if rpu.exists() else None
+    if ru is not None:
+        ru_strict = ru[(ru["mode"] == "budget") & ru["target"].isin(STRICT)]
+        ru_mean = ru[ru["benchmark"] == "strict mean"].iloc[0]
+        save_csv("tab:rq3folds", ru)
+        signed_ru = lambda g: np.where(g["recall p holm"] < ALPHA, np.sign(g["recall diff"]), 0)
+        assert np.isclose(ru_mean["ref recall"], np.mean([strict_recall(b, "px", rr) for b in bench_r]))
+        assert np.isclose(ru_mean["recall"], np.mean([strict_recall(b, "uw") for b in bench_r]))
+    extra = 0 if ru is None else 1
     out += [r"\begin{table}[t]",
             r"\caption{Strict recall with random and with contiguous cross-fitting folds || Mean over the three strict budgets"
-            r" of the rows of Table~\ref{tab:rq3blocked}; contiguous folds are the main run's.}",
+            r" of the rows of Table~\ref{tab:rq3blocked}; contiguous folds are the main run's."
+            + ("" if ru is None else
+               r" Last column: strict budgets of three at which UW with contiguous folds is ahead of / behind CF with random"
+               r" folds, paired over streams, $M = 20\,000$, Holm-adjusted over the 30 budgets. Difference of the means, UW"
+               rf" minus CF: {ru_mean['recall diff']:+.3f} [{ru_mean['recall lo']:+.3f}, {ru_mean['recall hi']:+.3f}] in recall,"
+               rf" {ru_mean['fa diff']:+.3f} [{ru_mean['fa lo']:+.3f}, {ru_mean['fa hi']:+.3f}] false alarms per 1\,000.") + "}",
             r"\label{tab:rq3folds}",
-            r"\begin{tabular}{l" + "c" * len(folded) + "|" + "c" * len(folded) + "}", r"\toprule",
-            r" & \multicolumn{%d}{c}{random} & \multicolumn{%d}{c}{contiguous} \\" % (len(folded), len(folded)),
+            r"\begin{tabular}{l" + "c" * len(folded) + "|" + "c" * len(folded) + "|c" * extra + "}", r"\toprule",
+            r" & \multicolumn{%d}{c}{random} & \multicolumn{%d}{c}{contiguous}" % (len(folded), len(folded))
+            + (r" & UW vs" if extra else "") + r" \\",
             r"\cmidrule(lr){2-%d}\cmidrule(lr){%d-%d}" % (1 + len(folded), 2 + len(folded), 1 + 2 * len(folded)),
-            " & " + " & ".join(NAME[c] for c in folded * 2) + r" \\", r"\midrule"]
+            " & " + " & ".join(NAME[c] for c in folded * 2) + (" & CF" if extra else "") + r" \\", r"\midrule"]
     for b in bench_r:
         cells = [SHORT.get(b, b)] + [fmt(strict_recall(b, ch, rr)) for ch in folded] + [fmt(strict_recall(b, ch))
                                                                                       for ch in folded]
+        if extra:
+            cells.append(tally(signed_ru(ru_strict[ru_strict["benchmark"] == b])))
         out.append(" & ".join(cells) + r" \\")
-    out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
+    cells = ["mean"] + [fmt(np.mean([strict_recall(b, ch, rr) for b in bench_r])) for ch in folded] + \
+            [fmt(np.mean([strict_recall(b, ch) for b in bench_r])) for ch in folded]
+    if extra:
+        cells.append(tally(signed_ru(ru_strict)))
+    out += [r"\midrule", " & ".join(cells) + r" \\", r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 # ------------------------------------------------------------------ appendix: robustness
 have = [(v, name) for v, name in VARIANTS if (RES / v / "results.csv").exists()]
@@ -334,7 +360,14 @@ if len(have) > 1:
     out += [r"\end{tabular}", r"\end{table*}", ""]
 
 # ------------------------------------------------------------------ published online detectors
-online = {m: pd.read_csv(RES / "online" / f"{m}.csv") for m in ONLINE if (RES / "online" / f"{m}.csv").exists()}
+# Cobb's and Jang's threshold grids extended towards the sensitive end (rq3_online_baselines.py with ONLINE_LOW=1) replace
+# the first grids at seed 0 wherever online_low/ holds them; seeds 1 and 2 and the run on whitened features keep the first.
+LOW = RES / "online_low"
+ONLINE_DIR = {m: LOW if m in ("mmd", "jang") and (LOW / f"{m}.csv").exists() else RES / "online" for m in ONLINE}
+EXTENDED = all(ONLINE_DIR[m] == LOW for m in ("mmd", "jang"))
+GRID_NOTE = (r" Cobb's and Jang's threshold grids are extended towards the sensitive end (Section~\ref{sec:references})."
+             if EXTENDED else "")
+online = {m: pd.read_csv(ONLINE_DIR[m] / f"{m}.csv") for m in ONLINE if (ONLINE_DIR[m] / f"{m}.csv").exists()}
 if online:
     means = {ch: np.nanmean([strict_recall(b, ch) for b in BENCH]) for ch in ["c2st", "c2stfg"] + BASELINES}
     strongest = sorted(means, key=means.get, reverse=True)[:2]
@@ -360,7 +393,7 @@ if online:
     out += [r"\begin{table*}[t]",
             r"\caption{Published online detectors against UW, UA+R and the two strongest references, strict budgets || Jang:"
             r" sequential classifier test; Cobb: kernel statistic of Cobb et al.; scan B: scan B-statistic; conformal:"
-            r" inductive conformal test, each selected under this protocol. "
+            r" inductive conformal test, each selected under this protocol." + GRID_NOTE + " "
             + (rf"Every column reaches all {len(cells_on)} cells; mean: over them.}}" if every_reached else
                r"Reached: cells with a value. Mean: over the cells a column reaches, so columns with different counts are not"
                r" comparable. Shared: over the cells every column reaches, which is the comparable row.}"),
@@ -531,8 +564,8 @@ pair_caption = (r"UW, UA and UA+R against the published online detectors, change
                 r" budgets both reach, of 18. Difference: mean recall difference over those cells. Streams, domains: ahead /"
                 r" behind on the stream and on the domain bootstrap, each Holm-adjusted over all budgets of one channel"
                 r" against one method. Outside RxRx1 the domain count describes and does not test"
-                r" (Section~\ref{sec:metrics}).")
-op = pd.read_csv(RES / "online" / "paired.csv")
+                r" (Section~\ref{sec:metrics})." + GRID_NOTE)
+op = pd.read_csv((LOW if EXTENDED and (LOW / "paired.csv").exists() else RES / "online") / "paired.csv")
 op = op[op["target"].isin(STRICT)]
 save_csv("tab:rq3onlinepaired", op)
 out += [r"\begin{table}[t]", rf"\caption{{{pair_caption}}}", r"\label{tab:rq3onlinepaired}", r"\begin{tabular}{llcccc}", r"\toprule",
@@ -547,9 +580,12 @@ for ch in ("uw", "pu", "cpu"):
 out += [r"\end{tabular}", r"\end{table}", ""]
 
 seeds_caption = (r"Published online detectors at three seeds, five benchmarks || Mean recall over the strict budgets a method"
-                 r" reaches, then the budgets reached of 15. UW under detector ANY.")
+                 r" reaches, then the budgets reached of 15. UW under detector ANY."
+                 + (r" Seed 0: Cobb's and Jang's grids extended, as in Table~\ref{tab:rq3online}; seeds 1 and 2: the first"
+                    r" grids." if EXTENDED else ""))
 seed_runs = {"": "seed 0", "seed1": "seed 1", "seed2": "seed 2"}
-seed_tables = {v: {m: complete_csv(RES / v / "online" / f"{m}.csv", FIVE) for m in ONLINE} for v in seed_runs}
+seed_tables = {v: {m: complete_csv((ONLINE_DIR[m] if v == "" else RES / v / "online") / f"{m}.csv", FIVE) for m in ONLINE}
+               for v in seed_runs}
 out += [r"\begin{table}[t]", rf"\caption{{{seeds_caption}}}", r"\label{tab:rq3onlineseeds}", r"\begin{tabular}{l" + "c" * len(seed_runs) + "}", r"\toprule",
         " & " + " & ".join(seed_runs.values()) + r" \\", r"\midrule"]
 out.append("UW & " + " & ".join(
@@ -954,7 +990,8 @@ if online_uw:
     out += [r"\begin{table}[t]",
             r"\caption{Published online detectors on 32 components of the activations and on UW's whitened features ||"
             r" Selected as in Table~\ref{tab:rq3online}. Recall: mean over the strict budgets reached; a superscript gives"
-            r" their number where fewer than three are, and $^{*}$ marks a mean over such a cell.}",
+            r" their number where fewer than three are, and $^{*}$ marks a mean over such a cell."
+            + (r" Cobb with its first threshold grid in both columns." if EXTENDED else "") + "}",
         r"\label{tab:rq3onlineuw}",
             r"\begin{tabular}{l" + "c" * (len(cols_on) + 2) + "}", r"\toprule",
             " & " + " & ".join(n for n, _ in cols_on) + r" & UW & KS, whitened \\", r"\midrule"]
@@ -1145,21 +1182,65 @@ if (CHECKS / "lod_paired.csv").exists():
                    f" & [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
+def paired_row(x):
+    """against, both means and the paired difference with its interval, for recall and false alarms."""
+    return (f"{NAME[x['vs']]} & {x['recall']:.3f} & {x['ref recall']:.3f} & {x['recall diff']:+.3f}"
+            f" [{x['recall lo']:+.3f}, {x['recall hi']:+.3f}] & {x['fa per 1000']:.3f} & {x['ref fa per 1000']:.3f}"
+            f" & {x['fa diff']:+.3f} [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
+
+
 if (RES / "domain_checks_refit" / "refit_paired.csv").exists():
     rp = pd.read_csv(RES / "domain_checks_refit" / "refit_paired.csv")
     rp = rp[(rp["scope"] == "strict mean") & (rp["selection"] == "refit")]
     assert list(rp["vs"]) == ["ks_uw", "ks_pre"], list(rp["vs"])
-    save_csv("tab:rq3refitpaired", rp)
-    out += [r"\begin{table}[t]",
-            r"\caption{UW against the KS tests on PRE's features with the scored domain withheld from selection and from"
-            r" every fit on PRE || Mean over the strict budgets of six benchmarks, as in Tables~\ref{tab:rq3refit}"
-            r" and~\ref{tab:rq3shiftrefit}, with paired 95\% intervals from a bootstrap over streams, 2\,000 draws per"
-            r" benchmark. Differences: UW minus the channel; false alarms per 1\,000.}",
+    # the same contrasts at the fixed recall targets (LOD_MODE=recall), selection alone and refitted, when run
+    rq_path = RES / "domain_checks_refit" / "refit_paired_recall.csv"
+    rq = pd.read_csv(rq_path) if rq_path.exists() else None
+    if rq is not None:
+        rq = rq[rq["scope"] == "recall mean"]
+        assert list(zip(rq["selection"], rq["vs"])) == [(s, v) for s in ("unseen", "refit") for v in ("ks_uw", "ks_pre")]
+    save_csv("tab:rq3refitpaired", rp if rq is None else pd.concat([rp.assign(mode="budget"), rq.assign(mode="recall")]))
+    SEL = {"unseen": "selection", "refit": "refit"}
+    row = lambda x, sel: f"{sel} & {paired_row(x)}"
+    out += [r"\begin{table*}[t]",
+            r"\caption{UW against the KS tests on PRE's features with the scored domain withheld || Selection: withheld from"
+            r" selection only. Refit: also from every fit on PRE, as in Tables~\ref{tab:rq3refit} and~\ref{tab:rq3shiftrefit}."
+            r" Fixed budget: mean over the strict budgets of six benchmarks."
+            + ("" if rq is None else
+               r" Fixed recall: mean over the six recall targets, 0.5 to 0.95, of six benchmarks; each channel takes the"
+               r" quietest configuration whose tuning recall reaches the target, so the recall it reaches on the withheld"
+               r" domain can differ.")
+            + r" UW and the channel: their means; difference: UW minus the channel, with a paired 95\% interval from a"
+            r" bootstrap over streams, 2\,000 draws per benchmark. False alarms per 1\,000.}",
             r"\label{tab:rq3refitpaired}",
-            r"\begin{tabular}{lcccc}", r"\toprule", r"against & recall & interval & false alarms & interval \\", r"\midrule"]
-    for _, x in rp.iterrows():
-        out.append(f"{NAME[x['vs']]} & {x['recall diff']:+.3f} & [{x['recall lo']:+.3f}, {x['recall hi']:+.3f}] & {x['fa diff']:+.3f}"
-                   f" & [{x['fa lo']:+.3f}, {x['fa hi']:+.3f}] \\\\")
+            r"\begin{tabular}{llcccccc}", r"\toprule",
+            r" & & \multicolumn{3}{c}{recall} & \multicolumn{3}{c}{false alarms} \\",
+            r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
+            r"withheld from & against & UW & channel & difference & UW & channel & difference \\", r"\midrule"]
+    if rq is not None:
+        out.append(r"\multicolumn{8}{l}{\emph{fixed budget}} \\")
+    out += [row(x, SEL["refit"]) for _, x in rp.iterrows()]
+    if rq is not None:
+        out += [r"\multicolumn{8}{l}{\emph{fixed recall}} \\"] + [row(x, SEL[x["selection"]]) for _, x in rq.iterrows()]
+    out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
+
+# ------------------------------------------------------------------ UW against every channel at fixed recall, selection alone
+if (RES / "domain_checks_shift_recall" / "lod_paired.csv").exists():
+    lr = pd.read_csv(RES / "domain_checks_shift_recall" / "lod_paired.csv")
+    lr = lr[(lr["scope"] == "recall mean") & (lr["channel"] == "uw")]
+    save_csv("tab:rq3lodpairedrecall", lr)
+    out += [r"\begin{table}[t]",
+            r"\caption{UW against each channel at fixed recall with the scored domain withheld from selection || Mean over"
+            r" the six recall targets, 0.5 to 0.95, of the benchmarks both reach; each channel takes the quietest"
+            r" configuration whose tuning recall reaches the target. UW and the channel: their means on the withheld"
+            r" domains; difference: UW minus the channel, with a paired 95\% interval from a bootstrap over streams, 2\,000"
+            r" draws. False alarms per 1\,000.}",
+            r"\label{tab:rq3lodpairedrecall}",
+            r"\begin{tabular}{lcccccc}", r"\toprule",
+            r" & \multicolumn{3}{c}{recall} & \multicolumn{3}{c}{false alarms} \\", r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}",
+            r"against & UW & channel & difference & UW & channel & difference \\", r"\midrule"]
+    for _, x in lr.iterrows():
+        out.append(paired_row(x))
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 if (RES / "statistic_split" / "results.csv").exists():
@@ -1197,7 +1278,7 @@ def note_ceiling(text):
 
 
 POOLED_NOTE = r" KS, MMD, BBSD and the tests on PRE's features keep the pooled tail map here (Section~\ref{sec:unitaware})."
-POOLED_TABLES = "rq3lod|rq3lodshiftpaired|rq3lodpaired|rq3shiftrefit|rq3refitpaired|rq3selection|rq3loweredge"
+POOLED_TABLES = "rq3lod|rq3lodshiftpaired|rq3lodpaired|rq3lodpairedrecall|rq3shiftrefit|rq3refitpaired|rq3selection|rq3loweredge"
 
 
 def note_pooled(text):

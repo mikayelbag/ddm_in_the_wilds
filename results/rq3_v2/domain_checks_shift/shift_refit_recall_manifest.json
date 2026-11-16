@@ -1,0 +1,276 @@
+{
+ "mode": "recall",
+ "seed": 0,
+ "grid": {
+  "camelyon17": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "terra": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "civil": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ],
+  "fmow": [
+   [
+    50,
+    50
+   ],
+   [
+    100,
+    50
+   ],
+   [
+    200,
+    50
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ],
+   [
+    200,
+    200
+   ],
+   [
+    400,
+    200
+   ],
+   [
+    800,
+    200
+   ]
+  ]
+ },
+ "refits": {
+  "camelyon17": {
+   "group 0": {
+    "withheld": [
+     "0"
+    ],
+    "PRE rows and blocks kept": [
+     3177,
+     15
+    ]
+   },
+   "group 3": {
+    "withheld": [
+     "3"
+    ],
+    "PRE rows and blocks kept": [
+     3234,
+     14
+    ]
+   },
+   "group 4": {
+    "withheld": [
+     "4"
+    ],
+    "PRE rows and blocks kept": [
+     3353,
+     15
+    ]
+   },
+   "skipped, no PRE outside": []
+  },
+  "terra": {
+   "skipped, no PRE outside": [
+    [
+     "0"
+    ]
+   ]
+  },
+  "civil": {
+   "group 0": {
+    "withheld": [
+     "0"
+    ],
+    "PRE rows and blocks kept": [
+     6070,
+     354
+    ]
+   },
+   "group 1": {
+    "withheld": [
+     "1"
+    ],
+    "PRE rows and blocks kept": [
+     6076,
+     302
+    ]
+   },
+   "group 2": {
+    "withheld": [
+     "2"
+    ],
+    "PRE rows and blocks kept": [
+     6017,
+     401
+    ]
+   },
+   "group 3": {
+    "withheld": [
+     "3"
+    ],
+    "PRE rows and blocks kept": [
+     6068,
+     341
+    ]
+   },
+   "skipped, no PRE outside": []
+  },
+  "fmow": {
+   "group 0": {
+    "withheld": [
+     "0"
+    ],
+    "PRE rows and blocks kept": [
+     4493,
+     1055
+    ]
+   },
+   "group 1": {
+    "withheld": [
+     "1"
+    ],
+    "PRE rows and blocks kept": [
+     4494,
+     1088
+    ]
+   },
+   "group 2": {
+    "withheld": [
+     "2"
+    ],
+    "PRE rows and blocks kept": [
+     4493,
+     1064
+    ]
+   },
+   "group 3": {
+    "withheld": [
+     "3"
+    ],
+    "PRE rows and blocks kept": [
+     4499,
+     1017
+    ]
+   },
+   "skipped, no PRE outside": []
+  }
+ },
+ "map": "rq3_common.tail_score over every stream of the benchmark, as shift_features"
+}

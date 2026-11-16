@@ -180,6 +180,8 @@ python scripts/rq3_refit_paired.py         # UW against the KS tests after the r
 # LOD_MODE=recall on rq3_domain_checks.py (with DOMAIN_EXTRA=ks_uw,ks_pre), both refits and rq3_refit_paired.py: the same
 #   checks at the fixed recall targets, into *_recall files and folders beside the budget ones
 ONLINE_LOW=1 RQ3_V2=1 python scripts/rq3_online_baselines.py mmd,jang   # Cobb's and Jang's grids extended downwards (online_low/)
+ONLINE_LOW=1 RQ3_V2=1 python scripts/rq3_online_paired.py   # their change-by-change comparison (online_low/paired.csv); the tables
+#   read Cobb and Jang at seed 0 from online_low/ when it exists
 RQ3_V2=1 python scripts/rq3_random_paired.py   # UW against CF with random folds, paired (results/rq3_v2/random/paired_uw_main.csv)
 RQ3_V2=1 python scripts/rq3_fold_map.py    # the tail-mapped tests with each fold's own map (<run>/fold_map/); RQ3_SEED, RQ3_BACKBONE
 python scripts/rq3_uncapped.py signals     # KS, MMD and BBSD without the p-value cap (results/rq3_v2/); then evaluate
