@@ -1,9 +1,9 @@
 """The RQ3 figure for the paper, read from results/rq3/.
 
 Top: share of domain changes caught against the false-alarm budget, detector ANY, held-out folds, for
-UW, whitened KS (from shift_features/), UA+R, C2ST-G, C2ST, KS and the error bit. All channels run on the same streams, so every point is
+UW, whitened KS (from shift_features/), CF, C2ST-G, C2ST, KS and the error bit. All channels run on the same streams, so every point is
 paired. Below one false alarm per 1,000 only: at looser budgets every channel but the error bit saturates.
-The paired differences are counted in the appendix tables (tab:rq3counts), which also hold MMD, BBSD, UA and CF. RQ3_MAP=tuning reads the tail-mapped
+The paired differences are counted in the appendix tables (tab:rq3counts), which also hold MMD, BBSD, UA and UA+R. RQ3_MAP=tuning reads the tail-mapped
 tests under the tuning-only map (rq3_map_switch.py).
 """
 import os
@@ -21,15 +21,15 @@ RQ3 = Path(os.environ.get("RQ3_RESULTS", RESULTS / "rq3"))
 OUT = FIGURES / "rq3"
 
 BENCHMARKS = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam", "fMoW"]
-CHANNELS = ["uw", "ks_uw", "cpu", "c2stfg", "c2st", "ks", "error"]
-LABEL = {"error": "error bit", "c2st": "C2ST", "c2stfg": "C2ST-G", "ks": "KS", "uw": "UW", "cpu": "UA+R",
+CHANNELS = ["uw", "ks_uw", "px", "c2stfg", "c2st", "ks", "error"]
+LABEL = {"error": "error bit", "c2st": "C2ST", "c2stfg": "C2ST-G", "ks": "KS", "uw": "UW", "px": "CF",
          "ks_uw": "whitened KS"}
 # error bit and c2st keep their RQ2 colours; every adjacent pair passes the palette check
-COLOUR = {"error": "#2a78d6", "c2st": "#eb6834", "c2stfg": "#a13d12", "ks": "#c0399a", "uw": "#2e8b57", "cpu": "#7b52ab",
+COLOUR = {"error": "#2a78d6", "c2st": "#eb6834", "c2stfg": "#a13d12", "ks": "#c0399a", "uw": "#2e8b57", "px": "#7b52ab",
           "ks_uw": "#1b1b1b"}
-MARKER = {"error": "o", "c2st": "s", "c2stfg": "^", "ks": "v", "uw": "D", "cpu": "o", "ks_uw": "X"}
-DASH = {"error": (3, 1.5), "c2st": (), "c2stfg": (3, 1.5), "ks": (1, 1.5), "uw": (), "cpu": (), "ks_uw": (5, 1.2, 1, 1.2)}
-WIDTH = {"uw": 1.8, "cpu": 1.2, "ks_uw": 1.4}
+MARKER = {"error": "o", "c2st": "s", "c2stfg": "^", "ks": "v", "uw": "D", "px": "o", "ks_uw": "X"}
+DASH = {"error": (3, 1.5), "c2st": (), "c2stfg": (3, 1.5), "ks": (1, 1.5), "uw": (), "px": (), "ks_uw": (5, 1.2, 1, 1.2)}
+WIDTH = {"uw": 1.8, "px": 1.2, "ks_uw": 1.4}
 ARL0 = [1000, 2000, 5000, 10000]
 TICKS = [1000 / a for a in ARL0]
 

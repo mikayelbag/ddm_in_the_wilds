@@ -30,7 +30,7 @@ PAPER = [
      "tab:rq1runs", "tab:recall"],
     [(["tab:rq2bench"], ["tab:rq2-feeds"]), (["tab:rules"], ["tab:null"])],
     ["tab:rq3summary",
-     (["tab:rq3robust", "tab:rq3adherence"], ["tab:rq3counts"]),
+     (["tab:rq3robust"], ["tab:rq3counts"]),
      "tab:rq3thr", "tab:rq3online", "tab:rq3onlineuw", "tab:rq3ablation",
      (["tab:rq3split"], ["tab:rq3shiftcontrolsruns"]),
      (["tab:rq3shift"], ["tab:rq3folds", "tab:rq3lodpaired"]),

@@ -15,7 +15,7 @@ from pathlib import Path
 from paper_table_order import PAPER, PAPER_DIR, SOURCES, SUPPLEMENT, flat
 from paper_table_style import tables_in
 
-MERGED = {"tab:rq3ablationt200": "tab:rq3ablation", "tab:rq3lodshift": "tab:rq3lod"}
+MERGED = {"tab:rq3ablationt200": "tab:rq3ablation", "tab:rq3lodshift": "tab:rq3lod", "tab:rq3adherence": "tab:rq3summary"}
 BUDGETS = {250, 500, 1000, 2000, 5000, 10000}
 NUMBER = re.compile(r"(?<![\w.])[+-]?(?:\d+(?:\.\d+)?|\.\d+)")
 
