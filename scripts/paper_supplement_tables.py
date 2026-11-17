@@ -179,9 +179,9 @@ rows += ["\\midrule", _contrast("all", np.ones(len(_d), bool))]
 _sm = (_E["small drift events"] >= 30) & (_C["small drift events"] >= 30)
 _ds = _C["recall on small drifts"][_sm] - _E["recall on small drifts"][_sm]
 _benches = " and ".join(sorted(set(_sm[_sm].index.get_level_values(0)), key=BENCH.index))
-rows += ["\\midrule", f"\\multicolumn{{8}}{{l}}{{\\emph{{{_benches}, the {int(_sm.sum())} points with 30 or more changes below 0.02}}}} \\\\"]
-for label, col in (("changes below 0.02", "recall on small drifts"), ("larger changes", "recall on large drifts"),
-                   ("rotated alarms, all changes", "null recall")):
+rows += ["\\midrule", f"\\multicolumn{{8}}{{l}}{{\\emph{{{_benches}, points with 30 or more small changes}}}} \\\\"]
+for label, col in (("small changes", "recall on small drifts"), ("larger changes", "recall on large drifts"),
+                   ("rotated, all changes", "null recall")):
     wins = f"{int((_ds > 0).sum())}/{int((_ds != 0).sum())}" if col == "recall on small drifts" else ""
     rows.append(f"{label} & {int(_sm.sum())} & {_E[col][_sm].mean():.3f} & {_C[col][_sm].mean():.3f} & "
                 f"{_C[col][_sm].mean() - _E[col][_sm].mean():+.3f} & {wins} & & \\\\")
@@ -189,7 +189,7 @@ T_BENCH2 = table(
     "Error bit and representation channel by benchmark and by change size, held feed, fixed budget || Over the points, "
     "one detector at one budget, at which both channels have a number. Wins: comparisons the representation channel wins, "
     "of those not tied. Skill: recall minus the rotated recall. Lower rows: recall on the changes whose error rate moves "
-    "by less than 0.02 and on the others, and the recall of the same alarm trains rotated at random.",
+    "by less than 0.02 (small) and on the others, and the recall of the same alarm trains rotated at random.",
     "tab:rq2bench", "lccc ccc c",
     "& & \\multicolumn{2}{c}{recall} & & & \\multicolumn{2}{c}{skill} \\\\\n"
     "\\cmidrule(lr){3-4}\\cmidrule(lr){7-8}\n"

@@ -66,7 +66,7 @@ for _key, _value in (("GAP", GAP), ("SIZE", BODY_SIZE), ("SEP", TABCOLSEP), ("ST
     MACROS = MACROS.replace(f"@{_key}@", _value)
 
 READING = (
-    r"\noindent\footnotesize\textit{Reading the tables.} Numbers are on the held-out folds and, in RQ1 and RQ2, on the \texttt{intact}"
+    r"\noindent\scriptsize\textit{Reading the tables.} Numbers are on the held-out folds and, in RQ1 and RQ2, on the \texttt{intact}"
     r" arrangement, unless a table says otherwise. Recall is the share of domain changes caught, and skill is recall minus"
     r" the mean recall of the same alarm train under random rotations. A budget is written as the samples per false alarm"
     r" it allows, from 250 to 10\,000; the strict budgets are 2\,000, 5\,000 and 10\,000, and strict recall is the mean of"

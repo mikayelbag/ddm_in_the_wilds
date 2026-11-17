@@ -282,6 +282,28 @@ tabulated once per r, and RQ2 and RQ3 use the asymptotic series.
 instead of 10, and for KSWIN 10 levels against 4 window sizes, (800, 200) dropped, which gives 80, 80, 80, 100 and 40
 configurations. Under the point feed every parameter counted in samples is divided by 10.
 
+**Feeds, RQ2.** The two-window test is recomputed every k = 10 samples. Held: every sample carries the latest value, so a
+detector sees ten copies of one observation, which shrinks DDM's standard error by sqrt(10) for no new evidence. Point: the
+detector sees one value per step; every parameter counted in samples is divided by k, and alarm indices are multiplied back
+by k. Every: the test is recomputed at each sample, for one window pair per benchmark, the pair the held feed selects most
+often across its four folds, so it is chosen with sight of every order. Consecutive values then overlap in all but one
+sample, but none is a copy.
+
+**Selection without change positions.** A fold's selection uses only streams from its tuning folds. Lower edge moves the
+band from false alarms to total alarms and takes the configuration nearest A. Excess keeps that band and takes the
+configuration with the largest alarm rate on the tuning streams minus its alarm rate on a shuffled copy, in which every row
+after the warm-up is permuted, on two streams per fold. Joins keeps that band, cuts two streams per fold into chunks of twice
+the detection window, reorders the chunks and takes the configuration that catches the most joins. Null band measures the
+band on the shuffled copy, where every alarm is false, and among the configurations inside it takes the one with the most
+alarms on the tuning streams.
+
+**Resampling units, RQ3.** Streams: how far a result depends on which presentations of fixed domains were drawn. Ordered
+domain pairs: each kind of change counts as one observation. Domains: a change weighs the product of its two domains'
+bootstrap weights. Four domains allow at most 35 distinct resamples and five at most 126, and a difference of one sign in
+every resample of at least two domains reaches the floor of the p-value whatever the number of domains, so on those
+benchmarks only how often the sign holds is reported. Counts over pairs and over RxRx1's domains use the same Holm family
+as streams.
+
 **Detector code.** All five detectors are reimplemented in compiled Python (Numba) and validated against a direct
 transcription of each published algorithm, on synthetic streams and on real streams at randomly drawn configurations, where
 alarm indices must match exactly; KSWIN's tabulated exact p-values are checked against SciPy's two-sample test. On the
@@ -293,7 +315,7 @@ objective of scikit-learn's default, solved to convergence by damped Newton step
 onto a PCA basis that keeps 95% of the variance. Scaler and basis are fitted on the stream's first n_w samples (1,000; 300
 on RxRx1), the prefix excluded from scoring.
 
-**PRE.** Camelyon17: the slides of the three `id_val` hospitals beyond the largest ones that keep 2,200 rows for the stream
+**PRE.** Camelyon17: the slides of the three `id_val` hospitals beyond the largest ones, which keep at least 2,200 rows of each hospital in the stream
 (4,882 patches, 22 slides). RxRx1: every other `id_test` experiment (6,800 images, 68 plates). Terra Incognita: every other
 camera-day of the source camera (5,186 images, 181 camera-days). CivilComments: training-split articles of the four stream
 publications that never reach a stream (8,077 comments, 466 articles). iWildCam: every other camera-day of the eight largest

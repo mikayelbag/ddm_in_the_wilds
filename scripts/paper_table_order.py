@@ -26,26 +26,23 @@ GROUPS = ["RQ1: detectors on the error bit", "RQ2: the representation channel", 
 # research question, and inside a group the tables follow the text's order loosely, small tables paired to save space; a
 # pair of lists is two columns of tables, numbered down the left column and then down the right.
 PAPER = [
-    [(["tab:published", "tab:optimism"], ["tab:transfer", "tab:texture"]),
-     "tab:rq1runs", "tab:recall",
-     (["tab:references", "tab:cheapest"], ["tab:transfer-sel"])],
-    ["tab:rq2bench", "tab:rules",
-     (["tab:null"], ["tab:rq2-feeds"])],
+    [(["tab:published", "tab:transfer", "tab:cheapest"], ["tab:transfer-sel", "tab:texture", "tab:references"]),
+     "tab:rq1runs", "tab:recall"],
+    [(["tab:rq2bench"], ["tab:rq2-feeds"]), "tab:rules", (["tab:null"], [])],
     ["tab:rq3summary",
-     (["tab:rq3counts"], ["tab:rq3robust"]),
-     "tab:rq3thr", "tab:rq3adherence", "tab:rq3online",
-     (["tab:rq3shift"], ["tab:rq3split", "tab:rq3folds"]),
-     "tab:rq3ablation", "tab:rq3shiftcontrolsruns", "tab:rq3lod", "tab:rq3domain",
-     (["tab:rq3lodpaired"], ["tab:rq3oos"]),
-     "tab:rq3refit",
-     (["tab:rq3selection"], ["tab:rq3latency"])],
+     (["tab:rq3robust"], ["tab:rq3counts"]),
+     "tab:rq3thr", "tab:rq3online", "tab:rq3adherence", "tab:rq3ablation",
+     (["tab:rq3split"], ["tab:rq3shiftcontrolsruns"]),
+     (["tab:rq3shift", "tab:rq3oos"], ["tab:rq3folds", "tab:rq3lodpaired"]),
+     "tab:rq3lod", "tab:rq3refit",
+     (["tab:rq3domain"], ["tab:rq3selection", "tab:rq3latency"])],
 ]
 # Tables behind further detail: per-cell listings, other seeds or settings, checks the text does not lean on. The paper
 # stands without them; the text may point to them for more.
 SUPPLEMENT = [
-    ["tab:unreached", "tab:pairwise", "tab:small-rq1", "tab:skill-rq1", "tab:iso"],
+    ["tab:unreached", "tab:optimism", "tab:pairwise", "tab:small-rq1", "tab:skill-rq1", "tab:iso", "tab:transfer-selbench"],
     ["tab:rq2-modeA", "tab:rq2cost", "tab:null-full", "tab:rq2detpair", "tab:rq2rank"],
-    ["tab:rq3foldmap", "tab:rq3onlinefa", "tab:rq3full", "tab:rq3c2stax",
+    ["tab:rq3skill", "tab:rq3foldmap", "tab:rq3onlinefa", "tab:rq3full", "tab:rq3c2stax",
      (["tab:rq3onlinepaired", "tab:rq3scale"], ["tab:rq3blocked"]),
      "tab:rq3onlineuw", "tab:rq3shiftgroups", "tab:rq3shiftcontrols", "tab:rq3blocks",
      "tab:rq3blocksites", "tab:rq3sens", "tab:rq3senst200", "tab:rq3loweredge", "tab:rq3lodpairedrecall"],

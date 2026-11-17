@@ -174,37 +174,64 @@ lod1 = pd.read_csv(RQ1 / "leave_domain_out.csv")
 lod2 = pd.read_csv(RQ2 / "leave_domain_out.csv") if (RQ2 / "leave_domain_out.csv").exists() else None
 fr1 = pd.read_csv(RQ1 / "label_free.csv")
 fr2 = pd.read_csv(RQ2 / "label_free.csv") if (RQ2 / "label_free.csv").exists() else None
-rows = []
-for b in BENCH + ["all"]:
-    for label, frame, free in (("RQ1, error bit", lod1, fr1),
-                               ("RQ2, error bit", None if lod2 is None else lod2[lod2["channel"] == "error"],
-                                None if fr2 is None else fr2[fr2["channel"] == "error"]),
-                               ("RQ2, representation", None if lod2 is None else lod2[lod2["channel"] == "c2st"],
-                                None if fr2 is None else fr2[fr2["channel"] == "c2st"])):
-        if frame is None:
-            continue
-        here = (lambda t: t) if b == "all" else (lambda t: t[t["benchmark"] == b])   # all: pooled over the rows
-        g = here(frame)[here(frame)["mode"] == "budget"]
-        h = here(frame)[here(frame)["mode"] == "recall"]
-        f = here(free)
-        if label.startswith("RQ1"):
-            rows.append(rf"\multicolumn{{8}}{{l}}{{\emph{{{'all five' if b == 'all' else short(b)}}}}} \\")
-        rows.append(f"{label} & {g['recall shared'].mean():.3f} & "
-                    f"{g['recall unseen'].mean():.3f} & {g['fa per 1000 shared'].mean():.3f} & "
-                    f"{g['fa per 1000 unseen'].mean():.3f} & {h['fa per 1000 shared'].mean():.3f} & "
-                    f"{h['fa per 1000 unseen'].mean():.3f} & {f['recall'].mean():.3f} \\\\")
-    rows.append(r"\addlinespace[2pt]")   # the group rows already separate the benchmarks
+HEAD_SEL = [r"\toprule",
+            r" & \multicolumn{4}{c}{at a budget} & \multicolumn{2}{c}{at a recall} & without \\",
+            r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}",
+            r" & \multicolumn{2}{c}{recall} & \multicolumn{2}{c}{false alarms} & \multicolumn{2}{c}{false alarms} & positions \\",
+            r" & shared & unseen & shared & unseen & shared & unseen & recall \\", r"\midrule"]
+
+
+def selection_rows(benchmarks, group_rows):
+    rows = []
+    for b in benchmarks:
+        for label, frame, free in (("RQ1, error bit", lod1, fr1),
+                                   ("RQ2, error bit", None if lod2 is None else lod2[lod2["channel"] == "error"],
+                                    None if fr2 is None else fr2[fr2["channel"] == "error"]),
+                                   ("RQ2, representation", None if lod2 is None else lod2[lod2["channel"] == "c2st"],
+                                    None if fr2 is None else fr2[fr2["channel"] == "c2st"])):
+            if frame is None:
+                continue
+            here = (lambda t: t) if b == "all" else (lambda t: t[t["benchmark"] == b])   # all: pooled over the rows
+            g = here(frame)[here(frame)["mode"] == "budget"]
+            h = here(frame)[here(frame)["mode"] == "recall"]
+            f = here(free)
+            if group_rows and label.startswith("RQ1"):
+                rows.append(rf"\multicolumn{{8}}{{l}}{{\emph{{{short(b)}}}}} \\")
+            rows.append(f"{label} & {g['recall shared'].mean():.3f} & "
+                        f"{g['recall unseen'].mean():.3f} & {g['fa per 1000 shared'].mean():.3f} & "
+                        f"{g['fa per 1000 unseen'].mean():.3f} & {h['fa per 1000 shared'].mean():.3f} & "
+                        f"{h['fa per 1000 unseen'].mean():.3f} & {f['recall'].mean():.3f} \\\\")
+        if group_rows:
+            rows.append(r"\addlinespace[2pt]")   # the group rows already separate the benchmarks
+    return rows[:-1] if group_rows else rows
+
+
+# RQ1, lower edge against the study's rule, paired over the complete-cell points both reach
+_res = pd.read_csv(RQ1 / "results.csv")
+_res = _res[(_res["arm"] == "intact") & (_res["mode"] == "budget")]
+_cc = pd.read_csv(RQ1 / "cells.csv")
+_cc = _cc[_cc["complete"]][["benchmark", "arl0 target"]].rename(columns={"arl0 target": "target"})
+_edge = _res.merge(_cc, on=["benchmark", "target"]).merge(fr1, on=["benchmark", "detector", "target"], suffixes=("", " edge"))
+EDGE_NOTE = (rf" RQ1, the {len(_edge)} complete-cell points both rules reach: recall {_edge['episode recall'].mean():.3f}"
+             rf" with change positions, {_edge['recall'].mean():.3f} without; without, by detector, "
+             + ", ".join(f"{d} {v:.3f}" for d, v in _edge.groupby("detector")["recall"].mean().sort_values(ascending=False).items())
+             + ".")
+SEL_NOTE = (r"Shared: the study's pick. Unseen: chosen without a group of domains; both scored on the changes and stretches"
+            r" touching it. False alarms: realised at a budget, spent at a recall. Without positions: chosen by total alarm"
+            r" rate alone, all changes.")
+# the paper keeps the means over the five benchmarks; the rows by benchmark are a supplement table
 (PAPER / "21_t_selection.tex").write_text(GEN + "\n".join([
-    r"\begin{table*}[t]",
-    r"\caption{Stricter selection in RQ1 and RQ2 || Means over detectors and targets. Shared: the study's pick. Unseen:"
-    r" chosen without a group of domains; both scored on the changes and stretches touching it. False alarms: realised"
-    r" at a budget, spent at a recall. Without positions: chosen by total alarm rate alone, all changes.}",
+    r"\begin{table}[t]",
+    r"\caption{Stricter selection in RQ1 and RQ2, five benchmarks || Means over every benchmark, detector and target. " + SEL_NOTE
+    + EDGE_NOTE + r" By benchmark: Table~\ref{tab:transfer-selbench}.}",
     r"\label{tab:transfer-sel}",
-    r"\begin{tabular}{lrrrrrrr}", r"\toprule",
-    r" & \multicolumn{4}{c}{at a budget} & \multicolumn{2}{c}{at a recall} & without \\",
-    r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}",
-    r" & \multicolumn{2}{c}{recall} & \multicolumn{2}{c}{false alarms} & \multicolumn{2}{c}{false alarms} & positions \\",
-    r" & shared & unseen & shared & unseen & shared & unseen & recall \\", r"\midrule", *rows[:-1],
+    r"\begin{tabular}{lrrrrrrr}", *HEAD_SEL, *selection_rows(["all"], False),
+    r"\bottomrule", r"\end{tabular}", r"\end{table}",
+    "",
+    r"\begin{table*}[t]",
+    r"\caption{Stricter selection in RQ1 and RQ2 by benchmark || Means over detectors and targets. " + SEL_NOTE + "}",
+    r"\label{tab:transfer-selbench}",
+    r"\begin{tabular}{lrrrrrrr}", *HEAD_SEL, *selection_rows(BENCH, True),
     r"\bottomrule", r"\end{tabular}", r"\end{table*}"]) + "\n")
 print("wrote 20_t_references.tex, 21_t_selection.tex")
 
