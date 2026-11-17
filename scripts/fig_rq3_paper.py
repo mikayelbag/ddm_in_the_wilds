@@ -3,7 +3,7 @@
 Top: share of domain changes caught against the false-alarm budget, detector ANY, held-out folds, for
 UW, whitened KS (from shift_features/), CF, C2ST-G, C2ST, KS and the error bit. All channels run on the same streams, so every point is
 paired. Below one false alarm per 1,000 only: at looser budgets every channel but the error bit saturates.
-The paired differences are counted in the appendix tables (tab:rq3counts), which also hold MMD, BBSD, UA and UA+R. RQ3_MAP=tuning reads the tail-mapped
+The paired differences are counted in the appendix tables (tab:rq3counts), which also hold MMD, BBSD and UA. RQ3_MAP=tuning reads the tail-mapped
 tests under the tuning-only map (rq3_map_switch.py).
 """
 import os
