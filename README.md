@@ -258,6 +258,12 @@ on RxRx1; the source camera's `id_test` split and the other three cameras entire
 CivilComments and iWildCam; the validation split on fMoW, whose images are cropped to the labelled area and resized to
 224 x 224.
 
+**Domains.** CivilComments: the four publications with the most comments in the `val` and `test` splits; articles follow
+the order of their identifier, comments their posting order. iWildCam: four out-of-distribution locations, the four with
+the most images among the locations whose largest camera-day holds less than a quarter of their images, which removes
+locations whose images are one or two bursts of activity. fMoW: the regions Africa, the Americas, Asia and Europe, from
+the country code as in FMoW-WILDS, with whole sites up to about 3,300 images per region.
+
 **Classifiers.** Camelyon17 and RxRx1: the ERM checkpoints published with WILDS. Terra Incognita: an ImageNet-pretrained
 ResNet-50 fine-tuned by plain ERM on the largest camera's training split, 30 epochs of SGD, learning rate 3e-3, Nesterov
 momentum 0.9, weight decay 1e-4, cosine schedule, batch size 48, selected on that camera's validation split (0.902 there).
