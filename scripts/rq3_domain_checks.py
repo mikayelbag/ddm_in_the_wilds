@@ -62,7 +62,8 @@ the other maps); the pick without g is chosen and scored under that map. The sha
 under that fold's tuning map (fold_map/). Channels without a map are selected as in the saved run. Writes
 <root>/domain_checks_shift_groupmap/ (refuses to start if it exists): leave_domain_out.csv, lod_picks.csv,
 lod_streams.csv.gz, lod_paired.csv as above (no domain-level inference), groupmap_pools.csv (pool sizes per channel, pair,
-fold and group) and manifest.json. VALIDATION lines, each an assertion: the pooled map rebuilt from the raw statistics
+fold and group) and manifest.json; LOD_MAP_SUFFIX=_<name> writes <root>/domain_checks_shift_groupmap_<name>/ instead, for
+a run of other channels beside it. VALIDATION lines, each an assertion: the pooled map rebuilt from the raw statistics
 equals the stored signals; the shared picks of the mapped channels equal fold_map/ and rescore to its counts; under the
 pooled map their leave-domain-out picks and rows equal the saved run's; the channels without a map give the saved run's
 picks and rows; with every benchmark of the saved run, UW's paired rows against them equal its lod_paired.csv.
@@ -128,7 +129,7 @@ if EXTRA:
             assert VARIANT in target.parts, f"{SIGNAL_DIR / channel} -> {target} is not a {VARIANT} signal"
     NEW_CHANNELS += [c for c in EXTRA if c not in NEW_CHANNELS]
     ALL_CHANNELS += [c for c in EXTRA if c not in ALL_CHANNELS]
-    OUT_DIR = TREE / ("domain_checks_shift_groupmap" if GROUP_MAP else "domain_checks_shift")
+    OUT_DIR = TREE / ("domain_checks_shift_groupmap" + os.environ.get("LOD_MAP_SUFFIX", "") if GROUP_MAP else "domain_checks_shift")
     assert MODE == "recall" or os.environ.get("RDDM_LOCK") or not (OUT_DIR / "lod_paired.csv").exists(), \
         f"{OUT_DIR} holds a finished run"
 if MODE == "recall":
