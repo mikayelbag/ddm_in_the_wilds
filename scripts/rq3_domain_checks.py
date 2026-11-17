@@ -38,6 +38,19 @@ the same files to <folder>_rddm_<rule>/ beside the budget folder and refuses to 
 benchmark's selection it checks that every pick of the main run (domain_checks/ and domain_checks_shift/lod_picks.csv)
 that the rule keeps is chosen again, and prints a VALIDATION line; it prints the main run's strict means first.
 Smoke: RQ3_BENCH=terra,civil DOMAIN_EXTRA=ks_uw DOMAIN_CHANNELS=uw,px,ks_uw CHECK_WORKERS=4 RQ3_OUT=<scratch>.
+
+Seeds and backbone (RQ3_SEED=1 | 2, RQ3_BACKBONE=dinov2, with RQ3_V2=1): the run reads that variant's signals, those of
+results/rq3/<variant>/signals/ for px and uw and of results/rq3_v2/<variant>/signals/ for the shift tests, and writes to
+results/rq3_v2/<variant>/domain_checks/ (or domain_checks_shift/ with DOMAIN_EXTRA), never to the seed-0 folders. It
+refuses to start if that folder exists. Before any new number it prints a VALIDATION line per benchmark: every fold pick
+of the shared selection must equal that variant's saved pick (chosen_configs.csv.gz and shift_features/chosen_configs.csv,
+detector ANY), and its in-sample recall and false alarms must equal that variant's results.csv; the run stops otherwise.
+A subset of benchmarks (RQ3_BENCH) is a smoke and needs RQ3_OUT=<scratch>: links and outputs then go under <scratch>/<variant>/
+and nothing is written under results/. The notebook's own tables (results/rq3/<variant>/inventory.csv, window_grid.csv)
+are never rewritten by this script.
+    RQ3_SEED=1 RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre RQ3_BENCH=terra,civil DOMAIN_CHANNELS=uw,px,pu,ks_uw,ks_pre \
+        CHECK_WORKERS=4 RQ3_OUT=<scratch> python scripts/rq3_domain_checks.py         # smoke
+    RQ3_SEED=1 RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py   # results/rq3_v2/seed1/domain_checks_shift/
 """
 import json
 import os
@@ -55,6 +68,7 @@ assert MODE in ("budget", "recall"), MODE
 N_GROUPS = 6
 N_DRAWS = 2000
 
+
 for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text())["cells"]):
     source = "".join(cell["source"])
     if cell["cell_type"] != "code" or source.startswith("started = time.time()\ncompute_signals"):
@@ -62,21 +76,39 @@ for i, cell in enumerate(json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text
     if source.startswith("RES, PAIRED = evaluate"):
         break
     exec(compile(source, f"rq3_cell_{i}", "exec"), globals())
+    if "def save_table(" in source:     # the notebook's tables (inventory, window grid) are read here, never rewritten
+        globals()["save_table"] = lambda frame, name: frame
 
 OUT_DIR = ROOT / "results" / "rq3" / "domain_checks"
+SMOKE = bool(os.environ.get("RQ3_OUT"))
+if VARIANT:
+    assert os.environ.get("RQ3_V2"), "seed and backbone runs read the uncapped tree: RQ3_V2=1"
+    assert SMOKE or not os.environ.get("RQ3_BENCH"), "a subset of benchmarks is a smoke: set RQ3_OUT=<scratch>"
 if os.environ.get("RQ3_V2"):
     sys.path.insert(0, str(ROOT / "scripts"))
     from rq3_common import V2_ROOT, link_signals
-    link_signals(V2_ROOT / "signals", SIGNAL_DIR, ["px", "uw"])
-    SIGNAL_DIR, OUT_DIR = V2_ROOT / "signals", V2_ROOT / "domain_checks"
+    TREE = V2_ROOT / VARIANT if VARIANT else V2_ROOT                       # where this run links and writes
+    SAVED_TREE = ROOT / "results" / "rq3_v2" / VARIANT if VARIANT else ROOT / "results" / "rq3_v2"   # the variant's run
+    assert SAVED_TREE.is_dir(), f"{SAVED_TREE} missing: run rq3_uncapped.py for this variant first"
+    link_signals(TREE / "signals", SIGNAL_DIR, ["px", "uw"])
+    SIGNAL_DIR, OUT_DIR = TREE / "signals", TREE / "domain_checks"
+    if VARIANT:
+        link_signals(SIGNAL_DIR, SAVED_TREE / "signals", BASELINES)   # no-op unless RQ3_OUT moved the root
+        for channel in ["px", "uw"] + BASELINES:                      # never the seed-0 signals at another seed
+            target = (SIGNAL_DIR / channel).resolve()
+            assert VARIANT in target.parts, f"{SIGNAL_DIR / channel} -> {target} is not a {VARIANT} signal"
 EXTRA = [c for c in os.environ.get("DOMAIN_EXTRA", "").split(",") if c]
 if EXTRA:
     assert os.environ.get("RQ3_V2"), "DOMAIN_EXTRA reads the uncapped tree"
-    link_signals(SIGNAL_DIR, ROOT / "results" / "rq3_v2" / "signals" / "shift_features", EXTRA)
-    link_signals(SIGNAL_DIR, ROOT / "results" / "rq3_v2" / "signals", BASELINES)   # no-op unless RQ3_OUT moved the root
+    link_signals(SIGNAL_DIR, SAVED_TREE / "signals" / "shift_features", EXTRA)
+    link_signals(SIGNAL_DIR, SAVED_TREE / "signals", BASELINES)   # no-op unless RQ3_OUT moved the root
+    if VARIANT:
+        for channel in EXTRA:
+            target = (SIGNAL_DIR / channel).resolve()
+            assert VARIANT in target.parts, f"{SIGNAL_DIR / channel} -> {target} is not a {VARIANT} signal"
     NEW_CHANNELS += [c for c in EXTRA if c not in NEW_CHANNELS]
     ALL_CHANNELS += [c for c in EXTRA if c not in ALL_CHANNELS]
-    OUT_DIR = V2_ROOT / "domain_checks_shift"
+    OUT_DIR = TREE / "domain_checks_shift"
     assert MODE == "recall" or os.environ.get("RDDM_LOCK") or not (OUT_DIR / "lod_paired.csv").exists(), \
         f"{OUT_DIR} holds a finished run"
 if MODE == "recall":
@@ -106,7 +138,13 @@ if LOCK_RULE:
     print(f"RDDM_LOCK={LOCK_RULE}: RDDM rebuild intervals kept above " + ", ".join(f"{k} {n}" for k, n in LONGEST.items())
           + " samples", flush=True)
 TARGETS = ARL0_TARGETS if MODE == "budget" else RECALL_TARGETS
+if VARIANT:
+    assert VARIANT in OUT_DIR.parts, f"{OUT_DIR}: a {VARIANT} run writes under its own folder"
+    assert not OUT_DIR.exists(), f"{OUT_DIR} exists"
+if SMOKE:
+    assert not OUT_DIR.resolve().is_relative_to((ROOT / "results").resolve()), f"smoke would write {OUT_DIR}"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+print(f"writing {OUT_DIR}", flush=True)
 CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES + EXTRA]
 REFERENCES = ["c2st", "c2stfg", "px"] + BASELINES + [c for c in EXTRA if not c.endswith("_uw")]
 METHODS = ["cpu", "pu", "uw"] + [c for c in EXTRA if c.endswith("_uw")]
@@ -122,6 +160,23 @@ build_series(sorted(set(CHANNELS) | {p for c in CHANNELS if c in FUSED for p in 
 if os.environ.get("DOMAIN_PAIRS"):
     wanted = [tuple(int(x) for x in p.split("|")) for p in os.environ["DOMAIN_PAIRS"].split(",")]
     GRID = {k: [p for p in GRID[k] if p in wanted] for k in GRID}
+CHECK_SAVED = bool(VARIANT) and not os.environ.get("DOMAIN_PAIRS")
+if CHECK_SAVED:
+    def read_saved(name):
+        paths = [SAVED_TREE / f"{name}.csv.gz", SAVED_TREE / f"{name}.csv",
+                 SAVED_TREE / "shift_features" / f"{name}.csv.gz", SAVED_TREE / "shift_features" / f"{name}.csv"]
+        frames, seen = [], set()
+        for path in paths:
+            if path.exists() and (path.parent, name) not in seen:
+                seen.add((path.parent, name))
+                frames.append(pd.read_csv(path))
+        return pd.concat(frames)
+    SAVED_PICKS = read_saved("chosen_configs")
+    SAVED_PICKS = SAVED_PICKS[(SAVED_PICKS["detector"] == "ANY") & (SAVED_PICKS["mode"] == MODE)]
+    SAVED_PICKS = SAVED_PICKS.drop_duplicates(["benchmark", "channel", "target", "fold"])
+    SAVED_RES = read_saved("results")
+    SAVED_RES = SAVED_RES[(SAVED_RES["detector"] == "ANY") & (SAVED_RES["mode"] == MODE)]
+    SAVED_RES = SAVED_RES.drop_duplicates(["benchmark", "channel", "target"])
 if LOCK_RULE:
     s = MAIN_UNSEEN[MAIN_UNSEEN["channel"].isin(CHANNELS) & MAIN_UNSEEN["target"].isin([2000, 5000, 10000])
                     & MAIN_UNSEEN["benchmark"].isin([PRETTY[k] for k in BENCHMARKS])]
@@ -231,6 +286,7 @@ for k in BENCHMARKS:
     print(f"{PRETTY[k]}: {len(jobs)} sweeps, {time.time() - started:.0f}s", flush=True)
     G = max(groups_of(k).values()) + 1
     picks, held_picks = {}, {}
+    checked, unchecked, strict_seen = [0, 0], set(), {}
     for ch in CHANNELS:
         members = [(det, v) for det in DETS for v in p_variants(k, ch, det)]
         index = [(det, v, c) for det, v in members for c in range(len(CONFIGS[("held", k, det)]))]
@@ -240,6 +296,29 @@ for k in BENCHMARKS:
             keep = np.array([not locked(k, det, c) for det, _, c in index])
             index, P, Q = [x for x, y in zip(index, keep) if y], P[keep], Q[keep]
         for A in TARGETS:
+            if CHECK_SAVED:                     # the shared selection is the variant's own: same picks, same counts
+                saved = SAVED_PICKS[(SAVED_PICKS["benchmark"] == PRETTY[k]) & (SAVED_PICKS["channel"] == ch)
+                                    & (SAVED_PICKS["target"] == A)]
+                if len(saved):
+                    insample = np.zeros(6)
+                    for _, r in saved.iterrows():
+                        f = int(r["fold"])
+                        other = [j for j in range(N_FOLDS) if j != f]
+                        mine = p_choose(table([P[:, other].sum(axis=1)], index), MODE, A)
+                        assert mine == (r["pick detector"], r["variant"], int(r["config index"])), (PRETTY[k], ch, A, f, mine)
+                        insample += P[index.index(mine), f]
+                    checked[0] += len(saved)
+                    row = SAVED_RES[(SAVED_RES["benchmark"] == PRETTY[k]) & (SAVED_RES["channel"] == ch) & (SAVED_RES["target"] == A)]
+                    if len(saved) == N_FOLDS and len(row):
+                        got = (int(insample[0]), int(insample[1]), int(insample[4]))
+                        want = tuple(int(row[c].iloc[0]) for c in ("drifts", "caught", "false alarms"))
+                        assert got == want, (PRETTY[k], ch, A, "changes, caught, false alarms", got, want)
+                        recall = insample[1] / insample[0]
+                        checked[1] += 1
+                        if A in STRICT:
+                            strict_seen.setdefault(ch, []).append(recall)
+                else:
+                    unchecked.add(ch)
             own, same, complete, fold_picks, group_picks = np.zeros(6), np.zeros(6), True, [], []
             for f in range(N_FOLDS):
                 other = [j for j in range(N_FOLDS) if j != f]
@@ -266,6 +345,11 @@ for k in BENCHMARKS:
             elif not complete and len(fold_picks) == N_FOLDS:
                 picks[(ch, A)] = fold_picks
     del sweep
+    if CHECK_SAVED:
+        print(f"VALIDATION {PRETTY[k]} ({VARIANT}): {checked[0]} fold picks of the shared selection equal the saved picks;"
+              f" in-sample recall and false alarms equal results.csv in {checked[1]} cells; strict in-sample means "
+              + ", ".join(f"{c} {np.mean(v):.3f}" for c, v in strict_seen.items())
+              + (f"; no saved picks for {sorted(unchecked)}" if unchecked else ""), flush=True)
     if LOCK_RULE:
         new = {(ch, A, f, g): c for (ch, A), chosen in held_picks.items() for c, f, g in chosen}
         same = removed = missing = 0
@@ -376,5 +460,6 @@ streams = pd.DataFrame(stream_rows, columns=["benchmark", "channel", "target", "
 streams.to_csv(OUT_DIR / "lod_streams.csv.gz", index=False)
 paired = paired_intervals(streams)
 paired.to_csv(OUT_DIR / "lod_paired.csv", index=False)
-print(paired[paired["scope"] == SUMMARY].round(3).to_string(index=False))
+if len(paired):                         # empty when the run holds UW alone
+    print(paired[paired["scope"] == SUMMARY].round(3).to_string(index=False))
 print(pd.DataFrame(lod_rows).groupby("channel")[["recall shared", "recall unseen"]].mean().round(3).to_string())
