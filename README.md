@@ -105,7 +105,7 @@ domain and selection that never saw a change position, from the signals `rq2.ipy
 stream (PRE), what an ordinary change of unit looks like. The result files keep the short channel ids; the
 paper's names are in brackets. px (CF) is a cross-fitted C2ST on 32 PCA
 components of the activations plus colour statistics; uw (UW) the same test on PRE-fitted features
-whitened by the between-unit covariance of PRE; pu (UA) their mean and cpu (UA+R) the mean with
+whitened by the between-unit covariance of PRE; pu (UA) their mean and cpu, kept in the result files only, the mean with
 the RQ2 score.
 Both cross-fit with contiguous folds. Error and c2st are recomputed on the same streams without the source pool,
 c2stfg (C2ST-G) gives c2st the same flag grid and THR detector, and the KS, MMD and BBSD shift tests run
@@ -164,7 +164,7 @@ python scripts/rq2_null_selection.py       # selection rules lower edge, excess,
 python scripts/rq2_splice_selection.py     # selection rule joins (results/rq2/splice_selection.csv)
 python scripts/rq3_domain_checks.py        # leave-domain-out and domain bootstrap (results/rq3/domain_checks/)
 python scripts/rq3_online_baselines.py     # Jang, Cobb, scan B, conformal under this protocol (results/rq3/online/)
-python scripts/rq3_online_paired.py        # UW, UA, UA+R against them, change by change (results/rq3/online/paired.csv)
+python scripts/rq3_online_paired.py        # UW, UA and cpu against them, change by change (results/rq3/online/paired.csv)
 python scripts/rq3_selection_checks.py     # RQ3 selection with other bands and no positions (results/rq3/selection_checks.csv)
 python scripts/rq3_uw_sensitivity.py       # PRE pool, ridge, refresh interval (results/rq3/sensitivity/); SENS_T=200 for the T = 200 pairs
 python scripts/rq3_latency.py              # cost of one score update, on an idle machine (results/rq3/latency.csv)
@@ -201,6 +201,9 @@ RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre python scripts/rq3_domain_chec
 RQ3_SEED=1 RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py  # leave-domain-out at seed 1 (results/rq3_v2/seed1/domain_checks_shift/);
 #   RQ3_SEED=2 and RQ3_BACKBONE=dinov2 likewise; reads only that variant's signals, checks its saved picks and counts first,
 #   refuses an existing folder; a subset (RQ3_BENCH) needs RQ3_OUT=<scratch>
+LOD_MAP=group RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre DOMAIN_CHANNELS=uw,px,pu,ks_uw,ks_pre python scripts/rq3_domain_checks.py
+#   the same with the KS tests' tail map built per fold and withheld group, without the group's domains
+#   (<root>/domain_checks_shift_groupmap/); RQ3_SEED / RQ3_BACKBONE as above; rq3_lod_runs.py then adds its rows
 python scripts/rq3_lod_runs.py               # leave-domain-out of the four runs on the five benchmarks they share (results/rq3_v2/lod_runs.csv)
 RQ3_V2=1 PAIRED_SUITE=shift_features python scripts/rq3_paired_bootstrap.py   # whitened against unwhitened tests at 20,000 replicates
 RQ3_V2=1 ONLINE_FEATURES=uw python scripts/rq3_online_baselines.py scanb,mmd  # online detectors on PRE's features (results/rq3_v2/online_uw/)

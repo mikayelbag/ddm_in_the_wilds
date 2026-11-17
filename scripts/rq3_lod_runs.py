@@ -4,7 +4,9 @@ Reads the saved held-out streams of each run (lod_streams.csv.gz of rq3_domain_c
 bootstrap of rq3_domain_checks.paired_intervals with the run's own generator (seed + 7002) and benchmark order, so each
 benchmark gets the same draws as in the run. It first checks that the run's own strict-mean rows of lod_paired.csv are
 reproduced exactly, then gives the strict means over the five shared benchmarks (Camelyon17, RxRx1, Terra Incognita,
-CivilComments, iWildCam; fMoW is held by seed 0 and DINOv2 only). Pooled tail map, as every leave-domain-out run.
+CivilComments, iWildCam; fMoW is held by seed 0 and DINOv2 only). Pooled tail map, as every leave-domain-out run; where
+rq3_domain_checks.py has been run with LOD_MAP=group (<run>/domain_checks_shift_groupmap/), the same rows again under the
+tail map per fold and withheld group, run "<run>, group map", over five benchmarks and, with fMoW, six.
 
 Writes results/rq3_v2/lod_runs.csv: per run and channel the strict out-of-sample recall and false alarms per 1 000, and
 per run UW's paired differences with 95% intervals. Takes seconds; reads RQ3_RESULTS (default results/rq3_v2).
@@ -27,6 +29,11 @@ RUNS = [("seed 0", 0, ["domain_checks", "domain_checks_shift"]),
         ("seed 1", 1, ["seed1/domain_checks_shift"]),
         ("seed 2", 2, ["seed2/domain_checks_shift"]),
         ("DINOv2", 0, ["dinov2/domain_checks_shift"])]
+# the same selection with the KS tests' tail map built per fold and withheld group (rq3_domain_checks.py LOD_MAP=group), when
+# run: rows named "<run>, group map", over the five benchmarks and, where the run holds fMoW, over six as well
+SIX = FIVE + ["fMoW"]
+GROUP_RUNS = [(f"{run}, group map", seed, [folders[-1] + "_groupmap"]) for run, seed, folders in RUNS
+              if (RES / (folders[-1] + "_groupmap") / "lod_paired.csv").exists()]
 
 
 class Folder:
@@ -67,7 +74,7 @@ class Folder:
 
 
 rows = []
-for run, seed, folders in RUNS:
+for run, seed, folders in RUNS + GROUP_RUNS:
     loaded = [Folder(RES / f, seed) for f in folders]
     # validation: every saved strict-mean row of UW against the references is reproduced over the run's own benchmarks
     for f in loaded:
@@ -78,21 +85,23 @@ for run, seed, folders in RUNS:
                 assert abs(y[c] - x[c]) < 1e-12, (run, x["vs"], c, y[c], x[c])
             print(f"VALIDATION {run}: UW against {x['vs']} over {len(f.benchmarks)} benchmarks reproduces lod_paired.csv")
     # strict out-of-sample means over the five shared benchmarks, from leave_domain_out.csv
-    lod = pd.concat([f.lod for f in loaded]).drop_duplicates(["benchmark", "channel", "target"])
-    lod = lod[lod["benchmark"].isin(FIVE) & lod["target"].isin(STRICT)]
-    for ch in CHANNELS:
-        x = lod[lod["channel"] == ch]
-        assert len(x) == 3 * len(FIVE), (run, ch, len(x))
-        rows.append({"run": run, "benchmarks": len(FIVE), "channel": ch, "vs": "", "recall": x["recall unseen"].mean(),
-                     "fa per 1000": x["fa per 1000 unseen"].mean(),
-                     "recall shared": x["recall shared"].mean(), "fa per 1000 shared": x["fa per 1000 shared"].mean()})
-    for ref in REFS:
-        f = next(f for f in loaded if f.has("uw", ref))
-        y = f.strict_pair("uw", ref, FIVE)
-        assert y["cells"] == 3 * len(FIVE), (run, ref, y["cells"])
-        u = [r for r in rows if r["run"] == run and r["channel"] == "uw"][0]
-        assert abs(y["recall"] - u["recall"]) < 1e-12 and abs(y["fa per 1000"] - u["fa per 1000"]) < 1e-12, (run, ref)
-        rows.append({"run": run, "benchmarks": len(FIVE), "channel": "uw", "vs": ref, **y})
+    every = pd.concat([f.lod for f in loaded]).drop_duplicates(["benchmark", "channel", "target"])
+    scopes = [FIVE] + ([SIX] if run.endswith("group map") and set(SIX) <= set(every["benchmark"]) else [])
+    for bench in scopes:
+        lod = every[every["benchmark"].isin(bench) & every["target"].isin(STRICT)]
+        for ch in CHANNELS:
+            x = lod[lod["channel"] == ch]
+            assert len(x) == 3 * len(bench), (run, ch, len(x))
+            rows.append({"run": run, "benchmarks": len(bench), "channel": ch, "vs": "", "recall": x["recall unseen"].mean(),
+                         "fa per 1000": x["fa per 1000 unseen"].mean(),
+                         "recall shared": x["recall shared"].mean(), "fa per 1000 shared": x["fa per 1000 shared"].mean()})
+        for ref in REFS:
+            f = next(f for f in loaded if f.has("uw", ref))
+            y = f.strict_pair("uw", ref, bench)
+            assert y["cells"] == 3 * len(bench), (run, ref, y["cells"])
+            u = [r for r in rows if r["run"] == run and r["channel"] == "uw" and r["benchmarks"] == len(bench)][0]
+            assert abs(y["recall"] - u["recall"]) < 1e-12 and abs(y["fa per 1000"] - u["fa per 1000"]) < 1e-12, (run, ref)
+            rows.append({"run": run, "benchmarks": len(bench), "channel": "uw", "vs": ref, **y})
 
 out = pd.DataFrame(rows)
 out.to_csv(RES / "lod_runs.csv", index=False)
