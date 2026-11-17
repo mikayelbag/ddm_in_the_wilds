@@ -131,9 +131,9 @@ builder, not the notebook.
 ## Reproducing the paper's tables and figures
 
 ```
-python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf
-python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf (Figure 4: paired means)
-RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning python scripts/fig_rq3_paper.py     # figures/rq3/paper_*.pdf (Figure 5: paired differences)
+python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf (Fig. 2: error-bit recall against budget)
+python scripts/fig_rq2_paper.py            # figures/rq2/paper_*.pdf (Fig. 3: recall on both channels, paired means)
+RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning python scripts/fig_rq3_paper.py     # figures/rq3/paper_*.pdf (Fig. 4: recall against budget)
 python scripts/paper_supplement_tables.py  # the paper's .tex tables, into ../writing/paper/
 python scripts/paper_rq1_tables.py         # RQ1 appendix and pairwise tables
 python scripts/paper_typed_tables.py       # unreached targets, null check, ranks, references, selection rules, published settings

@@ -818,24 +818,27 @@ iw = [strict_recall("iWildCam", "ks_uw", shift[v][0]) - strict_recall("iWildCam"
 dino_fmow = {ch: strict_recall("fMoW", ch, shift["dinov2"][0]) for ch in ("uw", "ks_uw", "ks_pre")} if "dinov2" in shift else None
 for label, full in (("tab:rq3shift", False), ("tab:rq3shiftall", True)):
     note = (r"Activations: 32 components, as in Table~\ref{tab:rq3summary}. PRE: UW's features unwhitened. Whitened: UW's"
-            r" features. Rows: strict recall, then the false alarms at high recall, mean over the five benchmarks, which every"
-            r" channel reaches.")
+            r" features. " + (r"Rows: strict recall, then the false alarms at high recall, mean over the five benchmarks, which"
+            r" every channel reaches." if full else r"False alarms per 1\,000 at high recall, mean over the five benchmarks,"
+            r" which every channel reaches."))
     if not full:
-        note += (r" Strict recall of the other runs, mean of five: Tables~\ref{tab:rq3robust} (UW, KS, MMD)"
-                 r" and~\ref{tab:rq3shiftcontrolsruns} (PRE, whitened); by benchmark: Table~\ref{tab:rq3shiftall}."
+        note += (r" Strict recall, seed 0 by benchmark: Table~\ref{tab:rq3summary}; means of every run:"
+                 r" Tables~\ref{tab:rq3robust} (UW, KS, MMD) and~\ref{tab:rq3shiftcontrolsruns} (PRE, whitened); every run"
+                 r" by benchmark: Table~\ref{tab:rq3shiftall}."
                  r" iWildCam, whitened KS minus KS on PRE,"
                  r" by run: " + ", ".join(f"{x:+.3f}" for x in iw) + "."
                  + ("" if dino_fmow is None else " fMoW with DINOv2: UW {uw:.3f}, KS whitened {ks_uw:.3f}, KS on PRE {ks_pre:.3f}.".format(**dino_fmow)))
     out += [r"\begin{table*}[t]" if full else r"\begin{table}[t]",
             (r"\caption{KS and MMD on the activations and on UW's features, every run, by benchmark || " if full else
-             r"\caption{KS and MMD on the activations and on UW's features, every run || ") + note + "}",
+             r"\caption{False alarms at high recall of KS and MMD on the activations and on UW's features, every run || ")
+            + note + "}",
             rf"\label{{{label}}}",
             r"\begin{tabular}{@{}l" + "c" * len(HCH) + "@{}}", r"\toprule",
             r" & & \multicolumn{3}{c}{KS} & \multicolumn{3}{c}{MMD} \\", r"\cmidrule(lr){3-5}\cmidrule(lr){6-8}",
             r" & UW & activations & PRE & whitened & activations & PRE & whitened \\"]
     assert [c for c, _ in HCH] == ["uw", "ks", "ks_pre", "ks_uw", "mmd", "mmd_pre", "mmd_uw"]
     for v, name in shift_runs:
-        if v and not full:
+        if not full:
             continue
         r = shift[v][0]
         bench = [b for b in ORDER if b in set(r["benchmark"])]
@@ -848,8 +851,8 @@ for label, full in (("tab:rq3shift", False), ("tab:rq3shiftall", True)):
         out.append("false alarms, five & "
                    + " & ".join(fmt(np.mean([high_fa(b, ch, r) for b in FIVE])) for ch, _ in HCH) + r" \\")
     if not full:
-        out += [r"\midrule", rf"\multicolumn{{{cols}}}{{l}}{{\emph{{false alarms at high recall, five benchmarks}}}} \\"]
-        for v, name in shift_runs[1:]:
+        out += [r"\midrule"]
+        for v, name in shift_runs:
             out.append(f"{name} & " + " & ".join(fmt(np.mean([high_fa(b, ch, shift[v][0]) for b in FIVE])) for ch, _ in HCH)
                        + r" \\")
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}" if full else r"\end{table}", ""]
@@ -1146,17 +1149,19 @@ for ch, detector, name in THR_ROWS:
     means, reached = cell_means(ch, detector)
     thr_lines.append((name, means, reached))
 # the online detectors' recall at the same budgets: Table rq3online (six benchmarks) and rq3robust (five)
+n_strict = len(BENCH) * len(STRICT)
+short_rows = [f"{name}, which reaches {reached}" for name, _, reached in thr_lines if reached < n_strict]
+reached_note = (f"Every row reaches all {n_strict} strict cells" + (f" but {', '.join(short_rows)}" if short_rows else "") + ".")
 out += [r"\begin{table*}[t]",
         r"\caption{THR alone, strict budgets || THR: one threshold on one window pair, chosen among 101 thresholds on each"
         r" pair, 909 configurations on nine pairs. The published online detectors are in"
-        r" Tables~\ref{tab:rq3robust} and~\ref{tab:rq3online}. Recall: mean over the strict budgets a row reaches. Reached:"
-        r" strict cells with a value, of 18.}",
+        r" Tables~\ref{tab:rq3robust} and~\ref{tab:rq3online}. Recall: mean over the strict budgets a row reaches. "
+        + reached_note + "}",
         r"\label{tab:rq3thr}",
-        r"\begin{tabular}{l" + "c" * (len(BENCH) + 3) + "}", r"\toprule",
-        " & " + " & ".join(SHORT.get(b, b) for b in BENCH) + r" & mean of five & mean of six & reached \\", r"\midrule"]
+        r"\begin{tabular}{l" + "c" * (len(BENCH) + 1) + "}", r"\toprule",
+        " & " + " & ".join(SHORT.get(b, b) for b in BENCH) + r" & mean of five \\", r"\midrule"]
 for name, means, reached in thr_lines:
-    out.append(" & ".join([name] + [fmt(means[b]) for b in BENCH] + [fmt(np.mean([means[b] for b in FIVE])),
-                                                                     fmt(np.mean([means[b] for b in BENCH])), str(reached)]) + r" \\")
+    out.append(" & ".join([name] + [fmt(means[b]) for b in BENCH] + [fmt(np.mean([means[b] for b in FIVE]))]) + r" \\")
 out += [r"\bottomrule", r"\end{tabular}", r"\end{table*}", ""]
 
 # ------------------------------------------------------------------ pooled against tuning-only tail maps (written when run)
