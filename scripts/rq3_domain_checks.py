@@ -30,6 +30,14 @@ LOD_MODE=recall selects at the fixed recall targets (0.5 to 0.95: the quietest c
 the target) instead of the budgets, and writes the same files to <folder>_recall/ beside the budget folder, never into it.
 lod_paired.csv then pairs false alarms at matched targets; its summary rows are the mean over every recall target
 (scope "recall mean") in place of the strict budgets.
+
+RDDM_LOCK=long | none (with RQ3_V2=1, fixed budgets, seed 0): leave-domain-out selection again with RDDM's configurations
+that can lock onto the domain boundaries taken out of every channel's grid, as in rq3_fold_map.py: `long` drops every RDDM
+configuration whose rebuild interval is no longer than the benchmark's longest stream domain, `none` drops RDDM. Writes
+the same files to <folder>_rddm_<rule>/ beside the budget folder and refuses to start if that folder exists. After each
+benchmark's selection it checks that every pick of the main run (domain_checks/ and domain_checks_shift/lod_picks.csv)
+that the rule keeps is chosen again, and prints a VALIDATION line; it prints the main run's strict means first.
+Smoke: RQ3_BENCH=terra,civil DOMAIN_EXTRA=ks_uw DOMAIN_CHANNELS=uw,px,ks_uw CHECK_WORKERS=4 RQ3_OUT=<scratch>.
 """
 import json
 import os
@@ -69,10 +77,34 @@ if EXTRA:
     NEW_CHANNELS += [c for c in EXTRA if c not in NEW_CHANNELS]
     ALL_CHANNELS += [c for c in EXTRA if c not in ALL_CHANNELS]
     OUT_DIR = V2_ROOT / "domain_checks_shift"
-    assert MODE == "recall" or not (OUT_DIR / "lod_paired.csv").exists(), f"{OUT_DIR} holds a finished run"
+    assert MODE == "recall" or os.environ.get("RDDM_LOCK") or not (OUT_DIR / "lod_paired.csv").exists(), \
+        f"{OUT_DIR} holds a finished run"
 if MODE == "recall":
     OUT_DIR = OUT_DIR.with_name(OUT_DIR.name + "_recall")
     assert not (OUT_DIR / "lod_paired.csv").exists(), f"{OUT_DIR} holds a finished run"
+LOCK_RULE = os.environ.get("RDDM_LOCK", "")
+if LOCK_RULE:
+    assert LOCK_RULE in ("long", "none"), f"RDDM_LOCK={LOCK_RULE}: long or none"
+    assert os.environ.get("RQ3_V2") and MODE == "budget" and SEED == 0 and BACKBONE == "rn50", \
+        "the lock check reruns the main budget run: RQ3_V2=1, seed 0, ResNet-50"
+    assert not os.environ.get("DOMAIN_PAIRS"), "the check compares with the main run's picks over the full grid"
+    OUT_DIR = OUT_DIR.with_name(OUT_DIR.name + f"_rddm_{LOCK_RULE}")
+    assert not OUT_DIR.exists(), f"{OUT_DIR} exists"
+    LONGEST = {k: int(max(len(v) for v in ERRORS[k].values())) for k in BENCHMARKS}
+    MAIN_RUN = ROOT / "results" / "rq3_v2"
+
+    def locked(k, detector, config_index):
+        """Whether the rule takes this configuration out of the grid."""
+        if detector != "RDDM":
+            return False
+        return LOCK_RULE == "none" or CONFIGS[("held", k, "RDDM")][config_index]["max_concept"] <= LONGEST[k]
+
+    MAIN_LOD = pd.concat([pd.read_csv(MAIN_RUN / d / "lod_picks.csv") for d in ("domain_checks", "domain_checks_shift")])
+    MAIN_LOD = MAIN_LOD.drop_duplicates(["benchmark", "channel", "target", "fold", "group"])
+    MAIN_UNSEEN = pd.concat([pd.read_csv(MAIN_RUN / d / "leave_domain_out.csv") for d in ("domain_checks", "domain_checks_shift")])
+    MAIN_UNSEEN = MAIN_UNSEEN.drop_duplicates(["benchmark", "channel", "target"])
+    print(f"RDDM_LOCK={LOCK_RULE}: RDDM rebuild intervals kept above " + ", ".join(f"{k} {n}" for k, n in LONGEST.items())
+          + " samples", flush=True)
 TARGETS = ARL0_TARGETS if MODE == "budget" else RECALL_TARGETS
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES + EXTRA]
@@ -90,6 +122,11 @@ build_series(sorted(set(CHANNELS) | {p for c in CHANNELS if c in FUSED for p in 
 if os.environ.get("DOMAIN_PAIRS"):
     wanted = [tuple(int(x) for x in p.split("|")) for p in os.environ["DOMAIN_PAIRS"].split(",")]
     GRID = {k: [p for p in GRID[k] if p in wanted] for k in GRID}
+if LOCK_RULE:
+    s = MAIN_UNSEEN[MAIN_UNSEEN["channel"].isin(CHANNELS) & MAIN_UNSEEN["target"].isin([2000, 5000, 10000])
+                    & MAIN_UNSEEN["benchmark"].isin([PRETTY[k] for k in BENCHMARKS])]
+    print("VALIDATION main run, leave-domain-out, strict means over the benchmarks of this run:\n"
+          + s.groupby("channel")[["recall shared", "recall unseen", "fa per 1000 unseen"]].mean().round(3).to_string(), flush=True)
 
 
 def groups_of(k):
@@ -199,6 +236,9 @@ for k in BENCHMARKS:
         index = [(det, v, c) for det, v in members for c in range(len(CONFIGS[("held", k, det)]))]
         P = np.concatenate([sweep[(k, v, det)][0] for det, v in members])
         Q = np.concatenate([sweep[(k, v, det)][1] for det, v in members]).astype(np.float64)
+        if LOCK_RULE:
+            keep = np.array([not locked(k, det, c) for det, _, c in index])
+            index, P, Q = [x for x, y in zip(index, keep) if y], P[keep], Q[keep]
         for A in TARGETS:
             own, same, complete, fold_picks, group_picks = np.zeros(6), np.zeros(6), True, [], []
             for f in range(N_FOLDS):
@@ -226,6 +266,21 @@ for k in BENCHMARKS:
             elif not complete and len(fold_picks) == N_FOLDS:
                 picks[(ch, A)] = fold_picks
     del sweep
+    if LOCK_RULE:
+        new = {(ch, A, f, g): c for (ch, A), chosen in held_picks.items() for c, f, g in chosen}
+        same = removed = missing = 0
+        for _, r in MAIN_LOD[(MAIN_LOD["benchmark"] == PRETTY[k]) & MAIN_LOD["channel"].isin(CHANNELS)].iterrows():
+            if locked(k, r["pick detector"], int(r["config index"])):
+                removed += 1
+                continue
+            key = (r["channel"], int(r["target"]), int(r["fold"]), int(r["group"]))
+            if key not in new:                  # another group of the cell lost its last admissible configuration
+                missing += 1
+                continue
+            assert new[key] == (r["pick detector"], r["variant"], int(r["config index"])), r
+            same += 1
+        print(f"VALIDATION {PRETTY[k]}: {same} leave-domain-out picks of the main run that the rule keeps are chosen again;"
+              f" {removed} removed by the rule; {missing} in cells no longer complete", flush=True)
     unique = sorted({(k, p[0], p[1], p[2], f) for fp in picks.values() for f, p in enumerate(fp)})
     with ProcessPoolExecutor(WORKERS) as pool:
         events = dict(zip(unique, pool.map(event_job, unique, chunksize=2)))

@@ -31,6 +31,20 @@ Before anything is chosen, every pooled pick of detector ANY is rescored and mus
 paper_rq3_tables.py and fig_rq3_paper.py read these rows in place of the pooled ones with RQ3_MAP=tuning
 (scripts/rq3_map_switch.py). RQ3_BENCH and FOLD_CHANNELS shrink a smoke run; FOLD_CHECK=1 also reruns fold 0's
 selection under the pooled map and asserts that it reproduces the run's picks.
+
+RDDM_LOCK=long | none: the main run's selection again, seed 0 and ResNet-50 only, with RDDM's configurations that can lock
+onto the domain boundaries taken out of every channel's grid. RQ1 found that a rebuild interval tied to the segment length
+locks RDDM's reference onto the boundaries. `long` drops every RDDM configuration whose rebuild interval (max_concept) is
+no longer than the benchmark's longest stream domain, which leaves the intervals of 4 and 16 segments; `none` drops RDDM
+altogether. The other detectors and every other choice are as in the main run. Besides the remapped channels, the
+channels in LOCK_CHANNELS (default error, c2st, c2stfg, px, uw, pu, cpu: unmapped, so selected on their stored scores) are
+selected again too. Writes <root>/fold_map_rddm_<rule>/ with the files above, each channel also paired against its
+main-run self ("<channel>:main"), and refuses to start if that folder exists. Before anything is chosen it checks that
+the main run's picks rescore to its counts: the pooled picks of the unmapped channels to results.csv, and the tuning-map
+picks of the remapped ones, fold by fold, to fold_map/results.csv. After each fold's selection it checks that every main-run
+pick of detector ANY that the rule does not remove is chosen again (removing configurations that lost cannot change the
+winner). Prints VALIDATION lines for both checks, then the main and the new strict means.
+Smoke: RQ3_BENCH=terra,civil FOLD_CHANNELS=ks,ks_uw LOCK_CHANNELS=px,uw CHECK_WORKERS=4 RQ3_OUT=<scratch>.
 """
 import json
 import os
@@ -41,8 +55,14 @@ from rq3_common import ROOT as CODE_ROOT, V2_ROOT, load_notebook, tail_score
 assert os.environ.get("RQ3_V2"), "reads the uncapped tree"
 load_notebook(globals())
 SOURCE = CODE_ROOT / "results" / "rq3_v2" / VARIANT if VARIANT else CODE_ROOT / "results" / "rq3_v2"
-OUT = (V2_ROOT / VARIANT if VARIANT else V2_ROOT) / os.environ.get("FOLD_NAME", "fold_map")
+LOCK_RULE = os.environ.get("RDDM_LOCK", "")
+assert LOCK_RULE in ("", "long", "none"), f"RDDM_LOCK={LOCK_RULE}: long or none"
+OUT = (V2_ROOT / VARIANT if VARIANT else V2_ROOT) / os.environ.get(
+    "FOLD_NAME", f"fold_map_rddm_{LOCK_RULE}" if LOCK_RULE else "fold_map")
 assert not (OUT / "results.csv").exists(), f"{OUT} holds a finished run"
+if LOCK_RULE:
+    assert (SEED, BACKBONE) == (0, "rn50"), "the lock check reruns the main run's selection: seed 0, ResNet-50"
+    assert not OUT.exists(), f"{OUT} exists"
 OUT.mkdir(parents=True, exist_ok=True)
 M_LARGE = int(os.environ.get("BOOTSTRAP_M", 20000))
 POOL_STEP = 10                                     # map_signals' pool: every tenth scored position
@@ -93,6 +113,41 @@ for s, (_, _, d, _) in SUITES.items():
             q = pd.read_csv(d / name, usecols=["channel", "vs"]).drop_duplicates()
             HELD |= set(zip(q["channel"], q["vs"]))
 print(f"remapped: {MAPPED}; pooled picks {len(PICKS):,} rows; {len(HELD)} channel pairs in the run's files", flush=True)
+
+RESELECT = []                   # unmapped channels selected again (RDDM_LOCK only)
+if LOCK_RULE:
+    LONGEST = {k: int(max(len(v) for v in ERRORS[k].values())) for k in BENCHMARKS}
+    RESELECT = [c for c in os.environ.get("LOCK_CHANNELS", ",".join(UNMAPPED)).split(",") if c]
+    assert set(RESELECT) <= set(UNMAPPED), RESELECT
+
+    def locked(k, detector, config_index):
+        """Whether the rule takes this configuration out of the grid."""
+        if detector != "RDDM":
+            return False
+        return LOCK_RULE == "none" or CONFIGS[("held", k, "RDDM")][config_index]["max_concept"] <= LONGEST[k]
+
+    _tuning_table_all = tuning_table
+
+    def tuning_table(sweep, benchmark, channel, detector, fold):
+        """The notebook's tuning table without the configurations the rule removes."""
+        table = _tuning_table_all(sweep, benchmark, channel, detector, fold)
+        if table is None:
+            return None
+        index, recall, delay, arl0 = table
+        keep = np.array([not locked(benchmark, d, c) for d, _, c in index])
+        if not keep.any():
+            return None
+        return [x for x, y in zip(index, keep) if y], recall[keep], delay[keep], arl0[keep]
+
+    # the main run's picks of detector ANY, against which the new ones are checked: the remapped channels' tuning-map
+    # picks (fold_map/) and the unmapped channels' picks (the run's own)
+    MAIN_MAP = read_picks(SOURCE / "fold_map")
+    MAIN_MAP = MAIN_MAP[(MAIN_MAP["detector"] == "ANY") & MAIN_MAP["channel"].isin(MAPPED)]
+    MAIN_MAP_COUNTS = pd.read_csv(SOURCE / "fold_map" / "results.csv")
+    MAIN_MAP_COUNTS = MAIN_MAP_COUNTS[MAIN_MAP_COUNTS["detector"] == "ANY"]
+    MAIN_PICKS = pd.concat([MAIN_MAP, PICKS[PICKS["channel"].isin(RESELECT)]], ignore_index=True)
+    print(f"RDDM_LOCK={LOCK_RULE}: RDDM rebuild intervals kept above " + ", ".join(f"{k} {n}" for k, n in LONGEST.items())
+          + f" samples; selected again: {MAPPED + RESELECT}", flush=True)
 
 
 def load_series(k):
@@ -183,6 +238,7 @@ def cut_of(detector, variant, config):
 
 started = time.time()
 pooled_cells, fold_cells, chosen, gap_rows, pick_gap_rows, sweeps = {}, {}, {}, [], [], 0
+main_cells = {}                                    # RDDM_LOCK: the main run's ANY cells of every reselected channel
 for k in BENCHMARKS:
     bench = PRETTY[k]
     load_series(k)
@@ -209,7 +265,7 @@ for k in BENCHMARKS:
         assert len(want) == 1 and (int(stats[:, 2].sum()), int(stats[:, 6].sum())) == \
             (int(want["caught"].iloc[0]), int(want["false alarms"].iloc[0])), (bench, ch, mode, target)
         pooled_cells[(bench, ch, mode, float(target))] = stats
-    print(f"{bench}: {len(jobs)} pooled picks rescore to the run's counts, {time.time() - started:.0f}s", flush=True)
+    print(f"{'VALIDATION ' if LOCK_RULE else ''}{bench}: {len(jobs)} pooled picks rescore to the run's counts, {time.time() - started:.0f}s", flush=True)
     if os.environ.get("FOLD_CHECK"):
         picks, _ = choose(k, 0, MAPPED)
         old = mine[(mine["channel"].isin(MAPPED)) & (mine["fold"] == 0)]
@@ -218,7 +274,7 @@ for k in BENCHMARKS:
             assert picks[(k, r["channel"], "ANY", r["mode"], target)] == (r["pick detector"], r["variant"], int(r["config index"])), r
         print(f"  fold 0 under the pooled map: {len(old)} picks of ANY as in the run", flush=True)
 
-    per_fold = {}
+    per_fold, main_fold = {}, {}
     for f in range(N_FOLDS):
         tuning = TUNING_ORDERS[(k, f)]
         for ch in MAPPED:
@@ -248,11 +304,42 @@ for k in BENCHMARKS:
                                           "fold": f, "pick detector": r["pick detector"], "variant": r["variant"], "cut": cut,
                                           "tuning-only score at the cut": moved, "gap in THR steps": (moved - cut) / 0.005})
             put_map(k, ch, raw[ch], tuning)
-        picks, n = choose(k, f, MAPPED)
+        if LOCK_RULE:
+            mine_f = MAIN_MAP[(MAIN_MAP["benchmark"] == bench) & (MAIN_MAP["fold"] == f)]
+            main_jobs = sorted({(k, r["pick detector"], r["variant"], int(r["config index"]), f) for _, r in mine_f.iterrows()})
+            main_fold[f] = (mine_f, report(main_jobs, 1))
+        picks, n = choose(k, f, MAPPED + RESELECT)
         sweeps += n
         jobs = sorted({(k,) + p + (f,) for p in picks.values()})
         per_fold[f] = (picks, report(jobs, N_ROTATIONS))
         print(f"  fold {f}: {n} sweeps, {len(picks)} picks, {len(jobs)} held-out runs, {time.time() - started:.0f}s", flush=True)
+        if LOCK_RULE:
+            same = removed = 0
+            for _, r in MAIN_PICKS[(MAIN_PICKS["benchmark"] == bench) & (MAIN_PICKS["fold"] == f)].iterrows():
+                if locked(k, r["pick detector"], int(r["config index"])):
+                    removed += 1
+                    continue
+                target = r["target"] if r["mode"] == "recall" else int(r["target"])
+                assert picks[(k, r["channel"], "ANY", r["mode"], target)] == (r["pick detector"], r["variant"], int(r["config index"])), r
+                same += 1
+            print(f"VALIDATION {bench} fold {f}: {same} main-run picks of ANY that the rule keeps are chosen again;"
+                  f" {removed} removed by the rule", flush=True)
+    if LOCK_RULE:
+        # the main run's tuning-map picks of the remapped channels, rescored fold by fold: fold_map/results.csv
+        mine = MAIN_MAP[MAIN_MAP["benchmark"] == bench]
+        for (ch, mode, target), cell in mine.groupby(["channel", "mode", "target"]):
+            if cell["fold"].nunique() < N_FOLDS:
+                continue
+            stats = np.vstack([main_fold[int(r["fold"])][1][(k, r["pick detector"], r["variant"], int(r["config index"]), int(r["fold"]))]
+                               for _, r in cell.sort_values("fold").iterrows()])
+            stats = stats[np.argsort(stats[:, 0], kind="stable")]
+            want = MAIN_MAP_COUNTS[(MAIN_MAP_COUNTS["benchmark"] == bench) & (MAIN_MAP_COUNTS["channel"] == ch)
+                                   & (MAIN_MAP_COUNTS["mode"] == mode) & np.isclose(MAIN_MAP_COUNTS["target"], target)]
+            assert len(want) == 1 and (int(stats[:, 2].sum()), int(stats[:, 6].sum())) == \
+                (int(want["caught"].iloc[0]), int(want["false alarms"].iloc[0])), (bench, ch, mode, target)
+            main_cells[(bench, ch, mode, float(target))] = stats
+        print(f"VALIDATION {bench}: {mine.groupby(['channel', 'mode', 'target']).ngroups} tuning-map cells of the main run"
+              " rescore to fold_map/results.csv", flush=True)
     for key in {c for f in per_fold for c in per_fold[f][0]}:
         if all(key in per_fold[f][0] for f in range(N_FOLDS)):
             picks = [per_fold[f][0][key] for f in range(N_FOLDS)]
@@ -289,14 +376,23 @@ for (k, ch, det, mode, target), stats in fold_cells.items():
     if det == "ANY":
         cells[(PRETTY[k], ch, mode, float(target))] = stats
 for (bench, ch, mode, target), stats in pooled_cells.items():
-    if ch in MAPPED:
+    if ch in MAPPED and not LOCK_RULE:
         cells[(bench, ch + ":pooled", mode, target)] = stats
+    elif ch in RESELECT:
+        main_cells[(bench, ch, mode, target)] = stats
+for (bench, ch, mode, target), stats in main_cells.items():
+    cells[(bench, ch + ":main", mode, target)] = stats
 two_sided = lambda d, m: min(1.0, 2 * (1 + min((d <= 0).sum(), (d >= 0).sum())) / (m + 1))
 small, large = [], []
 for (bench, ch, mode, target), stats in cells.items():
-    if ch == "error" or ch.endswith(":pooled"):
+    if ch == "error" or ch.endswith(":pooled") or ch.endswith(":main"):
         continue
-    refs = [r for r in REFS if (ch, r) in HELD and (ch in MAPPED or r in MAPPED)] + ([ch + ":pooled"] if ch in MAPPED else [])
+    if LOCK_RULE:
+        if ch not in MAPPED + RESELECT:
+            continue
+        refs = [r for r in REFS + ["pu", "cpu", "error"] if r in MAPPED + RESELECT] + [ch + ":main"]
+    else:
+        refs = [r for r in REFS if (ch, r) in HELD and (ch in MAPPED or r in MAPPED)] + ([ch + ":pooled"] if ch in MAPPED else [])
     for ref in refs:
         base = cells.get((bench, ref, mode, target))
         if base is None or ref == ch:
@@ -325,6 +421,34 @@ pd.DataFrame(large).to_csv(OUT / "paired_m20000.csv", index=False)
 pd.DataFrame(gap_rows).to_csv(OUT / "map_gaps.csv", index=False)
 pd.DataFrame(pick_gap_rows).to_csv(OUT / "pick_gaps.csv", index=False)
 
+if LOCK_RULE:
+    five = [PRETTY[k] for k in BENCHMARKS if k != "fmow"]
+    main_rows = pd.concat([MAIN_MAP_COUNTS[MAIN_MAP_COUNTS["channel"].isin(MAPPED)], COUNTS[COUNTS["channel"].isin(RESELECT)]])
+    for name, table in (("main run", main_rows), (f"RDDM_LOCK={LOCK_RULE}", res[res["detector"] == "ANY"])):
+        s = table[(table["mode"] == "budget") & (table["target"] >= 2000) & table["benchmark"].isin([PRETTY[k] for k in BENCHMARKS])]
+        out = pd.DataFrame({"strict recall, five": s[s["benchmark"].isin(five)].groupby("channel")["recall"].mean(),
+                            "fa per 1000, five": s[s["benchmark"].isin(five)].groupby("channel")["fa per 1000"].mean(),
+                            "strict recall, all": s.groupby("channel")["recall"].mean()})
+        if "fMoW" in set(s["benchmark"]):
+            out["fMoW"] = s[s["benchmark"] == "fMoW"].groupby("channel")["recall"].mean()
+        print(("VALIDATION " if name == "main run" else "") + f"{name}, strict budgets:\n" + out.round(3).to_string(), flush=True)
+    q = pd.DataFrame(large)
+    q = q[~q["vs"].str.endswith(":main")].copy()
+    q["p"] = np.where(q["mode"] == "budget", q["recall p"], q["fa p"])
+    q["diff"] = np.where(q["mode"] == "budget", q["recall diff"], -q["fa diff"])
+    def holm(p):
+        """Holm-adjusted p-values of one family, as paper_rq3_tables.holm."""
+        p = np.asarray(p, float)
+        order = np.argsort(p, kind="stable")
+        out = np.empty_like(p)
+        out[order] = np.maximum.accumulate(np.minimum(1.0, (len(p) - np.arange(len(p))) * p[order]))
+        return out
+
+    q["p holm"] = q.groupby(["channel", "vs", "mode"])["p"].transform(holm)
+    sel = q[(q["channel"] == "uw") & (q["mode"] == "budget") & (q["target"] >= 2000) & q["benchmark"].isin(five)]
+    print("UW ahead / behind at the strict cells of five benchmarks (Holm, M = 20 000):\n" + sel.groupby("vs").apply(
+        lambda g: f"{int(((g['p holm'] < 0.05) & (g['diff'] > 0)).sum())}/{int(((g['p holm'] < 0.05) & (g['diff'] < 0)).sum())}"
+        f" of {len(g)}").to_string(), flush=True)
 strict = res[(res["detector"] == "ANY") & (res["mode"] == "budget") & (res["target"] >= 2000)]
 pooled = COUNTS[(COUNTS["mode"] == "budget") & (COUNTS["target"] >= 2000) & COUNTS["channel"].isin(MAPPED)
                 & COUNTS["benchmark"].isin([PRETTY[k] for k in BENCHMARKS])]
@@ -336,5 +460,6 @@ print(pd.DataFrame({"pooled": pooled.groupby("channel")["recall"].mean(), "tunin
     "map": "rq3_common.tail_score; pool of fold f: every tenth scored position of fold f's tuning streams, for fold f's"
            " selection and held-out scoring", "flag levels": FLAG_LEVELS, "thresholds": [THETAS[0], THETAS[-1], len(THETAS)],
     "grid": {k: [list(p) for p in GRID[k]] for k in BENCHMARKS}, "sweeps": sweeps, "replicates": [N_BOOTSTRAP, M_LARGE],
+    "rddm lock": ({"rule": LOCK_RULE, "longest domain": LONGEST, "reselected": MAPPED + RESELECT} if LOCK_RULE else None),
     "seconds": round(time.time() - started)}, indent=1))
 print(f"done, {time.time() - started:.0f}s", flush=True)
