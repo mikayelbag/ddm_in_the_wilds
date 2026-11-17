@@ -622,6 +622,15 @@ def passes_uw(v, m):
 
 
 beats = {v: {m: passes_uw(v, m) for m in ONLINE} for v in seed_tables}
+# leave-domain-out selection at every run, the same five benchmarks (scripts/rq3_lod_runs.py)
+LOD_RUN = {"": "seed 0", "seed1": "seed 1", "seed2": "seed 2", "dinov2": "DINOv2"}
+LOD_RUNS = RES / "lod_runs.csv"
+lod_runs = pd.read_csv(LOD_RUNS, keep_default_na=False) if LOD_RUNS.exists() else None
+n_inside = len(robust_rows)
+if lod_runs is not None:
+    for ch in ("uw", "pu", "px", "ks_uw", "ks_pre"):
+        x = lod_runs[(lod_runs["channel"] == ch) & (lod_runs["vs"] == "")].set_index("run")
+        robust_rows.append((NAME[ch], [float(x.loc[LOD_RUN[v], "recall"]) for v, _ in have]))
 save_csv("tab:rq3robust", pd.DataFrame([[n] + v for n, v in robust_rows], columns=["channel"] + [n for _, n in have]))
 out += [r"\begin{table}[t]",
         r"\caption{Strict recall at every run, five benchmarks || Mean over the strict budgets of the five benchmarks. DINOv2:"
@@ -630,12 +639,16 @@ out += [r"\begin{table}[t]",
         r" more changes than UW: " + "; ".join(f"{name}, " + ", ".join(f"{ONLINE_NAME[m]} {n}" for m, n in beats[v].items() if n)
                                                    for v, name in have if v in beats and any(beats[v].values())) + "."
         + (r" Their seed-0 column uses Cobb's and Jang's extended grids, as in Table~\ref{tab:rq3online}; seeds 1 and 2"
-           r" use the first grids." if EXTENDED else "") + "}",
+           r" use the first grids." if EXTENDED else "")
+        + (r" Last block: the scored domain withheld from selection, as in Table~\ref{tab:rq3lod}, with the pooled tail"
+           r" map; UW's paired differences in Table~\ref{tab:rq3lodpaired}." if lod_runs is not None else "") + "}",
         r"\label{tab:rq3robust}", r"\begin{tabular}{l" + "c" * len(have) + "}", r"\toprule",
         " & " + " & ".join(n for _, n in have) + r" \\", r"\midrule"]
 for i, (name, vals) in enumerate(robust_rows):
     if i == len(ROBUST):
         out.append(r"\midrule")
+    if i == n_inside:
+        out += [r"\midrule", r"\multicolumn{" + str(len(have) + 1) + r"}{l}{\emph{scored domain withheld}} \\"]
     out.append(name + " & " + " & ".join(fmt(x) for x in vals) + r" \\")
 out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
@@ -1226,7 +1239,9 @@ if (CHECKS / "lod_paired.csv").exists():
             r" Fixed budget: mean over the strict budgets of the benchmarks both reach. Fixed recall: mean over the six recall"
             r" targets, 0.5 to 0.95, of six benchmarks; each channel takes the quietest configuration whose tuning recall"
             r" reaches the target, so the recall it reaches on the withheld domain can differ. Whitening: the whitened test"
-            r" minus the same test on UW's features unwhitened, selection only, six benchmarks.}",
+            r" minus the same test on UW's features unwhitened, selection only, six benchmarks."
+            + (r" Five benchmarks: each run on the five benchmarks that all runs hold, without fMoW, with the same"
+               r" bootstrap draws per benchmark as in that run's own selection rows." if lod_runs is not None else "") + "}",
         r"\label{tab:rq3lodpaired}",
             r"\begin{tabular}{@{}lcccc@{}}", r"\toprule", r"UW against & recall & interval & false alarms & interval \\", r"\midrule",
             r"\multicolumn{5}{l}{\emph{selection, fixed budget}} \\"]
@@ -1260,6 +1275,14 @@ if (CHECKS / "lod_paired.csv").exists():
         for ch, ref, name in (("ks_uw", "ks_pre", "KS: whitening"), ("mmd_uw", "mmd_pre", "MMD: whitening")):
             x = pick(ch, ref)
             out.append(row(name, x["recall diff"], x["recall lo"], x["recall hi"], x["fa diff"], x["fa lo"], x["fa hi"]))
+    if lod_runs is not None:     # every run on the five benchmarks that all hold (scripts/rq3_lod_runs.py)
+        out.append(r"\midrule")
+        for v, name in have:
+            out.append(rf"\multicolumn{{5}}{{l}}{{\emph{{selection, fixed budget, five benchmarks, {name}}}}} \\")
+            for ref in ("pu", "px", "ks_uw", "ks_pre"):
+                x = lod_runs[(lod_runs["run"] == LOD_RUN[v]) & (lod_runs["channel"] == "uw") & (lod_runs["vs"] == ref)].iloc[0]
+                out.append(row(NAME[ref], *(float(x[c]) for c in ("recall diff", "recall lo", "recall hi", "fa diff",
+                                                                  "fa lo", "fa hi"))))
     out += [r"\bottomrule", r"\end{tabular}", r"\end{table}", ""]
 
 def paired_row(x):

@@ -201,6 +201,7 @@ RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre python scripts/rq3_domain_chec
 RQ3_SEED=1 RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py  # leave-domain-out at seed 1 (results/rq3_v2/seed1/domain_checks_shift/);
 #   RQ3_SEED=2 and RQ3_BACKBONE=dinov2 likewise; reads only that variant's signals, checks its saved picks and counts first,
 #   refuses an existing folder; a subset (RQ3_BENCH) needs RQ3_OUT=<scratch>
+python scripts/rq3_lod_runs.py               # leave-domain-out of the four runs on the five benchmarks they share (results/rq3_v2/lod_runs.csv)
 RQ3_V2=1 PAIRED_SUITE=shift_features python scripts/rq3_paired_bootstrap.py   # whitened against unwhitened tests at 20,000 replicates
 RQ3_V2=1 ONLINE_FEATURES=uw python scripts/rq3_online_baselines.py scanb,mmd  # online detectors on PRE's features (results/rq3_v2/online_uw/)
 python scripts/rq3_extra_channels.py statistic_split  # accuracy or AUC against one split or cross-fitting on AX (results/rq3/statistic_split/)
@@ -231,7 +232,8 @@ robustness run with `RQ3_SEED=1` or `2` and `RQ3_BENCH=camelyon17,rxrx1,terra,ci
 3. `RQ3_V2=1 python scripts/rq3_extra_channels.py shift_features`, then `shift_controls` and (seed 0) `shift_groups`.
 4. Seed 0 only: `python scripts/rq3_extra_channels.py ablation_t200`, `c2st_ax`, `statistic_split` and `uw_scale`;
    `RQ3_V2=1 python scripts/rq3_domain_checks.py`, and again with `DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre` (at seeds 1
-   and 2 and with DINOv2, `DOMAIN_EXTRA=ks_uw,ks_pre` alone, into `results/rq3_v2/<variant>/domain_checks_shift/`);
+   and 2 and with DINOv2, `DOMAIN_EXTRA=ks_uw,ks_pre` alone, into `results/rq3_v2/<variant>/domain_checks_shift/`), then
+   `python scripts/rq3_lod_runs.py`;
    `python scripts/rq3_uw_refit.py` and `RQ3_V2=1 python scripts/rq3_shift_refit.py`, both again with `REFIT_STREAMS=1`,
    then `python scripts/rq3_refit_paired.py`; `RQ3_V2=1 python
    scripts/rq3_online_baselines.py` (also at seeds 1 and 2) and `rq3_online_paired.py`; `rq3_selection_checks.py`,
