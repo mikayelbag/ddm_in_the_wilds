@@ -198,7 +198,7 @@ python scripts/rq3_extra_channels.py shift_features   # KS and MMD on UW's featu
 RQ3_V2=1 python scripts/rq3_extra_channels.py shift_controls  # KS and MMD under the placebo and total whitenings (results/rq3_v2/shift_controls/)
 RQ3_V2=1 python scripts/rq3_extra_channels.py shift_groups    # KS on parts of PRE's features (results/rq3_v2/shift_groups/)
 RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre,mmd_uw,mmd_pre python scripts/rq3_domain_checks.py  # leave-domain-out for them (results/rq3_v2/domain_checks_shift/)
-RQ3_SEED=1 RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py  # leave-domain-out at seed 1 (results/rq3_v2/seed1/domain_checks_shift/);
+RQ3_SEED=1 RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py  # leave-domain-out at seed 1 (results/rq3_v2/seed1/domain_checks_shift/);
 #   RQ3_SEED=2 and RQ3_BACKBONE=dinov2 likewise; reads only that variant's signals, checks its saved picks and counts first,
 #   refuses an existing folder; a subset (RQ3_BENCH) needs RQ3_OUT=<scratch>
 RQ3_V2=1 PAIRED_SUITE=shift_features python scripts/rq3_paired_bootstrap.py   # whitened against unwhitened tests at 20,000 replicates

@@ -48,9 +48,11 @@ detector ANY), and its in-sample recall and false alarms must equal that variant
 A subset of benchmarks (RQ3_BENCH) is a smoke and needs RQ3_OUT=<scratch>: links and outputs then go under <scratch>/<variant>/
 and nothing is written under results/. The notebook's own tables (results/rq3/<variant>/inventory.csv, window_grid.csv)
 are never rewritten by this script.
+A run must hold every benchmark of the variant's saved run (five at seeds 1 and 2, six with DINOv2).
     RQ3_SEED=1 RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre RQ3_BENCH=terra,civil DOMAIN_CHANNELS=uw,px,pu,ks_uw,ks_pre \
         CHECK_WORKERS=4 RQ3_OUT=<scratch> python scripts/rq3_domain_checks.py         # smoke
-    RQ3_SEED=1 RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py   # results/rq3_v2/seed1/domain_checks_shift/
+    RQ3_SEED=1 RQ3_V2=1 RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam DOMAIN_EXTRA=ks_uw,ks_pre \
+        python scripts/rq3_domain_checks.py                    # results/rq3_v2/seed1/domain_checks_shift/
 """
 import json
 import os
@@ -83,7 +85,6 @@ OUT_DIR = ROOT / "results" / "rq3" / "domain_checks"
 SMOKE = bool(os.environ.get("RQ3_OUT"))
 if VARIANT:
     assert os.environ.get("RQ3_V2"), "seed and backbone runs read the uncapped tree: RQ3_V2=1"
-    assert SMOKE or not os.environ.get("RQ3_BENCH"), "a subset of benchmarks is a smoke: set RQ3_OUT=<scratch>"
 if os.environ.get("RQ3_V2"):
     sys.path.insert(0, str(ROOT / "scripts"))
     from rq3_common import V2_ROOT, link_signals
@@ -143,8 +144,6 @@ if VARIANT:
     assert not OUT_DIR.exists(), f"{OUT_DIR} exists"
 if SMOKE:
     assert not OUT_DIR.resolve().is_relative_to((ROOT / "results").resolve()), f"smoke would write {OUT_DIR}"
-OUT_DIR.mkdir(parents=True, exist_ok=True)
-print(f"writing {OUT_DIR}", flush=True)
 CHANNELS = [c for c in ALL_CHANNELS if c in ("error", "c2st", "c2stfg", "px", "uw", "pu", "cpu") or c in BASELINES + EXTRA]
 REFERENCES = ["c2st", "c2stfg", "px"] + BASELINES + [c for c in EXTRA if not c.endswith("_uw")]
 METHODS = ["cpu", "pu", "uw"] + [c for c in EXTRA if c.endswith("_uw")]
@@ -160,7 +159,9 @@ build_series(sorted(set(CHANNELS) | {p for c in CHANNELS if c in FUSED for p in 
 if os.environ.get("DOMAIN_PAIRS"):
     wanted = [tuple(int(x) for x in p.split("|")) for p in os.environ["DOMAIN_PAIRS"].split(",")]
     GRID = {k: [p for p in GRID[k] if p in wanted] for k in GRID}
-CHECK_SAVED = bool(VARIANT) and not os.environ.get("DOMAIN_PAIRS")
+CHECK_SAVED = bool(VARIANT)
+if VARIANT:
+    assert not os.environ.get("DOMAIN_PAIRS"), "a variant run is checked against its saved picks over the full grid"
 if CHECK_SAVED:
     def read_saved(name):
         paths = [SAVED_TREE / f"{name}.csv.gz", SAVED_TREE / f"{name}.csv",
@@ -177,6 +178,12 @@ if CHECK_SAVED:
     SAVED_RES = read_saved("results")
     SAVED_RES = SAVED_RES[(SAVED_RES["detector"] == "ANY") & (SAVED_RES["mode"] == MODE)]
     SAVED_RES = SAVED_RES.drop_duplicates(["benchmark", "channel", "target"])
+    RUN_BENCH, SAVED_BENCH = {PRETTY[k] for k in BENCHMARKS}, set(SAVED_RES["benchmark"])
+    assert RUN_BENCH <= SAVED_BENCH, f"{sorted(RUN_BENCH - SAVED_BENCH)} not in the {VARIANT} run"
+    assert SMOKE or RUN_BENCH == SAVED_BENCH, \
+        f"a subset of the {VARIANT} run's benchmarks {sorted(SAVED_BENCH)} is a smoke: set RQ3_OUT=<scratch>"
+OUT_DIR.mkdir(parents=True, exist_ok=True)            # only after every check that can refuse the run
+print(f"writing {OUT_DIR}", flush=True)
 if LOCK_RULE:
     s = MAIN_UNSEEN[MAIN_UNSEEN["channel"].isin(CHANNELS) & MAIN_UNSEEN["target"].isin([2000, 5000, 10000])
                     & MAIN_UNSEEN["benchmark"].isin([PRETTY[k] for k in BENCHMARKS])]
