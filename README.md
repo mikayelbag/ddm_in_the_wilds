@@ -209,6 +209,13 @@ RQ3_V2=1 PAIRED_SUITE=shift_features python scripts/rq3_paired_bootstrap.py   # 
 RQ3_V2=1 ONLINE_FEATURES=uw python scripts/rq3_online_baselines.py scanb,mmd  # online detectors on PRE's features (results/rq3_v2/online_uw/)
 python scripts/rq3_extra_channels.py statistic_split  # accuracy or AUC against one split or cross-fitting on AX (results/rq3/statistic_split/)
 python scripts/rq3_extra_channels.py uw_scale         # UW's features at unit mean variance on PRE (results/rq3/uw_scale/)
+RQ3_BENCH=<b> BC_PAIRS='100|100,200|100,400|100' BC_RUN=full/<b> python scripts/batch_claim.py arrange   # the streams with
+#   each domain intact, its blocks permuted, shuffled, or a share shuffled (BC_ARRANGE), every channel computed and selected
+#   afresh, and where the intact streams' false alarms fall against block boundaries (results/batch_claim/<run>/arrange/)
+RQ3_BENCH=<b> BC_PAIRS=... BC_RUN=full/<b> python scripts/batch_claim.py superbatch   # whitening by real against random
+#   super-batches of PRE's blocks at equal rank (results/batch_claim/<run>/superbatch/B22/)
+BC_RUN=full python scripts/batch_claim.py analyse    # tables of every root of the run, paired by stream (e1_*, e2_*, e3_*, e4_*)
+BC_RUN=full python scripts/paper_batch_claim.py      # its table (results/batch_claim/<run>/paper/) and figure (figures/batch_claim/)
 ```
 
 The paper's RQ3 tables read `RQ3_RESULTS=results/rq3_v2 RQ3_MAP=tuning`; `results/rq3/` keeps the capped run. KS, MMD,
