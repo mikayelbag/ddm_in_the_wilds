@@ -4,9 +4,9 @@ Concept drift detection on deployed classifiers: UW, a label-free monitor that f
 pre-deployment pool of source blocks, whitens them against the variation between blocks of one domain and compares two
 sliding windows by a cross-fitted classifier test, against a label-free representation channel, plain two-sample tests
 (KS, MMD) on standard features and on UW's own, published online detectors and five error-stream detectors, under two
-calibrations, on benchmarks (five of images, one of text) whose streams change domain at known points. The cross-fitted
-statistic and the feature set carry most of the gain; whether the whitening works by discounting changes of block is not
-established.
+calibrations, on benchmarks (five of images, one of text) whose streams change domain at known points. Cross-fitting
+carries most of UW's gain over a classifier test; UW's features add little under the cross-fitted AUC but are the largest
+step under KS; whether the whitening works by discounting changes of block is not established.
 
 A deployed image classifier loses accuracy when its inputs start coming from a source it never
 trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
@@ -184,6 +184,10 @@ ONLINE_LOW=1 RQ3_V2=1 python scripts/rq3_online_paired.py   # their change-by-ch
 #   read Cobb and Jang at seed 0 from online_low/ when it exists
 RQ3_V2=1 python scripts/rq3_random_paired.py   # UW against CF with random folds, paired (results/rq3_v2/random/paired_uw_main.csv)
 RQ3_V2=1 python scripts/rq3_fold_map.py    # the tail-mapped tests with each fold's own map (<run>/fold_map/); RQ3_SEED, RQ3_BACKBONE
+RDDM_LOCK=long RQ3_V2=1 python scripts/rq3_fold_map.py   # every channel selected again without the RDDM rebuild intervals that
+#   can lock onto domain boundaries (results/rq3_v2/fold_map_rddm_long/); RDDM_LOCK=none drops RDDM; seed 0 only
+RDDM_LOCK=long RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py   # the same for leave-domain-out
+#   selection (results/rq3_v2/domain_checks_shift_rddm_long/)
 python scripts/rq3_uncapped.py signals     # KS, MMD and BBSD without the p-value cap (results/rq3_v2/); then evaluate
 python scripts/rq3_v2_tree.py              # results/rq3_v2/ as a complete tree: RQ3_RESULTS=results/rq3_v2 for the tables and figure
 python scripts/rq3_paired_bootstrap.py     # the paired bootstrap of a run at 20,000 replicates (<run>/paired_m20000.csv)
