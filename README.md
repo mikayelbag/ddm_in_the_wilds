@@ -184,7 +184,7 @@ ONLINE_LOW=1 RQ3_V2=1 python scripts/rq3_online_paired.py   # their change-by-ch
 #   read Cobb and Jang at seed 0 from online_low/ when it exists
 RQ3_V2=1 python scripts/rq3_random_paired.py   # UW against CF with random folds, paired (results/rq3_v2/random/paired_uw_main.csv)
 RQ3_V2=1 python scripts/rq3_fold_map.py    # the tail-mapped tests with each fold's own map (<run>/fold_map/); RQ3_SEED, RQ3_BACKBONE
-RDDM_LOCK=long RQ3_V2=1 python scripts/rq3_fold_map.py   # every channel selected again without the RDDM rebuild intervals that
+RDDM_LOCK=long RQ3_V2=1 FOLD_CHANNELS=ks,mmd,bbsd,ks_uw,ks_pre python scripts/rq3_fold_map.py   # every channel selected again without the RDDM rebuild intervals that
 #   can lock onto domain boundaries (results/rq3_v2/fold_map_rddm_long/); RDDM_LOCK=none drops RDDM; seed 0 only
 RDDM_LOCK=long RQ3_V2=1 DOMAIN_EXTRA=ks_uw,ks_pre python scripts/rq3_domain_checks.py   # the same for leave-domain-out
 #   selection (results/rq3_v2/domain_checks_shift_rddm_long/)

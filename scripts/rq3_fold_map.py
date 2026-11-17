@@ -44,6 +44,7 @@ the main run's picks rescore to its counts: the pooled picks of the unmapped cha
 picks of the remapped ones, fold by fold, to fold_map/results.csv. After each fold's selection it checks that every main-run
 pick of detector ANY that the rule does not remove is chosen again (removing configurations that lost cannot change the
 winner). Prints VALIDATION lines for both checks, then the main and the new strict means.
+Run it with FOLD_CHANNELS=ks,mmd,bbsd,ks_uw,ks_pre, or every remapped control is selected again too.
 Smoke: RQ3_BENCH=terra,civil FOLD_CHANNELS=ks,ks_uw LOCK_CHANNELS=px,uw CHECK_WORKERS=4 RQ3_OUT=<scratch>.
 """
 import json
