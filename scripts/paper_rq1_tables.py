@@ -187,6 +187,10 @@ wide = pd.read_csv(RQ1 / "wide" / "extremes.csv")
 wide = wide[(wide["readout"] == "equal -> wide") & (wide["target"] == 10000) & wide["detector"].isin(DETS)].dropna(subset=["fa per 1000"])
 over = wide[wide["fa per 1000"] > 0.1]
 phase = pd.read_csv(RQ1 / "adwin_phase.csv").query("benchmark == 'Camelyon17'").set_index("offset")
+# Page-Hinkley and HDDM-A under the same selection: cells of the 30 where either catches more than the best of the five
+_best = res.query("arm == 'intact' and mode == 'budget'").groupby(["benchmark", "target"])["episode recall"].max()
+_extra = pd.read_csv(RQ1 / "extra_detectors.csv").query("mode == 'budget'").set_index(["benchmark", "target"])["recall"]
+extra_leads = int(sum(_extra.loc[k].max() > v + 1e-12 for k, v in _best.items() if k in _extra.index))
 T5 = (r"""\begin{table}[t]
 \caption{The error-bit ranking under other seeds and unequal domain lengths || Complete: complete cells, of 30. Leads:
 cells in which the detector catches the most changes, a tie going to the shorter delay. Rank: mean rank over the
@@ -198,7 +202,9 @@ cells pass one false alarm per 10\,000, the highest at """ + f"{over['fa per 100
 $c = 2\,048$, the strictest $\delta_{\mathrm{c}}$ and $n_{\text{win}} = 1\,000$, its clock started at the same sample on
 every Camelyon17 stream: recall """ + f"{phase.loc[0, 'recall']:.3f}" + r""" at """ + f"{phase.loc[0, 'fa per 1000']:.3f}" + r""" false
 alarms per 1\,000 and rotated recall """ + f"{phase.loc[0, 'rotation null']:.3f}" + r"""; started 512 samples later,
-""" + f"{phase.loc[512, 'recall']:.3f} at {phase.loc[512, 'fa per 1000']:.3f}" + r""".}
+""" + f"{phase.loc[512, 'recall']:.3f} at {phase.loc[512, 'fa per 1000']:.3f}" + r""". Page--Hinkley and HDDM-A, selected the same
+way at seed 0, catch more than the best of the five detectors in """ + f"{extra_leads or 'none'} of the {len(_best)}" + r"""
+benchmark-by-budget cells (Table~\ref{tab:references}).}
 \label{tab:rq1runs}
 \begin{tabular}{lc""" + "c" * len(DETS) + r"""cccc}
 \toprule

@@ -256,6 +256,7 @@ held = held[(held["feed"] == "held") & (held["mode"] == "budget") & held["channe
 held = held.assign(rule="normal").rename(columns={"episode recall": "recall", "achieved fa per 1000": "fa per 1000"})
 key = ["benchmark", "channel", "detector", "target", "rule", "recall", "fa per 1000"]
 rules = pd.concat([held[key], pd.read_csv(RQ2 / "null_selection.csv")[key], pd.read_csv(RQ2 / "splice_selection.csv")[key]])
+RULE_BUDGETS = [2000, 5000, 10000]   # the strict budgets; points and gain run over all six
 RULE_ROWS = [("normal", "normal"), ("lower edge", "lower edge"), ("excess", "excess"), ("joins", "joins"),
              ("null band", "null band")]
 rows = []
@@ -266,10 +267,10 @@ for rule, label in RULE_ROWS:
     both.columns = [f"{a}|{c}" for a, c in both.columns]
     both = both.reset_index()
     gain = both["recall|c2st"] - both["recall|error"]
-    for channel, name in (("error", "error bit"), ("c2st", "representation")):
+    for channel, name in (("error", "error"), ("c2st", "repr.")):
         m = both.groupby("target")[[f"recall|{channel}", f"fa per 1000|{channel}"]].mean()
-        cells = [f"{m.loc[t].iloc[0]:.3f}" if t in m.index else DASH for t in BUDGETS]
-        cells += [f"{m.loc[t].iloc[1]:.3f}" if t in m.index else DASH for t in BUDGETS]
+        cells = [f"{m.loc[t].iloc[0]:.3f}" if t in m.index else DASH for t in RULE_BUDGETS]
+        cells += [f"{m.loc[t].iloc[1]:.3f}" if t in m.index else DASH for t in RULE_BUDGETS]
         first = channel == "error"
         rows.append(f"{label if first else ''} & {name} & {len(both) if first else ''} & " + " & ".join(cells)
                     + (f" & {gain.mean():+.3f}" if not first else " & ") + r" \\")
@@ -277,15 +278,15 @@ for rule, label in RULE_ROWS:
 (PAPER / "23_t_rules.tex").write_text(GEN + "\n".join([
     r"\begin{table*}[t]",
     r"\caption{Selection with and without change positions, held feed || Rules as in Section~\ref{sec:references}. Each"
-    r" rule's means run over the benchmark, detector and budget points where it reaches both channels (points), so the"
-    r" point sets differ between rules. Gain: mean paired recall difference, representation channel minus error bit. The"
-    r" budgets allow 4, 2, 1, 0.5, 0.2 and 0.1 false alarms per 1\,000 samples. Comparing the two channels at similar"
-    r" false alarms means reading across rows at different budgets, which is not a tested contrast.}",
+    r" rule's means run over the benchmark, detector and budget points where it reaches both channels ($n$ points), so the"
+    r" point sets differ between rules; points and gain run over all six budgets, 250 to 10\,000, and the columns show the"
+    r" strict ones, which allow 0.5, 0.2 and 0.1 false alarms per 1\,000 samples. Gain: mean paired recall difference,"
+    r" representation channel (repr.) minus error bit (error).}",
     r"\label{tab:rules}",
-    r"\begin{tabular}{llr" + "r" * 12 + "r}", r"\toprule",
-    r" & & & \multicolumn{6}{c}{recall at a budget of} & \multicolumn{6}{c}{false alarms at a budget of} & \\",
-    r"\cmidrule(lr){4-9}\cmidrule(lr){10-15}",
-    "rule & channel & points & " + " & ".join(thousands(t) for t in BUDGETS) + " & "
-    + " & ".join(thousands(t) for t in BUDGETS) + r" & gain \\", r"\midrule", *rows[:-1],
+    r"\begin{tabular}{llr" + "r" * (2 * len(RULE_BUDGETS)) + "r}", r"\toprule",
+    r" & & & \multicolumn{3}{c}{recall at a budget of} & \multicolumn{3}{c}{false alarms at a budget of} & \\",
+    r"\cmidrule(lr){4-6}\cmidrule(lr){7-9}",
+    "rule & channel & $n$ & " + " & ".join(thousands(t) for t in RULE_BUDGETS) + " & "
+    + " & ".join(thousands(t) for t in RULE_BUDGETS) + r" & gain \\", r"\midrule", *rows[:-1],
     r"\bottomrule", r"\end{tabular}", r"\end{table*}"]) + "\n")
 print("wrote 22_t_published.tex, 23_t_rules.tex")

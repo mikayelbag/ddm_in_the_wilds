@@ -67,20 +67,16 @@ for _key, _value in (("GAP", GAP), ("SIZE", BODY_SIZE), ("SEP", TABCOLSEP), ("ST
 
 READING = (
     r"\noindent\scriptsize\textit{Reading the tables.} Numbers are on the held-out folds and, in RQ1 and RQ2, on the \texttt{intact}"
-    r" arrangement, unless a table says otherwise. Recall is the share of domain changes caught, and skill is recall minus"
-    r" the mean recall of the same alarm train under random rotations. A budget is written as the samples per false alarm"
-    r" it allows, from 250 to 10\,000; the strict budgets are 2\,000, 5\,000 and 10\,000, and strict recall is the mean of"
-    r" recall over those three. False alarms are per 1\,000 samples; at high recall they are the mean over the recall"
-    r" targets 0.8 and 0.9. Square brackets hold 95\% cluster-bootstrap intervals over streams. A pair $a/b$ counts the"
-    r" budgets or targets at which a channel is ahead of / behind its reference on the paired stream bootstrap, at 5\% after"
-    r" Holm's correction over all cells of one channel against one reference and one mode of a run;"
-    r" at a recall target, ahead means fewer false alarms. A dash (--) is a target not reached on every fold,"
-    r" or a cell that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the five benchmarks are"
-    r" those of RQ1 and RQ2, and fMoW is the sixth. RQ3's tables use detector ANY, seed 0 and every window"
-    r" pair unless stated; there KS, MMD and BBSD read the activations or the softmax, and `PRE' and `whitened' after a"
-    r" test's name put it on UW's features without and with the whitening. In the tables of leave-domain-out selection,"
-    r" of the refits and of the other selection rules, KS, MMD, BBSD and the tests on UW's features keep the tail map pooled"
-    r" over all streams (Section~\ref{sec:unitaware})."
+    r" arrangement, unless a table says otherwise. A budget is written as the samples per false alarm it allows; strict"
+    r" recall is the mean recall over the three strict budgets. False alarms are per 1\,000 samples; at high recall they"
+    r" are the mean over the recall targets 0.8 and 0.9. Square brackets hold 95\% cluster-bootstrap intervals over streams."
+    r" A pair $a/b$ counts the budgets or targets at which a channel is ahead of / behind its reference (Section~\ref{sec:metrics});"
+    r" at a recall target, ahead means fewer false alarms. A dash (--) is a target not reached on every fold, or a cell"
+    r" that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the five benchmarks are those of"
+    r" RQ1 and RQ2, and fMoW is the sixth. RQ3's tables use detector ANY, seed 0 and every window pair unless stated;"
+    r" `PRE' and `whitened' after a test's name put it on UW's features without and with the whitening. In the tables of"
+    r" leave-domain-out selection, of the refits and of the other selection rules, the tail-mapped tests keep the map"
+    r" pooled over all streams (Section~\ref{sec:rq3protocol})."
 )
 
 _ENV = re.compile(r"\\begin\{(table\*?|longtable)\}.*?\\end\{\1\}", re.S)

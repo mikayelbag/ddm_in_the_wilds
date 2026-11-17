@@ -336,7 +336,7 @@ images each (5,993 images, 1,408 sites).
 
 **Published online detectors.** Each method's thresholds enter as configurations, 24 to 48 per parameter setting, and are
 chosen on the tuning folds for the same band. Jang et al.'s discriminator is logistic, updated online, and its accuracy is
-taken over the last 2m predictions, m from 25 to 200. Reference and window sizes come from the benchmark's window-pair grid.
+taken over the last 2m predictions, m from 25 to 200. Reference and window sizes come from the benchmark's window-pair grid. In a first run on RxRx1, at one false alarm per 2,000 and per 5,000, all eight of Cobb's picks and six of Jang's eight sat at the lowest threshold. At seed 0 both grids are therefore extended at the sensitive end (`ONLINE_LOW=1`, results in `online_low/`): Cobb's by eight thresholds on the same geometric step, Jang's by the distances 0.02 and 0.04 below 0.06. With the extended grids no pick at a strict budget sits at the lowest threshold. Seeds 1 and 2 and the run on UW's features keep the first grids.
 
 **Seeds.** In RQ1 and RQ2 one seed drives RxRx1's sampled orders, the blocks dropped in capping, the block bootstrap of the
 in-control corpus, KSWIN's internal draw, the rotation offsets and the bootstrap replicates. The reported run uses seed 0;
