@@ -216,8 +216,8 @@ EDGE_NOTE = (rf" RQ1, the {len(_edge)} complete-cell points both rules reach: re
              rf" with change positions, {_edge['recall'].mean():.3f} without; without, by detector, "
              + ", ".join(f"{d} {v:.3f}" for d, v in _edge.groupby("detector")["recall"].mean().sort_values(ascending=False).items())
              + ".")
-SEL_NOTE = (r"Shared: the study's pick. Unseen: chosen without a group of domains; both scored on the changes and stretches"
-            r" touching it. False alarms: realised at a budget, spent at a recall. Without positions: chosen by total alarm"
+SEL_NOTE = (r"Shared: the study's pick, in sample. Unseen: chosen without a group of domains, out of sample; both scored on"
+            r" the changes and the stretches between changes that touch the group. False alarms: realised at a budget, spent at a recall. Without positions: chosen by total alarm"
             r" rate alone, all changes.")
 # the paper keeps the means over the five benchmarks; the rows by benchmark are a supplement table
 (PAPER / "21_t_selection.tex").write_text(GEN + "\n".join([
