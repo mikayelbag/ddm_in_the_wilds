@@ -107,7 +107,7 @@ paper's names are in brackets. px (CF) is a cross-fitted C2ST on 32 PCA
 components of the activations plus colour statistics; uw (UW) the same test on PRE-fitted features
 whitened by the between-unit covariance of PRE; pu (UA) their mean and cpu (UA+R) the mean with
 the RQ2 score.
-Both cross-fit with contiguous folds. Error and c2st are recomputed on the same PRE-free streams,
+Both cross-fit with contiguous folds. Error and c2st are recomputed on the same streams without the source pool,
 c2stfg (C2ST-G) gives c2st the same flag grid and THR detector, and the KS, MMD and BBSD shift tests run
 through the same protocol, so every comparison is paired. Runs on the five benchmarks and fMoW.
 Writes `results/rq3/`; section 8 is the random-fold ablation (`results/rq3/random/`) and section 9

@@ -1,6 +1,7 @@
 """The three RQ1 figures for the paper, read from results/rq1/.
 
-Figure 1: episode recall against the false-alarm budget (fixed budget).
+Figure 1: episode recall against the false-alarm budget (fixed budget), a cross for each budget a detector cannot reach;
+          the paper's RQ1 figure (the fixed-recall costs are its tables tab:cheapest and, in the supplement, tab:iso).
 Figure 2: what a fixed recall costs, as samples per false alarm (up = quieter) and
           mean delay in samples (down = faster).
 Figure 3: the arrangement control, intact minus shuffled recall at every budget.
@@ -77,9 +78,17 @@ def recall_vs_budget():
         columns={"target": "arl0 target"})
     cells = pd.read_csv(RQ1 / "cells.csv")[["benchmark", "arl0 target", "complete"]]
     df = df.merge(cells, on=["benchmark", "arl0 target"], how="left")
+    reach = pd.read_csv(RQ1 / "reachable.csv")
+    reach = reach[(reach.arm == "intact") & (reach["mode"] == "budget")]
     fig, axes = plt.subplots(1, len(BENCHMARKS), figsize=(7.0, 2.55), sharey=True)
     for ax, bench in zip(axes, BENCHMARKS):
         for det in DETECTORS:
+            # a cross on the baseline: the detector cannot be calibrated to that budget
+            gone = reach[(reach.benchmark == bench) & (reach.detector == det) & (reach["folds reachable"] < 4)]
+            if not gone.empty:
+                nudge = 1.0 + 0.09 * (DETECTORS.index(det) - 2)   # crosses side by side
+                ax.plot(nudge * 1000 / gone["target"].to_numpy(), np.zeros(len(gone)),
+                        "x", ms=3.5, color=COLOUR[det], mew=1.0, zorder=4)
             sub = (df[(df.benchmark == bench) & (df.detector == det)]
                    .sort_values("arl0 target"))
             if sub.empty:

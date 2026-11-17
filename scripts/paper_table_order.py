@@ -22,31 +22,30 @@ SOURCES = ["08_rq1_tables", "09_rq2_tables", "10_extra_tables", "11_t_rq1_small"
            "20_t_references", "21_t_selection", "22_t_published", "23_t_rules"]
 GROUPS = ["RQ1: detectors on the error bit", "RQ2: the representation channel", "RQ3: UW"]
 
-# The paper keeps every table a claim or number of its text rests on: the paper stands alone. The appendix is in order of
-# first citation in the text (asserted in check_citations); a pair of lists is two columns of small tables, numbered down
-# the left column and then down the right.
+# The paper keeps every table a claim or number of its text rests on: the paper stands alone. The appendix is grouped by
+# research question, and inside a group the tables follow the text's order loosely, small tables paired to save space; a
+# pair of lists is two columns of tables, numbered down the left column and then down the right.
 PAPER = [
-    [(["tab:published", "tab:optimism"], ["tab:unreached", "tab:transfer"]),
-     "tab:recall",
-     (["tab:pairwise", "tab:references"], ["tab:transfer-sel"]),
-     "tab:texture"],
-    ["tab:rules",
-     (["tab:null", "tab:rq2-feeds"], ["tab:rq2detpair", "tab:rq2rank"])],
-    ["tab:rq3summary", "tab:rq3counts", "tab:rq3adherence", "tab:rq3online",
-     (["tab:rq3onlineseeds"], ["tab:rq3folds"]),
-     "tab:rq3thr", "tab:rq3ablation",
-     "tab:rq3c2stax", "tab:rq3split",
-     "tab:rq3shift", "tab:rq3shiftrefit", "tab:rq3shiftcontrolsruns", "tab:rq3shiftcounts", "tab:rq3lod",
-     "tab:rq3lodpaired", "tab:rq3lodshiftpaired",
-     "tab:rq3refit", "tab:rq3refitpaired", "tab:rq3domain", "tab:rq3robust",
-     "tab:rq3selection", "tab:rq3latency"],
+    [(["tab:published", "tab:optimism"], ["tab:transfer", "tab:texture"]),
+     "tab:rq1runs", "tab:recall",
+     (["tab:references", "tab:cheapest"], ["tab:transfer-sel"])],
+    ["tab:rq2bench", "tab:rules",
+     (["tab:null"], ["tab:rq2-feeds"])],
+    ["tab:rq3summary",
+     (["tab:rq3counts"], ["tab:rq3robust"]),
+     "tab:rq3thr", "tab:rq3adherence", "tab:rq3online",
+     (["tab:rq3shift"], ["tab:rq3split", "tab:rq3folds"]),
+     "tab:rq3ablation", "tab:rq3shiftcontrolsruns", "tab:rq3lod", "tab:rq3domain",
+     (["tab:rq3lodpaired"], ["tab:rq3oos"]),
+     "tab:rq3refit",
+     (["tab:rq3selection"], ["tab:rq3latency"])],
 ]
 # Tables behind further detail: per-cell listings, other seeds or settings, checks the text does not lean on. The paper
 # stands without them; the text may point to them for more.
 SUPPLEMENT = [
-    ["tab:small-rq1", "tab:skill-rq1", "tab:iso"],
-    ["tab:rq2-modeA", "tab:rq2cost", "tab:null-full"],
-    ["tab:rq3foldmap", "tab:rq3onlinefa", "tab:rq3full",
+    ["tab:unreached", "tab:pairwise", "tab:small-rq1", "tab:skill-rq1", "tab:iso"],
+    ["tab:rq2-modeA", "tab:rq2cost", "tab:null-full", "tab:rq2detpair", "tab:rq2rank"],
+    ["tab:rq3foldmap", "tab:rq3onlinefa", "tab:rq3full", "tab:rq3c2stax",
      (["tab:rq3onlinepaired", "tab:rq3scale"], ["tab:rq3blocked"]),
      "tab:rq3onlineuw", "tab:rq3shiftgroups", "tab:rq3shiftcontrols", "tab:rq3blocks",
      "tab:rq3blocksites", "tab:rq3sens", "tab:rq3senst200", "tab:rq3loweredge", "tab:rq3lodpairedrecall"],
@@ -82,9 +81,7 @@ def check_citations(in_paper, in_supplement):
     for name in BODY:
         text += "\n".join(l for l in (PAPER_DIR / f"{name}.tex").read_text().splitlines() if not l.lstrip().startswith("%"))
     ref, sref = set(re.findall(r"\\ref\{(tab:[^}]+)\}", text)), set(re.findall(r"\\sref\{(tab:[^}]+)\}", text))
-    first = list(dict.fromkeys(l for l in re.findall(r"\\ref\{(tab:[^}]+)\}", text) if l in in_paper))
-    assert first == [l for l in in_paper if l in first], f"appendix not in order of first citation: {first}"
-    ref -= {"tab:spec"}   # the one table of the body
+    ref -= {"tab:spec", "tab:channels"}   # the two tables of the body: data and channels
     assert not ref - set(in_paper), f"\\ref to a table outside the appendix, use \\sref: {sorted(ref - set(in_paper))}"
     assert not sref - set(in_supplement), f"\\sref to a table outside the supplement: {sorted(sref - set(in_supplement))}"
     uncited = [t for t in in_paper if t not in ref]

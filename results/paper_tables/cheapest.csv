@@ -1,0 +1,31 @@
+benchmark,target recall,cheapest,fastest
+Camelyon17,0.3,RDDM,RDDM
+Camelyon17,0.4,KSWIN,DDM
+Camelyon17,0.5,KSWIN,DDM
+Camelyon17,0.6,KSWIN,RDDM
+Camelyon17,0.7,ADWIN,KSWIN
+Camelyon17,0.8,ADWIN,DDM
+CivilComments,0.3,ADWIN,EDDM
+CivilComments,0.4,EDDM,EDDM
+CivilComments,0.5,ADWIN,RDDM
+CivilComments,0.6,ADWIN,RDDM
+CivilComments,0.7,KSWIN,RDDM
+CivilComments,0.8,EDDM,RDDM
+RxRx1,0.3,KSWIN,DDM
+RxRx1,0.4,KSWIN,RDDM
+RxRx1,0.5,KSWIN,RDDM
+RxRx1,0.6,KSWIN,RDDM
+RxRx1,0.7,KSWIN,DDM
+RxRx1,0.8,KSWIN,KSWIN
+Terra Incognita,0.3,KSWIN,KSWIN
+Terra Incognita,0.4,KSWIN,KSWIN
+Terra Incognita,0.5,KSWIN,KSWIN
+Terra Incognita,0.6,KSWIN,KSWIN
+Terra Incognita,0.7,KSWIN,RDDM
+Terra Incognita,0.8,KSWIN,DDM
+iWildCam,0.3,DDM,DDM
+iWildCam,0.4,KSWIN,RDDM
+iWildCam,0.5,KSWIN,DDM
+iWildCam,0.6,KSWIN,KSWIN
+iWildCam,0.7,KSWIN,KSWIN
+iWildCam,0.8,KSWIN,KSWIN

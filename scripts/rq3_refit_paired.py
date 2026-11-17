@@ -6,12 +6,12 @@ Reads the stream rows that `REFIT_STREAMS=1 python scripts/rq3_uw_refit.py` and 
 scripts/rq3_shift_refit.py` write to results/rq3_v2/domain_checks_refit/, which cover Camelyon17, Terra Incognita,
 CivilComments and fMoW. RxRx1 and iWildCam need no refit (no stream domain is in their PRE), so their rows are the
 selection-only ones of results/rq3_v2/domain_checks/lod_streams.csv.gz (UW) and domain_checks_shift/lod_streams.csv.gz
-(the KS tests), as Tables rq3refit and rq3shiftrefit read them.
+(the KS tests), as Table rq3refit reads them.
 
 For each of "unseen" (withheld from selection) and "refit" (withheld from selection and from every fit on PRE), UW is
 paired with ks_uw (whitened KS) and ks_pre (KS on PRE): the same streams are drawn for both channels, 2 000 draws per
 benchmark, as rq3_domain_checks.paired_intervals does. Rows per benchmark and budget, and "strict mean": the mean over
-the strict budgets of the six benchmarks, the number Tables rq3refit and rq3shiftrefit give.
+the strict budgets of the six benchmarks, the number Table rq3refit gives.
 
 Writes results/rq3_v2/domain_checks_refit/refit_paired.csv. Before that it checks that the point means of the strict
 budgets equal the tables' (UW 0.809 unseen and 0.814 refit; whitened KS 0.778 and 0.749; KS on PRE 0.752 and 0.772).

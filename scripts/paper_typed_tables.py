@@ -156,7 +156,7 @@ for b in BENCH:
                 vals.append(show(cell(ext[ext["detector"] == name], b, "recall", q, "fa per 1000")))
             else:
                 vals.append(show(float(iso.loc[(b, q), f"{name} fa"])))
-        rows.append(f"{short(b) if name == NAMES[0] else ''} & {name} & " + " & ".join(vals) + r" \\")
+        rows.append(f"{short(b) if name == NAMES[0] else ''} & {name.replace('Page-', 'Page--')} & " + " & ".join(vals) + r" \\")
     rows.append(r"\midrule")
 (PAPER / "20_t_references.tex").write_text(GEN + "\n".join([
     r"\begin{table}[t]",

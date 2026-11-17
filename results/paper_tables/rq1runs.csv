@@ -1,0 +1,5 @@
+run,complete,DDM leads,EDDM leads,RDDM leads,ADWIN leads,KSWIN leads,KSWIN rank,ADWIN rank,KSWIN cheapest,lod cost
+seed 0,24,0,1,2,5,16,1.58,2.33,12 of 12,0.027
+seed 1,23,1,1,1,8,12,1.83,2.04,12 of 12,0.025
+seed 2,24,1,2,1,4,16,1.83,2.33,12 of 12,0.024
+unequal lengths,24,1,1,0,6,16,1.46,2.33,12 of 12,0.010

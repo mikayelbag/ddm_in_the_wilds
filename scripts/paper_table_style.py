@@ -78,7 +78,9 @@ READING = (
     r" or a cell that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the five benchmarks are"
     r" those of RQ1 and RQ2, and fMoW is the sixth. RQ3's tables use detector ANY, seed 0 and every window"
     r" pair unless stated; there KS, MMD and BBSD read the activations or the softmax, and `PRE' and `whitened' after a"
-    r" test's name put it on UW's features without and with the whitening."
+    r" test's name put it on UW's features without and with the whitening. In the tables of leave-domain-out selection,"
+    r" of the refits and of the other selection rules, KS, MMD, BBSD and the tests on UW's features keep the tail map pooled"
+    r" over all streams (Section~\ref{sec:unitaware})."
 )
 
 _ENV = re.compile(r"\\begin\{(table\*?|longtable)\}.*?\\end\{\1\}", re.S)
