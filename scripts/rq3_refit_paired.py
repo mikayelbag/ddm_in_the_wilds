@@ -14,7 +14,9 @@ benchmark, as rq3_domain_checks.paired_intervals does. Rows per benchmark and bu
 the strict budgets of the six benchmarks, the number Table rq3refit gives.
 
 Writes results/rq3_v2/domain_checks_refit/refit_paired.csv. Before that it checks that the point means of the strict
-budgets equal the tables' (UW 0.809 unseen and 0.814 refit; whitened KS 0.778 and 0.749; KS on PRE 0.752 and 0.772).
+budgets equal the ones Table rq3refit is built from: UW's from domain_checks/uw_refit.csv (rates pooled over the groups by
+their changes) where a benchmark was refitted and from domain_checks/leave_domain_out.csv where not, the KS tests' from
+domain_checks_shift/shift_refit.csv and leave_domain_out.csv likewise.
 
 LOD_MODE=recall pairs the fixed-recall runs instead (the *_recall stream files of rq3_uw_refit.py and rq3_shift_refit.py
 with LOD_MODE=recall, and lod_streams.csv.gz of domain_checks_shift_recall/ for every benchmark not refitted) and writes
@@ -39,8 +41,33 @@ SFX = "" if MODE == "budget" else "_recall"
 STRICT = (2000, 5000, 10000) if MODE == "budget" else (0.5, 0.6, 0.7, 0.8, 0.9, 0.95)
 SUMMARY = "strict mean" if MODE == "budget" else "recall mean"
 COLS = ["changes", "caught", "false alarms", "exposed"]
-EXPECTED = {("uw", "unseen"): 0.809, ("uw", "refit"): 0.814, ("ks_uw", "unseen"): 0.778, ("ks_uw", "refit"): 0.749,
-            ("ks_pre", "unseen"): 0.752, ("ks_pre", "refit"): 0.772}
+
+
+def expected(covered, benches):
+    """Strict-budget mean recall of each channel and selection, from the files Table rq3refit reads."""
+    uw = pd.read_csv(V2 / "domain_checks" / "uw_refit.csv")
+    shift = pd.read_csv(V2 / "domain_checks_shift" / "shift_refit.csv")
+    lod = pd.concat([pd.read_csv(V2 / "domain_checks" / "leave_domain_out.csv").query("channel == 'uw'"),
+                     pd.read_csv(V2 / "domain_checks_shift" / "leave_domain_out.csv").query("channel in ['ks_uw', 'ks_pre']")])
+    out = {}
+    for sel in ("unseen", "refit"):
+        for ch in ("uw", "ks_uw", "ks_pre"):
+            values = []
+            for b in benches:
+                for A in STRICT:
+                    if ch == "uw" and b in covered:
+                        g = uw[(uw["benchmark"] == b) & (uw["target"] == A)]
+                        values.append((g["changes"] * g[f"recall {sel}"]).sum() / g["changes"].sum())
+                        continue
+                    g = shift[(shift["benchmark"] == b) & (shift["channel"] == ch) & (shift["target"] == A)] if ch != "uw" else shift.iloc[:0]
+                    if len(g):
+                        values.append(float(g[f"recall {sel}"].iloc[0]))
+                    else:
+                        g = lod[(lod["benchmark"] == b) & (lod["channel"] == ch) & (lod["target"] == A)]
+                        assert len(g) == 1, (b, ch, A)
+                        values.append(float(g["recall unseen"].iloc[0]))
+            out[(ch, sel)] = float(np.mean(values))
+    return out
 
 
 def load():
@@ -64,6 +91,9 @@ def main():
     benches = sorted(streams["benchmark"].unique())
     ids = {b: np.sort(streams.loc[streams["benchmark"] == b, "stream"].unique()) for b in benches}
     draws = {b: rng.integers(0, len(ids[b]), size=(N_DRAWS, len(ids[b]))) for b in benches}
+    if MODE == "budget":
+        refitted = set(pd.read_csv(OUT / "uw_refit_streams.csv.gz", usecols=["benchmark"])["benchmark"])
+        want = expected(refitted, benches)
 
     def replicate(sel, b, ch, A):
         t = sums.loc[(sel, b, ch, A)].reindex(ids[b], fill_value=0).to_numpy(float)
@@ -79,8 +109,8 @@ def main():
             strict = [(b, A) for b, A in sorted(cells) if A in STRICT]
             mean = np.mean([replicate(sel, b, ch, A)[0][0] for b, A in strict])
             if MODE == "budget":
-                assert round(mean, 3) == EXPECTED[(ch, sel)], (ch, sel, mean)
-                print(f"VALIDATION {sel} {ch}: strict mean recall {mean:.3f} over {len(strict)} cells, as in the tables")
+                assert abs(mean - want[(ch, sel)]) < 1e-9, (ch, sel, mean, want[(ch, sel)])
+                print(f"VALIDATION {sel} {ch}: strict mean recall {mean:.3f} over {len(strict)} cells, as in the tables' files")
             else:
                 fa = np.mean([replicate(sel, b, ch, A)[0][1] for b, A in strict])
                 print(f"VALIDATION {sel} {ch}: recall mean {mean:.3f}, false alarms {fa:.3f} per 1000 over {len(strict)} cells")
