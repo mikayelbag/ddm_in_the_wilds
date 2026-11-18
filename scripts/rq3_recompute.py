@@ -136,9 +136,10 @@ def notebook():
     import matplotlib
     matplotlib.use("Agg")
     workers = int(os.environ.get("CHECK_WORKERS", 8))
-    os.chdir(ROOT / "notebooks")
-    ns = {"__name__": "__main__"}
-    cells = [c for c in json.loads((ROOT / "notebooks" / "rq3.ipynb").read_text())["cells"] if c["cell_type"] == "code"]
+    notebook_file = ROOT / "notebooks" / "rq3.ipynb"
+    os.chdir(notebook_file.parent)
+    ns = globals()      # the module's namespace, as load_notebook does, so that worker processes find the functions
+    cells = [c for c in json.loads(notebook_file.read_text())["cells"] if c["cell_type"] == "code"]
     for i, cell in enumerate(cells):
         started = time.time()
         exec(compile("".join(cell["source"]), f"rq3_cell_{i}", "exec"), ns)
