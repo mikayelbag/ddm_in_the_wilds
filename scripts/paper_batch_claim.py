@@ -9,10 +9,13 @@ paper's folder is never written by default. The figure goes to figures/batch_cla
 The numbers behind both are written as CSV next to the table. BC_SEED (default 0) picks the seed of the table; the
 figure shows that seed and, where the run holds other seeds, their range as a band.
 
-Table, upper panel (E1): strict recall of each channel, detector ANY, on intact streams and on the same streams shuffled
-within each domain, and the paired gain with its 95% stream-bootstrap interval. Lower panel (E3): UW and KS with
-PRE's blocks merged into super-batches, real against random super-batches of the same sizes (mean of the draws), the
-paired difference with its interval.
+Table, one panel per part, channels as rows and benchmarks as columns. E1: strict recall of each channel, detector ANY,
+on intact streams and on the same streams shuffled within each domain; then the paired gain with its 95% stream-bootstrap
+interval. E3, only when the run holds it for every benchmark: UW and KS with PRE's blocks merged into super-batches,
+real minus random super-batches of the same sizes (mean of the draws), paired, with its interval. E4, on Camelyon17
+(the one benchmark whose blocks are longer than every window): each channel's false alarms against slide changes, the
+ratio of their share in a zone to the share of quiet positions in it, pooled over the strict budgets and at 1/2000 with
+its interval over blocks.
 """
 import os
 from pathlib import Path
@@ -23,14 +26,17 @@ import pandas as pd
 from paper_table_style import DASH, BENCH, short
 
 ROOT = Path(__file__).resolve().parents[1]
+PRETTY = {"camelyon17": "Camelyon17", "rxrx1": "RxRx1", "terra": "Terra Incognita", "civil": "CivilComments",
+          "iwildcam": "iWildCam", "fmow": "fMoW"}
 RUN = os.environ.get("BC_RUN", "full")
 BASE = ROOT / "results" / "batch_claim" / RUN
 OUT = Path(os.environ.get("BC_TEX_DIR", BASE / "paper"))
 FIG = ROOT / "figures" / "batch_claim" / RUN
 SEED = int(os.environ.get("BC_SEED", 0))
-CHANNELS = ["uw", "ks_uw", "px", "c2stfg", "c2st", "ks", "ks_pre", "error"]
+CHANNELS = ["uw", "px", "ks_uw", "ks_pre", "c2stfg", "c2st", "ks", "error"]
+E4_BENCH = "Camelyon17"   # the one benchmark whose blocks (slides) are longer than every window
 LABEL = {"error": "error bit", "c2st": "C2ST", "c2stfg": "C2ST-G", "ks": "KS", "uw": "UW", "px": "CF",
-         "ks_uw": "whitened KS", "ks_pre": "KS, PRE"}
+         "ks_uw": "KS, whitened", "ks_pre": "KS, PRE"}
 COLOUR = {"error": "#2a78d6", "c2st": "#eb6834", "c2stfg": "#a13d12", "ks": "#c0399a", "uw": "#2e8b57", "px": "#7b52ab",
           "ks_uw": "#1b1b1b", "ks_pre": "#9a9a9a"}
 
@@ -63,14 +69,22 @@ def table(caption, label, colspec, header, rows):
 
 
 def pairs_note():
-    """The window pairs of the run, from its manifests."""
+    """The window pairs of the run, from its manifests: their union, and the benchmarks whose grid lacks some."""
     import json
-    grids = set()
+    grids = {}
     for m in BASE.rglob("manifest.json"):
         meta = json.loads(m.read_text())
-        for pairs in meta.get("grid", {}).values():
-            grids.add(", ".join(f"({r}, {t})" for r, t in pairs))
-    return "; ".join(sorted(grids)) if grids else DASH
+        for k, pairs in meta.get("grid", {}).items():
+            grids[k] = {tuple(p) for p in pairs}
+    if not grids:
+        return DASH
+    union = sorted(set().union(*grids.values()), key=lambda p: (p[1], p[0]))
+    text = ", ".join(f"({r}, {t})" for r, t in union)
+    lack = sorted(k for k, g in grids.items() if g != set(union))
+    if lack:
+        text += "; " + ", ".join(PRETTY.get(k, k) for k in lack) + " " + ("lacks" if len(lack) == 1 else "lack") + " " + \
+                ", ".join(f"({r}, {t})" for r, t in union if (r, t) not in set().union(*(grids[k] for k in lack)))
+    return text
 
 
 def main():
@@ -81,49 +95,114 @@ def main():
     con = con[(con.seed == SEED) & (con.backbone == "rn50") & (con.detector == "ANY")]
     benches = [b for b in BENCH if b in set(strict.benchmark)]
     chans = [c for c in CHANNELS if c in set(strict.channel)]
+    ncol = 1 + 2 * len(benches)
+    groups = " & ".join(f"\\multicolumn{{2}}{{c}}{{{short(b)}}}" for b in benches)
+    rules = "".join(f"\\cmidrule(lr){{{2 + 2 * i}-{3 + 2 * i}}}" for i in range(len(benches)))
     rows, frame = [], []
-    for b in benches:
-        rows.append(f"\\multicolumn{{4}}{{l}}{{\\textit{{{b}}}}} \\\\")
-        for ch in chans:
+    for ch in chans:
+        cells = []
+        for b in benches:
             get = lambda arr: strict[(strict.benchmark == b) & (strict.channel == ch) & (strict.arrangement == arr)]
             i, s = get("intact"), get("shuffled")
             g = con[(con.benchmark == b) & (con.channel == ch) & (con.contrast == "shuffled - intact")]
             iv = i.recall.iloc[0] if len(i) else np.nan
             sv = s.recall.iloc[0] if len(s) else np.nan
             gv = g.iloc[0] if len(g) else None
-            rows.append(f"\\quad {LABEL[ch]} & {f3(iv)} & {f3(sv)} & "
-                        + (fdiff(gv['diff'], gv['diff lo'], gv['diff hi']) if gv is not None else DASH) + " \\\\")
+            cells += [f3(iv), f3(sv)]
             frame.append({"benchmark": b, "channel": ch, "intact": iv, "shuffled": sv,
                           "gain": gv["diff"] if gv is not None else np.nan,
                           "gain lo": gv["diff lo"] if gv is not None else np.nan,
                           "gain hi": gv["diff hi"] if gv is not None else np.nan})
+        rows.append(f"{LABEL[ch]} & " + " & ".join(cells) + " \\\\")
+    e1 = pd.DataFrame(frame)
+    rows += ["\\midrule", f"\\multicolumn{{{ncol}}}{{l}}{{\\emph{{gain from shuffling: shuffled minus intact, paired}}}} \\\\"]
+    for ch in chans:
+        cells = []
+        for b in benches:
+            r = e1[(e1.benchmark == b) & (e1.channel == ch)].iloc[0]
+            cells.append(f"\\multicolumn{{2}}{{c}}{{{fdiff(r['gain'], r['gain lo'], r['gain hi'])}}}")
+        rows.append(f"{LABEL[ch]} & " + " & ".join(cells) + " \\\\")
+    rows += e3_rows(benches, ncol) + e4_rows(chans, ncol)
+    tex = table(
+        "Blocks removed: strict recall on intact streams and on the same streams shuffled within each domain, "
+        f"detector ANY, seed {SEED}, every channel recomputed on each arrangement; and where the false alarms fall on "
+        "Camelyon17 || Each arrangement is selected and calibrated afresh on its own tuning folds. "
+        f"Window pairs: {pairs_note()}. False alarms: the distinct false alarms of each channel's pick on the intact "
+        "held-out streams, away from domain changes, summed over the three strict budgets; ratio: their share in the zone "
+        "over the share of quiet positions in it (1 is chance), pooled over the budgets, and at 2\\,000 with a "
+        f"bootstrap interval over slides. Zones: a slide boundary inside the current window ({e4_share('T')} of quiet "
+        f"positions), and one slide that the reference window does not hold filling at least half the current window "
+        f"({e4_share('h>=0.5')}).",
+        "tab:batchclaim", "l" + "cc" * len(benches),
+        f" & {groups} \\\\\n{rules}\n" + " & intact & shuffled" * len(benches) + " \\\\", rows)
+    (OUT / "26_t_batch_claim.tex").write_text("% Generated by ddm_in_the_wilds/scripts/paper_batch_claim.py -- do not edit.\n" + tex)
+    e1.to_csv(OUT / "batchclaim_e1.csv", index=False)
+    print(f"wrote {OUT / '26_t_batch_claim.tex'}")
+    dose_figure()
+
+
+def e3_rows(benches, ncol):
+    """E3, real against random super-batches, only when the run holds it for every benchmark of E1."""
     e3_files = sorted(BASE.glob("all_e3_contrasts_B*.csv")) or sorted(BASE.glob("e3_contrasts_B*.csv"))
     e3 = pd.concat([read(f.name.replace("all_", "")) for f in e3_files], ignore_index=True) if e3_files else pd.DataFrame()
     if len(e3):
         e3 = e3[(e3.seed == SEED) & (e3.backbone == "rn50")]
-        rows += ["\\midrule", "super-batches & real & random & real minus random \\\\", "\\midrule"]
-        for b in [x for x in BENCH if x in set(e3.benchmark)]:
-            for test, name in (("uw", "UW"), ("ks", "KS")):
-                r = e3[(e3.benchmark == b) & (e3.test == test)]
-                if not len(r):
-                    continue
-                r = r.iloc[0]
-                rows.append(f"{short(b)}, {name} & {f3(r['real'])} & {f3(r['random mean'])} & "
-                            f"{fdiff(r['diff'], r['diff lo'], r['diff hi'])} \\\\")
-        e3.to_csv(OUT / "batchclaim_e3.csv", index=False)
-    tex = table(
-        "Inner batches removed: strict recall on intact streams and on the same streams shuffled within each domain, "
-        "detector ANY, seed 0; and the whitening from real against random super-batches || Strict: the three strict "
-        "budgets pooled. Each arrangement is calibrated to the budget on its own tuning folds. Gain: shuffled minus "
-        "intact on the same streams, 95\\% stream-bootstrap interval. Super-batches: PRE's blocks of a domain merged in "
-        "acquisition order, about 22 in all; random: rows dealt to super-batches of the same sizes, mean of the draws, "
-        f"at equal rank, UW and KS on PRE's features whitened by each. Window pairs: {pairs_note()}.",
-        "tab:batchclaim", "l c c c",
-        "channel & intact & shuffled & gain \\\\", rows)
-    (OUT / "26_t_batch_claim.tex").write_text("% Generated by ddm_in_the_wilds/scripts/paper_batch_claim.py -- do not edit.\n" + tex)
-    pd.DataFrame(frame).to_csv(OUT / "batchclaim_e1.csv", index=False)
-    print(f"wrote {OUT / '26_t_batch_claim.tex'}")
-    dose_figure()
+    if not len(e3) or set(benches) - set(e3.benchmark):
+        print("E3 not on every benchmark: left out of the table")
+        return []
+    rows = ["\\midrule", f"\\multicolumn{{{ncol}}}{{l}}{{\\emph{{whitening by real minus random super-batches, paired}}}} \\\\"]
+    for test, name in (("uw", "UW"), ("ks", "KS")):
+        cells = []
+        for b in benches:
+            r = e3[(e3.benchmark == b) & (e3.test == test)]
+            cells.append(f"\\multicolumn{{2}}{{c}}{{{fdiff(r.iloc[0]['diff'], r.iloc[0]['diff lo'], r.iloc[0]['diff hi']) if len(r) else DASH}}}")
+        rows.append(f"{name} & " + " & ".join(cells) + " \\\\")
+    e3.to_csv(OUT / "batchclaim_e3.csv", index=False)
+    return rows
+
+
+def e4_frame():
+    e4 = read("e4_alarms.csv")
+    e4 = e4[(e4.seed == SEED) & (e4.backbone == "rn50") & (e4.benchmark == E4_BENCH)].copy()
+    e4["zone positions"] = e4["share of positions"] * e4["quiet positions"]
+    return e4
+
+
+def e4_share(zone):
+    e4 = e4_frame()
+    e4 = e4[e4.zone == zone]
+    return f"{e4['zone positions'].sum() / e4['quiet positions'].sum():.1%}".replace("%", "\\%")
+
+
+def e4_rows(chans, ncol):
+    """E4 on Camelyon17: false alarms against slide changes, pooled over the strict budgets and at the loosest of them."""
+    e4 = e4_frame()
+    if not len(e4):
+        return []
+    rows = ["\\midrule", f"\\multicolumn{{{ncol}}}{{l}}{{\\emph{{{E4_BENCH}, intact: false alarms at slide changes}}}} \\\\",
+            " & \\multicolumn{2}{c}{false alarms} & \\multicolumn{2}{c}{ratio, boundary} & \\multicolumn{2}{c}{ratio, half}"
+            " & \\multicolumn{2}{c}{half, at 2\\,000} & " + " & ".join([""] * (ncol - 9)) + " \\\\",
+            "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}"]
+    frame = []
+    for ch in chans:
+        d = e4[e4.channel == ch]
+        if not len(d):
+            continue
+        out = {"channel": ch}
+        for zone in ("T", "h>=0.5"):
+            z = d[d.zone == zone]
+            out[f"ratio {zone}"] = (z["in zone"].sum() / z["distinct false alarms"].sum()) / (
+                z["zone positions"].sum() / z["quiet positions"].sum())
+        out["false alarms"] = int(d[d.zone == "T"]["distinct false alarms"].sum())
+        one = d[(d.zone == "h>=0.5") & (d.target == 2000)].iloc[0]
+        out.update({"ratio h 2000": one["ratio"], "lo": one["ratio lo"], "hi": one["ratio hi"]})
+        frame.append(out)
+        rows.append(f"{LABEL[ch]} & \\multicolumn{{2}}{{c}}{{{out['false alarms']}}} & "
+                    f"\\multicolumn{{2}}{{c}}{{{out['ratio T']:.2f}}} & \\multicolumn{{2}}{{c}}{{{out['ratio h>=0.5']:.2f}}} & "
+                    f"\\multicolumn{{2}}{{c}}{{{one['ratio']:.2f} [{one['ratio lo']:.2f}, {one['ratio hi']:.2f}]}} & "
+                    + " & ".join([""] * (ncol - 9)) + " \\\\")
+    pd.DataFrame(frame).to_csv(OUT / "batchclaim_e4.csv", index=False)
+    return rows
 
 
 def dose_figure():

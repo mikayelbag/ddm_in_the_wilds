@@ -19,7 +19,7 @@ PAPER_DIR = Path(__file__).resolve().parent.parent.parent / "writing" / "paper"
 BODY = ["01_introduction", "02_literature_review", "03_methodology", "04_results", "04b_rq3_results", "05_discussion"]
 SOURCES = ["08_rq1_tables", "09_rq2_tables", "10_extra_tables", "11_t_rq1_small", "12_t_rq2_feeds", "13_t_rq2_detector_paired",
            "14_t_rq3_summary", "15_rq3_tables", "16_t_rq1_pairwise", "17_t_unreached", "18_t_null", "19_t_rq2_rank",
-           "20_t_references", "21_t_selection", "22_t_published", "23_t_rules"]
+           "20_t_references", "21_t_selection", "22_t_published", "23_t_rules", "26_t_batch_claim"]
 GROUPS = ["RQ1: detectors on the error bit", "RQ2: the representation channel", "RQ3: UW"]
 
 # The paper keeps every table a claim or number of its text rests on: the paper stands alone. The appendix is grouped by
@@ -30,7 +30,7 @@ PAPER = [
     [(["tab:rq2bench"], ["tab:rq2-feeds"]), (["tab:transfer-sel", "tab:rules"], ["tab:null"])],
     ["tab:rq3summary",
      (["tab:rq3robust"], ["tab:rq3counts"]),
-     "tab:rq3online", "tab:rq3ablation", "tab:rq3shiftcontrolsruns", "tab:rq3shiftgroups",
+     "tab:rq3online", "tab:rq3ablation", "tab:rq3shiftcontrolsruns", "tab:rq3shiftgroups", "tab:batchclaim",
      "tab:rq3lod", "tab:rq3refit",
      (["tab:rq3shift", "tab:rq3lodpaired"], ["tab:rq3folds", "tab:rq3domain", "tab:rq3selection", "tab:rq3latency"])],
 ]
