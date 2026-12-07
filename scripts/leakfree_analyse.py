@@ -12,9 +12,10 @@ Writes to results/leakfree_dec06/<run>/:
   paired.csv       paired stream-bootstrap differences in strict recall and false alarms, per benchmark and the mean over
                    benchmarks (2000 draws; streams resampled within each benchmark)
   insample.csv     the same monitors in sample (same window pairs, seed 0), all changes
-and the LaTeX for the paper: writing/paper_jiis/leakfree_tables.tex (Online Resource) and leakfree_main.tex (Table 3
-body), and writing/paper_jiis/Fig4.pdf.
+and the LaTeX for the paper, into PAPER_DIR (default ../writing/paper_jiis): leakfree_tables.tex (Online Resource) and leakfree_main.tex (Table 3
+body), and Fig4.pdf.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +25,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 RUN = sys.argv[1] if len(sys.argv) > 1 else "t100"
 LF = ROOT / "results" / "leakfree_dec06" / RUN
-PAPER = ROOT.parent / "writing" / "paper_jiis"
+PAPER = Path(os.environ.get("PAPER_DIR", ROOT.parent / "writing" / "paper_jiis"))
+PAPER.mkdir(parents=True, exist_ok=True)
 STRICT = (2000, 5000, 10000)
 TARGETS = (250, 500, 1000, 2000, 5000, 10000)
 BENCH = ["camelyon17", "rxrx1", "terra", "civil", "iwildcam", "fmow"]

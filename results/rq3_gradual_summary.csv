@@ -1,6 +1,0 @@
-benchmark,DDM ramp,DDM placebo,DDM net,EDDM ramp,EDDM placebo,EDDM net,RDDM ramp,RDDM placebo,RDDM net,net favours,DDM delay,DDM plac delay,EDDM delay,EDDM plac delay,RDDM delay,RDDM plac delay
-Camelyon17,0.5,0.0,0.5,0.83,0.2,0.63,0.67,0.0,0.67,RDDM,inf,inf,1845.5,inf,3625.5,inf
-DomainNet,1.0,0.8,0.2,1.0,1.0,0.0,1.0,0.93,0.07,DDM,146.0,181.0,65.0,76.0,168.0,143.0
-RxRx1,0.51,0.0,0.51,0.15,0.0,0.15,0.52,0.0,0.52,RDDM,5825.0,inf,inf,inf,5045.5,inf
-Terra Incognita,1.0,0.13,0.87,1.0,1.0,0.0,1.0,0.67,0.33,DDM,551.0,inf,389.0,84.0,422.0,3791.0
-Waterbirds,0.97,0.53,0.43,1.0,1.0,0.0,1.0,1.0,0.0,DDM,815.0,6253.0,118.5,2129.0,197.5,191.0

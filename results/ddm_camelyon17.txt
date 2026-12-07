@@ -1,4 +1,0 @@
-error rate on in-distribution hospitals 0.16
-
-target  val  err 0.21  detected False  delay None samples  false alarms in the prefix 1
-target test  err 0.50  detected True  delay 93 samples  false alarms in the prefix 1

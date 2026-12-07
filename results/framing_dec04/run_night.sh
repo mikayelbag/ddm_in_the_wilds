@@ -1,7 +1,8 @@
 #!/bin/bash
-# Night Dec 4: block-size dose (piece<m>) and label-free UW (chunk whitening), seed 0, T=100 pairs, six benchmarks.
-cd /home/mikayel/projects/phd/ddm_in_the_wilds
-PY=~/Documents/mvenv/bin/python
+# block-size dose (piece<m>) and label-free UW (chunk whitening), seed 0, T=100 pairs, six benchmarks.
+cd "$(dirname "$0")/../.."
+mkdir -p results/framing_dec04/logs
+PY=${PY:-python}
 OUT=results/framing_dec04
 for b in terra civil iwildcam fmow camelyon17 rxrx1; do
   case $b in rxrx1) P="100|100,200|100";; *) P="100|100,200|100,400|100";; esac

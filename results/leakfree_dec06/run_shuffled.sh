@@ -1,7 +1,8 @@
 #!/bin/bash
 # Leak-free RQ3 on streams shuffled within each domain (T = 100), core channels; starts when the intact queues finish.
-cd /home/mikayel/projects/phd/ddm_in_the_wilds
-PY=~/Documents/mvenv/bin/python
+cd "$(dirname "$0")/../.."
+mkdir -p results/leakfree_dec06/logs
+PY=${PY:-python}
 L=results/leakfree_dec06/logs
 CH=error,c2st,c2stfg,px,ks,pre,uw,ks_uw,ks_pre
 q() { wait_for=$1; shift; until [ -f results/leakfree_dec06/t100/$wait_for/results.csv ]; do sleep 60; done

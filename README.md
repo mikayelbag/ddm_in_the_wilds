@@ -109,7 +109,7 @@ scripts/     RQ3 runs, analyses, paper figures and tables, cache download
 results/     every table the notebooks and scripts write
 figures/     every figure they write
 builders/    scripts that generate the RQ notebooks
-archive/     notebooks from earlier designs of the study, kept for provenance
+
 ```
 
 ## Citation
@@ -202,8 +202,7 @@ python scripts/check_paper_tables.py OLD.tex   # optional: no number of an earli
 paper keeps after its references (every table a claim of its text rests on), `supplement_tables.tex`, every other table, numbered S1, S2 and so on, and
 `25_supplement_numbers.tex`, the S-numbers the text may cite for further detail. The two lists at its top say which table goes where and how
 the tables sit on the page; `paper_table_style.py` holds the one style both files use (sizes, spacing, titles and notes,
-the benchmark abbreviations, the paragraph on how to read the tables). [`supplement.pdf`](supplement.pdf) is the built
-supplement: `pdflatex supplement.tex` twice in `../writing/paper/`, after `main.tex`, whose numbers it reads. Where a
+the benchmark abbreviations, the paragraph on how to read the tables). The supplement is built with `pdflatex supplement.tex`, twice, after `main.tex`, whose numbers it reads. Where a
 supplement table is drawn from one data frame, `results/paper_tables/` holds that frame as a CSV file. Without
 `RQ3_RESULTS` the RQ3 generator and figure read `results/rq3/`, the run with the capped shift tests, which the paper no
 longer reports.

@@ -2,7 +2,8 @@
 recorded stream and on the same stream shuffled within each domain, with domain changes and slide changes marked.
     RQ3_BENCH=camelyon17 python scripts/fig_blocks_example.py
 Reads results/batch_claim/full/camelyon17/signals/{intact,shuffled}/paper/camelyon17_000.npz; slides from the notebook's
-stream index. Writes writing/paper_jiis/Fig1.pdf and results/leakfree_dec06/fig1_example.png."""
+stream index. Writes Fig1.pdf into PAPER_DIR (default ../writing/paper_jiis) and results/leakfree_dec06/fig1_example.png."""
+import os
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -43,7 +44,9 @@ axes[0].set_ylabel("test score", fontsize=8)
 axes[1].set_ylabel("test score", fontsize=8)
 axes[1].set_xlabel("sample in the stream", fontsize=8)
 fig.tight_layout()
-out = ROOT.parent / "writing" / "paper_jiis" / "Fig1.pdf"
+paper = Path(os.environ.get("PAPER_DIR", ROOT.parent / "writing" / "paper_jiis"))
+paper.mkdir(parents=True, exist_ok=True)
+out = paper / "Fig1.pdf"
 fig.savefig(out)
 fig.savefig(ROOT / "results" / "leakfree_dec06" / "fig1_example.png", dpi=150)
 print("domains", ORDERS[k][o], "changes", b.tolist(), "slide changes", len(slide_changes), "written", out)

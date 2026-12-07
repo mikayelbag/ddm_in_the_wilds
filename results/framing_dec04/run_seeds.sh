@@ -1,9 +1,9 @@
 #!/bin/bash
-# After run_night.sh: label-free UW at seeds 1 and 2 (robustness), absolute output path.
-cd /home/mikayel/projects/phd/ddm_in_the_wilds
-until grep -q "ALL DONE" results/framing_dec04/logs/runner.log; do sleep 60; done
-PY=~/Documents/mvenv/bin/python
-OUT=/home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04
+# After run_night.sh: label-free UW at seeds 1 and 2 (robustness).
+cd "$(dirname "$0")/../.."
+mkdir -p results/framing_dec04/logs
+PY=${PY:-python}
+OUT=notebooks/results/framing_dec04
 for s in 1 2; do
 for b in terra civil iwildcam camelyon17 rxrx1 fmow; do
   [ -f results/batch_claim/full/$b/seed$s/superbatch/B22/per_stream.npz ] || [ -f results/batch_claim/full/$b/seed$s/arrange/intact/per_stream.npz ] || { echo "skip $b seed$s"; continue; }
