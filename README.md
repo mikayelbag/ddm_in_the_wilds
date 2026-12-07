@@ -473,7 +473,7 @@ Rebuilding the caches from images needs a GPU and `pip install -r requirements-m
 - A. Bifet, R. Gavaldà. Learning from time-changing data with adaptive windowing. SDM, 2007.
 - C. Raab, M. Heusinger, F.-M. Schleif. Reactive soft prototype computing for concept drift streams. Neurocomputing, 2020.
 - D. Lopez-Paz, M. Oquab. Revisiting classifier two-sample tests. ICLR, 2017.
-- G. Hovakimyan, J. M. Bravo. Label-free visual concept drift detection via classifier two-sample tests and characteristic function embeddings. Journal of Soft Computing and Decision Analytics 4(1), 2026.
+- G. Hovakimyan, J. M. Bravo. When pixels lie: the hidden toll of concept drift. Journal of Operations Intelligence 4(1):65-94, 2026. https://doi.org/10.31181/jopi41202670
 - P. W. Koh et al. WILDS: a benchmark of in-the-wild distribution shifts. ICML, 2021.
 - S. Beery, G. Van Horn, P. Perona. Recognition in terra incognita. ECCV, 2018.
 - D. Borkan et al. Nuanced metrics for measuring unintended bias with real data for text classification. WWW Companion, 2019.

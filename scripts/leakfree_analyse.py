@@ -211,19 +211,20 @@ def latex_summary(s, label, caption, with_fa=True):
 
 
 def latex_paired(p):
-    lines = ["\\begin{table}[h]", "\\centering\\footnotesize",
+    head = "monitor & reference & benchmark & strict recall & false alarms & recall at 0.5 \\\\"
+    lines = ["{\\footnotesize", "\\begin{longtable}{@{}lllccc@{}}",
              "\\caption{Leak-free paired differences in strict recall and false alarms per 1\\,000 samples, monitor minus "
              "reference, with 95\\% stream-bootstrap intervals (2\\,000 draws), and in recall at a realised rate of 0.5 false "
              "alarms per 1\\,000 samples read off each monitor's operating curve. Mean: over the benchmarks where both run}"
-             "\\label{tab:lfpaired}",
-             "\\begin{tabular}{@{}lllccc@{}}", "\\toprule",
-             "monitor & reference & benchmark & strict recall & false alarms & recall at 0.5 \\\\",
-             "\\midrule"]
+             "\\label{tab:lfpaired}\\\\",
+             "\\toprule", head, "\\midrule", "\\endfirsthead",
+             "\\toprule", head, "\\midrule", "\\endhead",
+             "\\bottomrule", "\\endlastfoot"]
     for _, r in p.iterrows():
         lines.append(f"{r['monitor']} & {r['reference']} & {r['benchmark']} & {r['recall diff']:+.3f} [{r['lo']:+.3f}, "
                      f"{r['hi']:+.3f}] & {r['fa diff']:+.3f} [{r['fa lo']:+.3f}, {r['fa hi']:+.3f}] & {r['matched diff']:+.3f} "
                      f"[{r['m lo']:+.3f}, {r['m hi']:+.3f}] \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}"]
+    lines += ["\\end{longtable}}"]
     return "\n".join(lines)
 
 
@@ -249,16 +250,16 @@ def latex_targets(t):
 
 
 def figure(s):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from figstyle import PAPER_WIDTH, panel_letter, plt, use_paper
+    use_paper()
     chans = [c for c in ORDER if c in set(s["channel"])]
     benches = [NAME[b] for b in BENCH if NAME[b] in set(s["benchmark"])]
     marks = ["o", "s", "^", "D", "v", "P"]
     panels = (("strict recall", "share of changes caught,\nstrict budgets", (0, 1)),
               ("fa per 1000", "false alarms per 1 000\nsamples, strict budgets", None),
               ("recall at fa 0.5", "share caught at 0.5 false\nalarms per 1 000 samples", (0, 1)))
-    fig, axes = plt.subplots(1, 3, figsize=(7.2, 4.0), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(PAPER_WIDTH, 4.1), sharey=True)
     y = np.arange(len(chans))[::-1]
     for ax, (col, xlab, lim), tag in zip(axes, panels, "abc"):
         for i, ch in enumerate(chans):
@@ -267,23 +268,26 @@ def figure(s):
                     height=0.62, edgecolor="white", linewidth=1.5)
             for j, b in enumerate(benches):
                 if not pd.isna(r.loc[b, col]):
-                    ax.plot(r.loc[b, col], y[i], marks[j], ms=3.6, mfc="white", mec="#222222", mew=0.7,
+                    ax.plot(r.loc[b, col], y[i], marks[j], ms=3.4, mfc="white", mec="#222222", mew=0.7,
                             label=b if i == 0 else None)
-        ax.set_xlabel(xlab, fontsize=7.5)
-        ax.tick_params(labelsize=7.5)
+        ax.set_xlabel(xlab)
         ax.grid(axis="x", color="#e2e2e2", lw=0.6)
         ax.set_axisbelow(True)
         for sp in ("top", "right"):
             ax.spines[sp].set_visible(False)
         if lim:
             ax.set_xlim(*lim)
-        ax.text(0.0, 1.01, tag, transform=ax.transAxes, fontweight="bold", fontsize=9)
+            ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0], ["0", "", "0.5", "", "1"])
+        else:
+            ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8], ["0", "", "0.4", "", "0.8"])
+        panel_letter(ax, tag, x=0.0, y=1.01)
+        ax.texts[-1].set_ha("left")
     axes[1].axvline(1000 * np.mean([1 / t for t in STRICT]), color="#444444", ls="--", lw=0.8)
     axes[0].set_yticks(y)
-    axes[0].set_yticklabels([MON[c] for c in chans], fontsize=7.5)
+    axes[0].set_yticklabels([MON[c] for c in chans])
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=6, fontsize=7, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.legend(h, l, loc="lower center", ncol=6, frameon=False, handletextpad=0.2, columnspacing=0.9)
+    fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=0.8)
     fig.savefig(PAPER / "Fig4.pdf")
     fig.savefig(LF / "Fig4.png", dpi=150)
 

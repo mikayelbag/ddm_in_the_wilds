@@ -13,7 +13,7 @@ line is the paired mean over the detectors at that budget.
 import numpy as np
 import pandas as pd
 
-from figstyle import INK, INK2, plt, tidy, use_serif
+from figstyle import INK, INK2, PAPER_WIDTH, paper_dir, plt, tidy, use_paper, use_serif
 from paths import FIGURES, RESULTS
 
 use_serif(base=7)
@@ -55,8 +55,12 @@ def legend(fig, y, ncol=2):
 
 # ---------------------------------------------------------------- figure 1
 def recall_by_channel():
+    """Journal figure: drawn at the printed width with 8 pt sans-serif lettering, 2 x 3 panels, legend in the sixth."""
+    use_paper()
+    short = {"Terra Incognita": "Terra Inc.", "CivilComments": "CivilCom."}
     w = points().dropna(subset=CHANNELS)      # paired: only points where both channels have a number
-    fig, axes = plt.subplots(1, len(BENCHMARKS), figsize=(7.0, 2.55), sharey=True)
+    fig, grid = plt.subplots(2, 3, figsize=(PAPER_WIDTH, 3.7), sharey=True)
+    axes = grid.ravel()
     for ax, bench in zip(axes, BENCHMARKS):
         sub = w[w.benchmark == bench]
         for ch in CHANNELS:
@@ -72,23 +76,30 @@ def recall_by_channel():
             ax.plot(1000 / m.index.to_numpy(), m.to_numpy(), MARKER[ch], ms=4.2,
                     color=COLOUR[ch], mec="white", mew=0.5, zorder=4)
         ax.set_xscale("log")
-        ax.invert_xaxis()
         ax.set_xticks(FA_PER_1000)
         ax.set_xticklabels(["4", "2", "1", "0.5", "0.2", "0.1"])
         ax.set_xlim(5.2, 0.077)
         ax.set_ylim(-0.02, 1.04)
         ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
-        ax.set_title(bench, color=INK, pad=4)
+        ax.set_title(short.get(bench, bench), color=INK, pad=3)
         tidy(ax)
         ax.tick_params(axis="x", which="minor", bottom=False)
-    axes[0].set_ylabel("share of domain changes caught\n(higher is better)")
-    axes[1].set_xlabel("false alarms allowed per 1,000 samples\n"
-                       "(lenient budget on the left, strict on the right)")
-    legend(fig, 0.01)
-    fig.subplots_adjust(left=0.075, right=0.995, bottom=0.29, top=0.9, wspace=0.08)
+    for ax in grid[:, 0]:
+        ax.set_ylabel("share of changes caught")
+    for ax in grid[1, :2]:
+        ax.set_xlabel("false alarms allowed\nper 1 000 samples")
+    grid[0, 2].set_xlabel("false alarms allowed\nper 1 000 samples")
+    last = axes[-1]
+    last.axis("off")
+    handles = [plt.Line2D([], [], color=COLOUR[c], marker=MARKER[c], ms=4, lw=1.3, mec="white", mew=0.5,
+                          **({"dashes": DASH[c]} if DASH[c] else {})) for c in CHANNELS]
+    last.legend(handles, [LABEL[c] for c in CHANNELS], frameon=False, loc="center", handlelength=2.6)
+    fig.tight_layout(h_pad=0.8, w_pad=0.6)
     fig.savefig(OUT / "paper_recall_by_channel.pdf")
     fig.savefig(OUT / "paper_recall_by_channel.png", dpi=200)
+    fig.savefig(paper_dir() / "Fig2.pdf")
     plt.close(fig)
+    use_serif(base=7)
 
 
 # ---------------------------------------------------------------- figure 2

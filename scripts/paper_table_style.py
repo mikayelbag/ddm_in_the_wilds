@@ -21,7 +21,7 @@ SPLIT = " || "                  # title || notes
 DASH = "--"                     # no value
 # one name per benchmark in every table, in this order
 BENCH = ["Camelyon17", "RxRx1", "Terra Incognita", "CivilComments", "iWildCam", "fMoW"]
-SHORT = {"Terra Incognita": "Terra Inc.", "CivilComments": "CivilComm."}
+SHORT = {"Terra Incognita": "Terra Inc.", "CivilComments": "CivilCom."}
 
 
 def short(benchmark):
@@ -72,7 +72,7 @@ READING = (
     r" are the mean over the recall targets 0.8 and 0.9. Square brackets hold 95\% cluster-bootstrap intervals over streams."
     r" A pair $a/b$ counts the budgets or targets at which a channel is ahead of / behind its reference (Section~\ref{sec:metrics});"
     r" at a recall target, ahead means fewer false alarms. A dash (--) is a target not reached on every fold, or a cell"
-    r" that was not run. Terra Inc.\ is Terra Incognita and CivilComm.\ CivilComments; the five benchmarks are those of"
+    r" that was not run. Terra Inc.\ is Terra Incognita and CivilCom.\ CivilComments; the five benchmarks are those of"
     r" RQ1 and RQ2, and fMoW is the sixth. RQ3's tables use detector ANY, seed 0 and every window pair unless stated;"
     r" `PRE' and `whitened' after a test's name put it on UW's features without and with the whitening. In the tables of"
     r" leave-domain-out selection, of the refits and of the other selection rules, the tail-mapped tests keep the map"

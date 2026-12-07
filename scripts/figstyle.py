@@ -56,3 +56,41 @@ def tidy(ax, grid_axis="y"):
     ax.set_axisbelow(True)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
+
+
+# Journal figures: drawn at the final printed width (text width 372 pt = 5.17 in), sans-serif lettering of
+# 8 pt as the publisher's artwork guidelines ask, panel letters instead of titles inside the figure.
+PAPER_WIDTH = 372 / 72
+
+
+def use_paper(base=8):
+    plt.rcParams.update({
+        "font.family": "sans-serif",
+        "font.sans-serif": ["Nimbus Sans", "Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"],
+        "font.size": base,
+        "axes.labelsize": base,
+        "axes.titlesize": base,
+        "xtick.labelsize": base,
+        "ytick.labelsize": base,
+        "legend.fontsize": base,
+        "axes.edgecolor": INK2,
+        "axes.linewidth": 0.6,
+        "xtick.color": INK2,
+        "ytick.color": INK2,
+        "text.color": INK,
+        "axes.labelcolor": INK,
+        "pdf.fonttype": 42,
+        "lines.linewidth": 1.0,
+    })
+
+
+def panel_letter(ax, letter, x=-0.02, y=1.04):
+    ax.text(x, y, letter, transform=ax.transAxes, fontweight="bold", fontsize=9, va="bottom", ha="right")
+
+
+def paper_dir():
+    import os
+    from pathlib import Path
+    p = Path(os.environ.get("PAPER_DIR", Path(__file__).resolve().parents[2] / "writing" / "paper_jiis"))
+    p.mkdir(parents=True, exist_ok=True)
+    return p
