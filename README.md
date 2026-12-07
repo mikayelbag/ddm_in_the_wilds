@@ -1,48 +1,63 @@
-# DDMs in the Wild
+# Blocks within domains and what they cost drift monitors
 
-Concept drift detection on deployed classifiers: UW, a label-free monitor that fits 99 features once on a
-pre-deployment pool of source blocks, whitens them against the variation between blocks of one domain and compares two
-sliding windows by a cross-fitted classifier test, against a label-free representation channel, plain two-sample tests
-(KS, MMD) on standard features and on UW's own, published online detectors and five error-stream detectors, under two
-calibrations, on benchmarks (five of images, one of text) whose streams change domain at known points. Cross-fitting
-carries most of UW's gain over a classifier test; UW's features add little under the cross-fitted AUC but are the largest
-step under KS; whether the whitening works by discounting changes of block is not established.
+Code, results and figures for *Blocks within domains and what they cost drift monitors: evidence from six real
+benchmarks* (M. Bagratuni, G. Hovakimyan, American University of Armenia; manuscript, 2026).
 
-A deployed image classifier loses accuracy when its inputs start coming from a source it never
-trained on: a new hospital, a new laboratory batch, a new camera. The standard monitor is a drift
-detector reading the classifier's error bit. This repository runs DDM, EDDM, RDDM, ADWIN and
-KSWIN on real image streams, holds every detector to the same false-alarm budget before
-comparing them, and then replaces the error bit with a per-sample classifier two-sample test on a
-frozen ResNet-50's penultimate-layer activations, leaving the rest of the protocol unchanged.
+A deployed classifier loses accuracy when its inputs move to a domain it never saw: a new hospital, a new laboratory
+batch, a new camera. Drift monitors watch the stream and alarm when the distribution changes. This repository compares
+them on real domain changes from six public benchmarks, every monitor held to the same false-alarm budget, and documents
+what the benchmarks of drift detection leave out: **inside each domain, data arrive in blocks**. A hospital sends one
+slide at a time, a laboratory one plate, a camera trap one day of frames. Tests that assume independent samples flag
+each new block as a change, and once they are tuned quiet enough to meet the budget, they miss the changes of domain.
 
-| | Camelyon17 | RxRx1 | Terra Incognita | CivilComments | iWildCam | fMoW (RQ3 only) |
+<p align="center">
+  <img src="figures/readme/blocks_example.png" width="820" alt="Two-window test score on one Camelyon17 stream: in the recorded order the score crosses the alarm threshold at almost every new slide; with the same samples shuffled within each hospital it crosses only at the four hospital changes">
+</p>
+
+*One Camelyon17 stream, two-window classifier test. (a) Recorded order: the score crosses the alarm line (dotted) at
+nearly every new slide (ticks). (b) The same samples shuffled within each hospital: it crosses at the hospital changes
+(vertical lines) and almost nowhere else.*
+
+## Findings
+
+- **Blocks cost recall.** Shuffling each domain's samples, which removes the blocks and nothing else, raises the recall
+  of every representation monitor on every benchmark (48 of 48 monitor-benchmark pairs, 95% intervals above zero). The
+  loss grows with block size and follows a design effect.
+- **Most false alarms are blocks.** On the recorded streams the monitors overspend their budget; on shuffled streams their false
+  alarms fall to about the budget.
+- **Source data help, separating the blocks only a little.** With every change scored by monitors fitted and tuned
+  without either of its domains (leave-pair-out), monitors on fixed features catch about twice as many changes as
+  detectors on the error stream. Whitening the features against the variation between source blocks (UW) pays clearly
+  on Camelyon17 and adds little on average; a Fisher contrast of domain against block directions is ahead of UW by
+  0.03 in recall at a matched false-alarm rate. Monitors built to tell a block from a domain are left open.
+
+## Benchmarks
+
+| | Camelyon17 | RxRx1 | Terra Incognita | CivilComments | iWildCam | fMoW |
 |---|---|---|---|---|---|---|
 | samples | 96x96 H&E tissue patches | 256x256 fluorescent cell images | camera-trap photographs | online comments | camera-trap photographs | 224x224 satellite images |
-| task | tumour / normal | which treatment (1,139 classes: 1,108 siRNAs, 30 positive controls, 1 negative control) | which animal (10) | toxic / not | which animal (182) | land use (62) |
+| task | tumour / normal | treatment (1,139 classes) | animal (10) | toxic / not | animal (182) | land use (62) |
 | domain | hospital (5) | experiment (51) | camera (4) | publication (4) | location (4) | region (4) |
 | block | slide | plate | camera-day | article | camera-day | site |
-| order source | slide, row (sampled) | plate, row (sampled) | capture time | article id, posting time | capture time | first capture, capture time |
 | classifier | DenseNet-121 (WILDS ERM) | ResNet-50 (WILDS ERM) | ResNet-50, trained here | linear probe on all-MiniLM-L6-v2 | linear probe on ImageNet ResNet-50 | linear probe on ImageNet ResNet-50 |
 
-Within a domain, samples keep their acquisition order. Domains are capped to a common length by
-dropping whole blocks, concatenated in permuted orders, and every boundary between two domains
-is one change event. Orders are split into four folds; a configuration is chosen on three and
-scored on the fourth.
+Within a domain, samples keep their acquisition order. Domains are capped to a common length by dropping whole blocks
+and concatenated in permuted orders; every boundary between two domains is one change event. Orders are split into
+four folds: a configuration is chosen on three and scored on the fourth.
 
 ## Quick start
 
-Python 3.10 or later, about 1 GB of disk, no GPU. While the repository is private, the cache
-download needs a GitHub login: run `gh auth login` first, or export `GITHUB_TOKEN`.
+Python 3.10 or later, about 1 GB of disk, no GPU.
 
 ```bash
 git clone https://github.com/mikayelbag/ddm_in_the_wilds.git
 cd ddm_in_the_wilds
-make setup     # .venv from requirements.txt, then the six cache archives (~490 MB)
+make setup     # .venv from requirements.txt, then the cache archives (~490 MB) from the cache-v1 release
 make eda       # notebooks/eda.ipynb, about a minute
-make figures   # paper figures from the committed results, a few seconds
+make figures   # figures from the committed results, a few seconds
 ```
 
-`make rq1`, `make rq2` and `make rq3` re-run the three studies end to end. Without `make`:
+Without `make`:
 
 ```bash
 python -m venv .venv && . .venv/bin/activate
@@ -52,22 +67,63 @@ bash scripts/fetch_cache.sh
 cd notebooks && jupyter notebook     # pick the "Python (ddm-in-the-wilds)" kernel
 ```
 
-Conda users can start from `environment.yml` instead of the venv. The versions in
-`requirements.txt` are the ones every committed result was produced with.
+Conda users can start from `environment.yml`. The versions in `requirements.txt` are the ones every committed result was
+produced with.
+
+## Reproducing the paper
+
+The paper's three questions run on the same streams. RQ1 and RQ2 are the notebooks `rq1.ipynb` and `rq2.ipynb`
+(`make rq1`, `make rq2`). RQ3, the blocks and the leak-free comparison, runs from `scripts/`:
+
+```bash
+# RQ3a: each domain intact, its blocks permuted, or shuffled; every monitor selected afresh
+RQ3_BENCH=camelyon17 BC_PAIRS='100|100' BC_RUN=full python scripts/batch_claim.py arrange
+BC_RUN=full python scripts/batch_claim.py analyse
+python scripts/framing_icc.py && python scripts/framing_de_arrange.py && python scripts/framing_law.py   # design effect
+
+# RQ3b without leaks: pool fit, tail map and selection exclude both domains of every scored change
+RQ3_BENCH=camelyon17 LF_T=100 python scripts/leakfree.py                        # one benchmark; repeat for the six
+RQ3_BENCH=camelyon17 LF_T=100 LF_ARRANGE=shuffled python scripts/leakfree.py    # the same on shuffled streams
+python scripts/leakfree_analyse.py t100        # summary, matched false-alarm readout, paired intervals, Fig. 4
+
+RQ3_BENCH=camelyon17 python scripts/fig_blocks_example.py                       # Fig. 1
+```
+
+Each script's docstring lists its variables and outputs. Seeds, grids and every pick are saved with each run
+(`manifest.json`, `picks.csv.gz`); `results.csv` and `per_stream.npz` hold the scored outcomes, so every table
+regenerates without rerunning the monitors. Per-window signal caches (several GB) are not committed; the run scripts
+rebuild them.
+
+| folder | contents |
+|---|---|
+| `results/leakfree_dec06/` | leak-free RQ3, recorded (`t100/`) and shuffled (`t100_shuffled/`) streams, with `PLAN.md` |
+| `results/batch_claim/full/` | RQ3a arrangements (intact, blocks permuted, shuffled) and super-batches, seeds 0 to 2 |
+| `results/framing_dec04/` | block-size dose, design effect, label-free UW and its random-chunk control |
+| `results/rq1/`, `results/rq2/`, `results/rq3_v2/` | the full-length RQ1 to RQ3 studies the paper's online resource reports |
 
 ## Layout
 
 ```
-notebooks/eda.ipynb   what the caches contain, accuracy on seen and unseen domains,
-                      block structure of the errors, domain separability of the activations
-notebooks/rq1.ipynb   RQ1: five detectors on the error bit
-notebooks/rq2.ipynb   RQ2: the same detectors on a C2ST of the activations
-notebooks/rq3.ipynb   RQ3: UW and the cross-fitted channels, learned from source blocks
-scripts/              cache building, paper figures and tables, checks outside the notebooks, cache download
-results/              every table the notebooks write (rq1/, rq2/, rq3/, eda/)
-figures/              every figure the notebooks write
-archive/              notebooks from earlier designs of the study, kept for provenance
+notebooks/   eda, rq1, rq2, rq3 (and their seed and backbone variants)
+scripts/     RQ3 runs, analyses, paper figures and tables, cache download
+results/     every table the notebooks and scripts write
+figures/     every figure they write
+builders/    scripts that generate the RQ notebooks
+archive/     notebooks from earlier designs of the study, kept for provenance
 ```
+
+## Citation
+
+```bibtex
+@unpublished{bagratuni2026blocks,
+  author = {Bagratuni, Mikayel and Hovakimyan, Gurgen},
+  title  = {Blocks within domains and what they cost drift monitors: evidence from six real benchmarks},
+  note   = {Manuscript},
+  year   = {2026}
+}
+```
+
+The rest of this file documents the full-length study (notebooks, checks, settings and inputs) in detail.
 
 ## The notebooks
 
@@ -128,7 +184,7 @@ The notebooks are self-contained: they import nothing from `scripts/` and read n
 caches. They are generated by the scripts in `builders/`, so edit the
 builder, not the notebook.
 
-## Reproducing the paper's tables and figures
+## Tables and figures of the full-length study
 
 ```
 python scripts/fig_rq1_paper.py            # figures/rq1/paper_*.pdf (Fig. 2: error-bit recall against budget)
@@ -229,7 +285,7 @@ committed as `chosen_configs.csv.gz`: `gunzip -k` them before a script that read
 `RQ3_SEED=1` or `2` with `RQ3_BENCH=camelyon17,rxrx1,terra,civil,iwildcam` runs `rq3_online_baselines.py` at another
 seed (results/rq3/seed<n>/online/). `rq3_online_paired.py` needs all four `*_events.npz` from seed 0.
 
-### Rebuilding `results/rq3_v2/`, the tree the paper reads
+### Rebuilding `results/rq3_v2/`, the full-length RQ3 tree
 
 `make rq3` (the notebook alone) writes `results/rq3/`, the run with the capped shift tests. The paper's RQ3 numbers come
 from `results/rq3_v2/`, which these steps build on top of it, in this order. Steps 1 to 3 and 5 are repeated for each

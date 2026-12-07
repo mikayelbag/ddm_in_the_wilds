@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Download the six cache archives the notebooks read (about 490 MB) from the
-# GitHub release and check them against scripts/cache.sha256. While the
-# repository is private, log in first with `gh auth login` or set GITHUB_TOKEN.
+# GitHub release and check them against scripts/cache.sha256. Uses gh or
+# GITHUB_TOKEN when present, plain curl otherwise.
 set -euo pipefail
 
 REPO="${DDM_REPO:-mikayelbag/ddm_in_the_wilds}"
@@ -20,7 +20,6 @@ while read -r sum file; do
     echo "fetch   $file"
     rm -f "$target.part"
     if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
-        # works for a private repository as well
         gh release download "$TAG" -R "$REPO" -p "$file" -O "$target.part"
     elif [ -n "${GITHUB_TOKEN:-}" ]; then
         curl -fL --retry 3 -o "$target.part" \
