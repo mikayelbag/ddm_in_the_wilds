@@ -1,0 +1,219 @@
+{
+ "stage": "superbatch",
+ "seed": 0,
+ "backbone": "rn50",
+ "benchmarks": [
+  "iwildcam"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "iwildcam": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "iwildcam": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "channels": [
+  "uw",
+  "uw_sb",
+  "uw_rb0",
+  "uw_rb1",
+  "uw_rb2",
+  "ks_uw",
+  "ks_pre",
+  "ks_sb",
+  "ks_rb0",
+  "ks_rb1",
+  "ks_rb2"
+ ],
+ "super-batches per benchmark": {
+  "iwildcam": [
+   {
+    "cell": "0#4",
+    "blocks": 3,
+    "super-batches": 2,
+    "rows": 478,
+    "blocks per super-batch": [
+     2,
+     0,
+     1
+    ],
+    "rows per super-batch": [
+     208,
+     0,
+     270
+    ]
+   },
+   {
+    "cell": "0#5",
+    "blocks": 21,
+    "super-batches": 3,
+    "rows": 970,
+    "blocks per super-batch": [
+     9,
+     8,
+     4
+    ],
+    "rows per super-batch": [
+     350,
+     300,
+     320
+    ]
+   },
+   {
+    "cell": "0#6",
+    "blocks": 24,
+    "super-batches": 3,
+    "rows": 960,
+    "blocks per super-batch": [
+     10,
+     9,
+     5
+    ],
+    "rows per super-batch": [
+     320,
+     290,
+     350
+    ]
+   },
+   {
+    "cell": "0#7",
+    "blocks": 23,
+    "super-batches": 3,
+    "rows": 990,
+    "blocks per super-batch": [
+     6,
+     10,
+     7
+    ],
+    "rows per super-batch": [
+     360,
+     310,
+     320
+    ]
+   },
+   {
+    "cell": "0#8",
+    "blocks": 25,
+    "super-batches": 3,
+    "rows": 970,
+    "blocks per super-batch": [
+     12,
+     6,
+     7
+    ],
+    "rows per super-batch": [
+     320,
+     380,
+     270
+    ]
+   },
+   {
+    "cell": "0#9",
+    "blocks": 17,
+    "super-batches": 3,
+    "rows": 1000,
+    "blocks per super-batch": [
+     4,
+     5,
+     8
+    ],
+    "rows per super-batch": [
+     490,
+     210,
+     300
+    ]
+   },
+   {
+    "cell": "0#10",
+    "blocks": 22,
+    "super-batches": 3,
+    "rows": 920,
+    "blocks per super-batch": [
+     6,
+     9,
+     7
+    ],
+    "rows per super-batch": [
+     330,
+     280,
+     310
+    ]
+   },
+   {
+    "cell": "0#11",
+    "blocks": 15,
+    "super-batches": 3,
+    "rows": 1000,
+    "blocks per super-batch": [
+     5,
+     4,
+     6
+    ],
+    "rows per super-batch": [
+     330,
+     350,
+     320
+    ]
+   }
+  ]
+ },
+ "B total": 22,
+ "draws": 3,
+ "random generator": "default_rng([seed, 9902, draw, crc32(benchmark)])",
+ "seconds": 282
+}

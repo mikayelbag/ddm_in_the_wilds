@@ -1,0 +1,217 @@
+{
+ "stage": "arrange",
+ "seed": 2,
+ "backbone": "rn50",
+ "benchmarks": [
+  "camelyon17"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "camelyon17": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "camelyon17": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "intact",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "Camelyon17",
+   "domain": "0",
+   "samples": 2295,
+   "moved": 0,
+   "block changes": 2
+  },
+  {
+   "benchmark": "Camelyon17",
+   "domain": "1",
+   "samples": 4000,
+   "moved": 0,
+   "block changes": 9
+  },
+  {
+   "benchmark": "Camelyon17",
+   "domain": "2",
+   "samples": 4000,
+   "moved": 0,
+   "block changes": 9
+  },
+  {
+   "benchmark": "Camelyon17",
+   "domain": "3",
+   "samples": 2352,
+   "moved": 0,
+   "block changes": 1
+  },
+  {
+   "benchmark": "Camelyon17",
+   "domain": "4",
+   "samples": 2471,
+   "moved": 0,
+   "block changes": 2
+  }
+ ],
+ "intact check": [
+  {
+   "series": "camelyon17:error",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:c2st|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:c2st|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:c2st|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:px|100|100",
+   "max gap": 0.010200023651123047,
+   "share of positions differing": 0.8511707897870089
+  },
+  {
+   "series": "camelyon17:px|200|100",
+   "max gap": 0.0102500319480896,
+   "share of positions differing": 0.9113639370287075
+  },
+  {
+   "series": "camelyon17:px|400|100",
+   "max gap": 0.009299993515014648,
+   "share of positions differing": 0.9226088106892446
+  },
+  {
+   "series": "camelyon17:uw|100|100",
+   "max gap": 0.14640000462532043,
+   "share of positions differing": 0.9834634210874454
+  },
+  {
+   "series": "camelyon17:uw|200|100",
+   "max gap": 0.11870002746582031,
+   "share of positions differing": 0.9794946421484323
+  },
+  {
+   "series": "camelyon17:uw|400|100",
+   "max gap": 0.15387499332427979,
+   "share of positions differing": 0.9662653790183887
+  },
+  {
+   "series": "camelyon17:ks|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks_uw|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks_uw|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks_uw|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks_pre|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks_pre|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "camelyon17:ks_pre|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  }
+ ],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 450
+}

@@ -1,0 +1,185 @@
+{
+ "benchmark": "camelyon17",
+ "grid": [
+  [
+   100,
+   100
+  ],
+  [
+   200,
+   100
+  ],
+  [
+   400,
+   100
+  ]
+ ],
+ "groups": {
+  "0": 0,
+  "1": 1,
+  "2": 2,
+  "3": 3,
+  "4": 4
+ },
+ "sets": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "pool domains": [
+  "0",
+  "3",
+  "4"
+ ],
+ "history": 1000,
+ "alpha": 2.0,
+ "base fit": {
+  "pool rows": 4882,
+  "pool blocks": 22,
+  "pool domains": 3,
+  "lf chunks": 96,
+  "fc directions": 2
+ },
+ "refits": {
+  "s0": {
+   "withheld": [
+    "0",
+    "1"
+   ],
+   "pool rows": 3177,
+   "pool blocks": 15,
+   "pool domains": 2,
+   "lf chunks": 62,
+   "fc directions": 1
+  },
+  "s1": {
+   "withheld": [
+    "0",
+    "2"
+   ],
+   "pool rows": 3177,
+   "pool blocks": 15,
+   "pool domains": 2,
+   "lf chunks": 62,
+   "fc directions": 1
+  },
+  "s2": {
+   "withheld": [
+    "0",
+    "3"
+   ],
+   "pool rows": 1529,
+   "pool blocks": 7,
+   "pool domains": 1,
+   "lf chunks": 30,
+   "fc directions": 0
+  },
+  "s3": {
+   "withheld": [
+    "0",
+    "4"
+   ],
+   "pool rows": 1648,
+   "pool blocks": 8,
+   "pool domains": 1,
+   "lf chunks": 32,
+   "fc directions": 0
+  },
+  "s5": {
+   "withheld": [
+    "1",
+    "3"
+   ],
+   "pool rows": 3234,
+   "pool blocks": 14,
+   "pool domains": 2,
+   "lf chunks": 64,
+   "fc directions": 1
+  },
+  "s6": {
+   "withheld": [
+    "1",
+    "4"
+   ],
+   "pool rows": 3353,
+   "pool blocks": 15,
+   "pool domains": 2,
+   "lf chunks": 66,
+   "fc directions": 1
+  },
+  "s7": {
+   "withheld": [
+    "2",
+    "3"
+   ],
+   "pool rows": 3234,
+   "pool blocks": 14,
+   "pool domains": 2,
+   "lf chunks": 64,
+   "fc directions": 1
+  },
+  "s8": {
+   "withheld": [
+    "2",
+    "4"
+   ],
+   "pool rows": 3353,
+   "pool blocks": 15,
+   "pool domains": 2,
+   "lf chunks": 66,
+   "fc directions": 1
+  },
+  "s9": {
+   "withheld": [
+    "3",
+    "4"
+   ],
+   "pool rows": 1705,
+   "pool blocks": 7,
+   "pool domains": 1,
+   "lf chunks": 34,
+   "fc directions": 0
+  }
+ },
+ "dropped sets": [],
+ "changes scored": 480,
+ "changes": 480,
+ "seconds": 14599
+}

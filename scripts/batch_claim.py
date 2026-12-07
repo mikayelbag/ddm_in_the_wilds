@@ -57,7 +57,7 @@ from pathlib import Path
 from rq3_common import ROOT as CODE_ROOT, ExecutorPool, load_notebook, tail_score, uncap
 
 STAGE = sys.argv[1] if len(sys.argv) > 1 else "arrange"
-assert STAGE in ("arrange", "superbatch", "analyse"), STAGE
+assert STAGE in ("arrange", "superbatch", "labelfree", "analyse"), STAGE
 RUN = os.environ.get("BC_RUN", "poc")
 STRICT = (2000, 5000, 10000)
 POOL_STEP = 10
@@ -140,6 +140,11 @@ def arrangement(name, units, key, domain):
         return np.concatenate([runs[i] for i in gen("blocks").permutation(len(runs))])
     if name == "shuffled":
         return gen("shuffled").permutation(n)
+    if name.startswith("piece"):                               # blocks cut into pieces of m, pieces permuted
+        m = int(name[5:])
+        starts = np.r_[0, np.flatnonzero(units[1:] != units[:-1]) + 1, n]
+        runs = [np.arange(a, min(a + m, b)) for a, b in zip(starts[:-1], starts[1:]) for a in range(a, b, m)]
+        return np.concatenate([runs[i] for i in gen(name).permutation(len(runs))])
     if name.startswith("mix"):
         p = int(name[3:]) / 100.0
         chosen = np.flatnonzero(gen("mix").random(n) < p)        # nested across levels
@@ -621,6 +626,73 @@ if STAGE == "superbatch":
     picks, stats, _ = evaluate_bc(CHANNELS)
     save_run(out, picks, stats, {"channels": CHANNELS, "super-batches per benchmark": INFO, "B total": B_TOTAL,
                                  "draws": DRAWS, "random generator": "default_rng([seed, 9902, draw, crc32(benchmark)])",
+                                 "seconds": round(time.time() - started)})
+    strict_print(stats, CHANNELS)
+
+
+if STAGE == "labelfree":
+    # UW without block labels: PRE rows in acquisition order cut into contiguous chunks of c rows within each
+    # (cell type, domain) cell; the chunk means stand in for the block means. Channels uw_lf<c> and ks_lf<c>.
+    CHUNKS = [int(c) for c in os.environ.get("BC_CHUNKS", "50,200").split(",")]
+    RANDOM_CHUNKS = os.environ.get("BC_RANDOM_CHUNKS", "0") == "1"   # control: rows dealt to chunks at random
+    TAG = "lr" if RANDOM_CHUNKS else "lf"
+
+    def whiten_by(Z, dev):
+        S = dev.T @ dev / len(dev)
+        S = S + 1e-3 * np.trace(S) / len(S) * np.eye(len(S))
+        w, V = eigh(S)
+        return (Z @ (V @ np.diag(w ** -0.5) @ V.T)).astype(np.float32)
+
+    def chunk_features(k):
+        with np.load(CACHE / f"{k}_cache.npz", allow_pickle=True) as z:
+            c = {n: z[n] for n in z.files if n in ("row", "unit", "domain", "cell_type")}
+        o = acquisition_rows(k, c)
+        rows = o[PREPPED[k]["pre"][o]]
+        Zp = PREPPED[k]["preall"][rows].astype(np.float64)
+        domain = c["domain"][rows].astype(str)
+        sup = c["cell_type"][rows] if "cell_type" in c else np.zeros(len(rows), int)
+        cellid = np.char.add(np.asarray(sup).astype(str), np.char.add("#", domain))
+        Z = PREPPED[k]["preall"].astype(np.float64)
+        out, info = {}, {}
+        for size in CHUNKS:
+            dev = []
+            for cell in dict.fromkeys(cellid):
+                m = np.flatnonzero(cellid == cell)
+                if RANDOM_CHUNKS:
+                    m = np.random.default_rng([SEED, 7707, size, zlib.crc32(f"{k}|{cell}".encode())]).permutation(m)
+                mu = Zp[m].mean(0)
+                n_chunks = max(1, len(m) // size)
+                for part in np.array_split(m, n_chunks):
+                    dev.append(Zp[part].mean(0) - mu)
+            out[f"{TAG}{size}"] = whiten_by(Z, np.array(dev))
+            info[size] = len(dev)
+        print(f"{PRETTY[k]}: PRE {len(rows)} rows, chunks {info}", flush=True)
+        return out, info
+
+    out = ROOT_OUT / ("labelfree_random" if RANDOM_CHUNKS else "labelfree")
+    assert not (out / "results.csv").exists(), f"{out} holds a finished run"
+    started = time.time()
+    INFO = {}
+    for k in BENCHMARKS:
+        EXTRA[k], INFO[k] = chunk_features(k)
+    for size in CHUNKS:
+        EXTRA_CHANNELS.update({f"uw_{TAG}{size}": f"{TAG}{size}", f"ks_{TAG}{size}": f"{TAG}{size}"})
+    ORDER_FREE |= set(EXTRA_CHANNELS)
+    CHANNELS = ["uw", "ks_uw", "ks_pre"] + [f"uw_{TAG}{c}" for c in CHUNKS] + [f"ks_{TAG}{c}" for c in CHUNKS]
+    for ch in CHANNELS:
+        if ch not in NEW_CHANNELS:
+            NEW_CHANNELS.append(ch)
+            ALL_CHANNELS.append(ch)
+    for key in BENCHMARKS:
+        load_extra(key)
+    SIGNAL_DIR = ROOT_OUT / "signals" / ("labelfree_random" if RANDOM_CHUNKS else "labelfree")
+    for ch in CHANNELS:
+        for key in BENCHMARKS:
+            t0 = time.time()
+            compute_signals_memo(ch, key)
+            print(f"labelfree {ch} {key}: {time.time() - t0:.0f}s", flush=True)
+    picks, stats, _ = evaluate_bc(CHANNELS)
+    save_run(out, picks, stats, {"channels": CHANNELS, "chunks per benchmark": INFO,
                                  "seconds": round(time.time() - started)})
     strict_print(stats, CHANNELS)
 

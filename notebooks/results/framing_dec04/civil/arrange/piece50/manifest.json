@@ -1,0 +1,114 @@
+{
+ "stage": "arrange",
+ "seed": 0,
+ "backbone": "rn50",
+ "benchmarks": [
+  "civil"
+ ],
+ "commit": "ef3d1c52825ede3b5fff96512533d2577346809b",
+ "grid": {
+  "civil": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "civil": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "piece50",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "CivilComments",
+   "domain": "0",
+   "samples": 3900,
+   "moved": 3900,
+   "block changes": 229
+  },
+  {
+   "benchmark": "CivilComments",
+   "domain": "1",
+   "samples": 3900,
+   "moved": 3893,
+   "block changes": 291
+  },
+  {
+   "benchmark": "CivilComments",
+   "domain": "2",
+   "samples": 3899,
+   "moved": 3899,
+   "block changes": 133
+  },
+  {
+   "benchmark": "CivilComments",
+   "domain": "3",
+   "samples": 3898,
+   "moved": 3898,
+   "block changes": 263
+  }
+ ],
+ "intact check": [],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 121
+}

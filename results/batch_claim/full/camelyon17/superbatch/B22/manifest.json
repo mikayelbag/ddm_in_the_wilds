@@ -1,0 +1,163 @@
+{
+ "stage": "superbatch",
+ "seed": 0,
+ "backbone": "rn50",
+ "benchmarks": [
+  "camelyon17"
+ ],
+ "commit": "77367733ab551912965c355ac72e80cc4cff7063",
+ "grid": {
+  "camelyon17": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "camelyon17": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "channels": [
+  "uw",
+  "uw_sb",
+  "uw_rb0",
+  "uw_rb1",
+  "uw_rb2",
+  "ks_uw",
+  "ks_pre",
+  "ks_sb",
+  "ks_rb0",
+  "ks_rb1",
+  "ks_rb2"
+ ],
+ "super-batches per benchmark": {
+  "camelyon17": [
+   {
+    "cell": "0#0",
+    "blocks": 7,
+    "super-batches": 6,
+    "rows": 1705,
+    "blocks per super-batch": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     2,
+     1
+    ],
+    "rows per super-batch": [
+     303,
+     304,
+     0,
+     309,
+     204,
+     328,
+     257
+    ]
+   },
+   {
+    "cell": "0#3",
+    "blocks": 8,
+    "super-batches": 7,
+    "rows": 1648,
+    "blocks per super-batch": [
+     1,
+     1,
+     1,
+     2,
+     1,
+     1,
+     1
+    ],
+    "rows per super-batch": [
+     338,
+     104,
+     283,
+     241,
+     201,
+     296,
+     185
+    ]
+   },
+   {
+    "cell": "0#4",
+    "blocks": 7,
+    "super-batches": 6,
+    "rows": 1529,
+    "blocks per super-batch": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     2,
+     1
+    ],
+    "rows per super-batch": [
+     231,
+     359,
+     0,
+     216,
+     200,
+     386,
+     137
+    ]
+   }
+  ]
+ },
+ "B total": 22,
+ "draws": 3,
+ "random generator": "default_rng([seed, 9902, draw, crc32(benchmark)])",
+ "seconds": 815
+}

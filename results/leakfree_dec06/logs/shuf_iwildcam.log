@@ -1,0 +1,127 @@
+root  ddm_in_the_wilds/
+cores 16
+iWildCam         PRE  7,288 rows /  150 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+ iWildCam        4     2960        500        2048    11944              7288       0.279
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+ iWildCam        4     2960        500        2048    11944              7288       0.279
+compiled five detectors in 1.9s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 15 ms, compiled 0.18 ms, 82x
+iWildCam           24 orders (exhaustive), 3 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+ iWildCam  50  50                20                     0.750            21
+ iWildCam 100  50                20                     0.750            21
+ iWildCam 200  50                20                     0.750            21
+ iWildCam 100 100                40                     0.650            41
+ iWildCam 200 100                40                     0.650            41
+ iWildCam 400 100                40                     0.650            41
+ iWildCam 200 200                80                     0.600            81
+ iWildCam 400 200                80                     0.600            81
+ iWildCam 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'iwildcam': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+c2st: 24 streams, 27s
+arrangement shuffled applied; paper signals recomputed
+iWildCam: 6 sets, 6 live, 0 refits; changes scored 72 of 72; base {'pool rows': 7288, 'pool blocks': 150, 'pool domains': 8, 'lf chunks': 143, 'fc directions': 7}
+pre@b iwildcam: 24 streams, 83,640 windows, 16,901 distinct, 102 jobs on 7 workers ...
+  10/102  3s
+  20/102  5s
+  30/102  5s
+  40/102  7s
+  50/102  9s
+  60/102  11s
+  70/102  12s
+  80/102  14s
+  90/102  16s
+  100/102  18s
+  102/102  18s
+  pre@b: 18s
+uw@b iwildcam: 24 streams, 83,640 windows, 16,901 distinct, 102 jobs on 7 workers ...
+  10/102  5s
+  20/102  6s
+  30/102  8s
+  40/102  11s
+  50/102  13s
+  60/102  16s
+  70/102  19s
+  80/102  23s
+  90/102  26s
+  100/102  29s
+  102/102  29s
+  uw@b: 29s
+ks_uw@b iwildcam: 24 streams, 83,640 windows, 16,901 distinct, 102 jobs on 7 workers ...
+  10/102  2s
+  20/102  3s
+  30/102  3s
+  40/102  5s
+  50/102  6s
+  60/102  7s
+  70/102  8s
+  80/102  10s
+  90/102  12s
+  100/102  13s
+  102/102  13s
+  ks_uw@b: 13s
+ks_pre@b iwildcam: 24 streams, 83,640 windows, 16,901 distinct, 102 jobs on 7 workers ...
+  10/102  2s
+  20/102  2s
+  30/102  3s
+  40/102  4s
+  50/102  5s
+  60/102  7s
+  70/102  9s
+  80/102  11s
+  90/102  13s
+  100/102  15s
+  102/102  15s
+  ks_pre@b: 15s
+px iwildcam: 24 streams, 83,640 windows, 35,611 distinct, 171 jobs on 7 workers ...
+  17/171  4s
+  34/171  6s
+  51/171  9s
+  68/171  12s
+  85/171  15s
+  102/171  17s
+  119/171  20s
+  136/171  23s
+  153/171  26s
+  170/171  29s
+  171/171  29s
+ks iwildcam: 24 streams, 83,640 windows, 35,611 distinct, 171 jobs on 7 workers ...
+  17/171  2s
+  34/171  3s
+  51/171  4s
+  68/171  6s
+  85/171  7s
+  102/171  9s
+  119/171  10s
+  136/171  11s
+  153/171  13s
+  170/171  15s
+  171/171  15s
+  signals done, 122s
+  error: 6s
+  c2st: 10s
+  c2stfg: 26s
+  px: 19s
+  ks: 181s
+  pre: 29s
+  uw: 20s
+  ks_uw: 183s
+  ks_pre: 182s
+== iWildCam done, 779s; strict means:
+         recall  fa per 1000
+channel                     
+c2st      0.972        0.228
+c2stfg    0.944        0.185
+error     0.773        0.261
+ks        0.935        0.275
+ks_pre    0.940        0.259
+ks_uw     0.991        0.365
+pre       0.981        0.303
+px        0.991        0.220
+uw        1.000        0.215

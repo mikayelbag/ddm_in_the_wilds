@@ -1,0 +1,123 @@
+root  ddm_in_the_wilds/
+cores 16
+RxRx1            PRE  6,800 rows /   68 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+    RxRx1       34      400        200        2048    13600              6800       0.688
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+    RxRx1       34      400        200        2048    13600              6800       0.688
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 81x
+RxRx1             120 orders (sampled), 33 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+    RxRx1  50  50                20                     0.750            21
+    RxRx1 100  50                20                     0.750            21
+    RxRx1 200  50                20                     0.750            21
+    RxRx1 100 100                40                     0.650            41
+    RxRx1 200 100                40                     0.650            41
+
+warm-up excluded from scoring on every channel: {'rxrx1': 300}
+120 streams, 120 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+RxRx1: PRE 6800 rows, chunks {50: 136, 200: 34}
+uw rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  9s
+  62/316  16s
+  93/316  21s
+  124/316  24s
+  155/316  31s
+  186/316  41s
+  217/316  52s
+  248/316  59s
+  279/316  66s
+  310/316  69s
+  316/316  69s
+labelfree uw rxrx1: 69s
+ks_uw rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  3s
+  62/316  5s
+  93/316  7s
+  124/316  8s
+  155/316  10s
+  186/316  14s
+  217/316  18s
+  248/316  21s
+  279/316  24s
+  310/316  25s
+  316/316  25s
+labelfree ks_uw rxrx1: 25s
+ks_pre rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  3s
+  62/316  5s
+  93/316  7s
+  124/316  8s
+  155/316  10s
+  186/316  14s
+  217/316  18s
+  248/316  21s
+  279/316  24s
+  310/316  25s
+  316/316  25s
+labelfree ks_pre rxrx1: 25s
+uw_lf50 rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  8s
+  62/316  14s
+  93/316  18s
+  124/316  19s
+  155/316  25s
+  186/316  34s
+  217/316  43s
+  248/316  49s
+  279/316  55s
+  310/316  57s
+  316/316  57s
+labelfree uw_lf50 rxrx1: 58s
+uw_lf200 rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  13s
+  62/316  21s
+  93/316  28s
+  124/316  30s
+  155/316  40s
+  186/316  55s
+  217/316  70s
+  248/316  82s
+  279/316  91s
+  310/316  95s
+  316/316  95s
+labelfree uw_lf200 rxrx1: 95s
+ks_lf50 rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  3s
+  62/316  5s
+  93/316  7s
+  124/316  8s
+  155/316  11s
+  186/316  14s
+  217/316  18s
+  248/316  22s
+  279/316  24s
+  310/316  25s
+  316/316  25s
+labelfree ks_lf50 rxrx1: 25s
+ks_lf200 rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 8 workers ...
+  31/316  3s
+  62/316  5s
+  93/316  7s
+  124/316  8s
+  155/316  11s
+  186/316  14s
+  217/316  18s
+  248/316  22s
+  279/316  24s
+  310/316  25s
+  316/316  25s
+labelfree ks_lf200 rxrx1: 26s
+[sweep] unmapped 180 sweeps, 34s
+[report] unmapped, 37s
+  RxRx1 fold 0: mapped 240 sweeps, 147 picks, 69s
+  RxRx1 fold 1: mapped 240 sweeps, 147 picks, 100s
+  RxRx1 fold 2: mapped 240 sweeps, 147 picks, 132s
+  RxRx1 fold 3: mapped 240 sweeps, 147 picks, 164s
+wrote results/framing_dec04/rxrx1/labelfree
+         uw  ks_uw  ks_pre  uw_lf50  uw_lf200  ks_lf50  ks_lf200
+RxRx1 0.951  0.943   0.909    0.963     0.979    0.928     0.926

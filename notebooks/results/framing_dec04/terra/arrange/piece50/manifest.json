@@ -1,0 +1,114 @@
+{
+ "stage": "arrange",
+ "seed": 0,
+ "backbone": "rn50",
+ "benchmarks": [
+  "terra"
+ ],
+ "commit": "ef3d1c52825ede3b5fff96512533d2577346809b",
+ "grid": {
+  "terra": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "terra": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "piece50",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "0",
+   "samples": 1728,
+   "moved": 1728,
+   "block changes": 157
+  },
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "1",
+   "samples": 3896,
+   "moved": 3896,
+   "block changes": 345
+  },
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "2",
+   "samples": 3899,
+   "moved": 3899,
+   "block changes": 255
+  },
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "3",
+   "samples": 3900,
+   "moved": 3900,
+   "block changes": 273
+  }
+ ],
+ "intact check": [],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 167
+}

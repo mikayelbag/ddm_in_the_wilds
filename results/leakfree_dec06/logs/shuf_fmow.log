@@ -1,0 +1,387 @@
+root  ddm_in_the_wilds/
+cores 16
+fMoW             PRE  5,993 rows / 1408 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     fMoW        4     3000        500        2048    12000              5993       0.544
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     fMoW        4     3000        500        2048    12000              5993       0.544
+compiled five detectors in 2.5s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 19 ms, compiled 0.23 ms, 84x
+fMoW               24 orders (exhaustive), 3 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+     fMoW  50  50                20                     0.750            21
+     fMoW 100  50                20                     0.750            21
+     fMoW 200  50                20                     0.750            21
+     fMoW 100 100                40                     0.650            41
+     fMoW 200 100                40                     0.650            41
+     fMoW 400 100                40                     0.650            41
+     fMoW 200 200                80                     0.600            81
+     fMoW 400 200                80                     0.600            81
+     fMoW 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'fmow': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+c2st: 24 streams, 16s
+arrangement shuffled applied; paper signals recomputed
+fMoW: 6 sets, 6 live, 6 refits; changes scored 72 of 72; base {'pool rows': 5993, 'pool blocks': 1408, 'pool domains': 4, 'lf chunks': 118, 'fc directions': 3}
+pre@s0 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  5s
+  18/33  5s
+  21/33  5s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  pre@s0: 7s
+uw@s0 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  3s
+  6/33  3s
+  9/33  3s
+  12/33  3s
+  15/33  5s
+  18/33  5s
+  21/33  5s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  uw@s0: 7s
+ks_uw@s0 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_uw@s0: 5s
+ks_pre@s0 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_pre@s0: 5s
+pre@s1 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  5s
+  18/33  5s
+  21/33  5s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  pre@s1: 6s
+uw@s1 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  3s
+  6/33  3s
+  9/33  3s
+  12/33  3s
+  15/33  5s
+  18/33  5s
+  21/33  5s
+  24/33  7s
+  27/33  7s
+  30/33  7s
+  33/33  7s
+  uw@s1: 7s
+ks_uw@s1 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_uw@s1: 5s
+ks_pre@s1 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_pre@s1: 5s
+pre@s2 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  pre@s2: 5s
+uw@s2 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  uw@s2: 6s
+ks_uw@s2 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  4s
+  27/33  4s
+  30/33  4s
+  33/33  4s
+  ks_uw@s2: 4s
+ks_pre@s2 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  2s
+  18/33  2s
+  21/33  2s
+  24/33  3s
+  27/33  3s
+  30/33  3s
+  33/33  3s
+  ks_pre@s2: 3s
+pre@s3 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  pre@s3: 6s
+uw@s3 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  4s
+  18/33  4s
+  21/33  4s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  uw@s3: 6s
+ks_uw@s3 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_uw@s3: 5s
+ks_pre@s3 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_pre@s3: 5s
+pre@s4 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  5s
+  18/33  5s
+  21/33  5s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+  pre@s4: 6s
+uw@s4 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  uw@s4: 5s
+ks_uw@s4 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  2s
+  18/33  2s
+  21/33  2s
+  24/33  4s
+  27/33  4s
+  30/33  4s
+  33/33  4s
+  ks_uw@s4: 4s
+ks_pre@s4 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  2s
+  18/33  2s
+  21/33  2s
+  24/33  3s
+  27/33  3s
+  30/33  3s
+  33/33  3s
+  ks_pre@s4: 3s
+pre@s5 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  4s
+  27/33  4s
+  30/33  4s
+  33/33  4s
+  pre@s5: 4s
+uw@s5 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  2s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  4s
+  27/33  4s
+  30/33  4s
+  33/33  4s
+  uw@s5: 4s
+ks_uw@s5 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  2s
+  15/33  2s
+  18/33  2s
+  21/33  2s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_uw@s5: 5s
+ks_pre@s5 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 7 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  2s
+  15/33  2s
+  18/33  2s
+  21/33  2s
+  24/33  5s
+  27/33  5s
+  30/33  5s
+  33/33  5s
+  ks_pre@s5: 5s
+px fmow: 24 streams, 84,072 windows, 16,340 distinct, 96 jobs on 7 workers ...
+  9/96  2s
+  18/96  4s
+  27/96  5s
+  36/96  6s
+  45/96  7s
+  54/96  8s
+  63/96  9s
+  72/96  11s
+  81/96  13s
+  90/96  14s
+  96/96  15s
+ks fmow: 24 streams, 84,072 windows, 16,340 distinct, 96 jobs on 7 workers ...
+  9/96  1s
+  18/96  2s
+  27/96  3s
+  36/96  3s
+  45/96  4s
+  54/96  5s
+  63/96  5s
+  72/96  6s
+  81/96  7s
+  90/96  8s
+  96/96  8s
+  signals done, 163s
+  error: 5s
+  c2st: 6s
+  c2stfg: 27s
+  px: 17s
+  ks: 179s
+  pre: 51s
+  uw: 56s
+  ks_uw: 176s
+  ks_pre: 172s
+== fMoW done, 852s; strict means:
+         recall  fa per 1000
+channel                     
+c2st      0.764        0.254
+c2stfg    0.815        0.253
+error     0.167        0.315
+ks        0.856        0.279
+ks_pre    0.954        0.356
+ks_uw     0.875        0.415
+pre       0.847        0.279
+px        0.986        0.258
+uw        0.935        0.252

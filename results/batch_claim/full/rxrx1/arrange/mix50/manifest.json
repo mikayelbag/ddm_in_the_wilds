@@ -1,0 +1,320 @@
+{
+ "stage": "arrange",
+ "seed": 0,
+ "backbone": "rn50",
+ "benchmarks": [
+  "rxrx1"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "rxrx1": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "rxrx1": 300
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "mix50",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "RxRx1",
+   "domain": "1",
+   "samples": 400,
+   "moved": 197,
+   "block changes": 224
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "10",
+   "samples": 400,
+   "moved": 208,
+   "block changes": 223
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "11",
+   "samples": 400,
+   "moved": 189,
+   "block changes": 209
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "13",
+   "samples": 400,
+   "moved": 188,
+   "block changes": 226
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "15",
+   "samples": 400,
+   "moved": 195,
+   "block changes": 211
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "17",
+   "samples": 400,
+   "moved": 192,
+   "block changes": 229
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "19",
+   "samples": 400,
+   "moved": 189,
+   "block changes": 211
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "21",
+   "samples": 400,
+   "moved": 199,
+   "block changes": 212
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "23",
+   "samples": 400,
+   "moved": 181,
+   "block changes": 216
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "25",
+   "samples": 400,
+   "moved": 192,
+   "block changes": 214
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "27",
+   "samples": 400,
+   "moved": 203,
+   "block changes": 222
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "28",
+   "samples": 400,
+   "moved": 201,
+   "block changes": 230
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "29",
+   "samples": 400,
+   "moved": 181,
+   "block changes": 209
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "3",
+   "samples": 400,
+   "moved": 183,
+   "block changes": 205
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "30",
+   "samples": 400,
+   "moved": 200,
+   "block changes": 208
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "31",
+   "samples": 400,
+   "moved": 189,
+   "block changes": 217
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "32",
+   "samples": 400,
+   "moved": 215,
+   "block changes": 237
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "33",
+   "samples": 400,
+   "moved": 182,
+   "block changes": 223
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "34",
+   "samples": 400,
+   "moved": 199,
+   "block changes": 231
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "35",
+   "samples": 400,
+   "moved": 201,
+   "block changes": 221
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "37",
+   "samples": 400,
+   "moved": 194,
+   "block changes": 190
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "39",
+   "samples": 400,
+   "moved": 202,
+   "block changes": 232
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "41",
+   "samples": 400,
+   "moved": 204,
+   "block changes": 235
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "42",
+   "samples": 400,
+   "moved": 212,
+   "block changes": 245
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "43",
+   "samples": 400,
+   "moved": 187,
+   "block changes": 212
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "44",
+   "samples": 400,
+   "moved": 189,
+   "block changes": 212
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "45",
+   "samples": 400,
+   "moved": 205,
+   "block changes": 242
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "47",
+   "samples": 400,
+   "moved": 203,
+   "block changes": 222
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "49",
+   "samples": 400,
+   "moved": 169,
+   "block changes": 196
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "5",
+   "samples": 400,
+   "moved": 204,
+   "block changes": 220
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "50",
+   "samples": 400,
+   "moved": 198,
+   "block changes": 229
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "7",
+   "samples": 400,
+   "moved": 197,
+   "block changes": 222
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "8",
+   "samples": 400,
+   "moved": 200,
+   "block changes": 223
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "9",
+   "samples": 400,
+   "moved": 190,
+   "block changes": 211
+  }
+ ],
+ "intact check": [],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 517
+}

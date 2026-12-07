@@ -1,0 +1,179 @@
+{
+ "stage": "superbatch",
+ "seed": 1,
+ "backbone": "rn50",
+ "benchmarks": [
+  "civil"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "civil": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "civil": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "channels": [
+  "uw",
+  "uw_sb",
+  "uw_rb0",
+  "uw_rb1",
+  "uw_rb2",
+  "ks_uw",
+  "ks_pre",
+  "ks_sb",
+  "ks_rb0",
+  "ks_rb1",
+  "ks_rb2"
+ ],
+ "super-batches per benchmark": {
+  "civil": [
+   {
+    "cell": "0#0",
+    "blocks": 112,
+    "super-batches": 6,
+    "rows": 2007,
+    "blocks per super-batch": [
+     15,
+     21,
+     22,
+     22,
+     17,
+     15
+    ],
+    "rows per super-batch": [
+     340,
+     335,
+     339,
+     318,
+     337,
+     338
+    ]
+   },
+   {
+    "cell": "0#1",
+    "blocks": 164,
+    "super-batches": 6,
+    "rows": 2001,
+    "blocks per super-batch": [
+     31,
+     21,
+     23,
+     27,
+     28,
+     34
+    ],
+    "rows per super-batch": [
+     333,
+     333,
+     333,
+     341,
+     325,
+     336
+    ]
+   },
+   {
+    "cell": "0#2",
+    "blocks": 65,
+    "super-batches": 6,
+    "rows": 2060,
+    "blocks per super-batch": [
+     9,
+     13,
+     13,
+     10,
+     9,
+     11
+    ],
+    "rows per super-batch": [
+     344,
+     325,
+     307,
+     399,
+     350,
+     335
+    ]
+   },
+   {
+    "cell": "0#3",
+    "blocks": 125,
+    "super-batches": 6,
+    "rows": 2009,
+    "blocks per super-batch": [
+     25,
+     17,
+     19,
+     31,
+     17,
+     16
+    ],
+    "rows per super-batch": [
+     322,
+     350,
+     336,
+     347,
+     316,
+     338
+    ]
+   }
+  ]
+ },
+ "B total": 22,
+ "draws": 3,
+ "random generator": "default_rng([seed, 9902, draw, crc32(benchmark)])",
+ "seconds": 203
+}

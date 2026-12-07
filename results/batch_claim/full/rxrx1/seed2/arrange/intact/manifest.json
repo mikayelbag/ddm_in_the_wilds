@@ -1,0 +1,386 @@
+{
+ "stage": "arrange",
+ "seed": 2,
+ "backbone": "rn50",
+ "benchmarks": [
+  "rxrx1"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "rxrx1": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "rxrx1": 300
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "intact",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "RxRx1",
+   "domain": "1",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "10",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "11",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "13",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "15",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "17",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "19",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "21",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "23",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "25",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "27",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "28",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "29",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "3",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "30",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "31",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "32",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "33",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "34",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "35",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "37",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "39",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "41",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "42",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "43",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "44",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "45",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "47",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "49",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "5",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "50",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "7",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "8",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  },
+  {
+   "benchmark": "RxRx1",
+   "domain": "9",
+   "samples": 400,
+   "moved": 0,
+   "block changes": 3
+  }
+ ],
+ "intact check": [
+  {
+   "series": "rxrx1:error",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:c2st|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:c2st|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:px|100|100",
+   "max gap": 0.03280001878738403,
+   "share of positions differing": 0.7963235294117647
+  },
+  {
+   "series": "rxrx1:px|200|100",
+   "max gap": 0.1431499719619751,
+   "share of positions differing": 0.8735294117647059
+  },
+  {
+   "series": "rxrx1:uw|100|100",
+   "max gap": 0.15650001168251038,
+   "share of positions differing": 0.9823529411764705
+  },
+  {
+   "series": "rxrx1:uw|200|100",
+   "max gap": 0.15500003099441528,
+   "share of positions differing": 0.9772058823529411
+  },
+  {
+   "series": "rxrx1:ks|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:ks|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:ks_uw|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:ks_uw|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:ks_pre|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "rxrx1:ks_pre|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  }
+ ],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 523
+}

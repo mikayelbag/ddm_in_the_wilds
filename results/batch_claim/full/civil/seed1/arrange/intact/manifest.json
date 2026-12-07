@@ -1,0 +1,210 @@
+{
+ "stage": "arrange",
+ "seed": 1,
+ "backbone": "rn50",
+ "benchmarks": [
+  "civil"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "civil": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "civil": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "intact",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "CivilComments",
+   "domain": "0",
+   "samples": 3898,
+   "moved": 0,
+   "block changes": 216
+  },
+  {
+   "benchmark": "CivilComments",
+   "domain": "1",
+   "samples": 3900,
+   "moved": 0,
+   "block changes": 285
+  },
+  {
+   "benchmark": "CivilComments",
+   "domain": "2",
+   "samples": 3900,
+   "moved": 0,
+   "block changes": 86
+  },
+  {
+   "benchmark": "CivilComments",
+   "domain": "3",
+   "samples": 3900,
+   "moved": 0,
+   "block changes": 247
+  }
+ ],
+ "intact check": [
+  {
+   "series": "civil:error",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:c2st|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:c2st|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:c2st|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:px|100|100",
+   "max gap": 0.0009000003337860107,
+   "share of positions differing": 0.7845877676625208
+  },
+  {
+   "series": "civil:px|200|100",
+   "max gap": 0.0006999969482421875,
+   "share of positions differing": 0.8576740607770227
+  },
+  {
+   "series": "civil:px|400|100",
+   "max gap": 0.0005750060081481934,
+   "share of positions differing": 0.8865239133222208
+  },
+  {
+   "series": "civil:uw|100|100",
+   "max gap": 0.004800021648406982,
+   "share of positions differing": 0.9057571483523529
+  },
+  {
+   "series": "civil:uw|200|100",
+   "max gap": 0.007350027561187744,
+   "share of positions differing": 0.9243492755481472
+  },
+  {
+   "series": "civil:uw|400|100",
+   "max gap": 0.009425044059753418,
+   "share of positions differing": 0.9172970893704321
+  },
+  {
+   "series": "civil:ks|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks_uw|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks_uw|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks_uw|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks_pre|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks_pre|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "civil:ks_pre|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  }
+ ],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 98
+}

@@ -1,0 +1,120 @@
+root  ddm_in_the_wilds/
+cores 16
+CivilComments    PRE  8,077 rows /  466 units, 97 features
+    benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+CivilComments        4     3898        500         384    15597              8077       0.238
+    benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+CivilComments        4     3898        500         384    15597              8077       0.238
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 82x
+CivilComments      24 orders (exhaustive), 3 drifts per stream
+    benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+CivilComments  50  50                20                     0.750            21
+CivilComments 100  50                20                     0.750            21
+CivilComments 200  50                20                     0.750            21
+CivilComments 100 100                40                     0.650            41
+CivilComments 200 100                40                     0.650            41
+CivilComments 400 100                40                     0.650            41
+CivilComments 200 200                80                     0.600            81
+CivilComments 400 200                80                     0.600            81
+CivilComments 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'civil': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+CivilComments: PRE 8077 rows, chunks {50: 161, 200: 40}
+uw civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  2s
+  18/90  3s
+  27/90  4s
+  36/90  5s
+  45/90  7s
+  54/90  8s
+  63/90  10s
+  72/90  13s
+  81/90  14s
+  90/90  15s
+labelfree uw civil: 15s
+ks_uw civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  1s
+  18/90  2s
+  27/90  2s
+  36/90  3s
+  45/90  4s
+  54/90  5s
+  63/90  6s
+  72/90  8s
+  81/90  9s
+  90/90  9s
+labelfree ks_uw civil: 10s
+ks_pre civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  1s
+  18/90  2s
+  27/90  2s
+  36/90  3s
+  45/90  4s
+  54/90  5s
+  63/90  6s
+  72/90  8s
+  81/90  9s
+  90/90  9s
+labelfree ks_pre civil: 9s
+uw_lr50 civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  2s
+  18/90  4s
+  27/90  5s
+  36/90  7s
+  45/90  9s
+  54/90  11s
+  63/90  13s
+  72/90  17s
+  81/90  18s
+  90/90  19s
+labelfree uw_lr50 civil: 19s
+uw_lr200 civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  4s
+  18/90  7s
+  27/90  9s
+  36/90  11s
+  45/90  15s
+  54/90  17s
+  63/90  20s
+  72/90  25s
+  81/90  27s
+  90/90  28s
+labelfree uw_lr200 civil: 28s
+ks_lr50 civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  1s
+  18/90  2s
+  27/90  2s
+  36/90  3s
+  45/90  4s
+  54/90  5s
+  63/90  6s
+  72/90  8s
+  81/90  9s
+  90/90  9s
+labelfree ks_lr50 civil: 9s
+ks_lr200 civil: 24 streams, 109,920 windows, 15,428 distinct, 90 jobs on 8 workers ...
+  9/90  1s
+  18/90  2s
+  27/90  2s
+  36/90  3s
+  45/90  4s
+  54/90  5s
+  63/90  6s
+  72/90  8s
+  81/90  9s
+  90/90  9s
+labelfree ks_lr200 civil: 9s
+[sweep] unmapped 270 sweeps, 10s
+[report] unmapped, 10s
+  CivilComments fold 0: mapped 360 sweeps, 145 picks, 21s
+  CivilComments fold 1: mapped 360 sweeps, 147 picks, 31s
+  CivilComments fold 2: mapped 360 sweeps, 147 picks, 41s
+  CivilComments fold 3: mapped 360 sweeps, 146 picks, 51s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/civil/labelfree_random
+                 uw  ks_uw  ks_pre  uw_lr50  uw_lr200  ks_lr50  ks_lr200
+CivilComments 0.722  0.653   0.727    0.648     0.736    0.657     0.528

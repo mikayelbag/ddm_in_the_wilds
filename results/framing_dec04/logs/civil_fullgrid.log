@@ -1,0 +1,127 @@
+root  ddm_in_the_wilds/
+cores 16
+CivilComments    PRE  8,077 rows /  466 units, 97 features
+    benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+CivilComments        4     3898        500         384    15597              8077       0.238
+    benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+CivilComments        4     3898        500         384    15597              8077       0.238
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 81x
+CivilComments      24 orders (exhaustive), 3 drifts per stream
+    benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+CivilComments  50  50                20                     0.750            21
+CivilComments 100  50                20                     0.750            21
+CivilComments 200  50                20                     0.750            21
+CivilComments 100 100                40                     0.650            41
+CivilComments 200 100                40                     0.650            41
+CivilComments 400 100                40                     0.650            41
+CivilComments 200 200                80                     0.600            81
+CivilComments 400 200                80                     0.600            81
+CivilComments 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'civil': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+CivilComments: PRE 8077 rows, chunks {50: 161, 200: 40}
+uw civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  2s
+  52/268  5s
+  78/268  9s
+  104/268  12s
+  130/268  16s
+  156/268  20s
+  182/268  26s
+  208/268  30s
+  234/268  37s
+  260/268  47s
+  268/268  47s
+labelfree uw civil: 47s
+ks_uw civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  1s
+  52/268  3s
+  78/268  5s
+  104/268  6s
+  130/268  9s
+  156/268  11s
+  182/268  15s
+  208/268  18s
+  234/268  24s
+  260/268  34s
+  268/268  34s
+labelfree ks_uw civil: 34s
+ks_pre civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  1s
+  52/268  3s
+  78/268  5s
+  104/268  6s
+  130/268  9s
+  156/268  11s
+  182/268  15s
+  208/268  18s
+  234/268  24s
+  260/268  34s
+  268/268  34s
+labelfree ks_pre civil: 34s
+uw_lf50 civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  3s
+  52/268  6s
+  78/268  11s
+  104/268  14s
+  130/268  19s
+  156/268  23s
+  182/268  30s
+  208/268  34s
+  234/268  41s
+  260/268  52s
+  268/268  52s
+labelfree uw_lf50 civil: 52s
+uw_lf200 civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  4s
+  52/268  9s
+  78/268  17s
+  104/268  23s
+  130/268  30s
+  156/268  35s
+  182/268  43s
+  208/268  48s
+  234/268  55s
+  260/268  66s
+  268/268  66s
+labelfree uw_lf200 civil: 67s
+ks_lf50 civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  1s
+  52/268  3s
+  78/268  5s
+  104/268  6s
+  130/268  9s
+  156/268  11s
+  182/268  15s
+  208/268  18s
+  234/268  24s
+  260/268  34s
+  268/268  34s
+labelfree ks_lf50 civil: 34s
+ks_lf200 civil: 24 streams, 328,560 windows, 46,984 distinct, 268 jobs on 8 workers ...
+  26/268  1s
+  52/268  3s
+  78/268  5s
+  104/268  6s
+  130/268  9s
+  156/268  11s
+  182/268  15s
+  208/268  18s
+  234/268  24s
+  260/268  34s
+  268/268  34s
+labelfree ks_lf200 civil: 34s
+[sweep] unmapped 810 sweeps, 28s
+[report] unmapped, 29s
+  CivilComments fold 0: mapped 1080 sweeps, 152 picks, 57s
+  CivilComments fold 1: mapped 1080 sweeps, 152 picks, 85s
+  CivilComments fold 2: mapped 1080 sweeps, 152 picks, 113s
+  CivilComments fold 3: mapped 1080 sweeps, 152 picks, 141s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/fullgrid/civil/labelfree
+                 uw  ks_uw  ks_pre  uw_lf50  uw_lf200  ks_lf50  ks_lf200
+CivilComments 0.769  0.815   0.759    0.782     0.769    0.787     0.685

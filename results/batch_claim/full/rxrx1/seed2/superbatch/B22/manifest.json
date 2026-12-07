@@ -1,0 +1,325 @@
+{
+ "stage": "superbatch",
+ "seed": 2,
+ "backbone": "rn50",
+ "benchmarks": [
+  "rxrx1"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "rxrx1": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "rxrx1": 300
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "channels": [
+  "uw",
+  "uw_sb",
+  "uw_rb0",
+  "uw_rb1",
+  "uw_rb2",
+  "ks_uw",
+  "ks_pre",
+  "ks_sb",
+  "ks_rb0",
+  "ks_rb1",
+  "ks_rb2"
+ ],
+ "super-batches per benchmark": {
+  "rxrx1": [
+   {
+    "cell": "0#0",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     180,
+     220
+    ]
+   },
+   {
+    "cell": "0#2",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     196,
+     204
+    ]
+   },
+   {
+    "cell": "0#4",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     201,
+     199
+    ]
+   },
+   {
+    "cell": "0#6",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     202,
+     198
+    ]
+   },
+   {
+    "cell": "1#12",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     209,
+     191
+    ]
+   },
+   {
+    "cell": "1#14",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     202,
+     198
+    ]
+   },
+   {
+    "cell": "1#16",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     209,
+     191
+    ]
+   },
+   {
+    "cell": "1#18",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     214,
+     186
+    ]
+   },
+   {
+    "cell": "1#20",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     215,
+     185
+    ]
+   },
+   {
+    "cell": "1#22",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     213,
+     187
+    ]
+   },
+   {
+    "cell": "1#24",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     211,
+     189
+    ]
+   },
+   {
+    "cell": "1#26",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     203,
+     197
+    ]
+   },
+   {
+    "cell": "2#36",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     198,
+     202
+    ]
+   },
+   {
+    "cell": "2#38",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     212,
+     188
+    ]
+   },
+   {
+    "cell": "2#40",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     202,
+     198
+    ]
+   },
+   {
+    "cell": "3#46",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     214,
+     186
+    ]
+   },
+   {
+    "cell": "3#48",
+    "blocks": 4,
+    "super-batches": 2,
+    "rows": 400,
+    "blocks per super-batch": [
+     2,
+     2
+    ],
+    "rows per super-batch": [
+     196,
+     204
+    ]
+   }
+  ]
+ },
+ "B total": 22,
+ "draws": 3,
+ "random generator": "default_rng([seed, 9902, draw, crc32(benchmark)])",
+ "seconds": 874
+}

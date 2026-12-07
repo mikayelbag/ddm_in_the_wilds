@@ -1,0 +1,123 @@
+root  ddm_in_the_wilds/
+cores 16
+wrote results/rq3/inventory.csv  (1 rows)
+iWildCam         PRE  7,288 rows /  150 units, 99 features
+wrote results/rq3/inventory.csv  (1 rows)
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+ iWildCam        4     2817        500        2048    11770              7288       0.284
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+ iWildCam        4     2817        500        2048    11770              7288       0.284
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 82x
+iWildCam           24 orders (exhaustive), 3 drifts per stream
+wrote results/rq3/window_grid.csv  (9 rows)
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+ iWildCam  50  50                20                     0.750            21
+ iWildCam 100  50                20                     0.750            21
+ iWildCam 200  50                20                     0.750            21
+ iWildCam 100 100                40                     0.650            41
+ iWildCam 200 100                40                     0.650            41
+ iWildCam 400 100                40                     0.650            41
+ iWildCam 200 200                80                     0.600            81
+ iWildCam 400 200                80                     0.600            81
+ iWildCam 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'iwildcam': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+iWildCam: PRE 7288 rows, chunks {50: 143, 200: 32}
+uw iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  2s
+  22/110  4s
+  33/110  6s
+  44/110  8s
+  55/110  10s
+  66/110  12s
+  77/110  15s
+  88/110  19s
+  99/110  22s
+  110/110  23s
+labelfree uw iwildcam: 23s
+ks_uw iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  1s
+  22/110  2s
+  33/110  3s
+  44/110  4s
+  55/110  4s
+  66/110  5s
+  77/110  7s
+  88/110  8s
+  99/110  10s
+  110/110  11s
+labelfree ks_uw iwildcam: 11s
+ks_pre iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  1s
+  22/110  2s
+  33/110  3s
+  44/110  4s
+  55/110  4s
+  66/110  5s
+  77/110  7s
+  88/110  8s
+  99/110  10s
+  110/110  10s
+labelfree ks_pre iwildcam: 10s
+uw_lf50 iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  2s
+  22/110  4s
+  33/110  6s
+  44/110  9s
+  55/110  11s
+  66/110  13s
+  77/110  16s
+  88/110  20s
+  99/110  23s
+  110/110  24s
+labelfree uw_lf50 iwildcam: 24s
+uw_lf200 iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  3s
+  22/110  6s
+  33/110  9s
+  44/110  12s
+  55/110  14s
+  66/110  17s
+  77/110  21s
+  88/110  27s
+  99/110  31s
+  110/110  33s
+labelfree uw_lf200 iwildcam: 33s
+ks_lf50 iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  1s
+  22/110  2s
+  33/110  3s
+  44/110  4s
+  55/110  4s
+  66/110  5s
+  77/110  7s
+  88/110  8s
+  99/110  10s
+  110/110  11s
+labelfree ks_lf50 iwildcam: 11s
+ks_lf200 iwildcam: 24 streams, 82,416 windows, 18,521 distinct, 110 jobs on 8 workers ...
+  11/110  1s
+  22/110  2s
+  33/110  3s
+  44/110  4s
+  55/110  4s
+  66/110  5s
+  77/110  7s
+  88/110  8s
+  99/110  10s
+  110/110  11s
+labelfree ks_lf200 iwildcam: 11s
+[sweep] unmapped 270 sweeps, 8s
+[report] unmapped, 9s
+  iWildCam fold 0: mapped 360 sweeps, 144 picks, 16s
+  iWildCam fold 1: mapped 360 sweeps, 144 picks, 24s
+  iWildCam fold 2: mapped 360 sweeps, 144 picks, 32s
+  iWildCam fold 3: mapped 360 sweeps, 144 picks, 40s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/iwildcam/seed1/labelfree
+            uw  ks_uw  ks_pre  uw_lf50  uw_lf200  ks_lf50  ks_lf200
+iWildCam 0.551  0.861   0.727    0.579     0.588    0.847     0.815

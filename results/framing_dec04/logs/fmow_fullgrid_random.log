@@ -1,0 +1,127 @@
+root  ddm_in_the_wilds/
+cores 16
+fMoW             PRE  5,993 rows / 1408 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     fMoW        4     3000        500        2048    12000              5993       0.544
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     fMoW        4     3000        500        2048    12000              5993       0.544
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 82x
+fMoW               24 orders (exhaustive), 3 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+     fMoW  50  50                20                     0.750            21
+     fMoW 100  50                20                     0.750            21
+     fMoW 200  50                20                     0.750            21
+     fMoW 100 100                40                     0.650            41
+     fMoW 200 100                40                     0.650            41
+     fMoW 400 100                40                     0.650            41
+     fMoW 200 200                80                     0.600            81
+     fMoW 400 200                80                     0.600            81
+     fMoW 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'fmow': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+fMoW: PRE 5993 rows, chunks {50: 118, 200: 28}
+uw fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  1s
+  18/99  1s
+  27/99  3s
+  36/99  3s
+  45/99  5s
+  54/99  5s
+  63/99  6s
+  72/99  8s
+  81/99  9s
+  90/99  13s
+  99/99  13s
+labelfree uw fmow: 13s
+ks_uw fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  1s
+  18/99  1s
+  27/99  2s
+  36/99  2s
+  45/99  3s
+  54/99  3s
+  63/99  4s
+  72/99  5s
+  81/99  7s
+  90/99  10s
+  99/99  10s
+labelfree ks_uw fmow: 11s
+ks_pre fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  1s
+  18/99  1s
+  27/99  2s
+  36/99  2s
+  45/99  3s
+  54/99  3s
+  63/99  4s
+  72/99  5s
+  81/99  7s
+  90/99  10s
+  99/99  10s
+labelfree ks_pre fmow: 10s
+uw_lr50 fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  1s
+  18/99  2s
+  27/99  4s
+  36/99  5s
+  45/99  7s
+  54/99  7s
+  63/99  9s
+  72/99  12s
+  81/99  14s
+  90/99  19s
+  99/99  19s
+labelfree uw_lr50 fmow: 19s
+uw_lr200 fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  2s
+  18/99  3s
+  27/99  6s
+  36/99  7s
+  45/99  10s
+  54/99  11s
+  63/99  15s
+  72/99  19s
+  81/99  22s
+  90/99  27s
+  99/99  27s
+labelfree uw_lr200 fmow: 27s
+ks_lr50 fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  1s
+  18/99  1s
+  27/99  2s
+  36/99  2s
+  45/99  3s
+  54/99  3s
+  63/99  4s
+  72/99  5s
+  81/99  7s
+  90/99  10s
+  99/99  10s
+labelfree ks_lr50 fmow: 10s
+ks_lr200 fmow: 24 streams, 251,016 windows, 13,528 distinct, 99 jobs on 8 workers ...
+  9/99  1s
+  18/99  1s
+  27/99  2s
+  36/99  2s
+  45/99  3s
+  54/99  3s
+  63/99  4s
+  72/99  5s
+  81/99  7s
+  90/99  10s
+  99/99  10s
+labelfree ks_lr200 fmow: 10s
+[sweep] unmapped 810 sweeps, 23s
+[report] unmapped, 23s
+  fMoW fold 0: mapped 1080 sweeps, 148 picks, 47s
+  fMoW fold 1: mapped 1080 sweeps, 149 picks, 70s
+  fMoW fold 2: mapped 1080 sweeps, 148 picks, 93s
+  fMoW fold 3: mapped 1080 sweeps, 148 picks, 117s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/fullgrid/fmow/labelfree_random
+        uw  ks_uw  ks_pre  uw_lr50  uw_lr200  ks_lr50  ks_lr200
+fMoW 1.000  0.838   0.940    0.972     0.935    0.741     0.940

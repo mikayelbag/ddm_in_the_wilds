@@ -1,0 +1,127 @@
+root  ddm_in_the_wilds/
+cores 16
+fMoW             PRE  5,993 rows / 1408 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     fMoW        4     3000        500        2048    12000              5993       0.544
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     fMoW        4     3000        500        2048    12000              5993       0.544
+compiled five detectors in 2.0s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 15 ms, compiled 0.17 ms, 84x
+fMoW               24 orders (exhaustive), 3 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+     fMoW  50  50                20                     0.750            21
+     fMoW 100  50                20                     0.750            21
+     fMoW 200  50                20                     0.750            21
+     fMoW 100 100                40                     0.650            41
+     fMoW 200 100                40                     0.650            41
+     fMoW 400 100                40                     0.650            41
+     fMoW 200 200                80                     0.600            81
+     fMoW 400 200                80                     0.600            81
+     fMoW 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'fmow': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+fMoW: PRE 5993 rows, chunks {50: 118, 200: 28}
+uw fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  2s
+  15/33  2s
+  18/33  2s
+  21/33  2s
+  24/33  4s
+  27/33  4s
+  30/33  4s
+  33/33  4s
+labelfree uw fmow: 5s
+ks_uw fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  1s
+  18/33  1s
+  21/33  1s
+  24/33  3s
+  27/33  3s
+  30/33  3s
+  33/33  3s
+labelfree ks_uw fmow: 3s
+ks_pre fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  1s
+  18/33  1s
+  21/33  1s
+  24/33  3s
+  27/33  3s
+  30/33  3s
+  33/33  3s
+labelfree ks_pre fmow: 3s
+uw_lf50 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  2s
+  6/33  2s
+  9/33  2s
+  12/33  3s
+  15/33  3s
+  18/33  3s
+  21/33  3s
+  24/33  6s
+  27/33  6s
+  30/33  6s
+  33/33  6s
+labelfree uw_lf50 fmow: 7s
+uw_lf200 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  3s
+  6/33  3s
+  9/33  3s
+  12/33  5s
+  15/33  5s
+  18/33  5s
+  21/33  5s
+  24/33  11s
+  27/33  11s
+  30/33  11s
+  33/33  11s
+labelfree uw_lf200 fmow: 11s
+ks_lf50 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  1s
+  18/33  1s
+  21/33  1s
+  24/33  3s
+  27/33  3s
+  30/33  3s
+  33/33  3s
+labelfree ks_lf50 fmow: 3s
+ks_lf200 fmow: 24 streams, 84,072 windows, 4,376 distinct, 33 jobs on 8 workers ...
+  3/33  1s
+  6/33  1s
+  9/33  1s
+  12/33  1s
+  15/33  1s
+  18/33  1s
+  21/33  1s
+  24/33  3s
+  27/33  3s
+  30/33  3s
+  33/33  3s
+labelfree ks_lf200 fmow: 3s
+[sweep] unmapped 270 sweeps, 8s
+[report] unmapped, 9s
+  fMoW fold 0: mapped 360 sweeps, 145 picks, 18s
+  fMoW fold 1: mapped 360 sweeps, 144 picks, 26s
+  fMoW fold 2: mapped 360 sweeps, 145 picks, 35s
+  fMoW fold 3: mapped 360 sweeps, 145 picks, 44s
+wrote results/framing_dec04/fmow/labelfree
+        uw  ks_uw  ks_pre  uw_lf50  uw_lf200  ks_lf50  ks_lf200
+fMoW 0.986  0.792   0.856    0.968     1.000    0.722     0.755

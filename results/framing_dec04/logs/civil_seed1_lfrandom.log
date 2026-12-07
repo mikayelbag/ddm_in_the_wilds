@@ -1,0 +1,123 @@
+root  ddm_in_the_wilds/
+cores 16
+wrote results/rq3/inventory.csv  (1 rows)
+CivilComments    PRE  8,077 rows /  466 units, 97 features
+wrote results/rq3/inventory.csv  (1 rows)
+    benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+CivilComments        4     3898        500         384    15598              8077       0.239
+    benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+CivilComments        4     3898        500         384    15598              8077       0.239
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 84x
+CivilComments      24 orders (exhaustive), 3 drifts per stream
+wrote results/rq3/window_grid.csv  (9 rows)
+    benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+CivilComments  50  50                20                     0.750            21
+CivilComments 100  50                20                     0.750            21
+CivilComments 200  50                20                     0.750            21
+CivilComments 100 100                40                     0.650            41
+CivilComments 200 100                40                     0.650            41
+CivilComments 400 100                40                     0.650            41
+CivilComments 200 200                80                     0.600            81
+CivilComments 400 200                80                     0.600            81
+CivilComments 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'civil': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+CivilComments: PRE 8077 rows, chunks {50: 161, 200: 40}
+uw civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  2s
+  12/60  2s
+  18/60  3s
+  24/60  4s
+  30/60  4s
+  36/60  5s
+  42/60  7s
+  48/60  7s
+  54/60  9s
+  60/60  9s
+labelfree uw civil: 9s
+ks_uw civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  1s
+  12/60  1s
+  18/60  2s
+  24/60  2s
+  30/60  2s
+  36/60  3s
+  42/60  4s
+  48/60  5s
+  54/60  6s
+  60/60  6s
+labelfree ks_uw civil: 6s
+ks_pre civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  1s
+  12/60  1s
+  18/60  2s
+  24/60  2s
+  30/60  2s
+  36/60  3s
+  42/60  4s
+  48/60  5s
+  54/60  6s
+  60/60  6s
+labelfree ks_pre civil: 6s
+uw_lr50 civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  2s
+  12/60  2s
+  18/60  4s
+  24/60  5s
+  30/60  5s
+  36/60  7s
+  42/60  9s
+  48/60  10s
+  54/60  11s
+  60/60  12s
+labelfree uw_lr50 civil: 12s
+uw_lr200 civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  4s
+  12/60  4s
+  18/60  7s
+  24/60  8s
+  30/60  8s
+  36/60  12s
+  42/60  14s
+  48/60  14s
+  54/60  17s
+  60/60  17s
+labelfree uw_lr200 civil: 18s
+ks_lr50 civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  1s
+  12/60  1s
+  18/60  2s
+  24/60  2s
+  30/60  2s
+  36/60  3s
+  42/60  4s
+  48/60  5s
+  54/60  6s
+  60/60  6s
+labelfree ks_lr50 civil: 6s
+ks_lr200 civil: 24 streams, 109,920 windows, 9,272 distinct, 60 jobs on 8 workers ...
+  6/60  1s
+  12/60  1s
+  18/60  2s
+  24/60  2s
+  30/60  2s
+  36/60  3s
+  42/60  4s
+  48/60  5s
+  54/60  6s
+  60/60  6s
+labelfree ks_lr200 civil: 6s
+[sweep] unmapped 270 sweeps, 10s
+[report] unmapped, 10s
+  CivilComments fold 0: mapped 360 sweeps, 144 picks, 20s
+  CivilComments fold 1: mapped 360 sweeps, 145 picks, 30s
+  CivilComments fold 2: mapped 360 sweeps, 144 picks, 39s
+  CivilComments fold 3: mapped 360 sweeps, 144 picks, 49s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/civil/seed1/labelfree_random
+                 uw  ks_uw  ks_pre  uw_lr50  uw_lr200  ks_lr50  ks_lr200
+CivilComments 0.713  0.750   0.727    0.681     0.736    0.454     0.810

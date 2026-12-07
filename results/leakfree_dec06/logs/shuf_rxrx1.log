@@ -1,0 +1,123 @@
+root  ddm_in_the_wilds/
+cores 16
+RxRx1            PRE  6,800 rows /   68 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+    RxRx1       34      400        200        2048    13600              6800       0.688
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+    RxRx1       34      400        200        2048    13600              6800       0.688
+compiled five detectors in 2.4s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 19 ms, compiled 0.23 ms, 81x
+RxRx1             120 orders (sampled), 33 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+    RxRx1  50  50                20                     0.750            21
+    RxRx1 100  50                20                     0.750            21
+    RxRx1 200  50                20                     0.750            21
+    RxRx1 100 100                40                     0.650            41
+    RxRx1 200 100                40                     0.650            41
+
+warm-up excluded from scoring on every channel: {'rxrx1': 300}
+120 streams, 120 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+c2st: 120 streams, 128s
+arrangement shuffled applied; paper signals recomputed
+RxRx1: 15 sets, 15 live, 0 refits; changes scored 3960 of 3960; base {'pool rows': 6800, 'pool blocks': 68, 'pool domains': 17, 'lf chunks': 136, 'fc directions': 13}
+pre@b rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 7 workers ...
+  31/316  10s
+  62/316  15s
+  93/316  18s
+  124/316  20s
+  155/316  24s
+  186/316  31s
+  217/316  40s
+  248/316  47s
+  279/316  52s
+  310/316  54s
+  316/316  55s
+  pre@b: 55s
+uw@b rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 7 workers ...
+  31/316  16s
+  62/316  28s
+  93/316  33s
+  124/316  36s
+  155/316  46s
+  186/316  61s
+  217/316  76s
+  248/316  88s
+  279/316  95s
+  310/316  97s
+  316/316  98s
+  uw@b: 98s
+ks_uw@b rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 7 workers ...
+  31/316  4s
+  62/316  7s
+  93/316  10s
+  124/316  11s
+  155/316  15s
+  186/316  21s
+  217/316  27s
+  248/316  32s
+  279/316  36s
+  310/316  37s
+  316/316  38s
+  ks_uw@b: 38s
+ks_pre@b rxrx1: 120 streams, 320,640 windows, 53,408 distinct, 316 jobs on 7 workers ...
+  31/316  5s
+  62/316  9s
+  93/316  11s
+  124/316  12s
+  155/316  14s
+  186/316  20s
+  217/316  24s
+  248/316  28s
+  279/316  31s
+  310/316  33s
+  316/316  33s
+  ks_pre@b: 33s
+px rxrx1: 120 streams, 320,640 windows, 212,816 distinct, 813 jobs on 7 workers ...
+  81/813  16s
+  162/813  30s
+  243/813  43s
+  324/813  54s
+  405/813  67s
+  486/813  82s
+  567/813  98s
+  648/813  112s
+  729/813  124s
+  810/813  139s
+  813/813  139s
+ks rxrx1: 120 streams, 320,640 windows, 212,816 distinct, 813 jobs on 7 workers ...
+  81/813  8s
+  162/813  16s
+  243/813  23s
+  324/813  30s
+  405/813  37s
+  486/813  43s
+  567/813  51s
+  648/813  60s
+  729/813  68s
+  810/813  77s
+  813/813  77s
+  signals done, 446s
+  error: 51s
+  c2st: 49s
+  c2stfg: 160s
+  px: 157s
+  ks: 1882s
+  pre: 154s
+  uw: 162s
+  ks_uw: 1661s
+  ks_pre: 1894s
+== RxRx1 done, 6616s; strict means:
+         recall  fa per 1000
+channel                     
+c2st      0.950        0.151
+c2stfg    0.956        0.173
+error     0.492        0.172
+ks        0.949        0.190
+ks_pre    0.967        0.195
+ks_uw     0.970        0.223
+pre       1.000        0.206
+px        0.999        0.183
+uw        0.999        0.206

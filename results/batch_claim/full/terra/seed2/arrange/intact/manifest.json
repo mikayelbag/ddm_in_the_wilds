@@ -1,0 +1,210 @@
+{
+ "stage": "arrange",
+ "seed": 2,
+ "backbone": "rn50",
+ "benchmarks": [
+  "terra"
+ ],
+ "commit": "4546c0c75f6f01d73e9205db68c43d2be2a8008e",
+ "grid": {
+  "terra": [
+   [
+    100,
+    100
+   ],
+   [
+    200,
+    100
+   ],
+   [
+    400,
+    100
+   ]
+  ]
+ },
+ "warm-up": {
+  "terra": 1000
+ },
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "band": 3.0,
+ "folds": 4,
+ "flag levels": [
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9,
+  0.95
+ ],
+ "detectors": [
+  "DDM",
+  "EDDM",
+  "RDDM",
+  "ADWIN",
+  "KSWIN",
+  "THR"
+ ],
+ "rotations": 100,
+ "map": "tail_score on each fold's tuning streams, every tenth position",
+ "per_stream columns": [
+  "order",
+  "drifts",
+  "caught",
+  "delay sum",
+  "delays",
+  "alarms",
+  "false alarms",
+  "exposed",
+  "rotation null caught"
+ ],
+ "arrangement": "intact",
+ "channels": [
+  "error",
+  "c2st",
+  "c2stfg",
+  "px",
+  "uw",
+  "ks",
+  "ks_uw",
+  "ks_pre"
+ ],
+ "moved": [
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "0",
+   "samples": 1728,
+   "moved": 0,
+   "block changes": 156
+  },
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "1",
+   "samples": 3899,
+   "moved": 0,
+   "block changes": 332
+  },
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "2",
+   "samples": 3899,
+   "moved": 0,
+   "block changes": 243
+  },
+  {
+   "benchmark": "Terra Incognita",
+   "domain": "3",
+   "samples": 3899,
+   "moved": 0,
+   "block changes": 258
+  }
+ ],
+ "intact check": [
+  {
+   "series": "terra:error",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:c2st|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:c2st|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:c2st|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:px|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:px|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:px|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:uw|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:uw|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:uw|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks_uw|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks_uw|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks_uw|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks_pre|100|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks_pre|200|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  },
+  {
+   "series": "terra:ks_pre|400|100",
+   "max gap": 0.0,
+   "share of positions differing": 0.0
+  }
+ ],
+ "arrangement generator": "default_rng([seed, 8801, crc32('<benchmark>|<domain>|<tag>')])",
+ "seconds": 170
+}

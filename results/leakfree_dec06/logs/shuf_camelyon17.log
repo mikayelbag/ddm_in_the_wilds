@@ -1,0 +1,555 @@
+root  ddm_in_the_wilds/
+cores 16
+Camelyon17       PRE  4,882 rows /   22 units, 99 features
+ benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Camelyon17        5     2295        500        2048    15118              4882       0.128
+ benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Camelyon17        5     2295        500        2048    15118              4882       0.128
+compiled five detectors in 2.0s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 15 ms, compiled 0.17 ms, 86x
+Camelyon17        120 orders (exhaustive), 4 drifts per stream
+ benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+Camelyon17  50  50                20                     0.750            21
+Camelyon17 100  50                20                     0.750            21
+Camelyon17 200  50                20                     0.750            21
+Camelyon17 100 100                40                     0.650            41
+Camelyon17 200 100                40                     0.650            41
+Camelyon17 400 100                40                     0.650            41
+Camelyon17 200 200                80                     0.600            81
+Camelyon17 400 200                80                     0.600            81
+Camelyon17 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'camelyon17': 1000}
+120 streams, 120 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+c2st: 120 streams, 62s
+arrangement shuffled applied; paper signals recomputed
+Camelyon17: 10 sets, 10 live, 9 refits; changes scored 480 of 480; base {'pool rows': 4882, 'pool blocks': 22, 'pool domains': 3, 'lf chunks': 96, 'fc directions': 2}
+pre@b camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  4s
+  42/210  7s
+  63/210  9s
+  84/210  14s
+  105/210  17s
+  126/210  20s
+  147/210  25s
+  168/210  30s
+  189/210  34s
+  210/210  36s
+  pre@b: 36s
+uw@b camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  12s
+  42/210  19s
+  63/210  23s
+  84/210  27s
+  105/210  33s
+  126/210  37s
+  147/210  42s
+  168/210  50s
+  189/210  58s
+  210/210  61s
+  uw@b: 62s
+ks_uw@b camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  10s
+  126/210  13s
+  147/210  16s
+  168/210  21s
+  189/210  27s
+  210/210  29s
+  ks_uw@b: 30s
+ks_pre@b camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  5s
+  63/210  6s
+  84/210  8s
+  105/210  11s
+  126/210  14s
+  147/210  17s
+  168/210  22s
+  189/210  28s
+  210/210  30s
+  ks_pre@b: 31s
+pre@s0 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  5s
+  42/210  7s
+  63/210  10s
+  84/210  14s
+  105/210  19s
+  126/210  23s
+  147/210  28s
+  168/210  34s
+  189/210  39s
+  210/210  41s
+  pre@s0: 42s
+uw@s0 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  13s
+  42/210  22s
+  63/210  26s
+  84/210  32s
+  105/210  37s
+  126/210  42s
+  147/210  48s
+  168/210  55s
+  189/210  68s
+  210/210  70s
+  uw@s0: 71s
+ks_uw@s0 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  6s
+  84/210  9s
+  105/210  12s
+  126/210  15s
+  147/210  18s
+  168/210  22s
+  189/210  28s
+  210/210  30s
+  ks_uw@s0: 30s
+ks_pre@s0 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  11s
+  126/210  13s
+  147/210  17s
+  168/210  22s
+  189/210  28s
+  210/210  30s
+  ks_pre@s0: 30s
+pre@s1 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  5s
+  42/210  7s
+  63/210  8s
+  84/210  13s
+  105/210  17s
+  126/210  21s
+  147/210  26s
+  168/210  31s
+  189/210  37s
+  210/210  39s
+  pre@s1: 39s
+uw@s1 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  10s
+  42/210  20s
+  63/210  25s
+  84/210  30s
+  105/210  35s
+  126/210  40s
+  147/210  47s
+  168/210  54s
+  189/210  63s
+  210/210  67s
+  uw@s1: 67s
+ks_uw@s1 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  10s
+  126/210  12s
+  147/210  16s
+  168/210  20s
+  189/210  26s
+  210/210  28s
+  ks_uw@s1: 28s
+ks_pre@s1 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  10s
+  126/210  12s
+  147/210  16s
+  168/210  20s
+  189/210  26s
+  210/210  28s
+  ks_pre@s1: 28s
+pre@s2 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  5s
+  42/210  7s
+  63/210  9s
+  84/210  13s
+  105/210  18s
+  126/210  23s
+  147/210  27s
+  168/210  32s
+  189/210  39s
+  210/210  41s
+  pre@s2: 41s
+uw@s2 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  12s
+  42/210  20s
+  63/210  25s
+  84/210  31s
+  105/210  37s
+  126/210  45s
+  147/210  54s
+  168/210  60s
+  189/210  68s
+  210/210  71s
+  uw@s2: 71s
+ks_uw@s2 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  5s
+  63/210  6s
+  84/210  10s
+  105/210  13s
+  126/210  15s
+  147/210  18s
+  168/210  23s
+  189/210  27s
+  210/210  28s
+  ks_uw@s2: 29s
+ks_pre@s2 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  2s
+  42/210  4s
+  63/210  5s
+  84/210  8s
+  105/210  10s
+  126/210  13s
+  147/210  16s
+  168/210  21s
+  189/210  26s
+  210/210  28s
+  ks_pre@s2: 28s
+pre@s3 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  4s
+  42/210  6s
+  63/210  8s
+  84/210  13s
+  105/210  16s
+  126/210  21s
+  147/210  24s
+  168/210  30s
+  189/210  35s
+  210/210  37s
+  pre@s3: 37s
+uw@s3 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  11s
+  42/210  18s
+  63/210  24s
+  84/210  29s
+  105/210  34s
+  126/210  41s
+  147/210  47s
+  168/210  54s
+  189/210  62s
+  210/210  65s
+  uw@s3: 65s
+ks_uw@s3 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  8s
+  105/210  11s
+  126/210  14s
+  147/210  17s
+  168/210  21s
+  189/210  27s
+  210/210  28s
+  ks_uw@s3: 28s
+ks_pre@s3 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  10s
+  126/210  12s
+  147/210  16s
+  168/210  21s
+  189/210  26s
+  210/210  27s
+  ks_pre@s3: 28s
+pre@s5 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  5s
+  42/210  6s
+  63/210  8s
+  84/210  11s
+  105/210  15s
+  126/210  20s
+  147/210  23s
+  168/210  28s
+  189/210  34s
+  210/210  36s
+  pre@s5: 37s
+uw@s5 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  9s
+  42/210  17s
+  63/210  22s
+  84/210  28s
+  105/210  33s
+  126/210  38s
+  147/210  42s
+  168/210  50s
+  189/210  60s
+  210/210  64s
+  uw@s5: 65s
+ks_uw@s5 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  9s
+  126/210  12s
+  147/210  15s
+  168/210  20s
+  189/210  26s
+  210/210  27s
+  ks_uw@s5: 28s
+ks_pre@s5 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  8s
+  105/210  10s
+  126/210  12s
+  147/210  15s
+  168/210  20s
+  189/210  26s
+  210/210  27s
+  ks_pre@s5: 28s
+pre@s6 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  5s
+  42/210  7s
+  63/210  9s
+  84/210  12s
+  105/210  15s
+  126/210  19s
+  147/210  22s
+  168/210  28s
+  189/210  35s
+  210/210  37s
+  pre@s6: 37s
+uw@s6 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  10s
+  42/210  15s
+  63/210  21s
+  84/210  28s
+  105/210  33s
+  126/210  39s
+  147/210  43s
+  168/210  50s
+  189/210  60s
+  210/210  64s
+  uw@s6: 64s
+ks_uw@s6 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  5s
+  84/210  7s
+  105/210  9s
+  126/210  12s
+  147/210  14s
+  168/210  19s
+  189/210  25s
+  210/210  27s
+  ks_uw@s6: 27s
+ks_pre@s6 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  4s
+  63/210  6s
+  84/210  8s
+  105/210  10s
+  126/210  12s
+  147/210  14s
+  168/210  19s
+  189/210  24s
+  210/210  26s
+  ks_pre@s6: 26s
+pre@s7 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  6s
+  42/210  9s
+  63/210  10s
+  84/210  13s
+  105/210  16s
+  126/210  19s
+  147/210  21s
+  168/210  26s
+  189/210  35s
+  210/210  37s
+  pre@s7: 37s
+uw@s7 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  10s
+  42/210  16s
+  63/210  21s
+  84/210  28s
+  105/210  35s
+  126/210  40s
+  147/210  46s
+  168/210  51s
+  189/210  61s
+  210/210  65s
+  uw@s7: 65s
+ks_uw@s7 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  5s
+  63/210  6s
+  84/210  8s
+  105/210  10s
+  126/210  12s
+  147/210  15s
+  168/210  20s
+  189/210  26s
+  210/210  27s
+  ks_uw@s7: 28s
+ks_pre@s7 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  4s
+  42/210  5s
+  63/210  6s
+  84/210  9s
+  105/210  11s
+  126/210  13s
+  147/210  15s
+  168/210  20s
+  189/210  26s
+  210/210  28s
+  ks_pre@s7: 28s
+pre@s8 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  6s
+  42/210  8s
+  63/210  10s
+  84/210  12s
+  105/210  15s
+  126/210  19s
+  147/210  22s
+  168/210  28s
+  189/210  36s
+  210/210  38s
+  pre@s8: 39s
+uw@s8 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  9s
+  42/210  14s
+  63/210  21s
+  84/210  27s
+  105/210  33s
+  126/210  37s
+  147/210  42s
+  168/210  48s
+  189/210  57s
+  210/210  62s
+  uw@s8: 62s
+ks_uw@s8 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  5s
+  63/210  6s
+  84/210  8s
+  105/210  10s
+  126/210  12s
+  147/210  15s
+  168/210  19s
+  189/210  26s
+  210/210  27s
+  ks_uw@s8: 28s
+ks_pre@s8 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  6s
+  63/210  6s
+  84/210  9s
+  105/210  11s
+  126/210  13s
+  147/210  15s
+  168/210  19s
+  189/210  26s
+  210/210  27s
+  ks_pre@s8: 28s
+pre@s9 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  6s
+  42/210  8s
+  63/210  10s
+  84/210  13s
+  105/210  15s
+  126/210  18s
+  147/210  23s
+  168/210  28s
+  189/210  34s
+  210/210  37s
+  pre@s9: 38s
+uw@s9 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  9s
+  42/210  14s
+  63/210  18s
+  84/210  26s
+  105/210  33s
+  126/210  40s
+  147/210  44s
+  168/210  50s
+  189/210  61s
+  210/210  65s
+  uw@s9: 65s
+ks_uw@s9 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  3s
+  42/210  5s
+  63/210  6s
+  84/210  8s
+  105/210  10s
+  126/210  12s
+  147/210  15s
+  168/210  19s
+  189/210  25s
+  210/210  27s
+  ks_uw@s9: 27s
+ks_pre@s9 camelyon17: 120 streams, 532,320 windows, 32,523 distinct, 210 jobs on 7 workers ...
+  21/210  4s
+  42/210  6s
+  63/210  7s
+  84/210  9s
+  105/210  11s
+  126/210  13s
+  147/210  15s
+  168/210  19s
+  189/210  25s
+  210/210  26s
+  ks_pre@s9: 27s
+px camelyon17: 120 streams, 532,320 windows, 87,026 distinct, 468 jobs on 7 workers ...
+  46/468  8s
+  92/468  14s
+  138/468  19s
+  184/468  24s
+  230/468  32s
+  276/468  38s
+  322/468  46s
+  368/468  52s
+  414/468  59s
+  460/468  66s
+  468/468  67s
+ks camelyon17: 120 streams, 532,320 windows, 87,026 distinct, 468 jobs on 7 workers ...
+  46/468  5s
+  92/468  9s
+  138/468  13s
+  184/468  16s
+  230/468  20s
+  276/468  24s
+  322/468  30s
+  368/468  36s
+  414/468  42s
+  460/468  46s
+  468/468  47s
+  signals done, 1742s
+  error: 43s
+  c2st: 47s
+  c2stfg: 169s
+  px: 158s
+  ks: 1395s
+  pre: 378s
+  uw: 396s
+  ks_uw: 1218s
+  ks_pre: 1214s
+== Camelyon17 done, 6760s; strict means:
+         recall  fa per 1000
+channel                     
+c2st      0.922        0.194
+c2stfg    0.981        0.232
+error     0.474        0.865
+ks        0.967        0.237
+ks_pre    0.961        0.186
+ks_uw     0.981        0.211
+pre       0.969        0.304
+px        0.990        0.229
+uw        0.972        0.298

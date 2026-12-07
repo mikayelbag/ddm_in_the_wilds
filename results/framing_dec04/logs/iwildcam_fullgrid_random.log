@@ -1,0 +1,127 @@
+root  ddm_in_the_wilds/
+cores 16
+iWildCam         PRE  7,288 rows /  150 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+ iWildCam        4     2960        500        2048    11944              7288       0.279
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+ iWildCam        4     2960        500        2048    11944              7288       0.279
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 82x
+iWildCam           24 orders (exhaustive), 3 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+ iWildCam  50  50                20                     0.750            21
+ iWildCam 100  50                20                     0.750            21
+ iWildCam 200  50                20                     0.750            21
+ iWildCam 100 100                40                     0.650            41
+ iWildCam 200 100                40                     0.650            41
+ iWildCam 400 100                40                     0.650            41
+ iWildCam 200 200                80                     0.600            81
+ iWildCam 400 200                80                     0.600            81
+ iWildCam 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'iwildcam': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+iWildCam: PRE 7288 rows, chunks {50: 143, 200: 32}
+uw iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  3s
+  60/306  6s
+  90/306  11s
+  120/306  15s
+  150/306  21s
+  180/306  28s
+  210/306  35s
+  240/306  44s
+  270/306  53s
+  300/306  73s
+  306/306  73s
+labelfree uw iwildcam: 73s
+ks_uw iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  2s
+  60/306  3s
+  90/306  5s
+  120/306  7s
+  150/306  9s
+  180/306  13s
+  210/306  16s
+  240/306  20s
+  270/306  25s
+  300/306  34s
+  306/306  35s
+labelfree ks_uw iwildcam: 35s
+ks_pre iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  2s
+  60/306  3s
+  90/306  5s
+  120/306  6s
+  150/306  9s
+  180/306  12s
+  210/306  15s
+  240/306  19s
+  270/306  24s
+  300/306  33s
+  306/306  34s
+labelfree ks_pre iwildcam: 34s
+uw_lr50 iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  4s
+  60/306  7s
+  90/306  13s
+  120/306  18s
+  150/306  25s
+  180/306  34s
+  210/306  42s
+  240/306  53s
+  270/306  63s
+  300/306  86s
+  306/306  87s
+labelfree uw_lr50 iwildcam: 87s
+uw_lr200 iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  5s
+  60/306  9s
+  90/306  17s
+  120/306  24s
+  150/306  34s
+  180/306  46s
+  210/306  57s
+  240/306  72s
+  270/306  88s
+  300/306  120s
+  306/306  123s
+labelfree uw_lr200 iwildcam: 123s
+ks_lr50 iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  2s
+  60/306  3s
+  90/306  5s
+  120/306  6s
+  150/306  9s
+  180/306  12s
+  210/306  15s
+  240/306  19s
+  270/306  24s
+  300/306  34s
+  306/306  34s
+labelfree ks_lr50 iwildcam: 35s
+ks_lr200 iwildcam: 24 streams, 249,720 windows, 51,553 distinct, 306 jobs on 8 workers ...
+  30/306  2s
+  60/306  3s
+  90/306  5s
+  120/306  6s
+  150/306  9s
+  180/306  12s
+  210/306  16s
+  240/306  19s
+  270/306  24s
+  300/306  34s
+  306/306  34s
+labelfree ks_lr200 iwildcam: 35s
+[sweep] unmapped 810 sweeps, 24s
+[report] unmapped, 25s
+  iWildCam fold 0: mapped 1080 sweeps, 148 picks, 47s
+  iWildCam fold 1: mapped 1080 sweeps, 148 picks, 69s
+  iWildCam fold 2: mapped 1080 sweeps, 148 picks, 92s
+  iWildCam fold 3: mapped 1080 sweeps, 149 picks, 114s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/fullgrid/iwildcam/labelfree_random
+            uw  ks_uw  ks_pre  uw_lr50  uw_lr200  ks_lr50  ks_lr200
+iWildCam 0.898  0.917   0.940    0.903     0.940    0.884     0.931

@@ -1,0 +1,185 @@
+root  ddm_in_the_wilds/
+cores 16
+Terra Incognita  PRE  5,186 rows /  181 units, 99 features
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+compiled five detectors in 2.5s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 19 ms, compiled 0.23 ms, 82x
+Terra Incognita    24 orders (exhaustive), 3 drifts per stream
+      benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+Terra Incognita  50  50                20                     0.750            21
+Terra Incognita 100  50                20                     0.750            21
+Terra Incognita 200  50                20                     0.750            21
+Terra Incognita 100 100                40                     0.650            41
+Terra Incognita 200 100                40                     0.650            41
+Terra Incognita 400 100                40                     0.650            41
+Terra Incognita 200 200                80                     0.600            81
+Terra Incognita 400 200                80                     0.600            81
+Terra Incognita 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'terra': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+Terra Incognita: 6 sets, 3 live, 0 refits; changes scored 36 of 72; base {'pool rows': 5186, 'pool blocks': 181, 'pool domains': 1, 'lf chunks': 103, 'fc directions': 0}
+uw@b terra: 24 streams, 94,296 windows, 22,390 distinct, 115 jobs on 7 workers ...
+  11/115  4s
+  22/115  6s
+  33/115  8s
+  44/115  12s
+  55/115  17s
+  66/115  19s
+  77/115  25s
+  88/115  31s
+  99/115  34s
+  110/115  38s
+  115/115  39s
+  uw@b: 39s
+pre@b terra: 24 streams, 94,296 windows, 22,390 distinct, 115 jobs on 7 workers ...
+  11/115  3s
+  22/115  4s
+  33/115  7s
+  44/115  10s
+  55/115  14s
+  66/115  17s
+  77/115  21s
+  88/115  26s
+  99/115  29s
+  110/115  32s
+  115/115  33s
+  pre@b: 33s
+ks_uw@b terra: 24 streams, 94,296 windows, 22,390 distinct, 115 jobs on 7 workers ...
+  11/115  2s
+  22/115  3s
+  33/115  3s
+  44/115  5s
+  55/115  6s
+  66/115  8s
+  77/115  10s
+  88/115  13s
+  99/115  15s
+  110/115  18s
+  115/115  18s
+  ks_uw@b: 18s
+ks_pre@b terra: 24 streams, 94,296 windows, 22,390 distinct, 115 jobs on 7 workers ...
+  11/115  3s
+  22/115  4s
+  33/115  5s
+  44/115  6s
+  55/115  8s
+  66/115  10s
+  77/115  11s
+  88/115  13s
+  99/115  15s
+  110/115  17s
+  115/115  17s
+  ks_pre@b: 17s
+uw_lf50@b terra: 24 streams, 94,296 windows, 22,390 distinct, 115 jobs on 7 workers ...
+  11/115  7s
+  22/115  10s
+  33/115  14s
+  44/115  19s
+  55/115  24s
+  66/115  26s
+  77/115  30s
+  88/115  35s
+  99/115  42s
+  110/115  47s
+  115/115  49s
+  uw_lf50@b: 49s
+sw@b terra: 24 streams, 94,296 windows, 28,390 distinct, 125 jobs on 7 workers ...
+  12/125  7s
+  24/125  10s
+  36/125  15s
+  48/125  22s
+  60/125  31s
+  72/125  37s
+  84/125  43s
+  96/125  50s
+  108/125  61s
+  120/125  70s
+  125/125  72s
+  sw@b: 72s
+sw_r@b terra: 24 streams, 94,296 windows, 28,390 distinct, 125 jobs on 7 workers ...
+  12/125  7s
+  24/125  13s
+  36/125  19s
+  48/125  26s
+  60/125  34s
+  72/125  40s
+  84/125  50s
+  96/125  61s
+  108/125  69s
+  120/125  77s
+  125/125  79s
+  sw_r@b: 79s
+fc@b terra: 24 streams, 94,296 windows, 22,390 distinct, 115 jobs on 7 workers ...
+  11/115  7s
+  22/115  9s
+  33/115  12s
+  44/115  15s
+  55/115  20s
+  66/115  23s
+  77/115  27s
+  88/115  31s
+  99/115  37s
+  110/115  42s
+  115/115  42s
+  fc@b: 42s
+px terra: 24 streams, 94,296 windows, 42,335 distinct, 181 jobs on 7 workers ...
+  18/181  5s
+  36/181  8s
+  54/181  11s
+  72/181  14s
+  90/181  17s
+  108/181  19s
+  126/181  23s
+  144/181  27s
+  162/181  31s
+  180/181  35s
+  181/181  35s
+ks terra: 24 streams, 94,296 windows, 42,335 distinct, 181 jobs on 7 workers ...
+  18/181  2s
+  36/181  4s
+  54/181  6s
+  72/181  8s
+  90/181  9s
+  108/181  11s
+  126/181  13s
+  144/181  15s
+  162/181  16s
+  180/181  18s
+  181/181  18s
+  signals done, 409s
+  error: 6s
+  c2st: 7s
+  c2stfg: 13s
+  px: 16s
+  ks: 83s
+  uw: 13s
+  pre: 17s
+  ks_uw: 83s
+  ks_pre: 88s
+  uw_lf50: 13s
+  sw: 15s
+  sw_r: 14s
+  fc: 14s
+== Terra Incognita done, 791s; strict means:
+         recall  fa per 1000
+channel                     
+c2st      0.259        0.267
+c2stfg    0.361        0.266
+error     0.435        0.463
+fc        0.815        0.817
+ks        0.611        0.372
+ks_pre    0.444        0.513
+ks_uw     0.583        0.614
+pre       0.667        0.551
+px        0.806        0.248
+sw        0.407        0.367
+sw_r      0.574        0.322
+uw        0.815        0.817
+uw_lf50   0.657        0.660

@@ -1,0 +1,140 @@
+Running scope as unit: run-rbd9395f0497548298af0c87072eafa9e.scope
+root  ddm_in_the_wilds/
+cores 16
+wrote results/rq3/inventory.csv  (6 rows)
+Camelyon17       PRE  4,882 rows /   22 units, 99 features
+RxRx1            PRE  6,800 rows /   68 units, 99 features
+Terra Incognita  PRE  5,186 rows /  181 units, 99 features
+CivilComments    PRE  8,077 rows /  466 units, 97 features
+iWildCam         PRE  7,288 rows /  150 units, 99 features
+fMoW             PRE  5,993 rows / 1408 units, 99 features
+wrote results/rq3/inventory.csv  (6 rows)
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     Camelyon17        5     2295        500        2048    15118              4882       0.128
+          RxRx1       34      400        200        2048    13600              6800       0.688
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+  CivilComments        4     3898        500         384    15597              8077       0.238
+       iWildCam        4     2960        500        2048    11944              7288       0.279
+           fMoW        4     3000        500        2048    12000              5993       0.544
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+     Camelyon17        5     2295        500        2048    15118              4882       0.128
+          RxRx1       34      400        200        2048    13600              6800       0.688
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+  CivilComments        4     3898        500         384    15597              8077       0.238
+       iWildCam        4     2960        500        2048    11944              7288       0.279
+           fMoW        4     3000        500        2048    12000              5993       0.544
+compiled five detectors in 3.0s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 23 ms, compiled 0.29 ms, 81x
+Camelyon17        120 orders (exhaustive), 4 drifts per stream
+RxRx1             120 orders (sampled), 33 drifts per stream
+Terra Incognita    24 orders (exhaustive), 3 drifts per stream
+CivilComments      24 orders (exhaustive), 3 drifts per stream
+iWildCam           24 orders (exhaustive), 3 drifts per stream
+fMoW               24 orders (exhaustive), 3 drifts per stream
+wrote results/rq3/window_grid.csv  (50 rows)
+      benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+     Camelyon17  50  50                20                     0.750            21
+     Camelyon17 100  50                20                     0.750            21
+     Camelyon17 200  50                20                     0.750            21
+     Camelyon17 100 100                40                     0.650            41
+     Camelyon17 200 100                40                     0.650            41
+     Camelyon17 400 100                40                     0.650            41
+     Camelyon17 200 200                80                     0.600            81
+     Camelyon17 400 200                80                     0.600            81
+     Camelyon17 800 200                80                     0.600            81
+          RxRx1  50  50                20                     0.750            21
+          RxRx1 100  50                20                     0.750            21
+          RxRx1 200  50                20                     0.750            21
+          RxRx1 100 100                40                     0.650            41
+          RxRx1 200 100                40                     0.650            41
+Terra Incognita  50  50                20                     0.750            21
+Terra Incognita 100  50                20                     0.750            21
+Terra Incognita 200  50                20                     0.750            21
+Terra Incognita 100 100                40                     0.650            41
+Terra Incognita 200 100                40                     0.650            41
+Terra Incognita 400 100                40                     0.650            41
+Terra Incognita 200 200                80                     0.600            81
+Terra Incognita 400 200                80                     0.600            81
+Terra Incognita 800 200                80                     0.600            81
+  CivilComments  50  50                20                     0.750            21
+  CivilComments 100  50                20                     0.750            21
+  CivilComments 200  50                20                     0.750            21
+  CivilComments 100 100                40                     0.650            41
+  CivilComments 200 100                40                     0.650            41
+  CivilComments 400 100                40                     0.650            41
+  CivilComments 200 200                80                     0.600            81
+  CivilComments 400 200                80                     0.600            81
+  CivilComments 800 200                80                     0.600            81
+       iWildCam  50  50                20                     0.750            21
+       iWildCam 100  50                20                     0.750            21
+       iWildCam 200  50                20                     0.750            21
+       iWildCam 100 100                40                     0.650            41
+       iWildCam 200 100                40                     0.650            41
+       iWildCam 400 100                40                     0.650            41
+       iWildCam 200 200                80                     0.600            81
+       iWildCam 400 200                80                     0.600            81
+       iWildCam 800 200                80                     0.600            81
+           fMoW  50  50                20                     0.750            21
+           fMoW 100  50                20                     0.750            21
+           fMoW 200  50                20                     0.750            21
+           fMoW 100 100                40                     0.650            41
+           fMoW 200 100                40                     0.650            41
+           fMoW 400 100                40                     0.650            41
+           fMoW 200 200                80                     0.600            81
+           fMoW 400 200                80                     0.600            81
+           fMoW 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'camelyon17': 1000, 'rxrx1': 300, 'terra': 1000, 'civil': 1000, 'iwildcam': 1000, 'fmow': 1000}
+336 streams, 336 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'error', 'features': 'error', 'dims': 1, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.07037967801062675, 'rho_max': 0.07031287199223725, 'dom_over_block': 1.985488222726427, 'dom_over_block_top': 1.985488222726427, 'DE_mean': 7.588767697577815, 'DE_max': 7.582513486867984}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'c2st', 'features': 'ks', 'dims': 32, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.0675452446863385, 'rho_max': 0.33569025983563644, 'dom_over_block': 1.1744693147894465, 'dom_over_block_top': 2.2621171004000513, 'DE_mean': 7.323415208679121, 'DE_max': 32.426474273761}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'c2stfg', 'features': 'ks', 'dims': 32, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.0675452446863385, 'rho_max': 0.33569025983563644, 'dom_over_block': 1.1744693147894465, 'dom_over_block_top': 2.2621171004000513, 'DE_mean': 7.323415208679121, 'DE_max': 32.426474273761}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'ks', 'features': 'ks', 'dims': 32, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.0675452446863385, 'rho_max': 0.33569025983563644, 'dom_over_block': 1.1744693147894465, 'dom_over_block_top': 2.2621171004000513, 'DE_mean': 7.323415208679121, 'DE_max': 32.426474273761}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'px', 'features': 'px', 'dims': 39, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.09341250427489216, 'rho_max': 0.5535485009259095, 'dom_over_block': 1.7193826561808323, 'dom_over_block_top': 2.9371849828300407, 'DE_mean': 9.745042718486545, 'DE_max': 52.82181256061669}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'uw', 'features': 'uw', 'dims': 99, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.05409611865088774, 'rho_max': 0.46183284059188207, 'dom_over_block': 4.251077810109006, 'dom_over_block_top': 12.970562537003945, 'DE_mean': 6.0643419976642745, 'DE_max': 44.2356240861594}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'ks_uw', 'features': 'uw', 'dims': 99, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.05409611865088774, 'rho_max': 0.46183284059188207, 'dom_over_block': 4.251077810109006, 'dom_over_block_top': 12.970562537003945, 'DE_mean': 6.0643419976642745, 'DE_max': 44.2356240861594}
+{'benchmark': 'Camelyon17', 'key': 'camelyon17', 'channel': 'ks_pre', 'features': 'pre', 'dims': 99, 'blocks': 27, 'mean run': 539.9285714285714, 'n0': np.float64(599.4519375651972), 'm_T': 94.61747430249632, 'T': 100, 'rho_mean': 0.09039853166099018, 'rho_max': 0.6306285368770599, 'dom_over_block': 2.237313289736853, 'dom_over_block_top': 4.23933842872244, 'DE_mean': 9.462882214756148, 'DE_max': 60.037850845509006}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'error', 'features': 'error', 'dims': 1, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.0026181097889247007, 'rho_max': 0.0026080473921699346, 'dom_over_block': 46.0995452891618, 'dom_over_block_top': 46.0995452891618, 'DE_mean': 1.1748457660348977, 'DE_max': 1.1741737669169932}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'c2st', 'features': 'ks', 'dims': 32, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.007909785199279644, 'rho_max': 0.13254442211906906, 'dom_over_block': 20.284640974059656, 'dom_over_block_top': 28.476448452091145, 'DE_mean': 1.5282408164050145, 'DE_max': 9.851741480474628}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'c2stfg', 'features': 'ks', 'dims': 32, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.007909785199279644, 'rho_max': 0.13254442211906906, 'dom_over_block': 20.284640974059656, 'dom_over_block_top': 28.476448452091145, 'DE_mean': 1.5282408164050145, 'DE_max': 9.851741480474628}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'ks', 'features': 'ks', 'dims': 32, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.007909785199279644, 'rho_max': 0.13254442211906906, 'dom_over_block': 20.284640974059656, 'dom_over_block_top': 28.476448452091145, 'DE_mean': 1.5282408164050145, 'DE_max': 9.851741480474628}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'px', 'features': 'px', 'dims': 39, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.016654895623917174, 'rho_max': 0.19236272882355826, 'dom_over_block': 24.55866717230088, 'dom_over_block_top': 32.378440623730455, 'DE_mean': 2.112267329626036, 'DE_max': 13.846599795011747}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'uw', 'features': 'uw', 'dims': 99, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.005850646712130593, 'rho_max': 0.12700133416553397, 'dom_over_block': 30.518529740226, 'dom_over_block_top': 62.544438880859765, 'DE_mean': 1.3907249461078461, 'DE_max': 9.481556294377938}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'ks_uw', 'features': 'uw', 'dims': 99, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.005850646712130593, 'rho_max': 0.12700133416553397, 'dom_over_block': 30.518529740226, 'dom_over_block_top': 62.544438880859765, 'DE_mean': 1.3907249461078461, 'DE_max': 9.481556294377938}
+{'benchmark': 'RxRx1', 'key': 'rxrx1', 'channel': 'ks_pre', 'features': 'pre', 'dims': 99, 'blocks': 133, 'mean run': 100.0, 'n0': np.float64(133.32757044125466), 'm_T': 67.78320625610948, 'T': 100, 'rho_mean': 0.02254100403701769, 'rho_max': 0.5603947368682646, 'dom_over_block': 11.801811076866207, 'dom_over_block_top': 24.280587636841457, 'DE_mean': 2.505360521823949, 'DE_max': 38.42495729711151}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'error', 'features': 'error', 'dims': 1, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.23839335786475158, 'rho_max': 0.23816956380583953, 'dom_over_block': 2.6474369481689224, 'dom_over_block_top': 2.6474369481689224, 'DE_mean': 6.090706853913304, 'DE_max': 6.085927903862963}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'c2st', 'features': 'ks', 'dims': 32, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.3959329720477858, 'rho_max': 0.7047546370437135, 'dom_over_block': 0.5352461631603119, 'dom_over_block_top': 1.3269006007262196, 'DE_mean': 9.454844180840945, 'DE_max': 16.04949338043653}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'c2stfg', 'features': 'ks', 'dims': 32, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.3959329720477858, 'rho_max': 0.7047546370437135, 'dom_over_block': 0.5352461631603119, 'dom_over_block_top': 1.3269006007262196, 'DE_mean': 9.454844180840945, 'DE_max': 16.04949338043653}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'ks', 'features': 'ks', 'dims': 32, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.3959329720477858, 'rho_max': 0.7047546370437135, 'dom_over_block': 0.5352461631603119, 'dom_over_block_top': 1.3269006007262196, 'DE_mean': 9.454844180840945, 'DE_max': 16.04949338043653}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'px', 'features': 'px', 'dims': 39, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.40645203967413646, 'rho_max': 0.7133118517386182, 'dom_over_block': 0.4717971658194296, 'dom_over_block_top': 1.260026725390044, 'DE_mean': 9.679470781774269, 'DE_max': 16.23222612050923}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'uw', 'features': 'uw', 'dims': 99, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.36797979467048975, 'rho_max': 0.8488796503049137, 'dom_over_block': 0.36079917820148005, 'dom_over_block_top': 0.9559759999636753, 'DE_mean': 8.857925571455915, 'DE_max': 19.127172219313362}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'ks_uw', 'features': 'uw', 'dims': 99, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.36797979467048975, 'rho_max': 0.8488796503049137, 'dom_over_block': 0.36079917820148005, 'dom_over_block_top': 0.9559759999636753, 'DE_mean': 8.857925571455915, 'DE_max': 19.127172219313362}
+{'benchmark': 'Terra Incognita', 'key': 'terra', 'channel': 'ks_pre', 'features': 'pre', 'dims': 99, 'blocks': 910, 'mean run': 13.250740375123396, 'n0': np.float64(13.683500073476901), 'm_T': 22.354231088944307, 'T': 100, 'rho_mean': 0.38909510732009955, 'rho_max': 0.8530082465885456, 'dom_over_block': 0.6051814038878829, 'dom_over_block_top': 1.4943670321353655, 'DE_mean': 9.308826837290992, 'DE_max': 19.21533521842699}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'error', 'features': 'error', 'dims': 1, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.06139838107908074, 'rho_max': 0.06129331549557647, 'dom_over_block': 0.14111063313606334, 'dom_over_block_top': 0.14111063313606334, 'DE_mean': 3.088013864156058, 'DE_max': 3.084440831917309}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'c2st', 'features': 'ks', 'dims': 32, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.15345872582550324, 'rho_max': 0.4455771228583245, 'dom_over_block': 0.2819678284934779, 'dom_over_block_top': 0.5678402427450503, 'DE_mean': 6.2187686624289, 'DE_max': 16.153025107952544}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'c2stfg', 'features': 'ks', 'dims': 32, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.15345872582550324, 'rho_max': 0.4455771228583245, 'dom_over_block': 0.2819678284934779, 'dom_over_block_top': 0.5678402427450503, 'DE_mean': 6.2187686624289, 'DE_max': 16.153025107952544}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'ks', 'features': 'ks', 'dims': 32, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.15345872582550324, 'rho_max': 0.4455771228583245, 'dom_over_block': 0.2819678284934779, 'dom_over_block_top': 0.5678402427450503, 'DE_mean': 6.2187686624289, 'DE_max': 16.153025107952544}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'px', 'features': 'px', 'dims': 39, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.1324340806608968, 'rho_max': 0.4498560956202573, 'dom_over_block': 0.2831663212269002, 'dom_over_block_top': 0.5015140896363921, 'DE_mean': 5.5037701588671, 'DE_max': 16.29854286093294}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'uw', 'features': 'uw', 'dims': 97, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.06272147535845894, 'rho_max': 0.47708385351853344, 'dom_over_block': 0.24564855465524654, 'dom_over_block_top': 0.6517895854475667, 'DE_mean': 3.1330091742989916, 'DE_max': 17.22449457142283}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'ks_uw', 'features': 'uw', 'dims': 97, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.06272147535845894, 'rho_max': 0.47708385351853344, 'dom_over_block': 0.24564855465524654, 'dom_over_block_top': 0.6517895854475667, 'DE_mean': 3.1330091742989916, 'DE_max': 17.22449457142283}
+{'benchmark': 'CivilComments', 'key': 'civil', 'channel': 'ks_pre', 'features': 'pre', 'dims': 97, 'blocks': 788, 'mean run': 18.479857819905213, 'n0': np.float64(18.534993037428713), 'm_T': 35.00763713080169, 'T': 100, 'rho_mean': 0.09607074573186629, 'rho_max': 0.4789349044345901, 'dom_over_block': 0.19892552043762088, 'dom_over_block_top': 0.49189459283508213, 'DE_mean': 4.2671390597348235, 'DE_max': 17.287444439286723}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'error', 'features': 'error', 'dims': 1, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.18381277480283653, 'rho_max': 0.1836513790468788, 'dom_over_block': 4.124177683550797, 'dom_over_block_top': 4.124177683550797, 'DE_mean': 12.408866914245898, 'DE_max': 12.39884942388256}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'c2st', 'features': 'ks', 'dims': 32, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.2101730381403097, 'rho_max': 0.5638179450607167, 'dom_over_block': 1.0419759471307923, 'dom_over_block_top': 2.619510769265408, 'DE_mean': 14.044992241031759, 'DE_max': 35.994977394585625}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'c2stfg', 'features': 'ks', 'dims': 32, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.2101730381403097, 'rho_max': 0.5638179450607167, 'dom_over_block': 1.0419759471307923, 'dom_over_block_top': 2.619510769265408, 'DE_mean': 14.044992241031759, 'DE_max': 35.994977394585625}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'ks', 'features': 'ks', 'dims': 32, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.2101730381403097, 'rho_max': 0.5638179450607167, 'dom_over_block': 1.0419759471307923, 'dom_over_block_top': 2.619510769265408, 'DE_mean': 14.044992241031759, 'DE_max': 35.994977394585625}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'px', 'features': 'px', 'dims': 39, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.2529558466365681, 'rho_max': 0.6558687051275762, 'dom_over_block': 1.0877897837422394, 'dom_over_block_top': 2.1833206263138116, 'DE_mean': 16.70042992143801, 'DE_max': 41.70837175514872}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'uw', 'features': 'uw', 'dims': 99, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.2418628452401442, 'rho_max': 0.8103987641236627, 'dom_over_block': 1.4495321488020543, 'dom_over_block_top': 5.143115626378658, 'DE_mean': 16.011910982821828, 'DE_max': 51.29972295055928}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'ks_uw', 'features': 'uw', 'dims': 99, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.2418628452401442, 'rho_max': 0.8103987641236627, 'dom_over_block': 1.4495321488020543, 'dom_over_block_top': 5.143115626378658, 'DE_mean': 16.011910982821828, 'DE_max': 51.29972295055928}
+{'benchmark': 'iWildCam', 'key': 'iwildcam', 'channel': 'ks_pre', 'features': 'pre', 'dims': 99, 'blocks': 190, 'mean run': 60.629441624365484, 'n0': np.float64(57.92924782273785), 'm_T': 63.06786729857821, 'T': 100, 'rho_mean': 0.30497479345677764, 'rho_max': 0.8308821363466354, 'dom_over_block': 1.151777385428375, 'dom_over_block_top': 3.5361393690603555, 'DE_mean': 19.929135009686572, 'DE_max': 52.57108217952213}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'error', 'features': 'error', 'dims': 1, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.4409967407617394, 'rho_max': 0.4406784388127648, 'dom_over_block': 0.0019312064742793712, 'dom_over_block_top': 0.0019312064742793712, 'DE_mean': 3.7524917364078485, 'DE_max': 3.75050504715767}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'c2st', 'features': 'ks', 'dims': 32, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.5788024748306081, 'rho_max': 0.9042906693097679, 'dom_over_block': 0.041210907583905464, 'dom_over_block_top': 0.0808009778711667, 'DE_mean': 4.612609531380649, 'DE_max': 6.644151905264619}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'c2stfg', 'features': 'ks', 'dims': 32, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.5788024748306081, 'rho_max': 0.9042906693097679, 'dom_over_block': 0.041210907583905464, 'dom_over_block_top': 0.0808009778711667, 'DE_mean': 4.612609531380649, 'DE_max': 6.644151905264619}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'ks', 'features': 'ks', 'dims': 32, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.5788024748306081, 'rho_max': 0.9042906693097679, 'dom_over_block': 0.041210907583905464, 'dom_over_block_top': 0.0808009778711667, 'DE_mean': 4.612609531380649, 'DE_max': 6.644151905264619}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'px', 'features': 'px', 'dims': 39, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.5672728069541764, 'rho_max': 0.90625520177399, 'dom_over_block': 0.042162497919640475, 'dom_over_block_top': 0.08475161370712961, 'DE_mean': 4.540646832748027, 'DE_max': 6.656413581766663}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'uw', 'features': 'uw', 'dims': 99, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.4826660422276092, 'rho_max': 0.972239829068295, 'dom_over_block': 0.02776934181575325, 'dom_over_block_top': 0.06201387384483797, 'DE_mean': 4.012571681099914, 'DE_max': 7.068258215910236}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'ks_uw', 'features': 'uw', 'dims': 99, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.4826660422276092, 'rho_max': 0.972239829068295, 'dom_over_block': 0.02776934181575325, 'dom_over_block_top': 0.06201387384483797, 'DE_mean': 4.012571681099914, 'DE_max': 7.068258215910236}
+{'benchmark': 'fMoW', 'key': 'fmow', 'channel': 'ks_pre', 'features': 'pre', 'dims': 99, 'blocks': 2534, 'mean run': 4.415011037527594, 'n0': np.float64(4.344873230326986), 'm_T': 7.2415239887111955, 'T': 100, 'rho_mean': 0.5561785959354226, 'rho_max': 0.9724814430013887, 'dom_over_block': 0.034055214382126525, 'dom_over_block_top': 0.07877456265945436, 'DE_mean': 4.471402048538652, 'DE_max': 7.069766255069647}
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/results/framing_dec04/icc_T100.csv

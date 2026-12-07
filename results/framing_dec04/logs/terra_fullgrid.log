@@ -1,0 +1,127 @@
+root  ddm_in_the_wilds/
+cores 16
+Terra Incognita  PRE  5,186 rows /  181 units, 99 features
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.19 ms, 76x
+Terra Incognita    24 orders (exhaustive), 3 drifts per stream
+      benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+Terra Incognita  50  50                20                     0.750            21
+Terra Incognita 100  50                20                     0.750            21
+Terra Incognita 200  50                20                     0.750            21
+Terra Incognita 100 100                40                     0.650            41
+Terra Incognita 200 100                40                     0.650            41
+Terra Incognita 400 100                40                     0.650            41
+Terra Incognita 200 200                80                     0.600            81
+Terra Incognita 400 200                80                     0.600            81
+Terra Incognita 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'terra': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+Terra Incognita: PRE 5186 rows, chunks {50: 103, 200: 25}
+uw terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  3s
+  68/346  8s
+  102/346  15s
+  136/346  19s
+  170/346  26s
+  204/346  35s
+  238/346  46s
+  272/346  55s
+  306/346  67s
+  340/346  91s
+  346/346  91s
+labelfree uw terra: 91s
+ks_uw terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  2s
+  68/346  4s
+  102/346  7s
+  136/346  9s
+  170/346  12s
+  204/346  17s
+  238/346  22s
+  272/346  26s
+  306/346  33s
+  340/346  45s
+  346/346  45s
+labelfree ks_uw terra: 46s
+ks_pre terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  2s
+  68/346  4s
+  102/346  7s
+  136/346  9s
+  170/346  12s
+  204/346  16s
+  238/346  21s
+  272/346  26s
+  306/346  32s
+  340/346  45s
+  346/346  46s
+labelfree ks_pre terra: 46s
+uw_lf50 terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  4s
+  68/346  10s
+  102/346  17s
+  136/346  23s
+  170/346  31s
+  204/346  41s
+  238/346  53s
+  272/346  62s
+  306/346  76s
+  340/346  101s
+  346/346  101s
+labelfree uw_lf50 terra: 101s
+uw_lf200 terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  5s
+  68/346  11s
+  102/346  21s
+  136/346  28s
+  170/346  38s
+  204/346  52s
+  238/346  67s
+  272/346  79s
+  306/346  97s
+  340/346  132s
+  346/346  132s
+labelfree uw_lf200 terra: 133s
+ks_lf50 terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  2s
+  68/346  4s
+  102/346  7s
+  136/346  9s
+  170/346  12s
+  204/346  17s
+  238/346  22s
+  272/346  26s
+  306/346  33s
+  340/346  45s
+  346/346  46s
+labelfree ks_lf50 terra: 46s
+ks_lf200 terra: 24 streams, 281,688 windows, 67,970 distinct, 346 jobs on 8 workers ...
+  34/346  2s
+  68/346  4s
+  102/346  7s
+  136/346  9s
+  170/346  12s
+  204/346  17s
+  238/346  22s
+  272/346  26s
+  306/346  33s
+  340/346  45s
+  346/346  45s
+labelfree ks_lf200 terra: 46s
+[sweep] unmapped 810 sweeps, 26s
+[report] unmapped, 27s
+  Terra Incognita fold 0: mapped 1080 sweeps, 151 picks, 52s
+  Terra Incognita fold 1: mapped 1080 sweeps, 151 picks, 76s
+  Terra Incognita fold 2: mapped 1080 sweeps, 151 picks, 101s
+  Terra Incognita fold 3: mapped 1080 sweeps, 152 picks, 126s
+wrote /home/mikayel/projects/phd/ddm_in_the_wilds/notebooks/results/framing_dec04/fullgrid/terra/labelfree
+                   uw  ks_uw  ks_pre  uw_lf50  uw_lf200  ks_lf50  ks_lf200
+Terra Incognita 0.977  1.000   0.875    0.968     0.944    1.000     1.000

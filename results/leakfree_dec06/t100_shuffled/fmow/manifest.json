@@ -1,0 +1,136 @@
+{
+ "benchmark": "fmow",
+ "grid": [
+  [
+   100,
+   100
+  ],
+  [
+   200,
+   100
+  ],
+  [
+   400,
+   100
+  ]
+ ],
+ "groups": {
+  "0": 0,
+  "1": 1,
+  "2": 2,
+  "3": 3
+ },
+ "sets": [
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "pool domains": [
+  "0",
+  "1",
+  "2",
+  "3"
+ ],
+ "history": 1000,
+ "alpha": 2.0,
+ "base fit": {
+  "pool rows": 5993,
+  "pool blocks": 1408,
+  "pool domains": 4,
+  "lf chunks": 118,
+  "fc directions": 3
+ },
+ "refits": {
+  "s0": {
+   "withheld": [
+    "0",
+    "1"
+   ],
+   "pool rows": 2994,
+   "pool blocks": 735,
+   "pool domains": 2,
+   "lf chunks": 59,
+   "fc directions": 1
+  },
+  "s1": {
+   "withheld": [
+    "0",
+    "2"
+   ],
+   "pool rows": 2993,
+   "pool blocks": 711,
+   "pool domains": 2,
+   "lf chunks": 58,
+   "fc directions": 1
+  },
+  "s2": {
+   "withheld": [
+    "0",
+    "3"
+   ],
+   "pool rows": 2999,
+   "pool blocks": 664,
+   "pool domains": 2,
+   "lf chunks": 59,
+   "fc directions": 1
+  },
+  "s3": {
+   "withheld": [
+    "1",
+    "2"
+   ],
+   "pool rows": 2994,
+   "pool blocks": 744,
+   "pool domains": 2,
+   "lf chunks": 59,
+   "fc directions": 1
+  },
+  "s4": {
+   "withheld": [
+    "1",
+    "3"
+   ],
+   "pool rows": 3000,
+   "pool blocks": 697,
+   "pool domains": 2,
+   "lf chunks": 60,
+   "fc directions": 1
+  },
+  "s5": {
+   "withheld": [
+    "2",
+    "3"
+   ],
+   "pool rows": 2999,
+   "pool blocks": 673,
+   "pool domains": 2,
+   "lf chunks": 59,
+   "fc directions": 1
+  }
+ },
+ "dropped sets": [],
+ "changes scored": 72,
+ "changes": 72,
+ "seconds": 852
+}
