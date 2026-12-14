@@ -1,0 +1,7 @@
+            pretty  domains  blocks   rows  mean block size  error rate  sd block  sd domain  sd block raw  block / domain
+0       Camelyon17        5      28  15118         539.9286      0.1283    0.0977     0.1159        0.0811          0.8434
+1            RxRx1       34     136  13600         100.0000      0.6875    0.0252     0.1506        0.0438          0.1671
+2  Terra Incognita        4    1013  13423          13.2507      0.6712    0.2025     0.2603        0.2247          0.7778
+3    CivilComments        4     844  15597          18.4799      0.2383    0.1054     0.0374        0.1416          2.8181
+4         iWildCam        4     197  11944          60.6294      0.2788    0.1546     0.3179        0.1553          0.4863
+5             fMoW        4    2718  12000           4.4150      0.5440    0.3339     0.0000        0.3770             NaN

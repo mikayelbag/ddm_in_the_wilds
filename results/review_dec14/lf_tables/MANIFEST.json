@@ -1,0 +1,25 @@
+{
+ "script": "scripts/review_dec14_lf_tables.py",
+ "runs": "scripts/leakfree_analyse.py main(), run t100",
+ "inputs": [
+  "results/leakfree_dec06/t100/<benchmark>/per_stream.npz",
+  "results/leakfree_dec06/t100_shuffled/",
+  "results/batch_claim/full/<benchmark>/arrange/intact",
+  "notebooks/results/framing_dec04/<benchmark>"
+ ],
+ "seeds": {
+  "paired": 0,
+  "shuffle_gain": 1,
+  "draws": 2000
+ },
+ "changes": [
+  "tab:lfshuffle: columns recall at 0.5 intact / shuffled",
+  "tab:lfmatched02 caption: 26 of 78 curves have their quietest point above 0.2",
+  "tab:lfmatched05 caption: 3 of 78 curves have their quietest point above 0.5 (FC, UW and UW, label-free on Terra Inc.)"
+ ],
+ "outputs": [
+  "PAPER_DIR/leakfree_tables.tex",
+  "PAPER_DIR/leakfree_main.tex",
+  "curves_above_02.csv"
+ ]
+}

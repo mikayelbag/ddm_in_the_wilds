@@ -27,7 +27,7 @@ PRETTY = {"camelyon17": "Camelyon17", "rxrx1": "RxRx1", "terra": "Terra Inc.", "
 
 dose = pd.read_csv(N / "dose.csv")
 lf = pd.read_csv(N / "labelfree_seeds.csv")
-fig, (a, b) = plt.subplots(1, 2, figsize=(PAPER_WIDTH, 3.6), gridspec_kw={"width_ratios": [1, 1.25]})
+fig, (a, b) = plt.subplots(1, 2, figsize=(PAPER_WIDTH, 3.1), gridspec_kw={"width_ratios": [1, 1.25]})
 x = np.arange(len(ORDER))
 for ch in ["uw", "ks_uw", "px", "c2stfg", "c2st", "ks", "error"]:
     m = dose[dose.channel == ch].pivot_table(index="arrangement", columns="benchmark", values="recall")
@@ -69,5 +69,5 @@ out = R / "figures" / "framing"
 out.mkdir(parents=True, exist_ok=True)
 fig.savefig(out / "blocks_dose_labelfree.pdf", bbox_inches="tight")
 fig.savefig(out / "blocks_dose_labelfree.png", dpi=200, bbox_inches="tight")
-fig.savefig(paper_dir() / "Fig3.pdf")
+fig.savefig(paper_dir() / "Fig4.pdf")
 print("wrote", out / "blocks_dose_labelfree.pdf")

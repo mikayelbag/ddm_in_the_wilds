@@ -381,7 +381,7 @@ if (RES / "ablation" / "results.csv").exists():
 LOW = RES / "online_low"
 ONLINE_DIR = {m: LOW if m in ("mmd", "jang") and (LOW / f"{m}.csv").exists() else RES / "online" for m in ONLINE}
 EXTENDED = all(ONLINE_DIR[m] == LOW for m in ("mmd", "jang"))
-GRID_NOTE = (r" Cobb's and Jang's threshold grids are extended towards the sensitive end (Section~\ref{sec:references})."
+GRID_NOTE = (r" Cobb's and Jang's threshold grids are extended towards the sensitive end."
              if EXTENDED else "")
 online = {m: pd.read_csv(ONLINE_DIR[m] / f"{m}.csv") for m in ONLINE if (ONLINE_DIR[m] / f"{m}.csv").exists()}
 if online:
@@ -463,7 +463,7 @@ if (CHECKS / "leave_domain_out.csv").exists():
     _overlap = pd.read_csv(RES / "heldout_overlap.csv")
     assert (_overlap["pair in tuning folds"] == _overlap["held-out changes"]).all(), "a held-out pair missing from the tuning folds"
     out += [r"\begin{table*}[t]",
-            r"\caption{Leave-domain-out selection, strict budgets || Per benchmark: strict recall of the main run's pick (shared, in sample) /"
+            r"\caption{Selection with the scored domain withheld, strict budgets || Per benchmark: strict recall of the main run's pick (shared, in sample) /"
             r" of the pick chosen without the scored domains (unseen, out of sample), on the same changes and stretches. Then means over the"
             r" six benchmarks. Ratio: unseen false alarms at each budget over those it allows, mean over the benchmarks. Over:"
             r" cells of 18 above the budget, unseen; UW's highest cell is "
@@ -549,8 +549,9 @@ out += [r"\midrule", "mean of six & " + " & ".join(fmt(np.nanmean([strict_recall
 sel = complete_csv(RES / "selection_checks.csv", BENCH)
 RULES = ["normal", "band 2", "band 5", "lower edge"]
 sel_caption = (r"RQ3's joint selection under other rules, strict budgets || Mean over the strict budgets and the benchmarks"
-               r" each rule reaches. Band 2 and 5: the band $[A, 2A]$ and $[A, 5A]$. Lower edge: no change positions"
-               r" (Section~\ref{sec:references}). Each cell: recall / false alarms per 1\,000 samples, then the cells"
+               r" each rule reaches. Band 2 and 5: the band $[A, 2A]$ and $[A, 5A]$. Lower edge: the configuration whose total"
+               r" alarm rate on the tuning folds lies in the band and nearest its lower edge; it reads no change position."
+               r" Each cell: recall / false alarms per 1\,000 samples, then the cells"
                r" reached of 18.")
 check = sel[(sel["rule"] == "normal") & ~(sel["channel"].isin(TAIL_MAPPED) & (MAP_MODE == "tuning"))].merge(
     anyr[anyr["mode"] == "budget"], on=["benchmark", "channel", "target"])
@@ -576,8 +577,7 @@ edge_targets = sorted(edge["target"].unique())
 save_csv("tab:rq3loweredge", edge)
 out += [r"\begin{table*}[t]",
         r"\caption{RQ3's channels under the lower-edge rule at every budget, mean over the six benchmarks || Each cell: recall /"
-        r" false alarms per 1\,000 samples. Down a column the false alarms are close, so channels compare there. The cap of"
-        r" Section~\ref{sec:nopositions} comes close only on RxRx1; in RQ3 $L$ varies by domain.}",
+        r" false alarms per 1\,000 samples. Down a column the false alarms are close, so channels compare there.}",
         r"\label{tab:rq3loweredge}",
         r"\begin{tabular}{l" + "c" * len(edge_targets) + "}", r"\toprule",
         " & " + " & ".join(thousands(t) for t in edge_targets) + r" \\", r"\midrule"]
@@ -1190,7 +1190,7 @@ if FOLD_RUNS:
     out += [r"\begin{table*}[t]",
             r"\caption{The tail map of KS, MMD and BBSD: pooled over all streams against each fold's tuning streams || Pooled:"
             r" fitted on all streams of a benchmark" + ("" if MAP_MODE == "tuning" else ", as in every other table unless stated")
-            + r". Tuning: on each fold's tuning streams alone" + (", as in every table but those of leave-domain-out, the refit"
+            + r". Tuning: on each fold's tuning streams alone" + (", as in every table but those with the scored domain withheld, the refit"
             " and the selection rules" if MAP_MODE == "tuning" else "") + r". Recall and false alarms: means over the strict"
             r" budgets of the five benchmarks, and recall over six where the run has fMoW. Ahead / behind: tuning against"
             r" pooled, $M = 20\,000$ replicates, Holm-adjusted over all cells of one channel and mode, on the five: of 15 strict"

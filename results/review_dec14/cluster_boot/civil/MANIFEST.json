@@ -1,0 +1,31 @@
+{
+ "script": "scripts/review_dec14_cluster_rescore.py",
+ "benchmark": "civil",
+ "seed": 0,
+ "inputs": [
+  "results/leakfree_dec06/t100/civil/picks.csv.gz",
+  "results/leakfree_dec06/t100/civil/per_stream.npz",
+  "results/leakfree_dec06/t100/civil/manifest.json",
+  "results/leakfree_dec06/t100/signals/",
+  "results/rq3/signals/paper/"
+ ],
+ "env": {
+  "LF_T": "100",
+  "RQ3_BENCH": "civil",
+  "CHECK_WORKERS": 4,
+  "SMOKE_PICKS": 0
+ },
+ "picks": 1872,
+ "changes rows": 5616,
+ "stretch rows": 22464,
+ "live sets": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "matches per_stream.npz": true,
+ "seconds": 7
+}

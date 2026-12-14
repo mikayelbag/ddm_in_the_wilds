@@ -1,0 +1,28 @@
+streams: PRE units removed; fMoW 4 domains, 24 orders, segment 3000
+
+== fMoW: recall at a fixed false-alarm budget; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw            pre             tw             sh             ax
+   250          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000 
+   500          0.986          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000 
+  1000          0.667          1.000          1.000          1.000          1.000          1.000          1.000          1.000          1.000 
+  2000          0.667          0.653          0.750          0.972*         1.000*         1.000*         1.000*         1.000*         1.000*
+  5000          0.236          0.833          0.736          1.000*         0.958*         0.917          0.986*         0.944*         0.875 
+ 10000          0.250          0.583          0.264!         0.653          1.000*         0.944*         1.000*         1.000*         0.708 
+
+== fMoW: false alarms / 1000 samples at a fixed recall; detector, variant and configuration chosen on the tuning folds; * / ! = paired CI vs c2st above / below 0
+target           error           c2st         c2stfg             px             uw            pre             tw             sh             ax
+   0.5     0.386/0.67     0.080/0.58     0.189/0.61!    0.080/0.57     0.053/0.57     0.030/0.61*    0.023/0.58*    0.034/0.60*    0.064/0.56 
+   0.6     0.386/0.67     0.144/0.76     0.167/0.74     0.083/0.62*    0.064/0.79*    0.049/0.76*    0.064/0.67*    0.023/0.75*    0.064/0.62*
+   0.7     1.072/0.67     0.159/0.83     0.167/0.74     0.163/0.71     0.064/0.79*    0.049/0.76*    0.061/0.81*    0.023/0.75*    0.133/0.75 
+   0.8     1.277/0.88     0.239/0.79     0.462/0.76!    0.144/0.88*    0.072/0.82*    0.068/0.94*    0.068/0.93*    0.053/0.88*    0.155/0.88 
+   0.9     1.326/0.89     0.663/0.90     0.564/0.90*    0.159/1.00*    0.068/1.00*    0.068/0.94*    0.068/1.00*    0.068/1.00*    0.326/0.94*
+  0.95     1.814/0.99     0.837/0.93     0.580/0.97*    0.159/1.00*    0.068/1.00*    0.193/0.94*    0.068/1.00*    0.068/1.00*    0.405/0.97*
+
+== paired vs c2st, same streams, per detector (ANY included): cells whose 95% CI excludes 0 (budget: recall; recall mode: false alarms, lower = better)
+  fMoW             c2stfg  budget cells  39 better   4 worse   2 | recall cells  42 fewer FA  11 more FA   4
+  fMoW             px      budget cells  37 better  12 worse   1 | recall cells  42 fewer FA  27 more FA   6
+  fMoW             uw      budget cells  37 better  18 worse   1 | recall cells  42 fewer FA  34 more FA   6
+  fMoW             pre     budget cells  37 better  14 worse   1 | recall cells  42 fewer FA  34 more FA   6
+  fMoW             tw      budget cells  37 better  17 worse   1 | recall cells  42 fewer FA  32 more FA   6
+  fMoW             sh      budget cells  37 better  17 worse   1 | recall cells  42 fewer FA  34 more FA   6
+  fMoW             ax      budget cells  38 better   9 worse   3 | recall cells  42 fewer FA  30 more FA   6

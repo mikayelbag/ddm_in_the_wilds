@@ -1,0 +1,68 @@
+{
+ "script": "scripts/review_dec14_cluster_boot.py",
+ "unit mode": "exclusion",
+ "seed": 20261214,
+ "draws": 2000,
+ "level": 0.5,
+ "strict budgets": [
+  2000,
+  5000,
+  10000
+ ],
+ "budgets": [
+  250,
+  500,
+  1000,
+  2000,
+  5000,
+  10000
+ ],
+ "units": {
+  "camelyon17": {
+   "unit": "exclusion set",
+   "clusters": 10,
+   "clusters with scored changes": 10,
+   "changes scored": 480
+  },
+  "rxrx1": {
+   "unit": "domain",
+   "clusters": 34,
+   "clusters with scored changes": 34,
+   "changes scored": 3960
+  },
+  "terra": {
+   "unit": "exclusion set",
+   "clusters": 6,
+   "clusters with scored changes": 3,
+   "changes scored": 36
+  },
+  "civil": {
+   "unit": "exclusion set",
+   "clusters": 6,
+   "clusters with scored changes": 6,
+   "changes scored": 72
+  },
+  "iwildcam": {
+   "unit": "exclusion set",
+   "clusters": 6,
+   "clusters with scored changes": 6,
+   "changes scored": 72
+  },
+  "fmow": {
+   "unit": "exclusion set",
+   "clusters": 6,
+   "clusters with scored changes": 6,
+   "changes scored": 72
+  }
+ },
+ "inputs": [
+  "results/review_dec14/cluster_boot/<benchmark>/{changes,stretches}.csv.gz",
+  "results/review_dec14/cluster_boot/shuffled/<benchmark>/{changes,stretches}.csv.gz",
+  "results/leakfree_dec06/t100/paired.csv"
+ ],
+ "outputs": [
+  "paired_cluster_exclusion.csv",
+  "shuffle_gain_cluster_exclusion.csv"
+ ],
+ "seconds": 13
+}

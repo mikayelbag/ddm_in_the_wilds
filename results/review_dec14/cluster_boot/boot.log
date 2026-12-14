@@ -1,0 +1,156 @@
+            monitor    reference  recall diff  recall lo  recall hi  stream lo  stream hi  matched diff  matched lo  matched hi  stream m lo  stream m hi
+168              UW    error bit        0.359      0.274      0.443      0.329      0.392         0.303       0.209       0.425        0.264        0.358
+169              UW         C2ST        0.283      0.217      0.344      0.250      0.314         0.154       0.067       0.270        0.107        0.215
+170              UW       C2ST-G        0.228      0.159      0.292      0.191      0.263         0.136       0.074       0.228        0.093        0.192
+171              UW           KS        0.134      0.072      0.196      0.101      0.166         0.027      -0.028       0.130       -0.008        0.076
+172              UW           CF        0.082      0.034      0.129      0.054      0.109        -0.010      -0.067       0.078       -0.048        0.039
+173              UW          PRE        0.068      0.020      0.116      0.041      0.093         0.010      -0.060       0.104       -0.022        0.056
+174     whitened KS    KS on PRE        0.008     -0.054      0.064     -0.023      0.040        -0.007      -0.092       0.076       -0.042        0.036
+175     whitened KS           KS        0.115      0.064      0.166      0.082      0.146         0.049      -0.010       0.126        0.013        0.092
+176  UW, label-free           UW       -0.017     -0.088      0.053     -0.050      0.016         0.000      -0.098       0.070       -0.050        0.043
+177  UW, label-free          PRE        0.051     -0.022      0.126      0.012      0.089         0.011      -0.076       0.099       -0.027        0.054
+178              SW         SW-R       -0.045     -0.097      0.001     -0.076     -0.014        -0.074      -0.123       0.000       -0.116       -0.033
+179              SW          PRE       -0.001     -0.063      0.064     -0.030      0.028        -0.001      -0.072       0.078       -0.046        0.038
+180              SW           UW       -0.069     -0.126     -0.012     -0.101     -0.039        -0.012      -0.103       0.060       -0.064        0.024
+181              FC           UW        0.005     -0.027      0.034     -0.010      0.020         0.030      -0.024       0.053        0.003        0.051
+182              CF       C2ST-G        0.146      0.088      0.201      0.109      0.182         0.145       0.083       0.209        0.103        0.189
+183              FC    error bit        0.364      0.279      0.449      0.335      0.396         0.333       0.226       0.445        0.289        0.384
+184              FC       C2ST-G        0.233      0.165      0.297      0.197      0.269         0.166       0.086       0.251        0.116        0.221
+185              FC           KS        0.139      0.081      0.198      0.109      0.170         0.057      -0.010       0.145        0.019        0.106
+186              FC           CF        0.087      0.045      0.130      0.061      0.111         0.021      -0.056       0.101       -0.020        0.067
+187              FC          PRE        0.073      0.020      0.126      0.047      0.098         0.041      -0.045       0.124        0.003        0.086
+188              FC  whitened KS        0.023     -0.049      0.094     -0.008      0.054         0.008      -0.082       0.087       -0.038        0.059
+189  UW, label-free         SW-R        0.007     -0.055      0.069     -0.028      0.041        -0.062      -0.123       0.019       -0.098       -0.019
+190     whitened KS    error bit        0.340      0.256      0.417      0.306      0.376         0.325       0.234       0.440        0.283        0.374
+191     whitened KS       C2ST-G        0.209      0.150      0.269      0.180      0.237         0.158       0.087       0.240        0.117        0.202
+192     whitened KS           CF        0.063      0.002      0.130      0.030      0.097         0.012      -0.056       0.100       -0.022        0.050
+193             PRE           CF        0.014     -0.044      0.071     -0.018      0.045        -0.020      -0.080       0.045       -0.056        0.015
+194       KS on PRE           KS        0.108      0.044      0.171      0.073      0.141         0.056      -0.008       0.168        0.012        0.098
+195            SW-R          PRE        0.044     -0.013      0.097        NaN        NaN         0.073      -0.003       0.128          NaN          NaN
+      benchmark monitor reference  matched diff  matched lo  matched hi  stream m lo  stream m hi
+30   Camelyon17      UW       PRE         0.116      -0.011       0.254        0.075        0.157
+31        RxRx1      UW       PRE        -0.032      -0.045       0.014       -0.038       -0.024
+32   Terra Inc.      UW       PRE        -0.198      -0.530       0.167       -0.311        0.008
+33    CivilCom.      UW       PRE         0.051      -0.086       0.195       -0.034        0.136
+34     iWildCam      UW       PRE         0.018      -0.167       0.300       -0.075        0.140
+35         fMoW      UW       PRE         0.107      -0.054       0.226        0.012        0.182
+60   Camelyon17      SW      SW-R         0.017      -0.060       0.129       -0.012        0.046
+61        RxRx1      SW      SW-R        -0.011      -0.019       0.003       -0.018       -0.002
+62   Terra Inc.      SW      SW-R        -0.296      -0.440      -0.083       -0.409       -0.171
+63    CivilCom.      SW      SW-R         0.141      -0.113       0.372       -0.029        0.309
+64     iWildCam      SW      SW-R        -0.169      -0.319      -0.043       -0.269       -0.056
+65         fMoW      SW      SW-R        -0.125      -0.237       0.047       -0.188       -0.056
+66   Camelyon17      SW       PRE         0.212       0.067       0.356        0.171        0.248
+67        RxRx1      SW       PRE        -0.027      -0.036       0.018       -0.034       -0.018
+68   Terra Inc.      SW       PRE        -0.357      -0.589      -0.100       -0.495       -0.204
+69    CivilCom.      SW       PRE         0.150      -0.062       0.363        0.028        0.267
+70     iWildCam      SW       PRE        -0.092      -0.255       0.095       -0.189        0.011
+71         fMoW      SW       PRE         0.107      -0.036       0.345       -0.004        0.197
+72   Camelyon17      SW        UW         0.096      -0.003       0.178        0.057        0.126
+73        RxRx1      SW        UW         0.005      -0.004       0.015       -0.002        0.012
+74   Terra Inc.      SW        UW        -0.160      -0.574       0.127       -0.358       -0.023
+75    CivilCom.      SW        UW         0.100      -0.060       0.242       -0.026        0.217
+76     iWildCam      SW        UW        -0.111      -0.330       0.008       -0.232       -0.019
+77         fMoW      SW        UW         0.000      -0.158       0.259       -0.105        0.105
+78   Camelyon17      FC        UW        -0.010      -0.068       0.042       -0.048        0.023
+79        RxRx1      FC        UW        -0.000      -0.004       0.008       -0.003        0.004
+80   Terra Inc.      FC        UW         0.000       0.000       0.000        0.000        0.000
+81    CivilCom.      FC        UW         0.017      -0.111       0.124       -0.052        0.078
+82     iWildCam      FC        UW         0.180      -0.020       0.214        0.088        0.242
+83         fMoW      FC        UW        -0.003      -0.170       0.143       -0.098        0.091
+114  Camelyon17      FC       PRE         0.106      -0.029       0.259        0.062        0.148
+115       RxRx1      FC       PRE        -0.032      -0.042       0.013       -0.037       -0.024
+116  Terra Inc.      FC       PRE        -0.198      -0.530       0.167       -0.311        0.008
+117   CivilCom.      FC       PRE         0.068      -0.056       0.176       -0.005        0.129
+118    iWildCam      FC       PRE         0.198      -0.068       0.397        0.087        0.315
+119        fMoW      FC       PRE         0.104      -0.132       0.277       -0.033        0.215
+      benchmark      monitor   gain     lo     hi  matched gain   m lo   m hi  degenerate draws
+0    Camelyon17    error bit  0.244  0.149  0.345         0.065 -0.056  0.173                 0
+1    Camelyon17         C2ST  0.585  0.508  0.661         0.420  0.307  0.539                 0
+2    Camelyon17       C2ST-G  0.626  0.544  0.697         0.431  0.332  0.533                 0
+3    Camelyon17           CF  0.456  0.345  0.561         0.316  0.191  0.435                 0
+4    Camelyon17           KS  0.723  0.636  0.797         0.636  0.505  0.760                 0
+5    Camelyon17          PRE  0.495  0.377  0.618         0.477  0.326  0.599                 0
+6    Camelyon17           UW  0.365  0.255  0.492         0.344  0.209  0.447                 0
+7    Camelyon17    KS on PRE  0.265  0.117  0.426         0.188  0.028  0.363                 0
+8    Camelyon17  whitened KS  0.276  0.131  0.433         0.254  0.111  0.400                 0
+9         RxRx1    error bit  0.042  0.015  0.072         0.046  0.004  0.154                 0
+10        RxRx1         C2ST  0.073  0.061  0.088         0.087  0.070  0.102                 0
+11        RxRx1       C2ST-G  0.064  0.051  0.079         0.045  0.030  0.061                 0
+12        RxRx1           CF  0.088  0.075  0.101         0.078  0.059  0.093                 0
+13        RxRx1           KS  0.072  0.055  0.093         0.050  0.027  0.074                 0
+14        RxRx1          PRE  0.083  0.070  0.099         0.039  0.025  0.088                 0
+15        RxRx1           UW  0.082  0.068  0.096         0.071  0.058  0.085                 0
+16        RxRx1    KS on PRE  0.069  0.054  0.085         0.062  0.044  0.084                 0
+17        RxRx1  whitened KS  0.052  0.040  0.064         0.034  0.021  0.049                 0
+18   Terra Inc.    error bit  0.102 -0.195  0.444         0.200 -0.111  0.475                 0
+19   Terra Inc.         C2ST  0.676  0.567  0.778         0.475  0.259  0.706                 0
+20   Terra Inc.       C2ST-G  0.630  0.492  0.778         0.537  0.333  0.674                 0
+21   Terra Inc.           CF  0.185  0.067  0.352         0.083  0.000  0.176                 0
+22   Terra Inc.           KS  0.343  0.127  0.544         0.201  0.000  0.459                 0
+23   Terra Inc.          PRE  0.287  0.167  0.389         0.132  0.000  0.314                 0
+24   Terra Inc.           UW  0.139  0.000  0.333         0.364  0.000  0.602                 0
+25   Terra Inc.    KS on PRE  0.519  0.417  0.630         0.681  0.123  0.868                 0
+26   Terra Inc.  whitened KS  0.315  0.139  0.500         0.346  0.000  0.629                 0
+27    CivilCom.    error bit  0.278  0.217  0.352         0.556  0.369  0.750                 0
+28    CivilCom.         C2ST  0.264  0.088  0.426         0.389  0.122  0.560                 0
+29    CivilCom.       C2ST-G  0.278  0.139  0.394         0.379  0.171  0.500                 0
+30    CivilCom.           CF  0.574  0.384  0.741         0.526  0.341  0.662                 0
+31    CivilCom.           KS  0.468  0.241  0.681         0.419  0.160  0.669                 0
+32    CivilCom.          PRE  0.347  0.065  0.588         0.345  0.013  0.579                 0
+33    CivilCom.           UW  0.338  0.032  0.569         0.265 -0.056  0.486                 0
+34    CivilCom.    KS on PRE  0.264 -0.060  0.565         0.279 -0.047  0.549                 0
+35    CivilCom.  whitened KS  0.440  0.213  0.634         0.367  0.018  0.653                 0
+36     iWildCam    error bit  0.236  0.083  0.394         0.316  0.135  0.569                 0
+37     iWildCam         C2ST  0.713  0.648  0.769         0.528  0.388  0.661                 0
+38     iWildCam       C2ST-G  0.620  0.523  0.718         0.554  0.426  0.647                 0
+39     iWildCam           CF  0.676  0.523  0.815         0.554  0.348  0.726                 0
+40     iWildCam           KS  0.431  0.222  0.648         0.349  0.152  0.578                 0
+41     iWildCam          PRE  0.611  0.523  0.699         0.508  0.334  0.649                 0
+42     iWildCam           UW  0.593  0.486  0.718         0.490  0.256  0.611                 0
+43     iWildCam    KS on PRE  0.417  0.250  0.597         0.080 -0.007  0.250                 0
+44     iWildCam  whitened KS  0.343  0.171  0.528         0.330  0.101  0.463                 0
+45         fMoW    error bit  0.032 -0.065  0.130        -0.100 -0.223  0.170                 0
+46         fMoW         C2ST  0.440  0.306  0.579         0.336  0.091  0.520                 0
+47         fMoW       C2ST-G  0.352  0.190  0.514         0.295  0.133  0.474                 0
+48         fMoW           CF  0.296  0.148  0.449         0.203  0.082  0.317                 0
+49         fMoW           KS  0.194  0.032  0.361         0.055 -0.017  0.140                 0
+50         fMoW          PRE  0.139 -0.032  0.306         0.198  0.022  0.385                 0
+51         fMoW           UW  0.134 -0.042  0.315         0.188  0.036  0.333                 0
+52         fMoW    KS on PRE  0.074 -0.005  0.162         0.072  0.000  0.139                 0
+53         fMoW  whitened KS  0.116 -0.009  0.259         0.176  0.016  0.307                 0
+54  mean of six    error bit  0.156  0.089  0.223         0.180  0.109  0.273                 0
+55  mean of six         C2ST  0.458  0.414  0.502         0.373  0.300  0.437                 0
+56  mean of six       C2ST-G  0.428  0.383  0.476         0.374  0.309  0.418                 0
+57  mean of six           CF  0.379  0.322  0.438         0.293  0.231  0.337                 0
+58  mean of six           KS  0.372  0.302  0.440         0.285  0.216  0.363                 0
+59  mean of six          PRE  0.327  0.262  0.385         0.283  0.206  0.350                 0
+60  mean of six           UW  0.275  0.207  0.340         0.287  0.180  0.343                 0
+61  mean of six    KS on PRE  0.268  0.196  0.334         0.227  0.119  0.292                 0
+62  mean of six  whitened KS  0.257  0.190  0.322         0.251  0.151  0.327                 0
+strict gains with cluster interval clear of 0: 55 of 63
+matched gains with cluster interval clear of 0: 50 of 63
+{"camelyon17": {"unit": "pair", "clusters": 20, "clusters with scored changes": 20, "changes scored": 480}, "rxrx1": {"unit": "domain", "clusters": 34, "clusters with scored changes": 34, "changes scored": 3960}, "terra": {"unit": "pair", "clusters": 12, "clusters with scored changes": 6, "changes scored": 36}, "civil": {"unit": "pair", "clusters": 12, "clusters with scored changes": 12, "changes scored": 72}, "iwildcam": {"unit": "pair", "clusters": 12, "clusters with scored changes": 12, "changes scored": 72}, "fmow": {"unit": "pair", "clusters": 12, "clusters with scored changes": 12, "changes scored": 72}}
+	Command being timed: "~/Documents/mvenv/bin/python -B scripts/review_dec14_cluster_boot.py"
+	User time (seconds): 14.31
+	System time (seconds): 0.26
+	Percent of CPU this job got: 113%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:12.82
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 625416
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 162724
+	Voluntary context switches: 23
+	Involuntary context switches: 551
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 224
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,14 @@
+{
+ "script": "scripts/review_dec14_f5_error_variance.py",
+ "seed": "none (deterministic); orders and blocks of rq3.ipynb, RQ3_SEED 0",
+ "inputs": [
+  "cache/<benchmark>_cache.npz (unit)",
+  "notebooks/rq3.ipynb ERRORS, INDEX, DOMAINS"
+ ],
+ "method": "nested random effects, method of moments, unbalanced coefficients; negative components set to 0",
+ "outputs": [
+  "<benchmark>.json",
+  "variance.csv",
+  "PAPER_DIR/review_dec14_f5.tex"
+ ]
+}

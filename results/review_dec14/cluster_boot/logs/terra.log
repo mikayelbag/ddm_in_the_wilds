@@ -1,0 +1,40 @@
+root  ddm_in_the_wilds/
+cores 16
+Terra Incognita  PRE  5,186 rows /  181 units, 99 features
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+      benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Terra Incognita        4     1728        500        2048    13423              5186       0.671
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 15 ms, compiled 0.17 ms, 86x
+Terra Incognita    24 orders (exhaustive), 3 drifts per stream
+      benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+Terra Incognita  50  50                20                     0.750            21
+Terra Incognita 100  50                20                     0.750            21
+Terra Incognita 200  50                20                     0.750            21
+Terra Incognita 100 100                40                     0.650            41
+Terra Incognita 200 100                40                     0.650            41
+Terra Incognita 400 100                40                     0.650            41
+Terra Incognita 200 200                80                     0.600            81
+Terra Incognita 400 200                80                     0.600            81
+Terra Incognita 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'terra': 1000}
+24 streams, 24 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+  error: 72 picks, 1s
+  c2st: 72 picks, 0s
+  c2stfg: 72 picks, 0s
+  px: 72 picks, 0s
+  ks: 72 picks, 1s
+  uw: 72 picks, 0s
+  pre: 72 picks, 0s
+  ks_uw: 72 picks, 1s
+  ks_pre: 72 picks, 1s
+  uw_lf50: 72 picks, 0s
+  sw: 72 picks, 0s
+  sw_r: 72 picks, 0s
+  fc: 72 picks, 0s
+== terra: 2808 change rows, 11232 stretch rows, match True, 4s

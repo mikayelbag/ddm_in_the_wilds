@@ -59,7 +59,7 @@ def recall_by_channel():
     use_paper()
     short = {"Terra Incognita": "Terra Inc.", "CivilComments": "CivilCom."}
     w = points().dropna(subset=CHANNELS)      # paired: only points where both channels have a number
-    fig, grid = plt.subplots(2, 3, figsize=(PAPER_WIDTH, 3.7), sharey=True)
+    fig, grid = plt.subplots(2, 3, figsize=(PAPER_WIDTH, 3.2), sharey=True)
     axes = grid.ravel()
     for ax, bench in zip(axes, BENCHMARKS):
         sub = w[w.benchmark == bench]
@@ -97,7 +97,7 @@ def recall_by_channel():
     fig.tight_layout(h_pad=0.8, w_pad=0.6)
     fig.savefig(OUT / "paper_recall_by_channel.pdf")
     fig.savefig(OUT / "paper_recall_by_channel.png", dpi=200)
-    fig.savefig(paper_dir() / "Fig2.pdf")
+    fig.savefig(paper_dir() / "Fig3.pdf")
     plt.close(fig)
     use_serif(base=7)
 

@@ -286,7 +286,7 @@ for b in BENCH:
     rows.append(f"{short(b)} & {int((ls < 0).sum())} / {len(ls)} & {int((sx < 0).sum())} / {len(sx)} & "
                 f"{sx.min():+.3f} & {sx.max():+.3f} & {int((sp < 0).sum())} / {len(sp)} & {sp.min():+.3f} & {sp.max():+.3f} \\\\")
 T_TEXTURE = table(
-    "The texture control, error bit: recall on \\texttt{intact} minus recall on another arrangement || Negative / "
+    "Blocks and the error bit: recall on \\texttt{intact} minus recall on another arrangement || Negative / "
     "all: contrasts, one per detector and budget, at which \\texttt{intact} catches fewer changes; each arrangement is "
     "calibrated to its own budget, and a detector that cannot be calibrated on one of them gives no contrast. Loud: "
     "250 to 1\\,000 samples per false alarm. Lowest and highest: the range of the strict contrasts.",

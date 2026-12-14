@@ -277,7 +277,12 @@ for rule, label in RULE_ROWS:
     rows.append(r"\midrule")
 (PAPER / "23_t_rules.tex").write_text(GEN + "\n".join([
     r"\begin{table*}[t]",
-    r"\caption{Selection with and without change positions, held feed || Rules as in Section~\ref{sec:references}. Each"
+    r"\caption{Selection with and without change positions, held feed || Normal: the configuration with the highest tuning recall in the band, as in the article. Lower edge: the band on"
+    r" total alarms, and the configuration nearest its lower edge. Excess: the same band, and the configuration whose alarm"
+    r" rate exceeds its rate on a copy shuffled after the warm-up by the most. Joins: the same band, and the configuration"
+    r" that detects the most joins when two streams per fold are cut into chunks of twice the detection window and"
+    r" reordered. Null band: the band measured on the shuffled copy, where every alarm is false, and the configuration with"
+    r" the most alarms on the tuning streams. Only normal reads change positions. Each"
     r" rule's means run over the benchmark, detector and budget points where it reaches both channels ($n$ points), so the"
     r" point sets differ between rules; points and gain run over all six budgets, 250 to 10\,000, and the columns show the"
     r" strict ones, which allow 0.5, 0.2 and 0.1 false alarms per 1\,000 samples. Gain: mean paired recall difference,"

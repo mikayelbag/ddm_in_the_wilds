@@ -1,7 +1,7 @@
 # Blocks within domains and what they cost drift monitors
 
-Code, results and figures for *Blocks within domains and what they cost drift monitors: evidence from six real
-benchmarks* (M. Bagratuni, G. Hovakimyan, American University of Armenia; manuscript, 2026).
+Code, results and figures for *Crying Wolf at Every Slide: How Blocks Within Domains Cost Drift Monitors Their
+Recall* (M. Bagratuni, G. Hovakimyan, American University of Armenia; manuscript, 2026).
 
 A deployed classifier loses accuracy when its inputs move to a domain it never saw: a new hospital, a new laboratory
 batch, a new camera. Drift monitors watch the stream and alarm when the distribution changes. This repository compares
@@ -21,15 +21,16 @@ nearly every new slide (ticks). (b) The same samples shuffled within each hospit
 ## Findings
 
 - **Blocks cost recall.** Shuffling each domain's samples, which removes the blocks and nothing else, raises the recall
-  of every representation monitor on every benchmark (48 of 48 monitor-benchmark pairs, 95% intervals above zero). The
-  loss grows with block size and follows a design effect.
+  of every representation monitor on every benchmark (48 of 48 monitor-benchmark pairs, 95% intervals above zero; 42 of
+  48, and every mean over the six benchmarks, when the bootstrap resamples ordered pairs of domains). The loss grows with
+  block size and follows a design effect.
 - **Most false alarms are blocks.** On the recorded streams the monitors overspend their budget; on shuffled streams their false
   alarms fall to about the budget.
 - **Source data help, separating the blocks only a little.** With every change scored by monitors fitted and tuned
   without either of its domains (leave-pair-out), monitors on fixed features catch about twice as many changes as
   detectors on the error stream. Whitening the features against the variation between source blocks (UW) pays clearly
   on Camelyon17 and adds little on average; a Fisher contrast of domain against block directions is ahead of UW by
-  0.03 in recall at a matched false-alarm rate. Monitors built to tell a block from a domain are left open.
+  0.03 in recall at a matched false-alarm rate, mostly on iWildCam. Monitors built to tell a block from a domain are left open.
 
 ## Benchmarks
 
@@ -86,7 +87,15 @@ RQ3_BENCH=camelyon17 LF_T=100 python scripts/leakfree.py                        
 RQ3_BENCH=camelyon17 LF_T=100 LF_ARRANGE=shuffled python scripts/leakfree.py    # the same on shuffled streams
 python scripts/leakfree_analyse.py t100        # summary, matched false-alarm readout, paired intervals, Fig. 4
 
+# Further Online Resource tables, from the saved picks and outcomes above
+RQ3_BENCH=camelyon17 python scripts/review_dec14_cluster_rescore.py   # per-change outcomes; repeat for the six (docstring: shuffled run)
+python scripts/review_dec14_cluster_boot.py          # bootstrap over ordered domain pairs; BOOT_UNIT=exclusion by exclusion set
+python scripts/review_dec14_lf_tables.py             # leak-free tables with the matched-rate shuffle columns
+python scripts/review_dec14_f5_error_variance.py     # error-rate variance between blocks and between domains
+python scripts/review_dec14_ablation_converged.py    # whitening ablation at T = 100 with UW and CF from converged fits
+
 RQ3_BENCH=camelyon17 python scripts/fig_blocks_example.py                       # Fig. 1
+python scripts/fig_study_design.py                                              # Fig. 2, the study design
 ```
 
 Each script's docstring lists its variables and outputs. Seeds, grids and every pick are saved with each run
@@ -99,6 +108,7 @@ rebuild them.
 | `results/leakfree_dec06/` | leak-free RQ3, recorded (`t100/`) and shuffled (`t100_shuffled/`) streams, with `PLAN.md` |
 | `results/batch_claim/full/` | RQ3a arrangements (intact, blocks permuted, shuffled) and super-batches, seeds 0 to 2 |
 | `results/framing_dec04/` | block-size dose, design effect, label-free UW and its random-chunk control |
+| `results/review_dec14/` | cluster bootstrap over ordered domain pairs, error-rate variance, converged ablation, leak-free table additions |
 | `results/rq1/`, `results/rq2/`, `results/rq3_v2/` | the full-length RQ1 to RQ3 studies the paper's online resource reports |
 
 ## Layout
@@ -112,12 +122,16 @@ builders/    scripts that generate the RQ notebooks
 
 ```
 
+## License
+
+Code under the MIT license (`LICENSE`). The benchmarks keep their own licenses.
+
 ## Citation
 
 ```bibtex
 @unpublished{bagratuni2026blocks,
   author = {Bagratuni, Mikayel and Hovakimyan, Gurgen},
-  title  = {Blocks within domains and what they cost drift monitors: evidence from six real benchmarks},
+  title  = {Crying Wolf at Every Slide: How Blocks Within Domains Cost Drift Monitors Their Recall},
   note   = {Manuscript},
   year   = {2026}
 }

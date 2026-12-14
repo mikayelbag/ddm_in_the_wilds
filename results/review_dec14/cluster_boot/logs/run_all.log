@@ -1,0 +1,13 @@
+=== terra 01:47:13
+== terra: 2808 change rows, 11232 stretch rows, match True, 4s
+=== camelyon17 01:47:25
+== camelyon17: 37440 change rows, 187200 stretch rows, match True, 48s
+=== civil 01:48:21
+== civil: 5616 change rows, 22464 stretch rows, match True, 7s
+=== iwildcam 01:48:34
+== iwildcam: 5616 change rows, 22464 stretch rows, match True, 7s
+=== fmow 01:48:48
+== fmow: 5616 change rows, 22464 stretch rows, match True, 7s
+=== rxrx1 01:49:02
+== rxrx1: 308880 change rows, 1591200 stretch rows, match True, 85s
+=== ALL DONE 01:50:35

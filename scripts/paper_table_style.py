@@ -74,8 +74,8 @@ READING = (
     r" at a recall target, ahead means fewer false alarms. A dash (--) is a target not reached on every fold, or a cell"
     r" that was not run. Terra Inc.\ is Terra Incognita and CivilCom.\ CivilComments; the five benchmarks are those of"
     r" RQ1 and RQ2, and fMoW is the sixth. RQ3's tables use detector ANY, seed 0 and every window pair unless stated;"
-    r" `PRE' and `whitened' after a test's name put it on UW's features without and with the whitening. In the tables of"
-    r" leave-domain-out selection, of the refits and of the other selection rules, the tail-mapped tests keep the map"
+    r" `PRE' and `whitened' after a test's name put it on UW's features without and with the whitening. In the tables with"
+    r" the scored domain withheld from selection, of the refits and of the other selection rules, the tail-mapped tests keep the map"
     r" pooled over all streams (Section~\ref{sec:rq3protocol})."
 )
 

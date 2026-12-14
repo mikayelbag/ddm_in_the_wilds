@@ -24,7 +24,7 @@ with np.load(sig / "shuffled" / "paper" / f"{k}_{o:03d}.npz") as z:
 assert len(a) == len(u), (len(a), len(u))
 n0 = WARMUP[k]
 x = np.arange(len(a))
-fig, axes = plt.subplots(2, 1, figsize=(PAPER_WIDTH, 2.9), sharex=True, sharey=True)
+fig, axes = plt.subplots(2, 1, figsize=(PAPER_WIDTH, 2.6), sharex=True, sharey=True)
 for ax, y, letter in ((axes[0], a, "a"), (axes[1], s, "b")):
     ax.plot(x[n0:], y[n0:], color="#2a5d8f", lw=0.5)
     for c in b:

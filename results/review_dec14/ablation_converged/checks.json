@@ -1,0 +1,16 @@
+{
+ "unchanged channels: rows compared": 3216,
+ "unchanged channels: rows in stored run": 3216,
+ "unchanged channels: max |recall - stored|": 0.0,
+ "unchanged channels: max |FA/1000 - stored|": 0.0,
+ "unchanged channels: picks differ": 0,
+ "UW/CF strict ANY vs batch-claim intact: max |diff|": 0.0,
+ "benchmarks": [
+  "camelyon17",
+  "rxrx1",
+  "terra",
+  "civil",
+  "iwildcam",
+  "fmow"
+ ]
+}

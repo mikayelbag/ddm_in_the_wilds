@@ -13,7 +13,7 @@ Writes to results/leakfree_dec06/<run>/:
                    benchmarks (2000 draws; streams resampled within each benchmark)
   insample.csv     the same monitors in sample (same window pairs, seed 0), all changes
 and the LaTeX for the paper, into PAPER_DIR (default ../writing/paper_jiis): leakfree_tables.tex (Online Resource) and leakfree_main.tex (Table 3
-body), and Fig4.pdf.
+body), and Fig5.pdf.
 """
 import os
 import sys
@@ -259,12 +259,12 @@ def figure(s):
     panels = (("strict recall", "share of changes caught,\nstrict budgets", (0, 1)),
               ("fa per 1000", "false alarms per 1 000\nsamples, strict budgets", None),
               ("recall at fa 0.5", "share caught at 0.5 false\nalarms per 1 000 samples", (0, 1)))
-    fig, axes = plt.subplots(1, 3, figsize=(PAPER_WIDTH, 4.1), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(PAPER_WIDTH, 3.2), sharey=True)
     y = np.arange(len(chans))[::-1]
     for ax, (col, xlab, lim), tag in zip(axes, panels, "abc"):
         for i, ch in enumerate(chans):
             r = s[s["channel"] == ch].set_index("benchmark").reindex(benches)
-            ax.barh(y[i], r[col].mean(), color="#3b6ea8" if ch in ("uw", "uw_lf50", "sw", "fc") else "#a7b1bc",
+            ax.barh(y[i], r[col].mean(), color="#3b6ea8" if ch in ("uw", "ks_uw", "uw_lf50", "sw", "fc") else "#a7b1bc",
                     height=0.62, edgecolor="white", linewidth=1.5)
             for j, b in enumerate(benches):
                 if not pd.isna(r.loc[b, col]):
@@ -288,8 +288,8 @@ def figure(s):
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=6, frameon=False, handletextpad=0.2, columnspacing=0.9)
     fig.tight_layout(rect=(0, 0.05, 1, 1), w_pad=0.8)
-    fig.savefig(PAPER / "Fig4.pdf")
-    fig.savefig(LF / "Fig4.png", dpi=150)
+    fig.savefig(PAPER / "Fig5.pdf")
+    fig.savefig(LF / "Fig5.png", dpi=150)
 
 
 def shuffle_gain(lf):

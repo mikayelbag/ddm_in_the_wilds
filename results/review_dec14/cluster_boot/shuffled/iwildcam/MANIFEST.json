@@ -1,0 +1,33 @@
+{
+ "script": "scripts/review_dec14_cluster_rescore.py",
+ "benchmark": "iwildcam",
+ "seed": 0,
+ "inputs": [
+  "results/leakfree_dec06/t100_shuffled/iwildcam/picks.csv.gz",
+  "results/leakfree_dec06/t100_shuffled/iwildcam/per_stream.npz",
+  "results/leakfree_dec06/t100_shuffled/iwildcam/manifest.json",
+  "results/leakfree_dec06/t100_shuffled/signals/",
+  "results/leakfree_dec06/t100_shuffled/signals/paper/"
+ ],
+ "arrangement": "shuffled",
+ "env": {
+  "LF_T": "100",
+  "LF_ARRANGE": "shuffled",
+  "RQ3_BENCH": "iwildcam",
+  "CHECK_WORKERS": 4,
+  "SMOKE_PICKS": 0
+ },
+ "picks": 1296,
+ "changes rows": 3888,
+ "stretch rows": 15552,
+ "live sets": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "matches per_stream.npz": true,
+ "seconds": 5
+}

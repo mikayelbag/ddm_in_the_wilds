@@ -16,7 +16,7 @@ CNN, TRANSFORMER = BLUE, ORANGE
 def use_serif(base=7):
     plt.rcParams.update({
         "font.family": "serif",
-        "font.serif": ["Nimbus Roman", "Times New Roman", "DejaVu Serif"],
+        "font.serif": ["Liberation Serif", "Times New Roman", "DejaVu Serif"],   # TrueType
         "font.size": base,
         "axes.labelsize": base + 0.5,
         "axes.titlesize": base + 1,
@@ -66,7 +66,7 @@ PAPER_WIDTH = 372 / 72
 def use_paper(base=8):
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["Nimbus Sans", "Helvetica", "Arial", "Liberation Sans", "DejaVu Sans"],
+        "font.sans-serif": ["Liberation Sans", "Arial", "Helvetica", "DejaVu Sans"],   # TrueType: embeds cleanly with fonttype 42
         "font.size": base,
         "axes.labelsize": base,
         "axes.titlesize": base,

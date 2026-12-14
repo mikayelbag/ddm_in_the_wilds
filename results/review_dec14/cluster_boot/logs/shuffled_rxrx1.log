@@ -1,0 +1,33 @@
+root  ddm_in_the_wilds/
+cores 16
+RxRx1            PRE  6,800 rows /   68 units, 99 features
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+    RxRx1       34      400        200        2048    13600              6800       0.688
+benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+    RxRx1       34      400        200        2048    13600              6800       0.688
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.18 ms, 78x
+RxRx1             120 orders (sampled), 33 drifts per stream
+benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+    RxRx1  50  50                20                     0.750            21
+    RxRx1 100  50                20                     0.750            21
+    RxRx1 200  50                20                     0.750            21
+    RxRx1 100 100                40                     0.650            41
+    RxRx1 200 100                40                     0.650            41
+
+warm-up excluded from scoring on every channel: {'rxrx1': 300}
+120 streams, 120 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+arrangement shuffled applied; paper signals recomputed
+  error: 360 picks, 10s
+  c2st: 360 picks, 1s
+  c2stfg: 360 picks, 1s
+  px: 360 picks, 1s
+  ks: 360 picks, 11s
+  pre: 360 picks, 2s
+  uw: 360 picks, 2s
+  ks_uw: 360 picks, 12s
+  ks_pre: 360 picks, 12s
+== rxrx1: 213840 change rows, 1101600 stretch rows, match True, 65s

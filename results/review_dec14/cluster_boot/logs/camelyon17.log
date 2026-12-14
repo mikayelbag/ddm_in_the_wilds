@@ -1,0 +1,40 @@
+root  ddm_in_the_wilds/
+cores 16
+Camelyon17       PRE  4,882 rows /   22 units, 99 features
+ benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Camelyon17        5     2295        500        2048    15118              4882       0.128
+ benchmark  domains  segment  delta_max  dimensions  samples  PRE rows removed  error rate
+Camelyon17        5     2295        500        2048    15118              4882       0.128
+compiled five detectors in 1.8s
+21 configurations, five detectors, binary and continuous streams: compiled alarms identical to the reference classes
+ADWIN on 8,000 samples: reference 14 ms, compiled 0.17 ms, 84x
+Camelyon17        120 orders (exhaustive), 4 drifts per stream
+ benchmark   R   T  held-out samples  accuracy to reject at 5%  score values
+Camelyon17  50  50                20                     0.750            21
+Camelyon17 100  50                20                     0.750            21
+Camelyon17 200  50                20                     0.750            21
+Camelyon17 100 100                40                     0.650            41
+Camelyon17 200 100                40                     0.650            41
+Camelyon17 400 100                40                     0.650            41
+Camelyon17 200 200                80                     0.600            81
+Camelyon17 400 200                80                     0.600            81
+Camelyon17 800 200                80                     0.600            81
+
+warm-up excluded from scoring on every channel: {'camelyon17': 1000}
+120 streams, 120 already cached, on 16 cores ...
+  0s
+configurations per detector, sample feeds: {'DDM': 80, 'EDDM': 80, 'RDDM': 80, 'ADWIN': 100, 'KSWIN': 40}
+  error: 240 picks, 2s
+  c2st: 240 picks, 1s
+  c2stfg: 240 picks, 0s
+  px: 240 picks, 0s
+  ks: 240 picks, 11s
+  uw: 240 picks, 1s
+  pre: 240 picks, 1s
+  ks_uw: 240 picks, 12s
+  ks_pre: 240 picks, 12s
+  uw_lf50: 240 picks, 2s
+  sw: 240 picks, 2s
+  sw_r: 240 picks, 2s
+  fc: 240 picks, 2s
+== camelyon17: 37440 change rows, 187200 stretch rows, match True, 48s

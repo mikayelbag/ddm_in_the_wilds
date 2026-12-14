@@ -1,0 +1,30 @@
+{
+ "script": "scripts/review_dec14_cluster_rescore.py",
+ "benchmark": "terra",
+ "seed": 0,
+ "inputs": [
+  "results/leakfree_dec06/t100_shuffled/terra/picks.csv.gz",
+  "results/leakfree_dec06/t100_shuffled/terra/per_stream.npz",
+  "results/leakfree_dec06/t100_shuffled/terra/manifest.json",
+  "results/leakfree_dec06/t100_shuffled/signals/",
+  "results/leakfree_dec06/t100_shuffled/signals/paper/"
+ ],
+ "arrangement": "shuffled",
+ "env": {
+  "LF_T": "100",
+  "LF_ARRANGE": "shuffled",
+  "RQ3_BENCH": "terra",
+  "CHECK_WORKERS": 4,
+  "SMOKE_PICKS": 0
+ },
+ "picks": 648,
+ "changes rows": 1944,
+ "stretch rows": 7776,
+ "live sets": [
+  3,
+  4,
+  5
+ ],
+ "matches per_stream.npz": true,
+ "seconds": 3
+}
