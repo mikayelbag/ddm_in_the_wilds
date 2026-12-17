@@ -124,7 +124,7 @@ builders/    scripts that generate the RQ notebooks
 
 ## License
 
-Code under the MIT license (`LICENSE`). The benchmarks keep their own licenses.
+All rights reserved. The code is public for manuscript review and transparency only; see `LICENSE`. The benchmarks keep their own licenses.
 
 ## Citation
 
